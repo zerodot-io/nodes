@@ -1,0 +1,50 @@
+{
+  "name": "@zerodot/mem0",
+  "version": "1.0.0",
+  "description": "Add, search, list, update, and delete long-term memories with Mem0, keep persistent AI Agent memory, and give Mem0 tools to an AI Agent. Supports Mem0 Cloud and self-hosted OSS servers.",
+  "license": "AGPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zerodot-io/nodes.git",
+    "directory": "packages/mem0"
+  },
+  "keywords": [
+    "zerodot-node-package"
+  ],
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "exports": {
+    ".": "./dist/index.cjs"
+  },
+  "files": [
+    "dist",
+    "mem0.svg"
+  ],
+  "zerodot": {
+    "sdk": "^1.5",
+    "label": "Mem0",
+    "summary": "Long-term memory for AI agents via Mem0"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "check-types": "tsc -p tsconfig.json",
+    "test": "tsx --test src/*.test.ts",
+    "prepublishOnly": "pnpm run build"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {},
+  "peerDependencies": {
+    "@zerodot/node-sdk": "^1.5.0",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.5",
+    "@zerodot/node-sdk": "^1.5.0",
+    "tsdown": "0.23.2",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2",
+    "zod": "4.6.7"
+  }
+}

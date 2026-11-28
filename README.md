@@ -28,6 +28,7 @@ ZERODOT_NODE_PACKAGES=@zerodot/redis
 - [`higgsfield`](packages/higgsfield): AI image and video generation
 - [`linear`](packages/linear): issues, comments, projects, and webhook triggers
 - [`mcp`](packages/mcp): call tools on an MCP server
+- [`mem0`](packages/mem0): long-term memory and AI Agent memory/tools for Mem0
 - [`mongodb`](packages/mongodb): documents in MongoDB
 - [`mysql`](packages/mysql): queries and rows in MySQL
 - [`notion`](packages/notion): pages, databases, blocks, and search
