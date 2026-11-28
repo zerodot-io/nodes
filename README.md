@@ -39,6 +39,7 @@ ZERODOT_NODE_PACKAGES=@zerodot/redis
 - [`spreadsheet`](packages/spreadsheet): read and write CSV and XLSX files
 - [`ssh`](packages/ssh): remote commands and file transfer over SSH, FTP, and SFTP
 - [`stripe`](packages/stripe): customers, payments, subscriptions, and events
+- [`supermemory`](packages/supermemory): long-term memory, profiles, and AI Agent memory/tools for Supermemory
 - [`telegram`](packages/telegram): send messages and react to bot updates
 - [`twilio`](packages/twilio): SMS, WhatsApp, calls, lookups, and message events
 
