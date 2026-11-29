@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-import { defineNode } from "@zerodot/node-sdk";
+import { defineNode, readBinary } from "@zerodot/node-sdk";
 import { callWordPress, callWordPressList, WORDPRESS_CREDENTIAL, wordpressAccess } from "./api";
 import { wordpressConfig } from "./config";
 import { WORDPRESS_ICON } from "./icon";
-import { buildRequest } from "./request";
+import { buildRequest, uploadCall } from "./request";
 
 /** An empty answer says that the call worked. */
 export function unwrap(answer: unknown): unknown {
@@ -50,6 +50,7 @@ export default defineNode({
     { label: "Get many comments", config: { resource: "comment", operation: "getAll" } },
     { label: "Update a comment", config: { resource: "comment", operation: "update" } },
     { label: "Delete a comment", config: { resource: "comment", operation: "delete" } },
+    { label: "Upload a media item", config: { resource: "media", operation: "create" } },
     { label: "Get a media item", config: { resource: "media", operation: "get" } },
     { label: "Get many media items", config: { resource: "media", operation: "getAll" } },
     { label: "Update a media item", config: { resource: "media", operation: "update" } },
@@ -62,6 +63,46 @@ export default defineNode({
     { label: "Get a revision", config: { resource: "postRevision", operation: "get" } },
     { label: "Get many revisions", config: { resource: "postRevision", operation: "getAll" } },
     { label: "Delete a revision", config: { resource: "postRevision", operation: "delete" } },
+    { label: "Get an autosave", config: { resource: "autosave", operation: "get" } },
+    { label: "Get many autosaves", config: { resource: "autosave", operation: "getAll" } },
+    { label: "Create an autosave", config: { resource: "autosave", operation: "create" } },
+    { label: "Create a menu", config: { resource: "menu", operation: "create" } },
+    { label: "Get a menu", config: { resource: "menu", operation: "get" } },
+    { label: "Get many menus", config: { resource: "menu", operation: "getAll" } },
+    { label: "Update a menu", config: { resource: "menu", operation: "update" } },
+    { label: "Delete a menu", config: { resource: "menu", operation: "delete" } },
+    { label: "Create a menu item", config: { resource: "menuItem", operation: "create" } },
+    { label: "Get a menu item", config: { resource: "menuItem", operation: "get" } },
+    { label: "Get many menu items", config: { resource: "menuItem", operation: "getAll" } },
+    { label: "Update a menu item", config: { resource: "menuItem", operation: "update" } },
+    { label: "Delete a menu item", config: { resource: "menuItem", operation: "delete" } },
+    { label: "Get a menu location", config: { resource: "menuLocation", operation: "get" } },
+    {
+      label: "Get many menu locations",
+      config: { resource: "menuLocation", operation: "getAll" },
+    },
+    {
+      label: "Create an application password",
+      config: { resource: "applicationPassword", operation: "create" },
+    },
+    {
+      label: "Get an application password",
+      config: { resource: "applicationPassword", operation: "get" },
+    },
+    {
+      label: "Get many application passwords",
+      config: { resource: "applicationPassword", operation: "getAll" },
+    },
+    {
+      label: "Update an application password",
+      config: { resource: "applicationPassword", operation: "update" },
+    },
+    {
+      label: "Delete an application password",
+      config: { resource: "applicationPassword", operation: "delete" },
+    },
+    { label: "Get a theme", config: { resource: "theme", operation: "get" } },
+    { label: "Get many themes", config: { resource: "theme", operation: "getAll" } },
     { label: "Install a plugin", config: { resource: "plugin", operation: "create" } },
     { label: "Get a plugin", config: { resource: "plugin", operation: "get" } },
     { label: "Get many plugins", config: { resource: "plugin", operation: "getAll" } },
@@ -88,6 +129,13 @@ export default defineNode({
     operation: "create",
     context: "view",
     pluginStatus: "active",
+    pluginCreateStatus: "inactive",
+    searchContext: "view",
+    binaryPropertyName: "data",
+    menuFields: {},
+    menuItemFields: {},
+    menuItemFilters: {},
+    applicationPasswordFields: {},
     revisionParentType: "post",
     userFields: {},
     termFields: {},
@@ -118,7 +166,7 @@ export default defineNode({
     typeof config.operation === "string"
       ? `${String(config.resource ?? "post")}: ${config.operation}`
       : undefined,
-  async run({ config, credential, signal }) {
+  async run({ config, credential, input, signal }) {
     const access = wordpressAccess(credential);
     const options = { signal, timeoutMs: config.timeoutMs };
     const request = buildRequest(config);
@@ -134,7 +182,14 @@ export default defineNode({
       return { port: "out", data: items };
     }
 
-    const answer = await callWordPress(access, request.call, options);
+    const call = request.upload
+      ? uploadCall(
+          request.call,
+          readBinary(input, request.upload.property),
+          request.upload.fileName,
+        )
+      : request.call;
+    const answer = await callWordPress(access, call, options);
     return { port: "out", data: unwrap(answer) };
   },
 });

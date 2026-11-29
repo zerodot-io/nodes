@@ -7,7 +7,7 @@ import { OPERATIONS_OF, RESOURCES, wordpressConfig } from "./config";
 import { wordpressCredential } from "./credential";
 import { credentialTypes, nodes } from "./index";
 import { unwrap } from "./node";
-import { buildRequest, csv } from "./request";
+import { buildRequest, contentDisposition, csv, uploadCall } from "./request";
 
 const signal = new AbortController().signal;
 const options = { signal, timeoutMs: 5_000 };
@@ -77,6 +77,8 @@ describe("wordpress config", () => {
       operation: ["create", "get", "getAll", "update", "delete"],
       context: ["view", "embed", "edit"],
       pluginStatus: ["active", "inactive"],
+      pluginCreateStatus: ["active", "inactive"],
+      searchContext: ["view", "embed"],
       revisionParentType: ["post", "page", "block"],
     };
     for (const [key, values] of Object.entries(options)) {
@@ -109,6 +111,10 @@ describe("wordpress config", () => {
       "revisionFilters",
       "settingsFields",
       "searchFilters",
+      "menuFields",
+      "menuItemFields",
+      "menuItemFilters",
+      "applicationPasswordFields",
     ] as const;
     for (const group of groups) {
       const object = wordpressConfig.shape[group].unwrap() as unknown as {
@@ -202,9 +208,13 @@ describe("wordpress request: post and page", () => {
   });
 
   it("gets with a context only when it is not view", () => {
-    assert.deepEqual(build({ operation: "get", id: "3" }).call.query, { context: undefined });
+    assert.deepEqual(build({ operation: "get", id: "3" }).call.query, {
+      context: undefined,
+      password: undefined,
+    });
     assert.deepEqual(build({ operation: "get", id: "3", context: "edit" }).call.query, {
       context: "edit",
+      password: undefined,
     });
   });
 
@@ -329,14 +339,21 @@ describe("wordpress request: user, category, tag, comment", () => {
       path: "/users/9",
       query: { force: true, reassign: "1" },
     });
-    assert.throws(() => build({ resource: "user", operation: "delete", id: "9" }), /"reassign"/);
+    assert.deepEqual(build({ resource: "user", operation: "delete", id: "9" }).call.query, {
+      force: true,
+      reassign: "false",
+    });
+    assert.throws(
+      () => build({ resource: "user", operation: "delete", id: "9", reassign: "x" }),
+      /not an ID/,
+    );
   });
 
   it("lists users", () => {
     const { call } = build({
       resource: "user",
       operation: "getAll",
-      userFilters: { roles: "editor", who: "authors", hasPublishedPosts: true, orderby: "email" },
+      userFilters: { roles: "editor", who: "authors", hasPublishedPosts: "true", orderby: "email" },
     });
     assert.equal(call.path, "/users");
     assert.deepEqual(call.query?.roles, ["editor"]);
@@ -423,7 +440,7 @@ describe("wordpress request: user, category, tag, comment", () => {
     assert.equal(list.call.query?.author_email, "a@b.c");
     assert.deepEqual(
       build({ resource: "comment", operation: "delete", id: "2", force: true }).call.query,
-      { force: true },
+      { force: true, password: undefined },
     );
   });
 });
@@ -449,11 +466,7 @@ describe("wordpress request: other resources", () => {
     assert.deepEqual(build({ resource: "media", operation: "delete", id: "11" }).call.query, {
       force: true,
     });
-    assert.equal(
-      OPERATIONS_OF.media.includes("create" as never),
-      false,
-      "media has no create operation",
-    );
+    assert.deepEqual(OPERATIONS_OF.media, ["create", "get", "getAll", "update", "delete"]);
   });
 
   it("handles reusable blocks", () => {
@@ -512,7 +525,7 @@ describe("wordpress request: other resources", () => {
   it("handles plugins", () => {
     assert.deepEqual(
       build({ resource: "plugin", operation: "create", pluginSlug: "akismet" }).call,
-      { method: "POST", path: "/plugins", body: { slug: "akismet", status: "active" } },
+      { method: "POST", path: "/plugins", body: { slug: "akismet", status: "inactive" } },
     );
     assert.equal(
       build({ resource: "plugin", operation: "get", pluginId: "akismet/akismet" }).call.path,
@@ -525,7 +538,7 @@ describe("wordpress request: other resources", () => {
         pluginId: "hello",
         pluginStatus: "inactive",
       }).call,
-      { method: "PUT", path: "/plugins/hello", body: { status: "inactive" } },
+      { method: "POST", path: "/plugins/hello", body: { status: "inactive" } },
     );
     assert.equal(
       build({ resource: "plugin", operation: "delete", pluginId: "akismet/akismet" }).call.method,
@@ -540,7 +553,7 @@ describe("wordpress request: other resources", () => {
     assert.deepEqual(list.call.query?.status, ["active"]);
     assert.throws(
       () => build({ resource: "plugin", operation: "get", pluginId: "../x/y.php" }),
-      /not a plugin/,
+      /not valid/,
     );
   });
 
@@ -589,6 +602,285 @@ describe("wordpress request: other resources", () => {
     assert.equal(call.query?.type, "post");
     assert.deepEqual(call.query?.subtype, ["post", "page"]);
     assert.deepEqual(call.query?.exclude, ["3"]);
+  });
+
+  it("uses a view or embed context for search, and no edit context", () => {
+    assert.equal(
+      build({ resource: "search", operation: "getAll", searchContext: "embed" }).call.query
+        ?.context,
+      "embed",
+    );
+    assert.equal(
+      wordpressConfig.safeParse({ resource: "search", searchContext: "edit" }).success,
+      false,
+    );
+  });
+
+  it("sets the url, the logo, and the icon of the settings", () => {
+    const { call } = build({
+      resource: "settings",
+      operation: "update",
+      settingsFields: { url: " https://example.com ", siteLogo: 4, siteIcon: 0 },
+    });
+    assert.deepEqual(call.body, { url: "https://example.com", site_logo: 4, site_icon: 0 });
+  });
+
+  it("lists users with a list of post types", () => {
+    const { call } = build({
+      resource: "user",
+      operation: "getAll",
+      userFilters: { hasPublishedPosts: "post, page" },
+    });
+    assert.deepEqual(call.query?.has_published_posts, ["post", "page"]);
+    assert.equal(
+      build({ resource: "user", operation: "getAll", userFilters: { hasPublishedPosts: "false" } })
+        .call.query?.has_published_posts,
+      false,
+    );
+  });
+
+  it("sends the password on a protected post and a comment delete", () => {
+    assert.deepEqual(build({ operation: "get", id: "3", contentPassword: "pw" }).call.query, {
+      context: undefined,
+      password: "pw",
+    });
+    assert.deepEqual(
+      build({ resource: "comment", operation: "delete", id: "3", contentPassword: "pw" }).call
+        .query,
+      { force: false, password: "pw" },
+    );
+  });
+
+  it("sets the pattern sync status and the pattern categories of a block", () => {
+    const unsynced = build({
+      resource: "block",
+      operation: "create",
+      blockFields: { title: "B", patternSyncStatus: "unsynced", patternCategories: "4, 5" },
+    });
+    assert.deepEqual(unsynced.call.body, {
+      title: "B",
+      wp_pattern_category: [4, 5],
+      meta: { wp_pattern_sync_status: "unsynced" },
+    });
+    const synced = build({
+      resource: "block",
+      operation: "update",
+      id: "2",
+      blockFields: { patternSyncStatus: "synced", meta: { a: 1 } },
+    });
+    assert.deepEqual(synced.call.body, { meta: { a: 1, wp_pattern_sync_status: "" } });
+  });
+
+  it("handles autosaves", () => {
+    assert.equal(
+      build({ resource: "autosave", operation: "getAll", parentId: "5" }).call.path,
+      "/posts/5/autosaves",
+    );
+    assert.equal(
+      build({
+        resource: "autosave",
+        operation: "get",
+        revisionParentType: "page",
+        parentId: "5",
+        id: "8",
+      }).call.path,
+      "/pages/5/autosaves/8",
+    );
+    const create = build({
+      resource: "autosave",
+      operation: "create",
+      parentId: "5",
+      postFields: { title: "Draft", content: "x" },
+    });
+    assert.deepEqual(create.call, {
+      method: "POST",
+      path: "/posts/5/autosaves",
+      body: { title: "Draft", content: "x" },
+    });
+    assert.throws(
+      () => build({ resource: "autosave", operation: "create", parentId: "5" }),
+      /at least one/,
+    );
+  });
+
+  it("handles menus", () => {
+    const create = build({
+      resource: "menu",
+      operation: "create",
+      name: "Main",
+      menuFields: { locations: "primary, footer", autoAdd: true, slug: "main" },
+    });
+    assert.deepEqual(create.call, {
+      method: "POST",
+      path: "/menus",
+      body: { name: "Main", slug: "main", locations: ["primary", "footer"], auto_add: true },
+    });
+    assert.equal(build({ resource: "menu", operation: "get", id: "3" }).call.path, "/menus/3");
+    assert.deepEqual(build({ resource: "menu", operation: "delete", id: "3" }).call, {
+      method: "DELETE",
+      path: "/menus/3",
+      query: { force: true },
+    });
+    assert.equal(build({ resource: "menu", operation: "getAll" }).list, true);
+    assert.throws(() => build({ resource: "menu", operation: "create" }), /"name"/);
+  });
+
+  it("handles menu items", () => {
+    const create = build({
+      resource: "menuItem",
+      operation: "create",
+      menuItemFields: {
+        title: "Home",
+        type: "custom",
+        url: "https://example.com",
+        menus: "3",
+        parent: "0",
+        menuOrder: 1,
+        target: "_blank",
+        classes: "a, b",
+        xfn: "friend",
+        status: "publish",
+        object: "custom",
+        objectId: "0",
+      },
+    });
+    assert.equal(create.call.path, "/menu-items");
+    assert.deepEqual(create.call.body, {
+      title: "Home",
+      type: "custom",
+      status: "publish",
+      parent: 0,
+      classes: ["a", "b"],
+      menu_order: 1,
+      object: "custom",
+      object_id: 0,
+      target: "_blank",
+      url: "https://example.com",
+      xfn: ["friend"],
+      menus: 3,
+    });
+    const same = build({
+      resource: "menuItem",
+      operation: "update",
+      id: "9",
+      menuItemFields: { target: "_self" },
+    });
+    assert.equal(same.call.path, "/menu-items/9");
+    assert.deepEqual(same.call.body, { target: "" });
+    const list = build({
+      resource: "menuItem",
+      operation: "getAll",
+      menuItemFilters: { menus: "3", menusExclude: "4", menuOrder: 2, orderby: "menu_order" },
+    });
+    assert.deepEqual(list.call.query?.menus, ["3"]);
+    assert.deepEqual(list.call.query?.menus_exclude, ["4"]);
+    assert.equal(list.call.query?.menu_order, 2);
+    assert.deepEqual(build({ resource: "menuItem", operation: "delete", id: "9" }).call.query, {
+      force: true,
+    });
+  });
+
+  it("gets menu locations", () => {
+    assert.equal(
+      build({ resource: "menuLocation", operation: "get", slugKey: "primary" }).call.path,
+      "/menu-locations/primary",
+    );
+    const all = build({ resource: "menuLocation", operation: "getAll" });
+    assert.equal(all.call.path, "/menu-locations");
+    assert.equal(all.unpaged, true);
+  });
+
+  it("handles application passwords", () => {
+    const UUID = "123e4567-e89b-12d3-a456-426614174000";
+    assert.deepEqual(
+      build({
+        resource: "applicationPassword",
+        operation: "create",
+        userId: "me",
+        applicationPasswordFields: { name: "zerodot", appId: UUID },
+      }).call,
+      {
+        method: "POST",
+        path: "/users/me/application-passwords",
+        body: { name: "zerodot", app_id: UUID },
+      },
+    );
+    assert.equal(
+      build({ resource: "applicationPassword", operation: "getAll", userId: "4" }).call.path,
+      "/users/4/application-passwords",
+    );
+    assert.equal(
+      build({ resource: "applicationPassword", operation: "get", userId: "4", uuid: UUID }).call
+        .path,
+      `/users/4/application-passwords/${UUID}`,
+    );
+    assert.equal(
+      build({
+        resource: "applicationPassword",
+        operation: "update",
+        userId: "4",
+        uuid: UUID,
+        applicationPasswordFields: { name: "new" },
+      }).call.body?.name,
+      "new",
+    );
+    assert.equal(
+      build({ resource: "applicationPassword", operation: "delete", userId: "4", uuid: UUID }).call
+        .method,
+      "DELETE",
+    );
+    assert.throws(
+      () => build({ resource: "applicationPassword", operation: "get", userId: "4", uuid: "../x" }),
+      /not a UUID/,
+    );
+    assert.throws(
+      () => build({ resource: "applicationPassword", operation: "create", userId: "4" }),
+      /"name"/,
+    );
+  });
+
+  it("gets themes", () => {
+    assert.equal(
+      build({ resource: "theme", operation: "get", stylesheet: "twentytwentyfive" }).call.path,
+      "/themes/twentytwentyfive",
+    );
+    const all = build({ resource: "theme", operation: "getAll", themeStatus: "active" });
+    assert.equal(all.unpaged, true);
+    assert.deepEqual(all.call.query?.status, ["active"]);
+    assert.throws(
+      () => build({ resource: "theme", operation: "get", stylesheet: "../x" }),
+      /not valid/,
+    );
+  });
+
+  it("builds an upload for a media item with the file name and the fields", () => {
+    const { call, upload } = build({
+      resource: "media",
+      operation: "create",
+      fileName: "cat.png",
+      mediaFields: { title: "Cat", altText: "A cat", post: "5", status: "publish" },
+    });
+    assert.deepEqual(upload, { property: "data", fileName: "cat.png" });
+    assert.equal(call.method, "POST");
+    assert.equal(call.path, "/media");
+    assert.equal(call.query?.title, "Cat");
+    assert.equal(call.query?.alt_text, "A cat");
+    assert.equal(call.query?.post, 5);
+    assert.equal(call.query?.status, "publish");
+  });
+
+  it("makes a safe content-disposition", () => {
+    assert.equal(contentDisposition("cat.png"), 'attachment; filename="cat.png"');
+    assert.equal(contentDisposition("../../etc/pass wd.png"), 'attachment; filename="pass wd.png"');
+    assert.equal(
+      contentDisposition('a"b;c.png'),
+      `attachment; filename="a_b_c.png"; filename*=UTF-8''a%22b%3Bc.png`,
+    );
+    assert.equal(
+      contentDisposition("café 1.png"),
+      `attachment; filename="caf_ 1.png"; filename*=UTF-8''caf%C3%A9%201.png`,
+    );
+    assert.equal(contentDisposition(""), 'attachment; filename="upload"');
   });
 
   it("gets taxonomies, post types, and post statuses", () => {
@@ -680,6 +972,73 @@ describe("wordpress api", () => {
     assert.match(error.message, /application password/);
     assert.match(error.message, /rest_cannot_create/);
     assert.doesNotMatch(error.message, /pw pw/);
+  });
+
+  it("fails when the answer is not JSON", async () => {
+    mock.method(
+      globalThis,
+      "fetch",
+      async () => new Response("<html>Home</html>", { status: 200 }),
+    );
+    await assert.rejects(
+      callWordPress(access, { method: "GET", path: "/posts" }, options),
+      /did not answer with JSON.*site URL and the permalinks/,
+    );
+  });
+
+  it("explains a redirect", async () => {
+    mock.method(globalThis, "fetch", async () => {
+      throw new TypeError("fetch failed", { cause: new Error("unexpected redirect") });
+    });
+    await assert.rejects(
+      callWordPress(access, { method: "GET", path: "/posts" }, options),
+      /redirected.*final https URL/,
+    );
+    mock.restoreAll();
+    mock.method(globalThis, "fetch", async () => {
+      throw new TypeError("fetch failed", { cause: new Error("ECONNREFUSED") });
+    });
+    await assert.rejects(
+      callWordPress(access, { method: "GET", path: "/posts" }, options),
+      /fetch failed/,
+    );
+  });
+
+  it("sends raw bytes and extra headers", async () => {
+    const calls = mockFetch([{ body: { id: 1 } }]);
+    await callWordPress(
+      access,
+      {
+        method: "POST",
+        path: "/media",
+        query: { title: "Cat" },
+        rawBody: new Uint8Array([1, 2, 3]),
+        headers: {
+          "content-type": "image/png",
+          "content-disposition": 'attachment; filename="c.png"',
+        },
+      },
+      options,
+    );
+    assert.equal(calls[0]?.url, `${BASE}/media?title=Cat`);
+    const headers = (calls[0]?.init.headers ?? {}) as Record<string, string>;
+    assert.equal(headers["content-type"], "image/png");
+    assert.equal(headers["content-disposition"], 'attachment; filename="c.png"');
+    assert.deepEqual([...((calls[0]?.init.body ?? new Uint8Array()) as Uint8Array)], [1, 2, 3]);
+  });
+
+  it("builds the upload call from binary data", () => {
+    const call = uploadCall(
+      { method: "POST", path: "/media" },
+      { data: Buffer.from("abc").toString("base64"), mimeType: "image/png", fileName: "a.png" },
+    );
+    assert.deepEqual([...(call.rawBody ?? [])], [97, 98, 99]);
+    assert.equal(call.headers?.["content-type"], "image/png");
+    assert.equal(call.headers?.["content-disposition"], 'attachment; filename="a.png"');
+    assert.throws(
+      () => uploadCall({ method: "POST", path: "/media" }, { data: "", mimeType: "image/png" }),
+      /empty/,
+    );
   });
 
   it("reports a rate limit with the wait", async () => {
@@ -786,6 +1145,41 @@ describe("wordpress node", () => {
       port: "out",
       data: { success: true },
     });
+  });
+
+  it("uploads the binary data of the input to the media library", async () => {
+    const calls = mockFetch([{ body: { id: 21 } }]);
+    const definition = def("wordpress.api");
+    const result = await definition.run({
+      config: definition.config.parse({
+        resource: "media",
+        operation: "create",
+        mediaFields: { altText: "Dog" },
+      }),
+      input: {
+        binary: {
+          data: {
+            data: Buffer.from("png").toString("base64"),
+            mimeType: "image/png",
+            fileName: "dog.png",
+          },
+        },
+      },
+      credential,
+      signal,
+      scope: {},
+      tables: null,
+      sandbox: null,
+    } as never);
+    assert.deepEqual(result, { port: "out", data: { id: 21 } });
+    assert.equal(calls[0]?.url, `${BASE}/media?alt_text=Dog`);
+    const headers = (calls[0]?.init.headers ?? {}) as Record<string, string>;
+    assert.equal(headers["content-type"], "image/png");
+    assert.equal(headers["content-disposition"], 'attachment; filename="dog.png"');
+    assert.deepEqual(
+      [...((calls[0]?.init.body ?? new Uint8Array()) as Uint8Array)],
+      [...Buffer.from("png")],
+    );
   });
 
   it("lists with a limit", async () => {

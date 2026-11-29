@@ -13,6 +13,12 @@ export const RESOURCES = [
   "media",
   "block",
   "postRevision",
+  "autosave",
+  "menu",
+  "menuItem",
+  "menuLocation",
+  "applicationPassword",
+  "theme",
   "plugin",
   "settings",
   "search",
@@ -29,9 +35,15 @@ export const OPERATIONS_OF = {
   category: ["create", "get", "getAll", "update", "delete"],
   tag: ["create", "get", "getAll", "update", "delete"],
   comment: ["create", "get", "getAll", "update", "delete"],
-  media: ["get", "getAll", "update", "delete"],
+  media: ["create", "get", "getAll", "update", "delete"],
   block: ["create", "get", "getAll", "update", "delete"],
   postRevision: ["get", "getAll", "delete"],
+  autosave: ["create", "get", "getAll"],
+  menu: ["create", "get", "getAll", "update", "delete"],
+  menuItem: ["create", "get", "getAll", "update", "delete"],
+  menuLocation: ["get", "getAll"],
+  applicationPassword: ["create", "get", "getAll", "update", "delete"],
+  theme: ["get", "getAll"],
   plugin: ["create", "get", "getAll", "update", "delete"],
   settings: ["get", "update"],
   search: ["getAll"],
@@ -133,6 +145,7 @@ export const COMMENT_FILTER_STATUSES = ["approve", "hold", "spam", "trash", "all
 export const MEDIA_TYPES = ["image", "video", "text", "application", "audio"] as const;
 export const SEARCH_TYPES = ["post", "term", "post-format"] as const;
 export const REVISION_PARENTS = ["post", "page", "block"] as const;
+export const SEARCH_CONTEXTS = ["view", "embed"] as const;
 export const PLUGIN_STATUSES = ["active", "inactive"] as const;
 export const SHOW_ON_FRONT = ["posts", "page"] as const;
 
@@ -233,6 +246,12 @@ const isList = on({
   media: ["getAll"],
   block: ["getAll"],
   postRevision: ["getAll"],
+  autosave: ["getAll"],
+  menu: ["getAll"],
+  menuItem: ["getAll"],
+  menuLocation: ["getAll"],
+  applicationPassword: ["getAll"],
+  theme: ["getAll"],
   plugin: ["getAll"],
   search: ["getAll"],
   taxonomy: ["getAll"],
@@ -249,7 +268,10 @@ const hasId = on({
   comment: ["get", "update", "delete"],
   media: ["get", "update", "delete"],
   block: ["get", "update", "delete"],
+  menu: ["get", "update", "delete"],
+  menuItem: ["get", "update", "delete"],
   postRevision: ["get", "delete"],
+  autosave: ["get"],
 });
 
 const hasContext = on({
@@ -262,8 +284,13 @@ const hasContext = on({
   media: ["get", "getAll"],
   block: ["get", "getAll"],
   postRevision: ["get", "getAll"],
+  autosave: ["get", "getAll"],
+  menu: ["get", "getAll"],
+  menuItem: ["get", "getAll"],
+  menuLocation: ["get", "getAll"],
+  applicationPassword: ["get", "getAll"],
+  theme: ["get", "getAll"],
   plugin: ["get", "getAll"],
-  search: ["getAll"],
   taxonomy: ["get", "getAll"],
   postType: ["get", "getAll"],
   postStatus: ["get", "getAll"],
@@ -294,6 +321,15 @@ export const wordpressConfig = z
           media: ["Media", "Get, list, change, or delete an item of the media library"],
           block: ["Reusable Block", "Manage reusable blocks (wp_block)"],
           postRevision: ["Post Revision", "Get, list, or delete the revisions of a post or page"],
+          autosave: ["Autosave", "Get, list, or create the autosaves of a post, page, or block"],
+          menu: ["Menu", "Manage the navigation menus"],
+          menuItem: ["Menu Item", "Manage the items of the navigation menus"],
+          menuLocation: ["Menu Location", "Get the menu locations of the theme"],
+          applicationPassword: [
+            "Application Password",
+            "Manage the application passwords of a user",
+          ],
+          theme: ["Theme", "Get the installed themes"],
           plugin: ["Plugin", "List, install, activate, deactivate, or delete a plugin"],
           settings: ["Settings", "Get or change the settings of the site"],
           search: ["Search", "Search the posts, terms, and post formats of the site"],
@@ -323,6 +359,32 @@ export const wordpressConfig = z
         description: "The scope of the fields in the answer",
       }),
 
+    searchContext: z
+      .enum(SEARCH_CONTEXTS)
+      .default("view")
+      .meta({
+        ...on({ search: ["getAll"] }),
+        title: "Context",
+        ...opts({
+          view: ["View", "The normal fields for a reader"],
+          embed: ["Embed", "A short set of fields, as in an embed"],
+        }),
+        description: "The scope of the fields in the answer. Search has no edit context",
+      }),
+    contentPassword: z
+      .string()
+      .optional()
+      .meta({
+        ...on({
+          post: ["get"],
+          page: ["get"],
+          block: ["get"],
+          comment: ["get", "delete"],
+        }),
+        title: "Password",
+        description: "The password of a protected post. Leave empty for an open item",
+      }),
+
     // ID of one item
     id: z
       .string()
@@ -337,10 +399,13 @@ export const wordpressConfig = z
       .string()
       .optional()
       .meta({
-        showWhen: [{ resource: ["taxonomy", "postType", "postStatus"], operation: ["get"] }],
+        showWhen: [
+          { resource: ["taxonomy", "postType", "postStatus", "menuLocation"], operation: ["get"] },
+        ],
         title: "Name",
         placeholder: "category",
-        description: "The name of the taxonomy, post type, or post status, such as category",
+        description:
+          "The name of the taxonomy, post type, post status, or menu location, such as category",
       }),
     pluginId: z
       .string()
@@ -365,18 +430,35 @@ export const wordpressConfig = z
       .enum(PLUGIN_STATUSES)
       .default("active")
       .meta({
-        showWhen: [{ resource: ["plugin"], operation: ["create", "update"] }],
+        ...on({ plugin: ["update"] }),
         title: "Status",
         ...opts({
-          active: ["Active", "Turn the plugin on"],
+          active: [
+            "Active",
+            "Turn the plugin on. On a multisite network the answer can say network-active",
+          ],
           inactive: ["Inactive", "Turn the plugin off"],
+        }),
+      }),
+    pluginCreateStatus: z
+      .enum(PLUGIN_STATUSES)
+      .default("inactive")
+      .meta({
+        ...on({ plugin: ["create"] }),
+        title: "Status",
+        ...opts({
+          active: [
+            "Active",
+            "Install the plugin and turn it on. On a multisite network the answer can say network-active",
+          ],
+          inactive: ["Inactive", "Install the plugin and keep it off"],
         }),
       }),
     revisionParentType: z
       .enum(REVISION_PARENTS)
       .default("post")
       .meta({
-        ...on({ postRevision: ["get", "getAll", "delete"] }),
+        ...on({ postRevision: ["get", "getAll", "delete"], autosave: ["create", "get", "getAll"] }),
         title: "Parent Type",
         ...opts({
           post: ["Post", "The revisions of a post"],
@@ -388,10 +470,10 @@ export const wordpressConfig = z
       .string()
       .optional()
       .meta({
-        ...on({ postRevision: ["get", "getAll", "delete"] }),
+        ...on({ postRevision: ["get", "getAll", "delete"], autosave: ["create", "get", "getAll"] }),
         title: "Parent ID",
         placeholder: "123",
-        description: "The ID of the post, page, or block that has the revisions",
+        description: "The ID of the post, page, or block that has the revisions or autosaves",
       }),
 
     // user
@@ -436,7 +518,8 @@ export const wordpressConfig = z
         ...on({ user: ["delete"] }),
         title: "Reassign To",
         placeholder: "1",
-        description: "The ID of the user that gets the posts and links of the deleted user",
+        description:
+          "The ID of the user that gets the posts and links of the deleted user. Empty: WordPress deletes them",
       }),
 
     // category and tag
@@ -444,8 +527,12 @@ export const wordpressConfig = z
       .string()
       .optional()
       .meta({
-        ...on({ category: ["create", "update"], tag: ["create", "update"] }),
-        description: "The name of the term. Create needs it",
+        ...on({
+          category: ["create", "update"],
+          tag: ["create", "update"],
+          menu: ["create", "update"],
+        }),
+        description: "The name of the term or menu. Create needs it",
       }),
     termFields: z
       .object({
@@ -604,7 +691,10 @@ export const wordpressConfig = z
         who: z.enum(["authors"]).meta({
           ...opts({ authors: ["Authors", "Only users that have published posts"] }),
         }),
-        hasPublishedPosts: z.boolean().meta({ description: "Only users with published posts" }),
+        hasPublishedPosts: z.string().meta({
+          description:
+            "true, false, or post types with commas between, such as post,page. Only users with published items",
+        }),
       })
       .partial()
       .default({})
@@ -629,7 +719,10 @@ export const wordpressConfig = z
       })
       .partial()
       .default({})
-      .meta({ ...on({ category: ["getAll"], tag: ["getAll"] }), title: "Filters" }),
+      .meta({
+        ...on({ category: ["getAll"], tag: ["getAll"], menu: ["getAll"] }),
+        title: "Filters",
+      }),
 
     // comment
     commentFields: z
@@ -721,7 +814,22 @@ export const wordpressConfig = z
       })
       .partial()
       .default({})
-      .meta({ ...on({ media: ["update"] }), title: "Update Fields" }),
+      .meta({ ...on({ media: ["create", "update"] }), title: "Additional Fields" }),
+    binaryPropertyName: z
+      .string()
+      .default("data")
+      .meta({
+        ...on({ media: ["create"] }),
+        title: "Binary Property",
+        description: "The property of the input that has the file",
+      }),
+    fileName: z
+      .string()
+      .optional()
+      .meta({
+        ...on({ media: ["create"] }),
+        description: "The name of the file in WordPress. Empty: the name of the input file",
+      }),
     mediaFilters: z
       .object({
         search: z.string().meta({ description: "Only items that match this text" }),
@@ -777,6 +885,16 @@ export const wordpressConfig = z
           .meta({ title: "Date GMT", description: "The date in GMT, as ISO 8601" }),
         password: z.string().meta({ description: "A password that protects the block" }),
         template: z.string(),
+        patternSyncStatus: z.enum(["synced", "unsynced"]).meta({
+          title: "Sync Status",
+          ...opts({
+            synced: ["Synced", "A change of the block shows in all places"],
+            unsynced: ["Not Synced", "Each place has its own copy"],
+          }),
+        }),
+        patternCategories: idList("The IDs of the pattern categories").meta({
+          title: "Pattern Category IDs",
+        }),
         meta: metaField,
       })
       .partial()
@@ -839,7 +957,10 @@ export const wordpressConfig = z
       .object({
         title: z.string().meta({ description: "The title of the site" }),
         description: z.string().meta({ description: "The tagline of the site" }),
+        url: z.string().meta({ title: "URL", description: "The address of the site" }),
         email: z.string().meta({ description: "The admin email address" }),
+        siteLogo: z.number().int().min(0).meta({ description: "The ID of the site logo image" }),
+        siteIcon: z.number().int().min(0).meta({ description: "The ID of the site icon image" }),
         timezone: z.string().meta({ description: "A time zone, such as Europe/Paris" }),
         dateFormat: z.string().meta({ description: "A PHP date format, such as F j, Y" }),
         timeFormat: z.string().meta({ description: "A PHP time format, such as g:i a" }),
@@ -866,6 +987,140 @@ export const wordpressConfig = z
       .partial()
       .default({})
       .meta({ ...on({ settings: ["update"] }), title: "Update Fields" }),
+
+    // menu
+    menuFields: z
+      .object({
+        description: z.string(),
+        slug: z.string(),
+        locations: z.string().meta({
+          description: "Menu locations with commas between. The menu is used there",
+        }),
+        autoAdd: z.boolean().meta({ description: "Add new top level pages to the menu" }),
+        meta: metaField,
+      })
+      .partial()
+      .default({})
+      .meta({ ...on({ menu: ["create", "update"] }), title: "Additional Fields" }),
+    menuItemFields: z
+      .object({
+        title: z.string(),
+        type: z.string().meta({
+          description: "The type: custom, post_type, post_type_archive, taxonomy",
+        }),
+        object: z.string().meta({
+          description: "The object type, such as page, post, category, or custom",
+        }),
+        objectId: z.string().meta({
+          title: "Object ID",
+          description: "The ID of the linked post or term",
+        }),
+        url: z.string().meta({ title: "URL", description: "The link of a custom item" }),
+        menus: z.string().meta({ title: "Menu ID", description: "The ID of the menu" }),
+        parent: z.string().meta({ title: "Parent ID", description: "The ID of the parent item" }),
+        menuOrder: z.number().int().meta({ description: "The position in the menu" }),
+        target: z.enum(["_blank", "_self"]).meta({
+          ...opts({
+            _blank: ["New Tab", "Open the link in a new tab"],
+            _self: ["Same Tab", "Open the link in the same tab"],
+          }),
+        }),
+        classes: z.string().meta({ description: "CSS classes with commas between" }),
+        xfn: z
+          .string()
+          .meta({ title: "XFN", description: "Link relationships with commas between" }),
+        attrTitle: z.string().meta({ description: "The title attribute of the link" }),
+        description: z.string(),
+        status: z.enum(CONTENT_STATUSES).meta(statusMeta),
+        meta: metaField,
+      })
+      .partial()
+      .default({})
+      .meta({ ...on({ menuItem: ["create", "update"] }), title: "Additional Fields" }),
+    menuItemFilters: z
+      .object({
+        search: z.string().meta({ description: "Only items that match this text" }),
+        after: dateText("Only items after this date, as ISO 8601"),
+        before: dateText("Only items before this date, as ISO 8601"),
+        modifiedAfter: dateText("Only items changed after this date, as ISO 8601"),
+        modifiedBefore: dateText("Only items changed before this date, as ISO 8601"),
+        exclude: idList("No items with these IDs"),
+        include: idList("Only items with these IDs"),
+        offset: z.number().int().min(0).meta({ description: "Skip this number of items" }),
+        order: z.enum(ORDERS).meta(orderMeta),
+        orderby: z.enum(PAGE_ORDERBY).meta({ title: "Order By", ...pageOrderbyMeta }),
+        searchColumns: z.string().meta({
+          description:
+            "Columns for the search, with commas: post_title, post_content, post_excerpt",
+        }),
+        slug: z.string().meta({ description: "Only items with these slugs, with commas between" }),
+        status: z.string().meta({
+          description: "Statuses with commas between: publish, future, draft, pending, private",
+        }),
+        taxRelation: z.enum(["AND", "OR"]).meta({
+          title: "Taxonomy Relation",
+          ...opts({
+            AND: ["And", "An item must match all taxonomy filters"],
+            OR: ["Or", "An item must match one taxonomy filter"],
+          }),
+        }),
+        menus: idList("Only items of these menu IDs"),
+        menusExclude: idList("No items of these menu IDs"),
+        menuOrder: z.number().int().meta({ description: "Only items with this menu order" }),
+      })
+      .partial()
+      .default({})
+      .meta({ ...on({ menuItem: ["getAll"] }), title: "Filters" }),
+
+    // application password
+    userId: z
+      .string()
+      .optional()
+      .meta({
+        ...on({ applicationPassword: ["create", "get", "getAll", "update", "delete"] }),
+        title: "User ID",
+        placeholder: "me",
+        description: "The ID of the user, or me for the user of the credential",
+      }),
+    uuid: z
+      .string()
+      .optional()
+      .meta({
+        ...on({ applicationPassword: ["get", "update", "delete"] }),
+        title: "UUID",
+        description: "The UUID of the application password",
+      }),
+    applicationPasswordFields: z
+      .object({
+        name: z
+          .string()
+          .meta({ description: "The name of the application password. Create needs it" }),
+        appId: z.string().meta({
+          title: "App ID",
+          description: "A UUID that names the app. WordPress shows it for the password",
+        }),
+      })
+      .partial()
+      .default({})
+      .meta({ ...on({ applicationPassword: ["create", "update"] }), title: "Fields" }),
+
+    // theme
+    stylesheet: z
+      .string()
+      .optional()
+      .meta({
+        ...on({ theme: ["get"] }),
+        placeholder: "twentytwentyfive",
+        description: "The folder name of the theme (the stylesheet)",
+      }),
+    themeStatus: z
+      .string()
+      .optional()
+      .meta({
+        ...on({ theme: ["getAll"] }),
+        title: "Status",
+        description: "Only themes with these statuses, with commas between: active, inactive",
+      }),
 
     // search
     searchFilters: z

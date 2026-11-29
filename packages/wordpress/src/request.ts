@@ -8,7 +8,48 @@ export type WordPressRequest = {
   list?: true;
   /** The list has no paging. The node makes one call. */
   unpaged?: true;
+  /** An upload: the node reads this binary property of the input and sends the bytes. */
+  upload?: { property: string; fileName?: string };
 };
+
+type Binary = { data: string; mimeType: string; fileName?: string };
+
+/** A safe `content-disposition` header. A name with other than plain ASCII gets `filename*`. */
+export function contentDisposition(name: string): string {
+  const parts = name.split(/[\\/]/);
+  const last = parts[parts.length - 1] ?? "";
+  const base =
+    [...last]
+      .filter((ch) => ch.charCodeAt(0) >= 0x20 && ch.charCodeAt(0) !== 0x7f)
+      .join("")
+      .trim() || "upload";
+  const ascii = [...base]
+    .map((ch) => {
+      const code = ch.charCodeAt(0);
+      return code >= 0x20 && code <= 0x7e && !'"\\;%'.includes(ch) ? ch : "_";
+    })
+    .join("");
+  if (ascii === base) return `attachment; filename="${ascii}"`;
+  const encoded = encodeURIComponent(base).replace(
+    /['()*]/g,
+    (ch) => `%${ch.charCodeAt(0).toString(16).toUpperCase()}`,
+  );
+  return `attachment; filename="${ascii}"; filename*=UTF-8''${encoded}`;
+}
+
+/** The call of an upload with the bytes of the binary data. */
+export function uploadCall(call: Call, binary: Binary, fileName?: string): Call {
+  const bytes = new Uint8Array(Buffer.from(binary.data, "base64"));
+  if (bytes.byteLength === 0) throw new Error("The binary data is empty");
+  return {
+    ...call,
+    rawBody: bytes,
+    headers: {
+      "content-type": binary.mimeType || "application/octet-stream",
+      "content-disposition": contentDisposition(fileName || binary.fileName || "upload"),
+    },
+  };
+}
 
 export const csv = (text: string | undefined): string[] =>
   (text ?? "")
@@ -41,13 +82,37 @@ const slug = (value: string | undefined, name: string, operation: string): strin
   return text;
 };
 
-/** A plugin is `folder/file` or `file`, without ".php". */
-const plugin = (value: string | undefined, operation: string): string => {
-  const text = need(value, "pluginId", operation).trim();
+/** A plugin is `folder/file` or `file`, without ".php". A theme is `name` or `parent/child`. */
+const pair = (value: string | undefined, name: string, operation: string): string => {
+  const text = need(value, name, operation).trim();
   if (!/^[A-Za-z0-9_-]+(?:\/[A-Za-z0-9_-]+)?$/.test(text)) {
-    throw new Error(`WordPress ${operation}: "pluginId" is not a plugin`);
+    throw new Error(`WordPress ${operation}: "${name}" is not valid`);
   }
   return text;
+};
+const plugin = (value: string | undefined, operation: string): string =>
+  pair(value, "pluginId", operation);
+
+/** The UUID of an application password. */
+const uuidOf = (value: string | undefined, operation: string): string => {
+  const text = need(value, "uuid", operation).trim();
+  if (!/^[0-9A-Fa-f-]{36}$/.test(text)) {
+    throw new Error(`WordPress ${operation}: "uuid" is not a UUID`);
+  }
+  return text;
+};
+
+/** A user ID, or "me". */
+const userOf = (value: string | undefined, operation: string): string =>
+  value?.trim() === "me" ? "me" : id(value, "userId", operation);
+
+/** true, false, or a list of post types. */
+const publishedOf = (value: string | undefined): boolean | string[] | undefined => {
+  const text = value?.trim().toLowerCase();
+  if (!text) return undefined;
+  if (text === "true") return true;
+  if (text === "false") return false;
+  return csv(value);
 };
 
 /** One ID for a body. 0 is allowed, for example to clear a featured image. */
@@ -103,6 +168,8 @@ const PATHS = {
   comment: "/comments",
   media: "/media",
   block: "/blocks",
+  menu: "/menus",
+  menuItem: "/menu-items",
 } as const;
 
 type CollectionResource = keyof typeof PATHS;
@@ -342,7 +409,10 @@ export function buildRequest(c: WordPressConfig): WordPressRequest {
         call: {
           method: "DELETE",
           path: itemPath(c, op),
-          query: { force: true, reassign: id(c.reassign, "reassign", op) },
+          query: {
+            force: true,
+            reassign: c.reassign?.trim() ? id(c.reassign, "reassign", op) : "false",
+          },
         },
       };
     case "user.getAll": {
@@ -364,7 +434,7 @@ export function buildRequest(c: WordPressConfig): WordPressRequest {
             roles: csv(f.roles),
             capabilities: csv(f.capabilities),
             who: f.who,
-            has_published_posts: f.hasPublishedPosts,
+            has_published_posts: publishedOf(f.hasPublishedPosts),
           },
         },
       };
@@ -554,8 +624,18 @@ export function buildRequest(c: WordPressConfig): WordPressRequest {
         date_gmt: f.dateGmt?.trim(),
         password: f.password,
         template: f.template,
-        meta: f.meta,
+        wp_pattern_category: intsOf(f.patternCategories, "patternCategories", op),
+        meta: compact({
+          ...f.meta,
+          wp_pattern_sync_status: f.patternSyncStatus === "unsynced" ? "unsynced" : undefined,
+        }),
       });
+      if (f.patternSyncStatus === "synced") {
+        body.meta = {
+          ...(body.meta as Record<string, unknown> | undefined),
+          wp_pattern_sync_status: "",
+        };
+      }
       return {
         call:
           c.operation === "create"
@@ -643,13 +723,13 @@ export function buildRequest(c: WordPressConfig): WordPressRequest {
         call: {
           method: "POST",
           path: "/plugins",
-          body: { slug: slug(c.pluginSlug, "pluginSlug", op), status: c.pluginStatus },
+          body: { slug: slug(c.pluginSlug, "pluginSlug", op), status: c.pluginCreateStatus },
         },
       };
     case "plugin.update":
       return {
         call: {
-          method: "PUT",
+          method: "POST",
           path: `/plugins/${plugin(c.pluginId, op)}`,
           body: { status: c.pluginStatus },
         },
@@ -670,7 +750,10 @@ export function buildRequest(c: WordPressConfig): WordPressRequest {
             compact({
               title: f.title,
               description: f.description,
+              url: f.url?.trim(),
               email: f.email?.trim(),
+              site_logo: f.siteLogo,
+              site_icon: f.siteIcon,
               timezone: f.timezone?.trim(),
               date_format: f.dateFormat,
               time_format: f.timeFormat,
@@ -701,7 +784,7 @@ export function buildRequest(c: WordPressConfig): WordPressRequest {
           method: "GET",
           path: "/search",
           query: {
-            context: contextOf(c),
+            context: c.searchContext === "view" ? undefined : c.searchContext,
             search: f.search?.trim(),
             type: f.type,
             subtype: csv(f.subtype),
@@ -763,21 +846,273 @@ export function buildRequest(c: WordPressConfig): WordPressRequest {
     // get and delete of items with an ID
     case "post.get":
     case "page.get":
+    case "comment.get":
+    case "block.get":
+      return {
+        call: {
+          method: "GET",
+          path: itemPath(c, op),
+          query: { context: contextOf(c), password: c.contentPassword },
+        },
+      };
     case "user.get":
     case "category.get":
     case "tag.get":
-    case "comment.get":
     case "media.get":
-    case "block.get":
+    case "menu.get":
+    case "menuItem.get":
       return {
         call: { method: "GET", path: itemPath(c, op), query: { context: contextOf(c) } },
       };
+    case "comment.delete":
+      return {
+        call: {
+          method: "DELETE",
+          path: itemPath(c, op),
+          query: { force: c.force, password: c.contentPassword },
+        },
+      };
     case "post.delete":
     case "page.delete":
-    case "comment.delete":
     case "block.delete":
       return {
         call: { method: "DELETE", path: itemPath(c, op), query: { force: c.force } },
+      };
+
+    // media upload
+    case "media.create": {
+      const f = c.mediaFields;
+      return {
+        upload: { property: c.binaryPropertyName.trim() || "data", fileName: c.fileName?.trim() },
+        call: {
+          method: "POST",
+          path: PATHS.media,
+          query: {
+            title: f.title,
+            alt_text: f.altText,
+            caption: f.caption,
+            description: f.description,
+            slug: f.slug?.trim(),
+            status: f.status,
+            date: f.date?.trim(),
+            date_gmt: f.dateGmt?.trim(),
+            author: intOf(f.author, "author", op),
+            post: intOf(f.post, "post", op),
+            comment_status: f.commentStatus,
+            ping_status: f.pingStatus,
+            template: f.template,
+          },
+        },
+      };
+    }
+
+    // autosave
+    case "autosave.create": {
+      const f = c.postFields;
+      return {
+        call: {
+          method: "POST",
+          path: `${REVISION_PATHS[c.revisionParentType]}/${id(c.parentId, "parentId", op)}/autosaves`,
+          body: changes(compact({ ...contentBody(f, op) }), op),
+        },
+      };
+    }
+    case "autosave.get":
+      return {
+        call: {
+          method: "GET",
+          path: `${REVISION_PATHS[c.revisionParentType]}/${id(c.parentId, "parentId", op)}/autosaves/${id(c.id, "id", op)}`,
+          query: { context: contextOf(c) },
+        },
+      };
+    case "autosave.getAll":
+      return {
+        list: true,
+        unpaged: true,
+        call: {
+          method: "GET",
+          path: `${REVISION_PATHS[c.revisionParentType]}/${id(c.parentId, "parentId", op)}/autosaves`,
+          query: { context: contextOf(c) },
+        },
+      };
+
+    // menu
+    case "menu.create":
+    case "menu.update": {
+      const f = c.menuFields;
+      const body = compact({
+        name: c.operation === "create" ? need(c.name, "name", op).trim() : c.name?.trim(),
+        description: f.description,
+        slug: f.slug?.trim(),
+        locations: csv(f.locations),
+        auto_add: f.autoAdd,
+        meta: f.meta,
+      });
+      return {
+        call:
+          c.operation === "create"
+            ? { method: "POST", path: PATHS.menu, body }
+            : { method: "POST", path: itemPath(c, op), body: changes(body, op) },
+      };
+    }
+    case "menu.getAll": {
+      const f = c.termFilters;
+      return {
+        list: true,
+        call: {
+          method: "GET",
+          path: PATHS.menu,
+          query: {
+            context: contextOf(c),
+            search: f.search?.trim(),
+            exclude: idsQuery(f.exclude, "exclude", op),
+            include: idsQuery(f.include, "include", op),
+            offset: f.offset,
+            order: f.order,
+            orderby: f.orderby,
+            hide_empty: f.hideEmpty,
+            post: f.post?.trim(),
+            slug: csv(f.slug),
+          },
+        },
+      };
+    }
+    case "menu.delete":
+    case "menuItem.delete":
+      return { call: { method: "DELETE", path: itemPath(c, op), query: { force: true } } };
+
+    // menu item
+    case "menuItem.create":
+    case "menuItem.update": {
+      const f = c.menuItemFields;
+      const body = compact({
+        title: f.title,
+        type: f.type?.trim(),
+        status: f.status,
+        parent: intOf(f.parent, "parent", op),
+        attr_title: f.attrTitle,
+        classes: csv(f.classes),
+        description: f.description,
+        menu_order: f.menuOrder,
+        object: f.object?.trim(),
+        object_id: intOf(f.objectId, "objectId", op),
+        target: f.target === "_blank" ? "_blank" : undefined,
+        url: f.url?.trim(),
+        xfn: csv(f.xfn),
+        menus: intOf(f.menus, "menus", op),
+        meta: f.meta,
+      });
+      if (f.target === "_self") body.target = "";
+      return {
+        call:
+          c.operation === "create"
+            ? { method: "POST", path: PATHS.menuItem, body }
+            : { method: "POST", path: itemPath(c, op), body: changes(body, op) },
+      };
+    }
+    case "menuItem.getAll": {
+      const f = c.menuItemFilters;
+      return {
+        list: true,
+        call: {
+          method: "GET",
+          path: PATHS.menuItem,
+          query: {
+            context: contextOf(c),
+            ...dateQuery(f),
+            exclude: idsQuery(f.exclude, "exclude", op),
+            include: idsQuery(f.include, "include", op),
+            offset: f.offset,
+            order: f.order,
+            orderby: f.orderby,
+            search_columns: csv(f.searchColumns),
+            slug: csv(f.slug),
+            status: csv(f.status),
+            tax_relation: f.taxRelation,
+            menus: idsQuery(f.menus, "menus", op),
+            menus_exclude: idsQuery(f.menusExclude, "menusExclude", op),
+            menu_order: f.menuOrder,
+          },
+        },
+      };
+    }
+
+    // menu location
+    case "menuLocation.get":
+      return {
+        call: {
+          method: "GET",
+          path: `/menu-locations/${slug(c.slugKey, "slugKey", op)}`,
+          query: { context: contextOf(c) },
+        },
+      };
+    case "menuLocation.getAll":
+      return {
+        list: true,
+        unpaged: true,
+        call: { method: "GET", path: "/menu-locations", query: { context: contextOf(c) } },
+      };
+
+    // application password
+    case "applicationPassword.create":
+    case "applicationPassword.update": {
+      const f = c.applicationPasswordFields;
+      const base = `/users/${userOf(c.userId, op)}/application-passwords`;
+      const body = compact({
+        name: c.operation === "create" ? need(f.name, "name", op).trim() : f.name?.trim(),
+        app_id: f.appId?.trim(),
+      });
+      return {
+        call:
+          c.operation === "create"
+            ? { method: "POST", path: base, body }
+            : { method: "POST", path: `${base}/${uuidOf(c.uuid, op)}`, body: changes(body, op) },
+      };
+    }
+    case "applicationPassword.get":
+      return {
+        call: {
+          method: "GET",
+          path: `/users/${userOf(c.userId, op)}/application-passwords/${uuidOf(c.uuid, op)}`,
+          query: { context: contextOf(c) },
+        },
+      };
+    case "applicationPassword.getAll":
+      return {
+        list: true,
+        unpaged: true,
+        call: {
+          method: "GET",
+          path: `/users/${userOf(c.userId, op)}/application-passwords`,
+          query: { context: contextOf(c) },
+        },
+      };
+    case "applicationPassword.delete":
+      return {
+        call: {
+          method: "DELETE",
+          path: `/users/${userOf(c.userId, op)}/application-passwords/${uuidOf(c.uuid, op)}`,
+        },
+      };
+
+    // theme
+    case "theme.get":
+      return {
+        call: {
+          method: "GET",
+          path: `/themes/${pair(c.stylesheet, "stylesheet", op)}`,
+          query: { context: contextOf(c) },
+        },
+      };
+    case "theme.getAll":
+      return {
+        list: true,
+        unpaged: true,
+        call: {
+          method: "GET",
+          path: "/themes",
+          query: { context: contextOf(c), status: csv(c.themeStatus) },
+        },
       };
   }
   throw new Error(`Unknown WordPress operation "${op}"`);

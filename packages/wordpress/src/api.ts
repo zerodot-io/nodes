@@ -104,6 +104,10 @@ export type Call = {
   path: string;
   query?: Query;
   body?: Record<string, unknown>;
+  /** Raw bytes for an upload. Use it with `headers`. It is not for a JSON body. */
+  rawBody?: Uint8Array;
+  /** More headers, for example `content-type` of an upload. */
+  headers?: Record<string, string>;
 };
 
 /** The address of a call. An array becomes a list with commas. Empty values are left out. */
@@ -134,17 +138,30 @@ async function send(access: WordPressAccess, call: Call, options: CallOptions): 
   const url = urlOf(access, call);
   const label = `${call.method} ${call.path.split("/").filter(Boolean)[0] ?? ""}`;
   const login = Buffer.from(`${access.username}:${access.applicationPassword}`).toString("base64");
-  const response = await fetch(url, {
-    method: call.method,
-    headers: {
-      authorization: `Basic ${login}`,
-      accept: "application/json",
-      ...(call.body ? { "content-type": "application/json" } : {}),
-    },
-    body: call.body ? JSON.stringify(call.body) : undefined,
-    redirect: "error",
-    signal: AbortSignal.any([options.signal, AbortSignal.timeout(options.timeoutMs)]),
-  });
+  let response: Response;
+  try {
+    response = await fetch(url, {
+      method: call.method,
+      headers: {
+        authorization: `Basic ${login}`,
+        accept: "application/json",
+        ...(call.body ? { "content-type": "application/json" } : {}),
+        ...call.headers,
+      },
+      body: call.rawBody ?? (call.body ? JSON.stringify(call.body) : undefined),
+      redirect: "error",
+      signal: AbortSignal.any([options.signal, AbortSignal.timeout(options.timeoutMs)]),
+    });
+  } catch (error) {
+    const cause = error instanceof Error && error.cause instanceof Error ? error.cause.message : "";
+    if (error instanceof TypeError && /redirect/i.test(`${error.message} ${cause}`)) {
+      throw new WordPressError(
+        `WordPress ${label} failed. The site redirected the call. Use the final https URL of the site`,
+        0,
+      );
+    }
+    throw error;
+  }
   if (response.status === 429) {
     const wait = secondsOf(response.headers.get("retry-after"));
     const note = wait === undefined ? "" : ` Try again in ${Math.ceil(wait)} seconds`;
@@ -156,10 +173,23 @@ async function send(access: WordPressAccess, call: Call, options: CallOptions): 
     );
   }
   if (response.status === 204) return { body: {}, headers: response.headers };
-  const body: unknown = await response.json().catch(() => null);
+  const raw = await response.text();
+  let body: unknown = null;
+  let isJson = true;
+  try {
+    body = JSON.parse(raw);
+  } catch {
+    isJson = false;
+  }
   if (!response.ok) {
     const answer = body && typeof body === "object" ? (body as WordPressAnswer) : null;
     throw wordpressErrorOf(label, response.status, answer);
+  }
+  if (!isJson) {
+    throw new WordPressError(
+      `WordPress ${label} failed (${response.status}). The REST API did not answer with JSON. Check the site URL and the permalinks`,
+      response.status,
+    );
   }
   return { body: body ?? {}, headers: response.headers };
 }
