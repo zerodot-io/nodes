@@ -16,6 +16,7 @@ ZERODOT_NODE_PACKAGES=@zerodot/redis
 
 - [`ai-agent`](packages/ai-agent): an AI agent with ports for a chat model, memory, and tools, and the embeddings, text splitters, loader, reranker, and tool for vector stores
 - [`ai`](packages/ai): text, images, audio, and embeddings from OpenAI, Anthropic, Gemini, Mistral, Groq, xAI, DeepSeek, OpenRouter, Ollama, Azure, Bedrock, Vertex, and compatible APIs
+- [`apify`](packages/apify): run Actors and tasks, get runs, datasets, and records, fetch web pages, and run events
 - [`beehiiv`](packages/beehiiv): subscribers, posts, segments, automations, and webhook events
 - [`buffer`](packages/buffer): schedule and manage posts, ideas, tags, and channels in Buffer
 - [`contentful`](packages/contentful): entries, assets, content types, and webhook events from the Delivery, Preview, and Management APIs
