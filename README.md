@@ -30,6 +30,7 @@ ZERODOT_NODE_PACKAGES=@zerodot/redis
 - [`higgsfield`](packages/higgsfield): AI image and video generation
 - [`hootsuite`](packages/hootsuite): schedule posts, upload media, and manage teams in Hootsuite
 - [`linear`](packages/linear): issues, comments, projects, and webhook triggers
+- [`mailcheap`](packages/mailcheap): newsletters, contacts, segments, automations, and images
 - [`mailchimp`](packages/mailchimp): members, tags, groups, campaigns, and audience events
 - [`mailgun`](packages/mailgun): send email and get delivery events
 - [`mcp`](packages/mcp): call tools on an MCP server
