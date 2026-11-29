@@ -183,20 +183,13 @@ export default defineNode({
       const options = { signal, timeoutMs: TIMEOUT_MS };
       const listed = await callSubscriptions(app, { method: "GET" }, options);
       const subscriptions = Array.isArray(listed.data) ? (listed.data as AppSubscription[]) : [];
-      const found = subscriptions.find(
-        (subscription) =>
-          subscription.object === WEBHOOK_OBJECT &&
-          subscription.active &&
-          sameFields(subscription, updates),
-      );
-      if (found) {
-        if (found.callback_url !== url) {
-          throw new Error(
-            `The WhatsApp App ID ${app.appId} already has a webhook subscription. Delete it or use another app before you start the trigger. WhatsApp allows one trigger for each app`,
-          );
-        }
-        return null;
+      const existing = subscriptions.find((subscription) => subscription.object === WEBHOOK_OBJECT);
+      if (existing && existing.callback_url !== url) {
+        throw new Error(
+          `The WhatsApp App ID ${app.appId} already has a webhook subscription. Delete it or use another app before you start the trigger. WhatsApp allows one trigger for each app`,
+        );
       }
+      if (existing?.active && sameFields(existing, updates)) return null;
       await callSubscriptions(
         app,
         {
@@ -214,12 +207,23 @@ export default defineNode({
       return null;
     },
     /** Removes the subscription of the app. */
-    async deactivate({ credential, signal }) {
-      await callSubscriptions(
-        whatsappAppAccess(credential),
-        { method: "DELETE", form: { object: WEBHOOK_OBJECT } },
-        { signal, timeoutMs: TIMEOUT_MS },
+    async deactivate({ credential, url, signal }) {
+      const app = whatsappAppAccess(credential);
+      const options = { signal, timeoutMs: TIMEOUT_MS };
+      const listed = await callSubscriptions(app, { method: "GET" }, options);
+      const subscriptions = Array.isArray(listed.data) ? (listed.data as AppSubscription[]) : [];
+      const ours = subscriptions.find(
+        (subscription) =>
+          subscription.object === WEBHOOK_OBJECT && subscription.callback_url === url,
       );
+      // A subscription of another webhook is not ours to remove.
+      if (ours) {
+        await callSubscriptions(
+          app,
+          { method: "DELETE", form: { object: WEBHOOK_OBJECT } },
+          options,
+        );
+      }
       return null;
     },
   },

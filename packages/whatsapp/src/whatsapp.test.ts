@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { afterEach, describe, it, mock } from "node:test";
 import type { NodeDefinition } from "@zerodot/node-sdk";
-import { callWhatsApp, whatsappErrorOf } from "./api";
+import { callWhatsApp, segment, whatsappErrorOf } from "./api";
 import { whatsappConfig } from "./config";
 import { whatsappCredential, whatsappTriggerCredential } from "./credential";
 import { credentialTypes, nodes } from "./index";
@@ -448,6 +448,7 @@ describe("media", () => {
     assert.equal((call.init.headers as Record<string, string>).authorization, "Bearer TOK");
     const form = call.init.body as FormData;
     assert.equal(form.get("messaging_product"), "whatsapp");
+    assert.equal(form.get("type"), "text/plain");
     assert.equal((form.get("file") as File).name, "a.txt");
   });
 
@@ -497,6 +498,16 @@ describe("media", () => {
     assert.equal(
       (callOf(calls, 1).init.headers as Record<string, string>)["content-type"],
       "application/json",
+    );
+  });
+});
+
+describe("ids", () => {
+  it("rejects an empty ID and the dot segments", () => {
+    for (const value of ["", "  ", ".", ".."]) assert.throws(() => segment(value));
+    assert.equal(segment(" a/b "), "a%2Fb");
+    assert.throws(() =>
+      buildMediaDelete(cfg({ resource: "media", operation: "mediaDelete", mediaDeleteId: ".." })),
     );
   });
 });
@@ -775,15 +786,71 @@ describe("trigger", () => {
     );
   });
 
-  it("removes the subscription on deactivate", async () => {
-    const calls = mockFetch([{ body: { access_token: "APPTOK" } }, { body: { success: true } }]);
+  it("fails when another webhook has a subscription with other fields", async () => {
+    const calls = mockFetch([
+      { body: { access_token: "APPTOK" } },
+      {
+        body: {
+          data: [
+            {
+              object: "whatsapp_business_account",
+              callback_url: "https://other.io/hook",
+              active: true,
+              fields: [{ name: "security" }],
+            },
+          ],
+        },
+      },
+    ]);
+    await assert.rejects(async () => await webhook.activate?.(context), /already has a webhook/);
+    assert.equal(calls.length, 2);
+  });
+
+  it("removes the subscription on deactivate when it is ours", async () => {
+    const calls = mockFetch([
+      { body: { access_token: "APPTOK" } },
+      {
+        body: {
+          data: [
+            {
+              object: "whatsapp_business_account",
+              callback_url: "https://z.io/hooks/abc",
+              active: true,
+              fields: [{ name: "messages" }],
+            },
+          ],
+        },
+      },
+      { body: { access_token: "APPTOK" } },
+      { body: { success: true } },
+    ]);
     await webhook.deactivate?.(context);
-    const call = callOf(calls, 1);
+    const call = callOf(calls, 3);
     assert.equal(call.init.method, "DELETE");
     assert.equal(call.url, "https://graph.facebook.com/v19.0/APP1/subscriptions");
     assert.deepEqual(Object.fromEntries(new URLSearchParams(String(call.init.body))), {
       object: "whatsapp_business_account",
     });
+  });
+
+  it("keeps the subscription of another webhook on deactivate", async () => {
+    const calls = mockFetch([
+      { body: { access_token: "APPTOK" } },
+      {
+        body: {
+          data: [
+            {
+              object: "whatsapp_business_account",
+              callback_url: "https://other.io/hook",
+              active: true,
+              fields: [{ name: "messages" }],
+            },
+          ],
+        },
+      },
+    ]);
+    await webhook.deactivate?.(context);
+    assert.equal(calls.length, 2);
   });
 
   it("passes the events through", async () => {

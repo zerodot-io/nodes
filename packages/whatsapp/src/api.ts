@@ -48,7 +48,13 @@ export function whatsappAppAccess(
 }
 
 /** The ID part of a path. It cannot add a path segment. */
-export const segment = (value: string): string => encodeURIComponent(value.trim());
+export const segment = (value: string): string => {
+  const trimmed = value.trim();
+  if (trimmed === "" || trimmed === "." || trimmed === "..") {
+    throw new Error("An ID of the WhatsApp API is empty or not valid");
+  }
+  return encodeURIComponent(trimmed);
+};
 
 export type WhatsAppRequest = {
   method: "GET" | "POST" | "DELETE";
@@ -172,6 +178,7 @@ export function uploadForm(file: { data: string; mimeType: string }, fileName: s
   const form = new FormData();
   form.set("file", new Blob([Buffer.from(file.data, "base64")], { type: file.mimeType }), fileName);
   form.set("messaging_product", "whatsapp");
+  form.set("type", file.mimeType);
   return form;
 }
 
