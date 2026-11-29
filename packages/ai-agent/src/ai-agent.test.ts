@@ -899,18 +899,6 @@ describe("agent.run", () => {
     });
   });
 
-  it("uses the previous messages before the prompt", async () => {
-    const calls = mockFetch([openaiAnswer({ content: "Again" })]);
-    await runAgentNode(
-      { prompt: "and now?", history: [{ role: "user", content: "before" }] },
-      { model: await openaiModel(), tools: [] },
-    );
-    assert.deepEqual(calls[0]?.body.messages, [
-      { role: "user", content: "before" },
-      { role: "user", content: "and now?" },
-    ]);
-  });
-
   it("rejects two tools with the same name, and a value that is not a tool", async () => {
     const model = await openaiModel();
     await assert.rejects(

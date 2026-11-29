@@ -14,7 +14,7 @@ The agent has ports at the bottom, and small supply nodes connect to them. A sup
 
 ### AI Agent (`agent.run`)
 
-The agent sends the prompt to the model. When the model calls tools, the agent runs them, gives the results to the model, and asks again. It stops when the model answers without a tool call, or after **Max Model Calls** (default 10).
+The agent sends the prompt to the model. When the model calls tools, the agent runs them, gives the results to the model, and asks again. It stops when the model answers without a tool call, or after **Max Iterations**.
 
 Ports:
 
@@ -22,7 +22,7 @@ Ports:
 - **Memory**: one memory node. Without it, each run starts a new conversation.
 - **Tool**: any number of tool nodes.
 
-**Previous Messages** takes the `history` of an earlier run, such as `{{ $input.history }}`. It replaces the memory as the earlier messages.
+Options: **System Message**, **Max Iterations** (default 10), and **Max Tool Result Length** (default 20000).
 
 At most 3 tools run at the same time. A tool that fails gives its error to the model, which can try again. A tool result longer than **Max Tool Result Length** is cut. The whole run has the time limit of the workflow, and workflow tools count toward it.
 
