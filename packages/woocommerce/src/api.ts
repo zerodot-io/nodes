@@ -1,5 +1,4 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-import { createHash } from "node:crypto";
 import type { ResolvedCredential } from "@zerodot/node-sdk";
 
 export const WOOCOMMERCE_CREDENTIAL = "woocommerce.api";
@@ -19,7 +18,7 @@ export type WooAccess = {
 };
 export type CallOptions = { signal: AbortSignal; timeoutMs: number };
 
-/** The address of the store, checked. Only `http` and `https` are allowed. */
+/** The address of the store, checked. Only `https` is allowed. */
 export function storeUrlOf(value: string): string {
   let parsed: URL;
   try {
@@ -27,8 +26,8 @@ export function storeUrlOf(value: string): string {
   } catch {
     throw new Error('The "url" of the credential is not an address, such as https://example.com');
   }
-  if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
-    throw new Error('The "url" of the credential must start with https:// or http://');
+  if (parsed.protocol !== "https:") {
+    throw new Error('The "url" of the credential must start with https://. The keys need HTTPS');
   }
   return `${parsed.origin}${parsed.pathname.replace(/\/+$/, "")}`;
 }
@@ -58,15 +57,6 @@ export function wooAccess(credential: Pick<ResolvedCredential, "type" | "data"> 
 
 /** The base address of the REST API of a store. */
 export const baseUrl = (access: WooAccess): string => `${access.url}/wp-json/wc/v3`;
-
-/**
- * The secret of the webhooks. It comes from the key and the secret of the credential, so the
- * trigger needs no stored value to check a signature.
- */
-export const webhookSecretOf = (access: WooAccess): string =>
-  createHash("sha256")
-    .update(`zerodot-woocommerce:${access.consumerKey}:${access.consumerSecret}`)
-    .digest("hex");
 
 /** An error that WooCommerce gave. */
 export class WooError extends Error {

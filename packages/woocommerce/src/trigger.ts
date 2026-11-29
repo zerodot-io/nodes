@@ -1,21 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-import { createHmac, timingSafeEqual } from "node:crypto";
+import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import {
   defineNode,
-  type ResolvedCredential,
   type WebhookContext,
   type WebhookRequest,
   type WebhookVerdict,
 } from "@zerodot/node-sdk";
 import { z } from "zod";
-import {
-  callWoo,
-  callWooObject,
-  WOOCOMMERCE_CREDENTIAL,
-  type WooAccess,
-  webhookSecretOf,
-  wooAccess,
-} from "./api";
+import { callWoo, callWooObject, WOOCOMMERCE_CREDENTIAL, type WooAccess, wooAccess } from "./api";
 import { WOOCOMMERCE_ICON } from "./icon";
 
 const TIMEOUT_MS = 15_000;
@@ -119,7 +111,7 @@ export function checkWooEvent(
   return { verdict: "accept", input: bodyOf(request) };
 }
 
-type HookState = { webhookId: number };
+type HookState = { webhookId: number; secret: string };
 type Options = { signal: AbortSignal; timeoutMs: number };
 
 /** A webhook of the store, as far as the trigger needs it. */
@@ -143,24 +135,24 @@ async function deleteHook(access: WooAccess, webhookId: number | string, options
 
 /** Removes each webhook of the store that has this address and this event. */
 async function removeHooks(access: WooAccess, url: string, event: string, options: Options) {
+  // Collect the IDs of all pages first. A delete during the read would move the pages.
+  const ids: number[] = [];
   for (let page = 1; page <= MAX_PAGES; page += 1) {
     const answer = await callWoo(
       access,
       { method: "GET", path: "/webhooks", query: { per_page: 100, page } },
       options,
     );
-    if (!Array.isArray(answer) || answer.length === 0) return;
+    if (!Array.isArray(answer) || answer.length === 0) break;
     for (const hook of answer as StoreHook[]) {
       if (hook.delivery_url === url && hook.topic === event && hook.id !== undefined) {
-        await deleteHook(access, hook.id, options);
+        ids.push(hook.id);
       }
     }
-    if (answer.length < 100) return;
+    if (answer.length < 100) break;
   }
+  for (const id of ids) await deleteHook(access, id, options);
 }
-
-const secretOf = (credential: Pick<ResolvedCredential, "type" | "data"> | null) =>
-  webhookSecretOf(wooAccess(credential));
 
 export default defineNode({
   type: "trigger.woocommerce",
@@ -172,20 +164,17 @@ export default defineNode({
   iconUrl: WOOCOMMERCE_ICON,
   config: triggerConfig,
   defaultConfig: { event: "order.created" },
-  // The credential makes and removes the webhook in the store, and gives the signing secret.
+  // The credential makes and removes the webhook in the store.
   credentialTypes: [WOOCOMMERCE_CREDENTIAL],
   ports: { in: [], out: ["out"] },
   subtitle: (config) => (typeof config.event === "string" ? config.event : undefined),
   // The input is the body of the event: the coupon, customer, order, or product.
   run: ({ input }) => ({ port: "out", data: input }),
   webhook: {
-    async receive({ config: raw, credential, request }) {
-      let secret: string;
-      try {
-        secret = secretOf(credential);
-      } catch {
-        return { verdict: "forbidden", status: 401 };
-      }
+    async receive({ config: raw, state, request }) {
+      // The secret was made at activation and saved in the state of the trigger.
+      const secret = (state as Partial<HookState> | null | undefined)?.secret;
+      if (typeof secret !== "string" || secret === "") return { verdict: "forbidden", status: 401 };
       return checkWooEvent(triggerConfig.parse(raw), secret, request);
     },
 
@@ -195,19 +184,20 @@ export default defineNode({
       const access = wooAccess(credential);
       const options = { signal, timeoutMs: TIMEOUT_MS };
       await removeHooks(access, url, config.event, options);
+      const secret = randomBytes(32).toString("hex");
       const hook = await callWooObject(
         access,
         {
           method: "POST",
           path: "/webhooks",
-          body: { delivery_url: url, topic: config.event, secret: webhookSecretOf(access) },
+          body: { delivery_url: url, topic: config.event, secret },
         },
         options,
       );
       if (typeof hook.id !== "number") {
         throw new Error("WooCommerce did not give the ID of the webhook");
       }
-      return { webhookId: hook.id } satisfies HookState;
+      return { webhookId: hook.id, secret } satisfies HookState;
     },
 
     /** Removes the webhook. A webhook that is gone already is fine. */

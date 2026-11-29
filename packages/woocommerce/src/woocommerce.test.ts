@@ -2,15 +2,7 @@
 import assert from "node:assert/strict";
 import { afterEach, describe, it, mock } from "node:test";
 import type { NodeDefinition, WebhookContext } from "@zerodot/node-sdk";
-import {
-  basicAuth,
-  callWoo,
-  callWooList,
-  storeUrlOf,
-  WooError,
-  webhookSecretOf,
-  wooAccess,
-} from "./api";
+import { basicAuth, callWoo, callWooList, storeUrlOf, WooError, wooAccess } from "./api";
 import { woocommerceConfig } from "./config";
 import { credentialTypes, nodes } from "./index";
 import { buildRequest, idsOf } from "./request";
@@ -78,6 +70,7 @@ describe("woocommerce access", () => {
     assert.deepEqual(wooAccess(credential), access);
     assert.equal(storeUrlOf("https://shop.example/blog//"), "https://shop.example/blog");
     assert.throws(() => storeUrlOf("ftp://shop.example"), /https/);
+    assert.throws(() => storeUrlOf("http://shop.example"), /must start with https/);
     assert.throws(() => storeUrlOf("not a url"), /not an address/);
   });
 
@@ -95,11 +88,6 @@ describe("woocommerce access", () => {
       () => wooAccess({ type: "woocommerce.api", data: { url: "https://a.b" } }),
       /no "consumerKey"/,
     );
-  });
-
-  it("makes a stable webhook secret from the key and the secret", () => {
-    assert.equal(webhookSecretOf(access), webhookSecretOf({ ...access }));
-    assert.notEqual(webhookSecretOf(access), webhookSecretOf({ ...access, consumerSecret: "x" }));
   });
 });
 
@@ -708,7 +696,7 @@ describe("woocommerce credential", () => {
 });
 
 describe("woocommerce trigger", () => {
-  const secret = webhookSecretOf(access);
+  const secret = "saved-secret";
   const config = triggerConfig.parse({ event: "order.created" });
   const raw = JSON.stringify({ id: 88, status: "pending" });
   const headers = (extra: Record<string, string> = {}) => ({
@@ -824,14 +812,19 @@ describe("woocommerce trigger", () => {
       body: JSON.parse(raw),
       rawBody: raw,
     };
-    const context = { config: { event: "order.created" }, credential, request } as never;
+    const context = {
+      config: { event: "order.created" },
+      credential,
+      state: { webhookId: 9, secret },
+      request,
+    } as never;
     const ok = await definition.webhook?.receive(context);
     assert.equal(ok?.verdict, "accept");
-    const noCredential = await definition.webhook?.receive({
+    const noSecret = await definition.webhook?.receive({
       ...(context as object),
-      credential: null,
+      state: null,
     } as never);
-    assert.deepEqual(noCredential, { verdict: "forbidden", status: 401 });
+    assert.deepEqual(noSecret, { verdict: "forbidden", status: 401 });
   });
 
   const context = (state?: unknown): WebhookContext =>
@@ -858,7 +851,9 @@ describe("woocommerce trigger", () => {
       { body: { id: 77 } },
     ]);
     const state = await def("trigger.woocommerce").webhook?.activate?.(context());
-    assert.deepEqual(state, { webhookId: 77 });
+    const saved = state as { webhookId: number; secret: string };
+    assert.equal(saved.webhookId, 77);
+    assert.match(saved.secret, /^[0-9a-f]{64}$/);
     assert.equal(calls.length, 3);
     assert.equal(urlOf(calls[0]).pathname, "/wp-json/wc/v3/webhooks");
     assert.equal(calls[0]?.init.method, "GET");
@@ -869,7 +864,7 @@ describe("woocommerce trigger", () => {
     assert.deepEqual(bodyOf(calls[2]), {
       delivery_url: "https://zerodot.example/hooks/abc",
       topic: "product.updated",
-      secret: webhookSecretOf(wooAccess(credential)),
+      secret: saved.secret,
     });
   });
 
@@ -889,7 +884,7 @@ describe("woocommerce trigger", () => {
       },
     ]);
     const state = await def("trigger.woocommerce").webhook?.deactivate?.(
-      context({ webhookId: 77 }),
+      context({ webhookId: 77, secret }),
     );
     assert.equal(state, null);
     assert.equal(calls[0]?.init.method, "DELETE");
@@ -914,5 +909,51 @@ describe("woocommerce trigger", () => {
     const definition = def("trigger.woocommerce");
     const result = definition.run({ input: { id: 1 } } as never);
     assert.deepEqual(result, { port: "out", data: { id: 1 } });
+  });
+});
+
+describe("woocommerce webhook cleanup", () => {
+  it("reads all pages first, then deletes the matching webhooks", async () => {
+    const url = "https://zerodot.example/hooks/abc";
+    const filler = Array.from({ length: 100 }, (_, at) => ({
+      id: 1000 + at,
+      delivery_url: "https://other.example/x",
+      topic: "order.created",
+    }));
+    const calls = mockFetch([
+      { body: [{ id: 1, delivery_url: url, topic: "order.created" }, ...filler.slice(1)] },
+      { body: [{ id: 2, delivery_url: url, topic: "order.created" }] },
+      { body: {} },
+      { body: {} },
+    ]);
+    const definition = def("trigger.woocommerce");
+    await definition.webhook?.deactivate?.({
+      config: { event: "order.created" },
+      credential,
+      url,
+      state: null,
+      signal,
+    } as unknown as WebhookContext);
+    assert.deepEqual(
+      calls.map((call) => call.init.method),
+      ["GET", "GET", "DELETE", "DELETE"],
+    );
+    assert.equal(urlOf(calls[1]).searchParams.get("page"), "2");
+    assert.equal(urlOf(calls[2]).pathname, "/wp-json/wc/v3/webhooks/1");
+    assert.equal(urlOf(calls[3]).pathname, "/wp-json/wc/v3/webhooks/2");
+  });
+
+  it("makes a new random secret for each activation", async () => {
+    mockFetch([{ body: [] }, { body: { id: 1 } }, { body: [] }, { body: { id: 2 } }]);
+    const activate = def("trigger.woocommerce").webhook?.activate;
+    const ctx = {
+      config: { event: "order.created" },
+      credential,
+      url: "https://zerodot.example/hooks/abc",
+      signal,
+    } as unknown as WebhookContext;
+    const a = (await activate?.(ctx)) as { secret: string };
+    const b = (await activate?.(ctx)) as { secret: string };
+    assert.notEqual(a.secret, b.secret);
   });
 });

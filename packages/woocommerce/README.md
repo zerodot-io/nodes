@@ -38,7 +38,7 @@ Starts a run on one event. Set **Event**:
 - `order.created`, `order.updated`, `order.deleted`
 - `product.created`, `product.updated`, `product.deleted`
 
-When the workflow is published, the trigger makes a webhook in the store (`POST /webhooks`) with a secret. When the workflow stops, the trigger removes the webhook. You do not set anything in WooCommerce. The address of the trigger must be reachable from the internet.
+When the workflow is published, the trigger makes a webhook in the store (`POST /webhooks`) with a random secret that the trigger keeps in its state. When the workflow stops, the trigger removes the webhook. You do not set anything in WooCommerce. The address of the trigger must be reachable from the internet.
 
 The trigger checks the `X-WC-Webhook-Signature` header: the base64 HMAC-SHA256 of the raw body, with the secret of the webhook. A request with a wrong or missing signature gets status 401 and starts no run. The ping that WooCommerce sends for a new webhook gets status 200 and starts no run. The output is the body of the event (the coupon, customer, order, or product).
 
@@ -50,7 +50,7 @@ The trigger checks the `X-WC-Webhook-Signature` header: the base64 HMAC-SHA256 o
 - `url`: the address of the store, such as `https://example.com`.
 - `includeCredentialsInQuery`: set **Yes** when the server does not read the Authorization header (WooCommerce says "Consumer key is missing"). The key and the secret then go in the query of each call.
 
-The **Test** button calls `GET /products/categories`. Use HTTPS. WooCommerce accepts Basic auth only over HTTPS.
+The **Test** button calls `GET /products/categories`. The store address must start with https://. The node refuses http:// addresses, because the keys must not travel in plain text.
 
 ## License
 
