@@ -47,25 +47,14 @@ const OAUTH2_TOKEN_FIELDS = [
   "grantedScope",
 ] as const;
 
-/**
- * Asks for one deal. A 401 means that the credential is wrong. Other statuses (such as 403 for a
- * missing scope) mean that HubSpot knows the credential.
- */
+/** Asks for one contact. Any answer that is not 2xx fails the test. */
 async function check(credential: Parameters<typeof hubspotAccess>[0]): Promise<void> {
   const access = hubspotAccess(credential);
-  try {
-    await callHubspot(
-      access,
-      { method: "GET", path: "/deals/v1/deal/paged", query: { limit: 1 } },
-      { signal: AbortSignal.timeout(TIMEOUT_MS), timeoutMs: TIMEOUT_MS },
-    );
-  } catch (error) {
-    if (error instanceof HubspotError && error.status === 401) {
-      throw new Error("Invalid credentials");
-    }
-    if (error instanceof HubspotError && error.status < 500) return;
-    throw error;
-  }
+  await callHubspot(
+    access,
+    { method: "GET", path: "/crm/v3/objects/contacts", query: { limit: 1 } },
+    { signal: AbortSignal.timeout(TIMEOUT_MS), timeoutMs: TIMEOUT_MS },
+  );
 }
 
 export const hubspotTokenCredential: CredentialTypeDefinition = {

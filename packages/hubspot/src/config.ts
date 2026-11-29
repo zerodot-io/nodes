@@ -611,7 +611,9 @@ export const hubspotConfig = z
       .enum(ENGAGEMENT_TYPES)
       .optional()
       .meta({
-        showWhen: { resource: ["engagement"], operation: ["create"] },
+        ...on({ engagement: ["create", "delete", "get", "getAll"] }),
+        description:
+          "The type of the engagement. The CRM API keeps each type in its own object, so every operation needs it",
         labels: { call: "Call", email: "Email", meeting: "Meeting", task: "Task" },
       }),
     dueDate: z

@@ -12,12 +12,46 @@ import {
   TICKET_UPDATE_FIELDS,
 } from "./fields";
 
+/** The object type IDs of the CRM. The associations API takes them. */
+export const OBJECT_TYPE_ID = {
+  contact: "0-1",
+  company: "0-2",
+  deal: "0-3",
+  ticket: "0-5",
+  call: "0-48",
+  email: "0-49",
+  meeting: "0-47",
+  task: "0-27",
+} as const;
+export type ObjectType = keyof typeof OBJECT_TYPE_ID;
+
+/** The path word of each object type in `/crm/v3/objects/{word}`. */
+const PLURAL: Record<ObjectType, string> = {
+  contact: "contacts",
+  company: "companies",
+  deal: "deals",
+  ticket: "tickets",
+  call: "calls",
+  email: "emails",
+  meeting: "meetings",
+  task: "tasks",
+};
+
+/** A link to make after a call: each ID in `ids` joins the new record. */
+export type Link = { to: ObjectType; ids: number[] };
+
 export type Built = {
   call: Call;
   /** Set for a list. The node reads the pages with it. */
   list?: ListSpec;
   /** Set for a delete. HubSpot gives no body, so the node answers with this ID. */
   deletedId?: string;
+  /** The type of the record that the call makes or changes. The links start from it. */
+  from?: ObjectType;
+  /** Links to make after the call, with the default association of HubSpot. */
+  links?: Link[];
+  /** Set when the call needs the ID of a contact. The node finds it by this email address first. */
+  emailLookup?: string;
 };
 
 type Values = Record<string, unknown>;
@@ -34,56 +68,62 @@ export function toMs(value: unknown): number {
 }
 
 /** The value of a field as HubSpot wants it. */
-function fieldValue(spec: FieldSpec, value: unknown): unknown {
+function fieldValue(spec: FieldSpec, value: unknown): string {
   switch (spec.kind) {
-    case "numberText":
-      return String(value);
     case "dateMs":
-      return toMs(value);
+      return String(toMs(value));
     case "multi":
-      return Array.isArray(value) ? value.join(";") : value;
+      return Array.isArray(value) ? value.join(";") : String(value);
     default:
-      return value;
+      return String(value);
   }
 }
 
-/** The list `[{ name, value }]` or `[{ property, value }]` of the fields that are set. */
-function propertyList(
+/** The properties object of the CRM API. HubSpot wants text values. */
+function propertyMap(
   specs: readonly FieldSpec[],
   values: Values,
-  nameKey: "name" | "property",
-  first: { prop: string; value: unknown }[] = [],
-): Record<string, unknown>[] {
-  const list: Record<string, unknown>[] = first
-    .filter((item) => isSet(item.value))
-    .map((item) => ({ [nameKey]: item.prop, value: item.value }));
+  first: Record<string, unknown> = {},
+): Record<string, string> {
+  const map: Record<string, string> = {};
+  for (const [prop, value] of Object.entries(first)) {
+    if (isSet(value)) map[prop] = String(value);
+  }
   for (const spec of specs) {
     const value = values[spec.key];
-    if (isSet(value)) list.push({ [nameKey]: spec.prop, value: fieldValue(spec, value) });
+    if (isSet(value)) map[spec.prop] = fieldValue(spec, value);
   }
   const custom = values.customProperties;
   if (typeof custom === "object" && custom !== null) {
-    for (const [key, value] of Object.entries(custom)) {
-      list.push({ [nameKey]: key, value });
-    }
+    for (const [key, value] of Object.entries(custom)) map[key] = String(value);
   }
-  return list;
+  return map;
 }
 
 /** IDs with commas between as numbers. */
 export function idsOf(text: unknown, label = "ID"): number[] {
   if (Array.isArray(text)) return text.flatMap((item) => idsOf(item, label));
-  if (typeof text === "number") return [text];
+  if (typeof text === "number") {
+    if (!Number.isInteger(text) || text < 0) throw new Error(`"${text}" is not a valid ${label}`);
+    return [text];
+  }
   if (typeof text !== "string") return [];
   return text
     .split(",")
     .map((item) => item.trim())
     .filter(Boolean)
     .map((item) => {
-      const id = Number(item);
-      if (!Number.isFinite(id)) throw new Error(`"${item}" is not a valid ${label}`);
-      return id;
+      if (!/^\d+$/.test(item)) throw new Error(`"${item}" is not a valid ${label}`);
+      return Number(item);
     });
+}
+
+/** One numeric ID. */
+function oneId(value: unknown, label: string): number {
+  const ids = idsOf(value, label);
+  if (ids.length !== 1 || ids[0] === undefined)
+    throw new Error(`The field "${label}" needs one ID`);
+  return ids[0];
 }
 
 const need = (value: unknown, label: string): string => {
@@ -94,44 +134,32 @@ const need = (value: unknown, label: string): string => {
   return value.trim();
 };
 
-const snake = (mode: unknown): string =>
-  mode === "valueOnly" ? "value_only" : "value_and_history";
-
 const asValues = (value: unknown): Values =>
   typeof value === "object" && value !== null && !Array.isArray(value) ? (value as Values) : {};
 
 const strings = (value: unknown): string[] | undefined =>
   Array.isArray(value) && value.length > 0 ? value.map(String) : undefined;
 
-/** The query of the contact endpoints. They name the property list `property`. */
-function contactQuery(options: Values): Record<string, QueryValue> {
+/**
+ * The property query of the object APIs. A property mode of "value and history" also asks for the
+ * history of the same properties. `withHistory` is true when the user asks for versions.
+ */
+function propertyQuery(options: Values, withHistory = false): Record<string, QueryValue> {
   const query: Record<string, QueryValue> = {};
-  if (isSet(options.formSubmissionMode))
-    query.formSubmissionMode = String(options.formSubmissionMode);
-  if (isSet(options.listMemberships)) query.showListMemberships = Boolean(options.listMemberships);
   const properties = strings(options.properties);
   if (properties) {
-    query.property = properties;
-    query.propertyMode = snake(options.propertyMode);
+    query.properties = properties.join(",");
+    const history = strings(options.propertiesWithHistory);
+    if (history) query.propertiesWithHistory = history.join(",");
+    else if (withHistory || options.propertyMode === "valueAndHistory") {
+      query.propertiesWithHistory = properties.join(",");
+    }
+  } else {
+    const history = strings(options.propertiesWithHistory);
+    if (history) query.propertiesWithHistory = history.join(",");
   }
   return query;
 }
-
-/** The query of the company endpoints. */
-function companyQuery(options: Values): Record<string, QueryValue> {
-  const query: Record<string, QueryValue> = {};
-  if (isSet(options.includeMergeAudits))
-    query.includeMergeAudits = Boolean(options.includeMergeAudits);
-  if (isSet(options.since)) query.since = toMs(options.since);
-  const properties = strings(options.properties);
-  if (properties) {
-    query.properties = properties;
-    query.propertyMode = snake(options.propertyMode);
-  }
-  return query;
-}
-
-const MORE_FLAG = "flag" as const;
 
 /** A search body for the CRM search API. At most 3 filter groups. */
 export function searchBody(config: HubspotConfig): Record<string, unknown> {
@@ -165,59 +193,59 @@ export function searchBody(config: HubspotConfig): Record<string, unknown> {
   return body;
 }
 
-const searchList: ListSpec = {
+/** A list of the CRM API: `limit` (at most 100) and `after`. */
+const pagedList = (place: "query" | "body"): ListSpec => ({
   itemsKey: "results",
   sizeParam: "limit",
   pageMax: 100,
-  place: "body",
+  place,
   cursors: [{ param: "after", from: "paging.next.after" }],
   more: "paging",
-};
-
-const offsetList = (itemsKey: string, sizeParam: "limit" | "count", pageMax: number): ListSpec => ({
-  itemsKey,
-  sizeParam,
-  pageMax,
-  place: "query",
-  cursors: [{ param: "offset", from: "offset" }],
-  more: MORE_FLAG,
 });
 
-/** The call to associate objects in a batch. HubSpot defines the category and the definition. */
+/** The call of the default association between two records. */
 export function associationCall(
+  from: ObjectType,
   fromId: unknown,
-  toIds: readonly number[],
-  definitionId: number,
+  to: ObjectType,
+  toId: number,
 ): Call {
   return {
     method: "PUT",
-    path: "/crm-associations/v1/associations/create-batch",
-    body: toIds.map((toObjectId) => ({
-      fromObjectId: fromId,
-      toObjectId,
-      category: "HUBSPOT_DEFINED",
-      definitionId,
-    })),
+    path: `/crm/v4/objects/${OBJECT_TYPE_ID[from]}/${enc(String(fromId))}/associations/default/${OBJECT_TYPE_ID[to]}/${toId}`,
   };
 }
 
-/** The call for the full profile of a contact. */
-export function contactProfileCall(vid: unknown, properties: string[] | undefined): Call {
+/** The calls of the links of a built request, for the ID of the new record. */
+export function linkCalls(from: ObjectType, fromId: unknown, links: readonly Link[]): Call[] {
+  return links.flatMap((link) => link.ids.map((id) => associationCall(from, fromId, link.to, id)));
+}
+
+/** The call for the full record of a contact. */
+export function contactReadCall(id: unknown, properties: string[] | undefined): Call {
   return {
     method: "GET",
-    path: `/contacts/v1/contact/vid/${enc(String(vid))}/profile`,
-    query: properties ? { property: properties } : undefined,
+    path: `/crm/v3/objects/contacts/${enc(String(id))}`,
+    query: properties ? { properties: properties.join(",") } : undefined,
   };
 }
 
-/** The ticket associations to make after a create or an update. */
-export function ticketAssociationCalls(objectId: unknown, fields: Values): Call[] {
-  const calls: Call[] = [];
-  const companies = idsOf(fields.associatedCompanyIds, "company ID");
-  if (companies.length > 0) calls.push(associationCall(objectId, companies, 26));
-  const contacts = idsOf(fields.associatedContactIds, "contact ID");
-  if (contacts.length > 0) calls.push(associationCall(objectId, contacts, 16));
-  return calls;
+/** The call that finds a contact by its email address. */
+export function contactLookupCall(email: string): Call {
+  return {
+    method: "GET",
+    path: `/crm/v3/objects/contacts/${enc(email)}`,
+    query: { idProperty: "email" },
+  };
+}
+
+/** The call that adds records to a list, or removes them. The records must be in a static list. */
+export function membershipCall(listId: number, action: "add" | "remove", ids: number[]): Call {
+  return {
+    method: "PUT",
+    path: `/crm/v3/lists/${listId}/memberships/${action}`,
+    body: ids.map(String),
+  };
 }
 
 const emails = (text: unknown): { email: string }[] =>
@@ -229,60 +257,147 @@ const emails = (text: unknown): { email: string }[] =>
         .map((email) => ({ email }))
     : [];
 
-/** The metadata of an engagement, by type. */
-export function engagementMetadata(type: string, config: HubspotConfig): Record<string, unknown> {
-  const pick = (source: Values, keys: string[]): Record<string, unknown> =>
-    Object.fromEntries(keys.filter((key) => isSet(source[key])).map((key) => [key, source[key]]));
+const ACTIVITY_TYPES = ["call", "email", "meeting", "task"] as const;
+type ActivityType = (typeof ACTIVITY_TYPES)[number];
+
+const activityType = (value: unknown): ActivityType => {
+  const type = need(value, "type");
+  if (!(ACTIVITY_TYPES as readonly string[]).includes(type)) {
+    throw new Error(`"${type}" is not an engagement type`);
+  }
+  return type as ActivityType;
+};
+
+const setIf = (target: Record<string, string>, prop: string, value: unknown) => {
+  if (isSet(value)) target[prop] = String(value);
+};
+
+/** The properties of an engagement, by type. `now` gives the time of a call or an email. */
+export function engagementProperties(
+  type: ActivityType,
+  config: HubspotConfig,
+  now: Date,
+): Record<string, string> {
+  const props: Record<string, string> = {};
   if (type === "email") {
     const meta = asValues(config.emailMetadata);
-    return {
-      from: {
-        ...(isSet(meta.fromEmail) ? { email: meta.fromEmail } : {}),
-        ...(isSet(meta.firstName) ? { firstName: meta.firstName } : {}),
-        ...(isSet(meta.lastName) ? { lastName: meta.lastName } : {}),
-      },
-      to: emails(meta.toEmail),
-      cc: emails(meta.cc),
-      bcc: emails(meta.bcc),
-      ...pick(meta, ["subject", "html"]),
-    };
-  }
-  if (type === "task") {
-    return pick(asValues(config.taskMetadata), ["body", "subject", "status", "forObjectType"]);
-  }
-  if (type === "meeting") {
+    props.hs_timestamp = now.toISOString();
+    props.hs_email_direction = "EMAIL";
+    setIf(props, "hs_email_subject", meta.subject);
+    setIf(props, "hs_email_html", meta.html);
+    const from: Record<string, unknown> = {};
+    if (isSet(meta.fromEmail)) from.email = meta.fromEmail;
+    if (isSet(meta.firstName)) from.firstName = meta.firstName;
+    if (isSet(meta.lastName)) from.lastName = meta.lastName;
+    const to = emails(meta.toEmail);
+    const cc = emails(meta.cc);
+    const bcc = emails(meta.bcc);
+    if (Object.keys(from).length > 0 || to.length > 0 || cc.length > 0 || bcc.length > 0) {
+      props.hs_email_headers = JSON.stringify({ from, to, cc, bcc });
+    }
+  } else if (type === "task") {
+    const meta = asValues(config.taskMetadata);
+    props.hs_timestamp = isSet(config.dueDate) ? String(toMs(config.dueDate)) : now.toISOString();
+    setIf(props, "hs_task_subject", meta.subject);
+    setIf(props, "hs_task_body", meta.body);
+    setIf(props, "hs_task_status", meta.status);
+  } else if (type === "meeting") {
     const meta = asValues(config.meetingMetadata);
-    return {
-      ...pick(meta, ["body"]),
-      ...(isSet(meta.startTime) ? { startTime: toMs(meta.startTime) } : {}),
-      ...(isSet(meta.endTime) ? { endTime: toMs(meta.endTime) } : {}),
-      ...pick(meta, ["title", "internalMeetingNotes"]),
-    };
+    const start = isSet(meta.startTime) ? String(toMs(meta.startTime)) : undefined;
+    props.hs_timestamp = start ?? now.toISOString();
+    if (start) props.hs_meeting_start_time = start;
+    if (isSet(meta.endTime)) props.hs_meeting_end_time = String(toMs(meta.endTime));
+    setIf(props, "hs_meeting_title", meta.title);
+    setIf(props, "hs_meeting_body", meta.body);
+    setIf(props, "hs_internal_meeting_notes", meta.internalMeetingNotes);
+  } else {
+    const meta = asValues(config.callMetadata);
+    props.hs_timestamp = now.toISOString();
+    setIf(props, "hs_call_to_number", meta.toNumber);
+    setIf(props, "hs_call_from_number", meta.fromNumber);
+    setIf(props, "hs_call_status", meta.status);
+    setIf(props, "hs_call_duration", meta.durationMilliseconds);
+    setIf(props, "hs_call_recording_url", meta.recordingUrl);
+    setIf(props, "hs_call_body", meta.body);
   }
-  return pick(asValues(config.callMetadata), [
-    "toNumber",
-    "fromNumber",
-    "status",
-    "durationMilliseconds",
-    "recordingUrl",
-    "body",
-  ]);
+  return props;
 }
 
+/** Does the metadata of the type have at least one value? */
+function hasMetadata(type: ActivityType, config: HubspotConfig): boolean {
+  const meta = asValues(
+    type === "email"
+      ? config.emailMetadata
+      : type === "task"
+        ? config.taskMetadata
+        : type === "meeting"
+          ? config.meetingMetadata
+          : config.callMetadata,
+  );
+  return Object.values(meta).some(isSet);
+}
+
+/** A search for the objects that changed last. `since` limits the time. */
+function recentSearch(
+  sortBy: string,
+  since: unknown,
+  properties: string[] | undefined,
+): Record<string, unknown> {
+  const body: Record<string, unknown> = {
+    sorts: [{ propertyName: sortBy, direction: "DESCENDING" }],
+  };
+  if (isSet(since)) {
+    body.filterGroups = [
+      { filters: [{ propertyName: sortBy, operator: "GTE", value: String(toMs(since)) }] },
+    ];
+  }
+  if (properties) body.properties = properties;
+  return body;
+}
+
+const objectPath = (type: ObjectType, id?: string) =>
+  `/crm/v3/objects/${PLURAL[type]}${id === undefined ? "" : `/${enc(id)}`}`;
+
+const remove = (type: ObjectType, id: string): Built => ({
+  call: { method: "DELETE", path: objectPath(type, id) },
+  deletedId: id,
+});
+
+const list = (type: ObjectType, query: Record<string, QueryValue> = {}): Built => ({
+  call: { method: "GET", path: objectPath(type), query },
+  list: pagedList("query"),
+});
+
+const search = (type: ObjectType, body: Record<string, unknown>): Built => ({
+  call: { method: "POST", path: `${objectPath(type)}/search`, body },
+  list: pagedList("body"),
+});
+
 /** The call of one operation. A node with several calls (a create with links) adds the others. */
-export function buildRequest(config: HubspotConfig): Built {
+export function buildRequest(config: HubspotConfig, now: Date = new Date()): Built {
   const { resource, operation } = config;
   const key = `${resource}.${operation}`;
   switch (key) {
     // CONTACT
     case "contact.upsert": {
       const fields = asValues(config.contactFields);
+      const companies = idsOf(fields.associatedCompanyId, "company ID");
       return {
         call: {
           method: "POST",
-          path: `/contacts/v1/contact/createOrUpdate/email/${enc(need(config.email, "email"))}`,
-          body: { properties: propertyList(CONTACT_FIELDS, fields, "property") },
+          path: "/crm/v3/objects/contacts/batch/upsert",
+          body: {
+            inputs: [
+              {
+                id: need(config.email, "email"),
+                idProperty: "email",
+                properties: propertyMap(CONTACT_FIELDS, fields),
+              },
+            ],
+          },
         },
+        from: "contact",
+        links: companies.length > 0 ? [{ to: "company", ids: companies }] : [],
       };
     }
     case "contact.get": {
@@ -290,357 +405,242 @@ export function buildRequest(config: HubspotConfig): Built {
       return {
         call: {
           method: "GET",
-          path: `/contacts/v1/contact/vid/${enc(id)}/profile`,
-          query: contactQuery(asValues(config.contactOptions)),
+          path: objectPath("contact", id),
+          query: propertyQuery(asValues(config.contactOptions)),
         },
       };
     }
     case "contact.getAll":
-      return {
-        call: {
-          method: "GET",
-          path: "/contacts/v1/lists/all/contacts/all",
-          query: contactQuery(asValues(config.contactOptions)),
-        },
-        list: {
-          itemsKey: "contacts",
-          sizeParam: "count",
-          pageMax: 100,
-          place: "query",
-          cursors: [{ param: "vidOffset", from: "vid-offset" }],
-          more: MORE_FLAG,
-        },
-      };
+      return list("contact", propertyQuery(asValues(config.contactOptions)));
     case "contact.getRecentlyCreatedUpdated":
-      return {
-        call: {
-          method: "GET",
-          path: "/contacts/v1/lists/recently_updated/contacts/recent",
-          query: contactQuery(asValues(config.contactOptions)),
-        },
-        list: {
-          itemsKey: "contacts",
-          sizeParam: "count",
-          pageMax: 100,
-          place: "query",
-          cursors: [
-            { param: "vidOffset", from: "vid-offset" },
-            { param: "timeOffset", from: "time-offset" },
-          ],
-          more: MORE_FLAG,
-        },
-      };
-    case "contact.delete": {
-      const id = need(config.contactId, "contactId");
-      return {
-        call: { method: "DELETE", path: `/contacts/v1/contact/vid/${enc(id)}` },
-        deletedId: id,
-      };
-    }
+      return search(
+        "contact",
+        recentSearch(
+          "lastmodifieddate",
+          undefined,
+          strings(asValues(config.contactOptions).properties),
+        ),
+      );
+    case "contact.delete":
+      return remove("contact", need(config.contactId, "contactId"));
     case "contact.search":
-      return {
-        call: { method: "POST", path: "/crm/v3/objects/contacts/search", body: searchBody(config) },
-        list: searchList,
-      };
+      return search("contact", searchBody(config));
 
     // CONTACT LIST
     case "contactList.add": {
-      const listId = need(config.listId, "listId");
-      const emailsOut: string[] = [];
-      const vids: number[] = [];
-      if (config.by === "id") vids.push(Number(need(config.id, "id")));
-      else emailsOut.push(need(config.email, "email"));
+      const listId = oneId(config.listId, "listId");
+      if (config.by === "id") {
+        return { call: membershipCall(listId, "add", [oneId(config.id, "id")]) };
+      }
       return {
-        call: {
-          method: "POST",
-          path: `/contacts/v1/lists/${enc(listId)}/add`,
-          body: { emails: emailsOut, vids },
-        },
+        call: membershipCall(listId, "add", []),
+        emailLookup: need(config.email, "email"),
       };
     }
-    case "contactList.remove": {
-      const listId = need(config.listId, "listId");
+    case "contactList.remove":
       return {
-        call: {
-          method: "POST",
-          path: `/contacts/v1/lists/${enc(listId)}/remove`,
-          body: { vids: [Number(need(config.id, "id"))] },
-        },
+        call: membershipCall(oneId(config.listId, "listId"), "remove", [oneId(config.id, "id")]),
       };
-    }
 
     // COMPANY
-    case "company.create": {
-      const fields = asValues(config.companyFields);
+    case "company.create":
       return {
         call: {
           method: "POST",
-          path: "/companies/v2/companies",
+          path: objectPath("company"),
           body: {
-            properties: propertyList(COMPANY_CREATE_FIELDS, fields, "name", [
-              { prop: "name", value: need(config.name, "name") },
-            ]),
+            properties: propertyMap(COMPANY_CREATE_FIELDS, asValues(config.companyFields), {
+              name: need(config.name, "name"),
+            }),
           },
         },
       };
-    }
-    case "company.update": {
-      const id = need(config.companyId, "companyId");
-      const fields = asValues(config.companyUpdateFields);
+    case "company.update":
       return {
         call: {
-          method: "PUT",
-          path: `/companies/v2/companies/${enc(id)}`,
-          body: { properties: propertyList(COMPANY_UPDATE_FIELDS, fields, "name") },
+          method: "PATCH",
+          path: objectPath("company", need(config.companyId, "companyId")),
+          body: {
+            properties: propertyMap(COMPANY_UPDATE_FIELDS, asValues(config.companyUpdateFields)),
+          },
         },
       };
-    }
-    case "company.get": {
-      const id = need(config.companyId, "companyId");
+    case "company.get":
       return {
-        call: {
-          method: "GET",
-          path: `/companies/v2/companies/${enc(id)}`,
-          query: companyQuery(asValues(config.companyGetOptions)),
-        },
+        call: { method: "GET", path: objectPath("company", need(config.companyId, "companyId")) },
       };
-    }
     case "company.getAll":
-      return {
-        call: {
-          method: "GET",
-          path: "/companies/v2/companies/paged",
-          query: companyQuery(asValues(config.companyListOptions)),
-        },
-        list: offsetList("companies", "limit", 250),
-      };
-    case "company.getRecentlyCreatedUpdated":
-      return {
-        call: {
-          method: "GET",
-          path: "/companies/v2/companies/recent/modified",
-          query: companyQuery(asValues(config.companyRecentOptions)),
-        },
-        list: offsetList("results", "count", 100),
-      };
+      return list("company", propertyQuery(asValues(config.companyListOptions)));
+    case "company.getRecentlyCreatedUpdated": {
+      const options = asValues(config.companyRecentOptions);
+      return search(
+        "company",
+        recentSearch("hs_lastmodifieddate", options.since, strings(options.properties)),
+      );
+    }
     case "company.searchByDomain": {
       const domain = need(config.domain, "domain").replace(/^https?:\/\//, "");
       const properties = strings(asValues(config.domainOptions).properties);
-      return {
-        call: {
-          method: "POST",
-          path: `/companies/v2/domains/${enc(domain)}/companies`,
-          body: { requestOptions: properties ? { properties } : {} },
-        },
-        list: {
-          itemsKey: "results",
-          sizeParam: "limit",
-          pageMax: 100,
-          place: "body",
-          cursors: [{ param: "offset", from: "offset" }],
-          more: MORE_FLAG,
-        },
-      };
+      return search("company", {
+        filterGroups: [{ filters: [{ propertyName: "domain", operator: "EQ", value: domain }] }],
+        ...(properties ? { properties } : {}),
+      });
     }
-    case "company.delete": {
-      const id = need(config.companyId, "companyId");
-      return {
-        call: { method: "DELETE", path: `/crm/v3/objects/companies/${enc(id)}` },
-        deletedId: id,
-      };
-    }
+    case "company.delete":
+      return remove("company", need(config.companyId, "companyId"));
 
     // DEAL
     case "deal.create": {
       const fields = asValues(config.dealFields);
-      const stage = need(config.stage, "stage");
-      const associations: Record<string, number[]> = {};
+      const links: Link[] = [];
       const companies = idsOf(fields.associatedCompany, "company ID");
-      if (companies.length > 0) associations.associatedCompanyIds = companies;
+      if (companies.length > 0) links.push({ to: "company", ids: companies });
       const vids = idsOf(fields.associatedVids, "contact ID");
-      if (vids.length > 0) associations.associatedVids = vids;
+      if (vids.length > 0) links.push({ to: "contact", ids: vids });
       return {
         call: {
           method: "POST",
-          path: "/deals/v1/deal",
+          path: objectPath("deal"),
           body: {
-            properties: propertyList(DEAL_CREATE_FIELDS, fields, "name", [
-              { prop: "dealstage", value: stage },
-            ]),
-            associations,
+            properties: propertyMap(DEAL_CREATE_FIELDS, fields, {
+              dealstage: need(config.stage, "stage"),
+            }),
+          },
+        },
+        from: "deal",
+        links,
+      };
+    }
+    case "deal.update":
+      return {
+        call: {
+          method: "PATCH",
+          path: objectPath("deal", need(config.dealId, "dealId")),
+          body: {
+            properties: propertyMap(DEAL_UPDATE_FIELDS, asValues(config.dealUpdateFields)),
           },
         },
       };
-    }
-    case "deal.update": {
-      const id = need(config.dealId, "dealId");
-      const fields = asValues(config.dealUpdateFields);
+    case "deal.get": {
+      const options = asValues(config.dealGetOptions);
       return {
         call: {
-          method: "PUT",
-          path: `/deals/v1/deal/${enc(id)}`,
-          body: { properties: propertyList(DEAL_UPDATE_FIELDS, fields, "name") },
+          method: "GET",
+          path: objectPath("deal", need(config.dealId, "dealId")),
+          query: propertyQuery(options, options.includePropertyVersions === true),
         },
       };
-    }
-    case "deal.get": {
-      const id = need(config.dealId, "dealId");
-      const options = asValues(config.dealGetOptions);
-      const query: Record<string, QueryValue> = {};
-      if (isSet(options.includePropertyVersions)) {
-        query.includePropertyVersions = Boolean(options.includePropertyVersions);
-      }
-      const properties = strings(options.properties);
-      if (properties) {
-        query.properties = properties;
-        // The deals API has no property mode. The history has its own list.
-        if (options.propertyMode !== "valueOnly") query.propertiesWithHistory = properties;
-      }
-      return { call: { method: "GET", path: `/deals/v1/deal/${enc(id)}`, query } };
     }
     case "deal.getAll": {
       const options = asValues(config.dealListOptions);
-      const query: Record<string, QueryValue> = {};
-      if (isSet(options.includeAssociations)) {
-        query.includeAssociations = Boolean(options.includeAssociations);
-      }
-      const properties = strings(options.properties);
-      if (properties) query.properties = properties;
-      const history = strings(options.propertiesWithHistory);
-      if (history) query.propertiesWithHistory = history;
-      return {
-        call: { method: "GET", path: "/deals/v1/deal/paged", query },
-        list: offsetList("deals", "limit", 250),
-      };
+      const query = propertyQuery(options);
+      if (options.includeAssociations === true) query.associations = "contacts,companies";
+      return list("deal", query);
     }
     case "deal.getRecentlyCreatedUpdated": {
       const options = asValues(config.dealRecentOptions);
-      const query: Record<string, QueryValue> = {};
-      if (isSet(options.since)) query.since = toMs(options.since);
-      if (isSet(options.includePropertyVersions)) {
-        query.includePropertyVersions = Boolean(options.includePropertyVersions);
-      }
-      return {
-        call: { method: "GET", path: "/deals/v1/deal/recent/created", query },
-        list: offsetList("results", "count", 100),
-      };
+      return search("deal", recentSearch("createdate", options.since, undefined));
     }
-    case "deal.delete": {
-      const id = need(config.dealId, "dealId");
-      return {
-        call: { method: "DELETE", path: `/deals/v1/deal/${enc(id)}` },
-        deletedId: id,
-      };
-    }
+    case "deal.delete":
+      return remove("deal", need(config.dealId, "dealId"));
     case "deal.search":
-      return {
-        call: { method: "POST", path: "/crm/v3/objects/deals/search", body: searchBody(config) },
-        list: searchList,
-      };
+      return search("deal", searchBody(config));
 
     // ENGAGEMENT
     case "engagement.create": {
-      const type = need(config.type, "type");
-      const metadata = engagementMetadata(type, config);
-      const hasMetadata = Object.entries(metadata).some(([name, value]) => {
-        if (name === "from") return Object.keys(value as object).length > 0;
-        return Array.isArray(value) ? value.length > 0 : true;
-      });
-      if (!hasMetadata) throw new Error("At least one metadata field needs to set");
+      const type = activityType(config.type);
+      if (!hasMetadata(type, config)) throw new Error("At least one metadata field needs to set");
       const associations = asValues(config.associations);
-      const engagement: Record<string, unknown> = { type: type.toUpperCase() };
+      const properties = engagementProperties(type, config, now);
       if (typeof associations.ownerId === "number" && associations.ownerId) {
-        engagement.ownerId = associations.ownerId;
+        properties.hubspot_owner_id = String(associations.ownerId);
       }
-      if (type === "task" && isSet(config.dueDate)) engagement.timestamp = toMs(config.dueDate);
-      const links: Record<string, number[]> = {};
-      for (const name of ["companyIds", "contactIds", "dealIds", "ticketIds"]) {
+      const links: Link[] = [];
+      const targets = [
+        ["companyIds", "company"],
+        ["contactIds", "contact"],
+        ["dealIds", "deal"],
+        ["ticketIds", "ticket"],
+      ] as const;
+      for (const [name, to] of targets) {
         const ids = idsOf(associations[name], name);
-        if (ids.length > 0) links[name] = ids;
+        if (ids.length > 0) links.push({ to, ids });
       }
+      return {
+        call: { method: "POST", path: objectPath(type), body: { properties } },
+        from: type,
+        links,
+      };
+    }
+    case "engagement.get":
       return {
         call: {
-          method: "POST",
-          path: "/engagements/v1/engagements",
-          body: { engagement, metadata, associations: links },
+          method: "GET",
+          path: objectPath(activityType(config.type), need(config.engagementId, "engagementId")),
         },
       };
-    }
-    case "engagement.get": {
-      const id = need(config.engagementId, "engagementId");
-      return { call: { method: "GET", path: `/engagements/v1/engagements/${enc(id)}` } };
-    }
-    case "engagement.delete": {
-      const id = need(config.engagementId, "engagementId");
-      return {
-        call: { method: "DELETE", path: `/engagements/v1/engagements/${enc(id)}` },
-        deletedId: id,
-      };
-    }
+    case "engagement.delete":
+      return remove(activityType(config.type), need(config.engagementId, "engagementId"));
     case "engagement.getAll":
-      return {
-        call: { method: "GET", path: "/engagements/v1/engagements/paged" },
-        list: offsetList("results", "limit", 250),
-      };
+      return list(activityType(config.type));
 
     // TICKET
     case "ticket.create": {
       const fields = asValues(config.ticketFields);
+      const links: Link[] = [];
+      const companies = idsOf(fields.associatedCompanyIds, "company ID");
+      if (companies.length > 0) links.push({ to: "company", ids: companies });
+      const contacts = idsOf(fields.associatedContactIds, "contact ID");
+      if (contacts.length > 0) links.push({ to: "contact", ids: contacts });
       return {
         call: {
           method: "POST",
-          path: "/crm-objects/v1/objects/tickets",
-          body: propertyList(TICKET_CREATE_FIELDS, fields, "name", [
-            { prop: "hs_pipeline", value: need(config.pipelineId, "pipelineId") },
-            { prop: "hs_pipeline_stage", value: need(config.stageId, "stageId") },
-            { prop: "subject", value: need(config.ticketName, "ticketName") },
-          ]),
+          path: objectPath("ticket"),
+          body: {
+            properties: propertyMap(TICKET_CREATE_FIELDS, fields, {
+              hs_pipeline: need(config.pipelineId, "pipelineId"),
+              hs_pipeline_stage: need(config.stageId, "stageId"),
+              subject: need(config.ticketName, "ticketName"),
+            }),
+          },
         },
+        from: "ticket",
+        links,
       };
     }
     case "ticket.update": {
-      const id = need(config.ticketId, "ticketId");
       const fields = asValues(config.ticketUpdateFields);
+      const links: Link[] = [];
+      const companies = idsOf(fields.associatedCompanyIds, "company ID");
+      if (companies.length > 0) links.push({ to: "company", ids: companies });
+      const contacts = idsOf(fields.associatedContactIds, "contact ID");
+      if (contacts.length > 0) links.push({ to: "contact", ids: contacts });
       return {
         call: {
-          method: "PUT",
-          path: `/crm-objects/v1/objects/tickets/${enc(id)}`,
-          body: propertyList(TICKET_UPDATE_FIELDS, fields, "name"),
+          method: "PATCH",
+          path: objectPath("ticket", need(config.ticketId, "ticketId")),
+          body: { properties: propertyMap(TICKET_UPDATE_FIELDS, fields) },
         },
+        from: "ticket",
+        links,
       };
     }
     case "ticket.get": {
-      const id = need(config.ticketId, "ticketId");
       const options = asValues(config.ticketGetOptions);
-      const query: Record<string, QueryValue> = {};
-      const properties = strings(options.properties);
-      if (properties) query.properties = properties;
-      const history = strings(options.propertiesWithHistory);
-      if (history) query.propertiesWithHistory = history;
-      if (isSet(options.includeDeleted)) query.includeDeleted = Boolean(options.includeDeleted);
+      const query = propertyQuery(options);
+      if (isSet(options.includeDeleted)) query.archived = Boolean(options.includeDeleted);
       return {
-        call: { method: "GET", path: `/crm-objects/v1/objects/tickets/${enc(id)}`, query },
+        call: {
+          method: "GET",
+          path: objectPath("ticket", need(config.ticketId, "ticketId")),
+          query,
+        },
       };
     }
-    case "ticket.getAll": {
-      const options = asValues(config.ticketListOptions);
-      const query: Record<string, QueryValue> = {};
-      const properties = strings(options.properties);
-      if (properties) query.properties = properties;
-      const history = strings(options.propertiesWithHistory);
-      if (history) query.propertiesWithHistory = history;
-      return {
-        call: { method: "GET", path: "/crm-objects/v1/objects/tickets/paged", query },
-        list: offsetList("objects", "limit", 100),
-      };
-    }
-    case "ticket.delete": {
-      const id = need(config.ticketId, "ticketId");
-      return {
-        call: { method: "DELETE", path: `/crm-objects/v1/objects/tickets/${enc(id)}` },
-        deletedId: id,
-      };
-    }
+    case "ticket.getAll":
+      return list("ticket", propertyQuery(asValues(config.ticketListOptions)));
+    case "ticket.delete":
+      return remove("ticket", need(config.ticketId, "ticketId"));
     default:
       throw new Error(`"${operation}" is not an operation of "${resource}"`);
   }

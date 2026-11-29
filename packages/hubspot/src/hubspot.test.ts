@@ -138,9 +138,12 @@ describe("hubspot config", () => {
   });
 });
 
+const NOW = new Date("2025-03-01T00:00:00.000Z");
+const buildAt = (config: Record<string, unknown>) => buildRequest(hubspotConfig.parse(config), NOW);
+
 describe("hubspot requests: contact", () => {
-  it("upserts by email", () => {
-    const { call } = build({
+  it("upserts by email with the batch upsert", () => {
+    const built = build({
       resource: "contact",
       operation: "upsert",
       email: "a+b@x.io",
@@ -150,67 +153,95 @@ describe("hubspot requests: contact", () => {
         closeDate: "2025-01-31T10:00:00Z",
         buyingRole: ["CHAMPION", "END_USER"],
         enrichedEmailBounceDetected: false,
+        associatedCompanyId: "10",
         customProperties: { fav: "blue" },
       },
     });
-    assert.equal(call.method, "POST");
-    assert.equal(call.path, "/contacts/v1/contact/createOrUpdate/email/a%2Bb%40x.io");
-    assert.deepEqual(call.body, {
-      properties: [
-        { property: "annualrevenue", value: "5" },
-        { property: "hs_buying_role", value: "CHAMPION;END_USER" },
-        { property: "closedate", value: Date.parse("2025-01-31T10:00:00Z") },
-        { property: "hs_enriched_email_bounce_detected", value: false },
-        { property: "firstname", value: "Ada" },
-        { property: "fav", value: "blue" },
+    assert.equal(built.call.method, "POST");
+    assert.equal(built.call.path, "/crm/v3/objects/contacts/batch/upsert");
+    assert.deepEqual(built.call.body, {
+      inputs: [
+        {
+          id: "a+b@x.io",
+          idProperty: "email",
+          properties: {
+            annualrevenue: "5",
+            hs_buying_role: "CHAMPION;END_USER",
+            closedate: String(Date.parse("2025-01-31T10:00:00Z")),
+            hs_enriched_email_bounce_detected: "false",
+            firstname: "Ada",
+            fav: "blue",
+          },
+        },
       ],
     });
+    assert.equal(built.from, "contact");
+    assert.deepEqual(built.links, [{ to: "company", ids: [10] }]);
   });
 
-  it("gets a contact with options", () => {
+  it("refuses a company ID that is not a number", () => {
+    assert.throws(
+      () =>
+        build({
+          resource: "contact",
+          operation: "upsert",
+          email: "a@b.co",
+          contactFields: { associatedCompanyId: "12abc" },
+        }),
+      /not a valid company ID/,
+    );
+  });
+
+  it("gets a contact with properties and history", () => {
     const { call } = build({
       resource: "contact",
       operation: "get",
       contactId: "1485",
-      contactOptions: {
-        formSubmissionMode: "newest",
-        listMemberships: true,
-        properties: ["email", "phone"],
-        propertyMode: "valueOnly",
-      },
+      contactOptions: { properties: ["email", "phone"], propertyMode: "valueAndHistory" },
     });
     assert.equal(call.method, "GET");
-    assert.equal(call.path, "/contacts/v1/contact/vid/1485/profile");
+    assert.equal(call.path, "/crm/v3/objects/contacts/1485");
     assert.deepEqual(call.query, {
-      formSubmissionMode: "newest",
-      showListMemberships: true,
-      property: ["email", "phone"],
-      propertyMode: "value_only",
+      properties: "email,phone",
+      propertiesWithHistory: "email,phone",
     });
+    const only = build({
+      resource: "contact",
+      operation: "get",
+      contactId: "1",
+      contactOptions: { properties: ["email"], propertyMode: "valueOnly" },
+    });
+    assert.deepEqual(only.call.query, { properties: "email" });
   });
 
-  it("lists contacts, and recent contacts", () => {
+  it("lists contacts with the after cursor", () => {
     const all = build({ resource: "contact", operation: "getAll" });
-    assert.equal(all.call.path, "/contacts/v1/lists/all/contacts/all");
-    assert.equal(all.list?.itemsKey, "contacts");
-    assert.equal(all.list?.sizeParam, "count");
+    assert.equal(all.call.method, "GET");
+    assert.equal(all.call.path, "/crm/v3/objects/contacts");
+    assert.equal(all.list?.itemsKey, "results");
+    assert.equal(all.list?.sizeParam, "limit");
+    assert.equal(all.list?.cursors[0]?.param, "after");
+  });
+
+  it("gets recent contacts with a search sorted by the last change", () => {
     const recent = build({
       resource: "contact",
       operation: "getRecentlyCreatedUpdated",
-      contactOptions: { properties: ["email"], propertyMode: "valueAndHistory" },
+      contactOptions: { properties: ["email"] },
     });
-    assert.equal(recent.call.path, "/contacts/v1/lists/recently_updated/contacts/recent");
-    assert.deepEqual(recent.call.query, { property: ["email"], propertyMode: "value_and_history" });
-    assert.deepEqual(
-      recent.list?.cursors.map((cursor) => cursor.param),
-      ["vidOffset", "timeOffset"],
-    );
+    assert.equal(recent.call.method, "POST");
+    assert.equal(recent.call.path, "/crm/v3/objects/contacts/search");
+    assert.deepEqual(recent.call.body, {
+      sorts: [{ propertyName: "lastmodifieddate", direction: "DESCENDING" }],
+      properties: ["email"],
+    });
+    assert.equal(recent.list?.place, "body");
   });
 
   it("deletes a contact", () => {
     const built = build({ resource: "contact", operation: "delete", contactId: "7" });
     assert.equal(built.call.method, "DELETE");
-    assert.equal(built.call.path, "/contacts/v1/contact/vid/7");
+    assert.equal(built.call.path, "/crm/v3/objects/contacts/7");
     assert.equal(built.deletedId, "7");
   });
 
@@ -265,21 +296,40 @@ describe("hubspot requests: contact", () => {
 });
 
 describe("hubspot requests: contact list", () => {
-  it("adds by email or by ID, and removes", () => {
+  it("adds by ID with the lists API", () => {
+    const byId = build({ resource: "contactList", operation: "add", listId: 12, by: "id", id: 5 });
+    assert.equal(byId.call.method, "PUT");
+    assert.equal(byId.call.path, "/crm/v3/lists/12/memberships/add");
+    assert.deepEqual(byId.call.body, ["5"]);
+  });
+
+  it("adds by email: the node finds the contact first", () => {
     const byEmail = build({
       resource: "contactList",
       operation: "add",
       listId: 12,
       email: "a@b.co",
     });
-    assert.equal(byEmail.call.path, "/contacts/v1/lists/12/add");
-    assert.deepEqual(byEmail.call.body, { emails: ["a@b.co"], vids: [] });
-    const byId = build({ resource: "contactList", operation: "add", listId: 12, by: "id", id: 5 });
-    assert.deepEqual(byId.call.body, { emails: [], vids: [5] });
+    assert.equal(byEmail.emailLookup, "a@b.co");
+    assert.equal(byEmail.call.path, "/crm/v3/lists/12/memberships/add");
+  });
+
+  it("removes a contact", () => {
     const remove = build({ resource: "contactList", operation: "remove", listId: 12, id: 5 });
-    assert.equal(remove.call.method, "POST");
-    assert.equal(remove.call.path, "/contacts/v1/lists/12/remove");
-    assert.deepEqual(remove.call.body, { vids: [5] });
+    assert.equal(remove.call.method, "PUT");
+    assert.equal(remove.call.path, "/crm/v3/lists/12/memberships/remove");
+    assert.deepEqual(remove.call.body, ["5"]);
+  });
+
+  it("refuses an ID that is not a whole number", () => {
+    assert.throws(
+      () => build({ resource: "contactList", operation: "remove", listId: 1.5, id: 5 }),
+      /not a valid listId/,
+    );
+    assert.throws(
+      () => build({ resource: "contactList", operation: "remove", listId: 12, id: -3 }),
+      /not a valid id/,
+    );
   });
 });
 
@@ -291,14 +341,10 @@ describe("hubspot requests: company", () => {
       name: "Acme",
       companyFields: { companyDomainName: "acme.io", isPublic: true, numberOfEmployees: 3 },
     });
-    assert.equal(create.call.path, "/companies/v2/companies");
+    assert.equal(create.call.method, "POST");
+    assert.equal(create.call.path, "/crm/v3/objects/companies");
     assert.deepEqual(create.call.body, {
-      properties: [
-        { name: "name", value: "Acme" },
-        { name: "domain", value: "acme.io" },
-        { name: "is_public", value: true },
-        { name: "numberofemployees", value: 3 },
-      ],
+      properties: { name: "Acme", domain: "acme.io", is_public: "true", numberofemployees: "3" },
     });
     const update = build({
       resource: "company",
@@ -306,23 +352,18 @@ describe("hubspot requests: company", () => {
       companyId: "9",
       companyUpdateFields: { name: "New", closeDate: "2025-01-01T00:00:00Z", annualRevenue: 10 },
     });
-    assert.equal(update.call.method, "PUT");
-    assert.equal(update.call.path, "/companies/v2/companies/9");
+    assert.equal(update.call.method, "PATCH");
+    assert.equal(update.call.path, "/crm/v3/objects/companies/9");
     assert.deepEqual(update.call.body, {
-      properties: [
-        { name: "annualrevenue", value: "10" },
-        { name: "closedate", value: Date.parse("2025-01-01T00:00:00Z") },
-        { name: "name", value: "New" },
-      ],
+      properties: {
+        annualrevenue: "10",
+        closedate: String(Date.parse("2025-01-01T00:00:00Z")),
+        name: "New",
+      },
     });
-    const get = build({
-      resource: "company",
-      operation: "get",
-      companyId: "9",
-      companyGetOptions: { includeMergeAudits: true },
-    });
-    assert.equal(get.call.path, "/companies/v2/companies/9");
-    assert.deepEqual(get.call.query, { includeMergeAudits: true });
+    const get = build({ resource: "company", operation: "get", companyId: "9" });
+    assert.equal(get.call.method, "GET");
+    assert.equal(get.call.path, "/crm/v3/objects/companies/9");
     const del = build({ resource: "company", operation: "delete", companyId: "9" });
     assert.equal(del.call.method, "DELETE");
     assert.equal(del.call.path, "/crm/v3/objects/companies/9");
@@ -333,27 +374,34 @@ describe("hubspot requests: company", () => {
     const all = build({
       resource: "company",
       operation: "getAll",
-      companyListOptions: { includeMergeAudits: false, properties: ["name"] },
+      companyListOptions: { properties: ["name"], propertyMode: "valueOnly" },
     });
-    assert.equal(all.call.path, "/companies/v2/companies/paged");
-    assert.deepEqual(all.call.query, {
-      includeMergeAudits: false,
-      properties: ["name"],
-      propertyMode: "value_and_history",
-    });
-    assert.equal(all.list?.itemsKey, "companies");
+    assert.equal(all.call.path, "/crm/v3/objects/companies");
+    assert.deepEqual(all.call.query, { properties: "name" });
     const recent = build({
       resource: "company",
       operation: "getRecentlyCreatedUpdated",
       companyRecentOptions: { since: "2025-01-01T00:00:00Z" },
     });
-    assert.equal(recent.call.path, "/companies/v2/companies/recent/modified");
-    assert.deepEqual(recent.call.query, { since: Date.parse("2025-01-01T00:00:00Z") });
-    assert.equal(recent.list?.itemsKey, "results");
-    assert.equal(recent.list?.sizeParam, "count");
+    assert.equal(recent.call.method, "POST");
+    assert.equal(recent.call.path, "/crm/v3/objects/companies/search");
+    assert.deepEqual(recent.call.body, {
+      sorts: [{ propertyName: "hs_lastmodifieddate", direction: "DESCENDING" }],
+      filterGroups: [
+        {
+          filters: [
+            {
+              propertyName: "hs_lastmodifieddate",
+              operator: "GTE",
+              value: String(Date.parse("2025-01-01T00:00:00Z")),
+            },
+          ],
+        },
+      ],
+    });
   });
 
-  it("searches by domain and removes the protocol", () => {
+  it("searches by domain with a filter and removes the protocol", () => {
     const built = build({
       resource: "company",
       operation: "searchByDomain",
@@ -361,15 +409,18 @@ describe("hubspot requests: company", () => {
       domainOptions: { properties: ["name"] },
     });
     assert.equal(built.call.method, "POST");
-    assert.equal(built.call.path, "/companies/v2/domains/acme.io/companies");
-    assert.deepEqual(built.call.body, { requestOptions: { properties: ["name"] } });
+    assert.equal(built.call.path, "/crm/v3/objects/companies/search");
+    assert.deepEqual(built.call.body, {
+      filterGroups: [{ filters: [{ propertyName: "domain", operator: "EQ", value: "acme.io" }] }],
+      properties: ["name"],
+    });
     assert.equal(built.list?.place, "body");
   });
 });
 
 describe("hubspot requests: deal", () => {
-  it("creates with stage and associations", () => {
-    const { call } = build({
+  it("creates with stage and links", () => {
+    const built = build({
       resource: "deal",
       operation: "create",
       stage: "appointmentscheduled",
@@ -382,17 +433,22 @@ describe("hubspot requests: deal", () => {
         customProperties: { x: "y" },
       },
     });
-    assert.equal(call.path, "/deals/v1/deal");
-    assert.deepEqual(call.body, {
-      properties: [
-        { name: "dealstage", value: "appointmentscheduled" },
-        { name: "amount", value: "100" },
-        { name: "dealname", value: "Big" },
-        { name: "hubspot_owner_id", value: "55" },
-        { name: "x", value: "y" },
-      ],
-      associations: { associatedCompanyIds: [1, 2], associatedVids: [3] },
+    assert.equal(built.call.method, "POST");
+    assert.equal(built.call.path, "/crm/v3/objects/deals");
+    assert.deepEqual(built.call.body, {
+      properties: {
+        dealstage: "appointmentscheduled",
+        amount: "100",
+        dealname: "Big",
+        hubspot_owner_id: "55",
+        x: "y",
+      },
     });
+    assert.equal(built.from, "deal");
+    assert.deepEqual(built.links, [
+      { to: "company", ids: [1, 2] },
+      { to: "contact", ids: [3] },
+    ]);
   });
 
   it("updates, gets, lists, and deletes", () => {
@@ -402,26 +458,23 @@ describe("hubspot requests: deal", () => {
       dealId: "4",
       dealUpdateFields: { stage: "closedwon", pipeline: "default" },
     });
-    assert.equal(update.call.method, "PUT");
-    assert.equal(update.call.path, "/deals/v1/deal/4");
+    assert.equal(update.call.method, "PATCH");
+    assert.equal(update.call.path, "/crm/v3/objects/deals/4");
     assert.deepEqual(update.call.body, {
-      properties: [
-        { name: "dealstage", value: "closedwon" },
-        { name: "pipeline", value: "default" },
-      ],
+      properties: { dealstage: "closedwon", pipeline: "default" },
     });
     const get = build({
       resource: "deal",
       operation: "get",
       dealId: "4",
-      dealGetOptions: { includePropertyVersions: true, properties: ["amount"] },
+      dealGetOptions: {
+        includePropertyVersions: true,
+        properties: ["amount"],
+        propertyMode: "valueOnly",
+      },
     });
-    assert.equal(get.call.path, "/deals/v1/deal/4");
-    assert.deepEqual(get.call.query, {
-      includePropertyVersions: true,
-      properties: ["amount"],
-      propertiesWithHistory: ["amount"],
-    });
+    assert.equal(get.call.path, "/crm/v3/objects/deals/4");
+    assert.deepEqual(get.call.query, { properties: "amount", propertiesWithHistory: "amount" });
     const all = build({
       resource: "deal",
       operation: "getAll",
@@ -431,26 +484,35 @@ describe("hubspot requests: deal", () => {
         propertiesWithHistory: ["b"],
       },
     });
-    assert.equal(all.call.path, "/deals/v1/deal/paged");
+    assert.equal(all.call.path, "/crm/v3/objects/deals");
     assert.deepEqual(all.call.query, {
-      includeAssociations: true,
-      properties: ["a"],
-      propertiesWithHistory: ["b"],
+      properties: "a",
+      propertiesWithHistory: "b",
+      associations: "contacts,companies",
     });
-    assert.equal(all.list?.itemsKey, "deals");
     const recent = build({
       resource: "deal",
       operation: "getRecentlyCreatedUpdated",
-      dealRecentOptions: { since: "2025-01-01T00:00:00Z", includePropertyVersions: true },
+      dealRecentOptions: { since: "2025-01-01T00:00:00Z" },
     });
-    assert.equal(recent.call.path, "/deals/v1/deal/recent/created");
-    assert.deepEqual(recent.call.query, {
-      since: Date.parse("2025-01-01T00:00:00Z"),
-      includePropertyVersions: true,
+    assert.equal(recent.call.path, "/crm/v3/objects/deals/search");
+    assert.deepEqual(recent.call.body, {
+      sorts: [{ propertyName: "createdate", direction: "DESCENDING" }],
+      filterGroups: [
+        {
+          filters: [
+            {
+              propertyName: "createdate",
+              operator: "GTE",
+              value: String(Date.parse("2025-01-01T00:00:00Z")),
+            },
+          ],
+        },
+      ],
     });
     const del = build({ resource: "deal", operation: "delete", dealId: "4" });
     assert.equal(del.call.method, "DELETE");
-    assert.equal(del.call.path, "/deals/v1/deal/4");
+    assert.equal(del.call.path, "/crm/v3/objects/deals/4");
   });
 
   it("searches deals", () => {
@@ -463,58 +525,90 @@ describe("hubspot requests: deal", () => {
 });
 
 describe("hubspot requests: engagement", () => {
-  it("creates a task with a due date and an owner", () => {
-    const { call } = build({
+  it("creates a task with a due date, an owner, and links", () => {
+    const built = buildAt({
       resource: "engagement",
       operation: "create",
       type: "task",
       dueDate: "2025-02-01T00:00:00Z",
-      taskMetadata: { subject: "Call", status: "NOT_STARTED" },
+      taskMetadata: { subject: "Call", status: "NOT_STARTED", body: "Ring" },
       associations: { contactIds: "1,2", ownerId: 9 },
     });
-    assert.equal(call.path, "/engagements/v1/engagements");
-    assert.deepEqual(call.body, {
-      engagement: { type: "TASK", ownerId: 9, timestamp: Date.parse("2025-02-01T00:00:00Z") },
-      metadata: { subject: "Call", status: "NOT_STARTED" },
-      associations: { contactIds: [1, 2] },
+    assert.equal(built.call.method, "POST");
+    assert.equal(built.call.path, "/crm/v3/objects/tasks");
+    assert.deepEqual(built.call.body, {
+      properties: {
+        hs_timestamp: String(Date.parse("2025-02-01T00:00:00Z")),
+        hs_task_subject: "Call",
+        hs_task_body: "Ring",
+        hs_task_status: "NOT_STARTED",
+        hubspot_owner_id: "9",
+      },
     });
+    assert.equal(built.from, "task");
+    assert.deepEqual(built.links, [{ to: "contact", ids: [1, 2] }]);
   });
 
   it("creates an email, a meeting, and a call", () => {
-    const email = build({
+    const email = buildAt({
       resource: "engagement",
       operation: "create",
       type: "email",
       emailMetadata: { fromEmail: "a@b.co", cc: "c@d.co, e@f.co", subject: "Hi", html: "<p>x</p>" },
     });
-    assert.deepEqual((email.call.body as { metadata: unknown }).metadata, {
-      from: { email: "a@b.co" },
-      to: [],
-      cc: [{ email: "c@d.co" }, { email: "e@f.co" }],
-      bcc: [],
-      subject: "Hi",
-      html: "<p>x</p>",
+    assert.equal(email.call.path, "/crm/v3/objects/emails");
+    assert.deepEqual(email.call.body, {
+      properties: {
+        hs_timestamp: NOW.toISOString(),
+        hs_email_direction: "EMAIL",
+        hs_email_subject: "Hi",
+        hs_email_html: "<p>x</p>",
+        hs_email_headers: JSON.stringify({
+          from: { email: "a@b.co" },
+          to: [],
+          cc: [{ email: "c@d.co" }, { email: "e@f.co" }],
+          bcc: [],
+        }),
+      },
     });
-    const meeting = build({
+    const meeting = buildAt({
       resource: "engagement",
       operation: "create",
       type: "meeting",
-      meetingMetadata: { title: "Sync", startTime: "2025-02-01T10:00:00Z" },
+      meetingMetadata: {
+        title: "Sync",
+        startTime: "2025-02-01T10:00:00Z",
+        endTime: "2025-02-01T11:00:00Z",
+        internalMeetingNotes: "n",
+        body: "b",
+      },
     });
-    assert.deepEqual((meeting.call.body as { metadata: unknown }).metadata, {
-      startTime: Date.parse("2025-02-01T10:00:00Z"),
-      title: "Sync",
+    assert.equal(meeting.call.path, "/crm/v3/objects/meetings");
+    const start = String(Date.parse("2025-02-01T10:00:00Z"));
+    assert.deepEqual(meeting.call.body, {
+      properties: {
+        hs_timestamp: start,
+        hs_meeting_start_time: start,
+        hs_meeting_end_time: String(Date.parse("2025-02-01T11:00:00Z")),
+        hs_meeting_title: "Sync",
+        hs_meeting_body: "b",
+        hs_internal_meeting_notes: "n",
+      },
     });
-    const phone = build({
+    const phone = buildAt({
       resource: "engagement",
       operation: "create",
       type: "call",
       callMetadata: { toNumber: "+1", durationMilliseconds: 500, status: "COMPLETED" },
     });
-    assert.deepEqual((phone.call.body as { metadata: unknown }).metadata, {
-      toNumber: "+1",
-      status: "COMPLETED",
-      durationMilliseconds: 500,
+    assert.equal(phone.call.path, "/crm/v3/objects/calls");
+    assert.deepEqual(phone.call.body, {
+      properties: {
+        hs_timestamp: NOW.toISOString(),
+        hs_call_to_number: "+1",
+        hs_call_status: "COMPLETED",
+        hs_call_duration: "500",
+      },
     });
   });
 
@@ -525,22 +619,32 @@ describe("hubspot requests: engagement", () => {
     );
   });
 
-  it("gets, lists, and deletes", () => {
-    assert.equal(
-      build({ resource: "engagement", operation: "get", engagementId: "5" }).call.path,
-      "/engagements/v1/engagements/5",
-    );
-    const del = build({ resource: "engagement", operation: "delete", engagementId: "5" });
+  it("gets, lists, and deletes by type", () => {
+    const get = build({
+      resource: "engagement",
+      operation: "get",
+      type: "call",
+      engagementId: "5",
+    });
+    assert.equal(get.call.path, "/crm/v3/objects/calls/5");
+    const del = build({
+      resource: "engagement",
+      operation: "delete",
+      type: "meeting",
+      engagementId: "5",
+    });
     assert.equal(del.call.method, "DELETE");
-    const all = build({ resource: "engagement", operation: "getAll" });
-    assert.equal(all.call.path, "/engagements/v1/engagements/paged");
+    assert.equal(del.call.path, "/crm/v3/objects/meetings/5");
+    const all = build({ resource: "engagement", operation: "getAll", type: "email" });
+    assert.equal(all.call.path, "/crm/v3/objects/emails");
     assert.equal(all.list?.itemsKey, "results");
+    assert.throws(() => build({ resource: "engagement", operation: "getAll" }), /"type"/);
   });
 });
 
 describe("hubspot requests: ticket", () => {
   it("creates a ticket", () => {
-    const { call } = build({
+    const built = build({
       resource: "ticket",
       operation: "create",
       pipelineId: "0",
@@ -551,16 +655,24 @@ describe("hubspot requests: ticket", () => {
         priority: "HIGH",
         closeDate: "2025-01-01T00:00:00Z",
         associatedCompanyIds: "1",
+        associatedContactIds: "6,7",
       },
     });
-    assert.equal(call.path, "/crm-objects/v1/objects/tickets");
-    assert.deepEqual(call.body, [
-      { name: "hs_pipeline", value: "0" },
-      { name: "hs_pipeline_stage", value: "1" },
-      { name: "subject", value: "Help" },
-      { name: "closed_date", value: Date.parse("2025-01-01T00:00:00Z") },
-      { name: "content", value: "Broken" },
-      { name: "hs_ticket_priority", value: "HIGH" },
+    assert.equal(built.call.method, "POST");
+    assert.equal(built.call.path, "/crm/v3/objects/tickets");
+    assert.deepEqual(built.call.body, {
+      properties: {
+        hs_pipeline: "0",
+        hs_pipeline_stage: "1",
+        subject: "Help",
+        closed_date: String(Date.parse("2025-01-01T00:00:00Z")),
+        content: "Broken",
+        hs_ticket_priority: "HIGH",
+      },
+    });
+    assert.deepEqual(built.links, [
+      { to: "company", ids: [1] },
+      { to: "contact", ids: [6, 7] },
     ]);
   });
 
@@ -571,12 +683,11 @@ describe("hubspot requests: ticket", () => {
       ticketId: "8",
       ticketUpdateFields: { ticketName: "New", stageId: "3" },
     });
-    assert.equal(update.call.method, "PUT");
-    assert.equal(update.call.path, "/crm-objects/v1/objects/tickets/8");
-    assert.deepEqual(update.call.body, [
-      { name: "hs_pipeline_stage", value: "3" },
-      { name: "subject", value: "New" },
-    ]);
+    assert.equal(update.call.method, "PATCH");
+    assert.equal(update.call.path, "/crm/v3/objects/tickets/8");
+    assert.deepEqual(update.call.body, {
+      properties: { hs_pipeline_stage: "3", subject: "New" },
+    });
     const get = build({
       resource: "ticket",
       operation: "get",
@@ -587,40 +698,41 @@ describe("hubspot requests: ticket", () => {
         propertiesWithHistory: ["x"],
       },
     });
+    assert.equal(get.call.path, "/crm/v3/objects/tickets/8");
     assert.deepEqual(get.call.query, {
-      properties: ["subject"],
-      propertiesWithHistory: ["x"],
-      includeDeleted: true,
+      properties: "subject",
+      propertiesWithHistory: "x",
+      archived: true,
     });
     const all = build({ resource: "ticket", operation: "getAll" });
-    assert.equal(all.call.path, "/crm-objects/v1/objects/tickets/paged");
-    assert.equal(all.list?.itemsKey, "objects");
+    assert.equal(all.call.path, "/crm/v3/objects/tickets");
+    assert.equal(all.list?.itemsKey, "results");
     const del = build({ resource: "ticket", operation: "delete", ticketId: "8" });
     assert.equal(del.call.method, "DELETE");
-    assert.equal(del.call.path, "/crm-objects/v1/objects/tickets/8");
+    assert.equal(del.call.path, "/crm/v3/objects/tickets/8");
   });
 });
 
 describe("hubspot paging", () => {
-  it("follows the offset until hasMore is false and stops at the limit", async () => {
+  it("follows the after cursor and stops at the limit", async () => {
     const calls = mockFetch([
-      { body: { deals: [{ id: 1 }, { id: 2 }], hasMore: true, offset: 2 } },
-      { body: { deals: [{ id: 3 }, { id: 4 }], hasMore: true, offset: 4 } },
-      { body: { deals: [{ id: 5 }], hasMore: false, offset: 5 } },
+      { body: { results: [{ id: 1 }, { id: 2 }], paging: { next: { after: "2" } } } },
+      { body: { results: [{ id: 3 }, { id: 4 }], paging: { next: { after: "4" } } } },
+      { body: { results: [{ id: 5 }] } },
     ]);
     const built = build({ resource: "deal", operation: "getAll" });
     if (!built.list) throw new Error("no list");
     const items = await callHubspotList(bearer, built.call, built.list, null, options);
     assert.equal(items.length, 5);
-    assert.equal(urlOf(calls[0]).searchParams.get("limit"), "250");
-    assert.equal(urlOf(calls[0]).searchParams.get("offset"), null);
-    assert.equal(urlOf(calls[1]).searchParams.get("offset"), "2");
-    assert.equal(urlOf(calls[2]).searchParams.get("offset"), "4");
+    assert.equal(urlOf(calls[0]).searchParams.get("limit"), "100");
+    assert.equal(urlOf(calls[0]).searchParams.get("after"), null);
+    assert.equal(urlOf(calls[1]).searchParams.get("after"), "2");
+    assert.equal(urlOf(calls[2]).searchParams.get("after"), "4");
   });
 
   it("sends a small page for a small limit", async () => {
     const calls = mockFetch([
-      { body: { deals: [{ id: 1 }, { id: 2 }, { id: 3 }], hasMore: true, offset: 3 } },
+      { body: { results: [{ id: 1 }, { id: 2 }, { id: 3 }], paging: { next: { after: "3" } } } },
     ]);
     const built = build({ resource: "deal", operation: "getAll" });
     if (!built.list) throw new Error("no list");
@@ -628,20 +740,6 @@ describe("hubspot paging", () => {
     assert.equal(items.length, 2);
     assert.equal(calls.length, 1);
     assert.equal(urlOf(calls[0]).searchParams.get("limit"), "2");
-  });
-
-  it("pages contacts with the vid offset and the time offset", async () => {
-    const calls = mockFetch([
-      { body: { contacts: [{ vid: 1 }], "has-more": true, "vid-offset": 11, "time-offset": 99 } },
-      { body: { contacts: [{ vid: 2 }], "has-more": false } },
-    ]);
-    const built = build({ resource: "contact", operation: "getRecentlyCreatedUpdated" });
-    if (!built.list) throw new Error("no list");
-    const items = await callHubspotList(bearer, built.call, built.list, null, options);
-    assert.equal(items.length, 2);
-    assert.equal(urlOf(calls[0]).searchParams.get("count"), "100");
-    assert.equal(urlOf(calls[1]).searchParams.get("vidOffset"), "11");
-    assert.equal(urlOf(calls[1]).searchParams.get("timeOffset"), "99");
   });
 
   it("pages a search with the after cursor in the body", async () => {
@@ -661,9 +759,9 @@ describe("hubspot paging", () => {
 
 describe("hubspot node run", () => {
   it("returns a list for return all", async () => {
-    mockFetch([{ body: { objects: [{ objectId: 1 }], hasMore: false } }]);
+    mockFetch([{ body: { results: [{ id: "1" }] } }]);
     const result = await run({ resource: "ticket", operation: "getAll", returnAll: true });
-    assert.deepEqual(result.data, [{ objectId: 1 }]);
+    assert.deepEqual(result.data, [{ id: "1" }]);
   });
 
   it("answers a delete with the ID", async () => {
@@ -673,11 +771,11 @@ describe("hubspot node run", () => {
     assert.equal(calls[0]?.init.method, "DELETE");
   });
 
-  it("upserts a contact, links a company, and gets the profile", async () => {
+  it("upserts a contact, links a company, and gets the record", async () => {
     const calls = mockFetch([
-      { body: { vid: 42, isNew: true } },
+      { body: { status: "COMPLETE", results: [{ id: "42", new: true }] } },
       { body: {} },
-      { body: { vid: 42, properties: {} } },
+      { body: { id: "42", properties: {} } },
     ]);
     const result = await run({
       resource: "contact",
@@ -686,18 +784,15 @@ describe("hubspot node run", () => {
       contactFields: { associatedCompanyId: "10", properties: ["email"] },
     });
     assert.equal(calls.length, 3);
-    assert.equal(urlOf(calls[1]).pathname, "/crm-associations/v1/associations/create-batch");
     assert.equal(calls[1]?.init.method, "PUT");
-    assert.deepEqual(bodyOf(calls[1]), [
-      { fromObjectId: 42, toObjectId: 10, category: "HUBSPOT_DEFINED", definitionId: 1 },
-    ]);
-    assert.equal(urlOf(calls[2]).pathname, "/contacts/v1/contact/vid/42/profile");
-    assert.equal(urlOf(calls[2]).searchParams.get("property"), "email");
-    assert.deepEqual(result.data, { vid: 42, properties: {}, isNew: true });
+    assert.equal(urlOf(calls[1]).pathname, "/crm/v4/objects/0-1/42/associations/default/0-2/10");
+    assert.equal(urlOf(calls[2]).pathname, "/crm/v3/objects/contacts/42");
+    assert.equal(urlOf(calls[2]).searchParams.get("properties"), "email");
+    assert.deepEqual(result.data, { id: "42", properties: {}, isNew: true });
   });
 
-  it("returns the answer of the upsert when Simplify Output is on", async () => {
-    const calls = mockFetch([{ body: { vid: 42, isNew: false } }]);
+  it("returns the upsert result when Simplify Output is on", async () => {
+    const calls = mockFetch([{ body: { results: [{ id: "42", new: false }] } }]);
     const result = await run({
       resource: "contact",
       operation: "upsert",
@@ -705,11 +800,11 @@ describe("hubspot node run", () => {
       upsertOptions: { resolveData: true },
     });
     assert.equal(calls.length, 1);
-    assert.deepEqual(result.data, { vid: 42, isNew: false });
+    assert.deepEqual(result.data, { id: "42", new: false, isNew: false });
   });
 
   it("links companies and contacts to a new ticket", async () => {
-    const calls = mockFetch([{ body: { objectId: 77 } }, { body: {} }, { body: {} }]);
+    const calls = mockFetch([{ body: { id: "77" } }, { body: {} }, { body: {} }, { body: {} }]);
     await run({
       resource: "ticket",
       operation: "create",
@@ -718,14 +813,48 @@ describe("hubspot node run", () => {
       ticketName: "T",
       ticketFields: { associatedCompanyIds: "5", associatedContactIds: "6,7" },
     });
-    assert.equal(calls.length, 3);
-    assert.deepEqual(bodyOf(calls[1]), [
-      { fromObjectId: 77, toObjectId: 5, category: "HUBSPOT_DEFINED", definitionId: 26 },
-    ]);
-    assert.deepEqual(bodyOf(calls[2]), [
-      { fromObjectId: 77, toObjectId: 6, category: "HUBSPOT_DEFINED", definitionId: 16 },
-      { fromObjectId: 77, toObjectId: 7, category: "HUBSPOT_DEFINED", definitionId: 16 },
-    ]);
+    assert.equal(calls.length, 4);
+    assert.deepEqual(
+      calls.slice(1).map((call) => urlOf(call).pathname),
+      [
+        "/crm/v4/objects/0-5/77/associations/default/0-2/5",
+        "/crm/v4/objects/0-5/77/associations/default/0-1/6",
+        "/crm/v4/objects/0-5/77/associations/default/0-1/7",
+      ],
+    );
+  });
+
+  it("adds a contact to a list by email", async () => {
+    const calls = mockFetch([{ body: { id: "31" } }, { body: { recordIdsAdded: ["31"] } }]);
+    const result = await run({
+      resource: "contactList",
+      operation: "add",
+      listId: 12,
+      email: "a@b.co",
+    });
+    assert.equal(urlOf(calls[0]).pathname, "/crm/v3/objects/contacts/a%40b.co");
+    assert.equal(urlOf(calls[0]).searchParams.get("idProperty"), "email");
+    assert.equal(calls[1]?.init.method, "PUT");
+    assert.equal(urlOf(calls[1]).pathname, "/crm/v3/lists/12/memberships/add");
+    assert.deepEqual(bodyOf(calls[1]), ["31"]);
+    assert.deepEqual(result.data, { recordIdsAdded: ["31"] });
+  });
+
+  it("links a new deal to companies and contacts", async () => {
+    const calls = mockFetch([{ body: { id: "9" } }, { body: {} }, { body: {} }]);
+    await run({
+      resource: "deal",
+      operation: "create",
+      stage: "x",
+      dealFields: { associatedCompany: "1", associatedVids: "2" },
+    });
+    assert.deepEqual(
+      calls.slice(1).map((call) => urlOf(call).pathname),
+      [
+        "/crm/v4/objects/0-3/9/associations/default/0-2/1",
+        "/crm/v4/objects/0-3/9/associations/default/0-1/2",
+      ],
+    );
   });
 });
 
@@ -746,14 +875,18 @@ describe("hubspot credentials", () => {
     assert.ok(OAUTH2_SCOPES.includes("tickets"));
   });
 
-  it("tests a service key: 401 fails, 403 passes", async () => {
+  it("tests a service key with one contact, and fails on a non-2xx answer", async () => {
     const token = credentialTypes.find((entry) => entry.type === "hubspot.appToken");
-    mockFetch([
+    const calls = mockFetch([
+      { body: { results: [] } },
       { status: 401, body: { message: "bad" } },
       { status: 403, body: {} },
     ]);
-    await assert.rejects(token?.test?.(credential) ?? Promise.resolve(), /Invalid credentials/);
     await token?.test?.(credential);
+    assert.equal(urlOf(calls[0]).pathname, "/crm/v3/objects/contacts");
+    assert.equal(urlOf(calls[0]).searchParams.get("limit"), "1");
+    await assert.rejects(token?.test?.(credential) ?? Promise.resolve(), /401/);
+    await assert.rejects(token?.test?.(credential) ?? Promise.resolve(), /403/);
   });
 
   it("tests the developer key against the webhook settings", async () => {
@@ -824,6 +957,27 @@ describe("hubspot trigger", () => {
     assert.equal(verifyHubspotRequest("other", request, url, now), false);
   });
 
+  it("does not fall back to v1 when a v3 header is present", () => {
+    const now = 1_700_000_000_000;
+    const timestamp = String(now);
+    const request = {
+      method: "POST",
+      headers: {
+        "x-hubspot-signature": signatureV1("sekret", rawBody),
+        "x-hubspot-signature-v3": "bad",
+        "x-hubspot-request-timestamp": timestamp,
+      },
+      rawBody,
+    };
+    assert.equal(verifyHubspotRequest("sekret", request, url, now), false);
+    // The same request with no v3 header passes with the v1 signature.
+    const { "x-hubspot-signature-v3": _drop, ...rest } = request.headers;
+    assert.equal(verifyHubspotRequest("sekret", { ...request, headers: rest }, url, now), true);
+    // A v3 header with no timestamp fails.
+    const noStamp = { ...request, headers: { "x-hubspot-signature-v3": "bad" } };
+    assert.equal(verifyHubspotRequest("sekret", noStamp, url, now), false);
+  });
+
   it("refuses a wrong or a missing signature", async () => {
     const wrong = await receive({
       method: "POST",
@@ -888,6 +1042,35 @@ describe("hubspot trigger", () => {
       active: true,
       propertyName: "amount",
     });
+  });
+
+  it("clears the app again when the setup fails", async () => {
+    const calls = mockFetch([
+      { body: { results: [] } },
+      { status: 204 },
+      { status: 500, body: { message: "boom" } },
+      { body: { results: [{ id: 4 }] } },
+      { status: 204 },
+      { status: 204 },
+    ]);
+    const webhook = trigger.webhook;
+    if (!webhook?.activate) throw new Error("no activate");
+    await assert.rejects(
+      webhook.activate({
+        config: { events: [{ name: "contact.creation" }], additionalFields: {} },
+        credential: developer,
+        url,
+        signal,
+        state: null,
+      } as never),
+      /boom/,
+    );
+    const summary = calls.map((call) => `${call.init.method} ${urlOf(call).pathname}`);
+    assert.deepEqual(summary.slice(3), [
+      "GET /webhooks/v3/123/subscriptions",
+      "DELETE /webhooks/v3/123/subscriptions/4",
+      "DELETE /webhooks/v3/123/settings",
+    ]);
   });
 
   it("needs a property name for a property event", async () => {

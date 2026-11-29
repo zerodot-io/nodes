@@ -9,13 +9,7 @@ import {
 } from "./api";
 import { hubspotConfig } from "./config";
 import { HUBSPOT_ICON } from "./icon";
-import {
-  associationCall,
-  buildRequest,
-  contactProfileCall,
-  idsOf,
-  ticketAssociationCalls,
-} from "./request";
+import { buildRequest, contactLookupCall, contactReadCall, linkCalls } from "./request";
 
 const asRecord = (value: unknown): Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value)
@@ -141,7 +135,18 @@ export default defineNode({
       return { port: "out", data: items };
     }
 
-    const answer = await callHubspot(access, request.call, options);
+    let call = request.call;
+    if (request.emailLookup !== undefined) {
+      const found = asRecord(
+        await callHubspot(access, contactLookupCall(request.emailLookup), options),
+      );
+      if (typeof found.id !== "string" && typeof found.id !== "number") {
+        throw new Error(`HubSpot did not find a contact with the email "${request.emailLookup}"`);
+      }
+      call = { ...call, body: [String(found.id)] };
+    }
+
+    const answer = await callHubspot(access, call, options);
 
     if (request.deletedId !== undefined) {
       return {
@@ -150,39 +155,36 @@ export default defineNode({
       };
     }
 
-    const key = `${config.resource}.${config.operation}`;
-    const result = asRecord(answer);
+    let result = asRecord(answer);
+    if (config.resource === "contact" && config.operation === "upsert") {
+      // The batch answer has one result for the one email address.
+      const first = Array.isArray(result.results) ? result.results[0] : undefined;
+      result = asRecord(first);
+      if (result.id === undefined) throw new Error("HubSpot did not give the ID of the contact");
+    }
 
-    if (key === "contact.upsert") {
-      const fields = asRecord(config.contactFields);
-      const companyId = idsOf(fields.associatedCompanyId, "company ID");
-      if (companyId.length > 0) {
-        await callHubspot(access, associationCall(result.vid, companyId, 1), options);
+    if (request.from && request.links && request.links.length > 0) {
+      for (const link of linkCalls(request.from, result.id, request.links)) {
+        await callHubspot(access, link, options);
       }
+    }
+
+    if (config.resource === "contact" && config.operation === "upsert") {
       if (!asRecord(config.upsertOptions).resolveData) {
+        const fields = asRecord(config.contactFields);
         const properties = Array.isArray(fields.properties)
           ? fields.properties.map(String)
           : undefined;
         const profile = asRecord(
           await callHubspot(
             access,
-            contactProfileCall(result.vid, properties?.length ? properties : undefined),
+            contactReadCall(result.id, properties?.length ? properties : undefined),
             options,
           ),
         );
-        return { port: "out", data: { ...profile, isNew: result.isNew } };
+        return { port: "out", data: { ...profile, isNew: result.new === true } };
       }
-      return { port: "out", data: result };
-    }
-
-    if (key === "ticket.create" || key === "ticket.update") {
-      const fields = asRecord(
-        key === "ticket.create" ? config.ticketFields : config.ticketUpdateFields,
-      );
-      for (const call of ticketAssociationCalls(result.objectId, fields)) {
-        await callHubspot(access, call, options);
-      }
-      return { port: "out", data: result };
+      return { port: "out", data: { ...result, isNew: result.new === true } };
     }
 
     // An answer with no body says that the call worked.

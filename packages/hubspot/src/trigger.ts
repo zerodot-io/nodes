@@ -161,9 +161,11 @@ export function verifyHubspotRequest(
   // Without the raw body, the signature cannot be checked.
   if (request.rawBody === undefined) return false;
   const v3 = headerOf(request.headers, "x-hubspot-signature-v3");
-  const timestamp = headerOf(request.headers, "x-hubspot-request-timestamp");
-  if (v3 && timestamp && /^\d+$/.test(timestamp)) {
-    const fresh = Math.abs(now - Number(timestamp)) <= TOLERANCE_SECONDS * 1000;
+  // A request with a v3 signature must pass the v3 check. There is no fallback to v1.
+  if (v3 !== undefined) {
+    const timestamp = headerOf(request.headers, "x-hubspot-request-timestamp");
+    if (!timestamp || !/^\d+$/.test(timestamp)) return false;
+    if (Math.abs(now - Number(timestamp)) > TOLERANCE_SECONDS * 1000) return false;
     const wanted = signatureV3(
       secret,
       request.method.toUpperCase(),
@@ -171,7 +173,7 @@ export function verifyHubspotRequest(
       request.rawBody,
       timestamp,
     );
-    if (fresh && same(v3, wanted)) return true;
+    return same(v3, wanted);
   }
   const v1 = headerOf(request.headers, "x-hubspot-signature");
   return v1 !== undefined && same(v1, signatureV1(secret, request.rawBody));
@@ -309,36 +311,42 @@ export default defineNode({
         }
       }
       await clearApp(access, options);
-      await callHubspot(
-        withKey(access),
-        {
-          method: "PUT",
-          path: `${base(access)}/settings`,
-          body: {
-            targetUrl: url,
-            throttling: {
-              maxConcurrentRequests: config.additionalFields.maxConcurrentRequests ?? 5,
-            },
-          },
-        },
-        options,
-      );
-      for (const event of config.events) {
+      try {
         await callHubspot(
           withKey(access),
           {
-            method: "POST",
-            path: `${base(access)}/subscriptions`,
+            method: "PUT",
+            path: `${base(access)}/settings`,
             body: {
-              eventType: event.name,
-              active: true,
-              ...(propertyEvents.includes(event.name)
-                ? { propertyName: event.property?.trim() }
-                : {}),
+              targetUrl: url,
+              throttling: {
+                maxConcurrentRequests: config.additionalFields.maxConcurrentRequests ?? 5,
+              },
             },
           },
           options,
         );
+        for (const event of config.events) {
+          await callHubspot(
+            withKey(access),
+            {
+              method: "POST",
+              path: `${base(access)}/subscriptions`,
+              body: {
+                eventType: event.name,
+                active: true,
+                ...(propertyEvents.includes(event.name)
+                  ? { propertyName: event.property?.trim() }
+                  : {}),
+              },
+            },
+            options,
+          );
+        }
+      } catch (error) {
+        // Do not leave a part of the setup. HubSpot allows one address for each app.
+        await clearApp(access, options).catch(() => undefined);
+        throw error;
       }
       return { appId: access.appId };
     },
@@ -351,6 +359,6 @@ export default defineNode({
     },
   },
   webhookTest: {
-    hint: "A test run sets the webhook of the app to the test address. HubSpot allows one address for each app. Create a contact in HubSpot to send an event",
+    hint: "One HubSpot app allows one trigger. A test run sets the webhook of the app to the test address. Create a contact in HubSpot to send an event",
   },
 });
