@@ -20,6 +20,7 @@ ZERODOT_NODE_PACKAGES=@zerodot/redis
 - [`beehiiv`](packages/beehiiv): subscribers, posts, segments, automations, and webhook events
 - [`buffer`](packages/buffer): schedule and manage posts, ideas, tags, and channels in Buffer
 - [`contentful`](packages/contentful): entries, assets, content types, and webhook events from the Delivery, Preview, and Management APIs
+- [`dataforseo`](packages/dataforseo): SEO data from DataForSEO: SERP, keywords, backlinks, on-page audits, labs, business, app, merchant, content, and AI data
 - [`discord`](packages/discord): bot messages, webhooks, and slash commands
 - [`edit-image`](packages/edit-image): resize, crop, rotate, and convert images
 - [`email`](packages/email): send email and react to new mail
