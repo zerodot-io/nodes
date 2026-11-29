@@ -34,6 +34,7 @@ ZERODOT_NODE_PACKAGES=@zerodot/redis
 - [`notion`](packages/notion): pages, databases, blocks, and search
 - [`pdf`](packages/pdf): create, read, merge, split, and rotate PDF files
 - [`postgres`](packages/postgres): queries, rows, change triggers, AI Agent memory, and a pgvector vector store for Postgres
+- [`postiz`](packages/postiz): schedule and publish social media posts, channels, media, analytics, and AI videos with Postiz
 - [`redis`](packages/redis): keys, lists, messages, and AI Agent memory in Redis
 - [`s3`](packages/s3): files and buckets in S3 and compatible storage
 - [`slack`](packages/slack): messages, channels, files, and Slack events
