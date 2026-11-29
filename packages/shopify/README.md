@@ -27,6 +27,8 @@ Set **Authentication** to pick the credential type: **Access Token**, **OAuth2**
 - A list can return all items (at most 5000) or a limit (1 to 250). The node follows the `Link` header of Shopify to read the next pages.
 - **Delete** gives `{ "success": true }`.
 
+Shopify marks the REST product endpoints as legacy. Public apps (OAuth2) may need GraphQL instead. Tokens of custom apps work.
+
 When Shopify gives an error, the node fails with the text of Shopify. A rate limit (HTTP 429) gives the time to wait from `Retry-After` when Shopify sends it.
 
 ### Shopify Trigger (`trigger.shopify`)

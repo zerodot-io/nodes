@@ -658,6 +658,13 @@ describe("trigger.shopify", () => {
     assert.equal((await receive(signed("app-secret"), null))?.verdict, "forbidden");
   });
 
+  it("refuses a signed request from another shop", async () => {
+    const headers = { ...signed("app-secret"), "x-shopify-shop-domain": "other.myshopify.com" };
+    assert.equal((await receive(headers))?.verdict, "forbidden");
+    const upper = { ...signed("app-secret"), "x-shopify-shop-domain": "MY-SHOP.myshopify.com" };
+    assert.equal((await receive(upper))?.verdict, "accept");
+  });
+
   it("ignores a signed request of another topic", async () => {
     const verdict = await receive(signed("app-secret", "orders/create"));
     assert.equal(verdict?.verdict, "ignore");

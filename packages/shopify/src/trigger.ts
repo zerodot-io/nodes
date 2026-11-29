@@ -130,6 +130,7 @@ export function checkShopifyEvent(
   config: ShopifyTriggerConfig,
   secret: string,
   request: Pick<WebhookRequest, "headers" | "rawBody" | "body">,
+  expectedShop?: string,
 ) {
   const topic = headerOf(request.headers, "x-shopify-topic");
   const given = headerOf(request.headers, "x-shopify-hmac-sha256");
@@ -139,6 +140,10 @@ export function checkShopifyEvent(
     return { verdict: "forbidden", status: 401 } as const;
   }
   if (!signatureValid(secret, request.rawBody, given)) {
+    return { verdict: "forbidden", status: 401 } as const;
+  }
+  // The shop domain header is not signed alone, but it must match the shop of the credential.
+  if (expectedShop !== undefined && shop.toLowerCase() !== `${expectedShop}.myshopify.com`) {
     return { verdict: "forbidden", status: 401 } as const;
   }
   // A webhook of another topic is not for this trigger. Shopify needs status 200.
@@ -213,12 +218,15 @@ export default defineNode({
       const config = triggerConfig.parse(raw);
       // Without a credential and its secret, no signature can be right.
       let secret = "";
+      let shop = "";
       try {
-        secret = shopifyAccess(credential).secret;
+        const access = shopifyAccess(credential);
+        secret = access.secret;
+        shop = access.shop;
       } catch {
         return { verdict: "forbidden", status: 401 };
       }
-      return checkShopifyEvent(config, secret, request);
+      return checkShopifyEvent(config, secret, request, shop);
     },
 
     /** Makes the webhook at Shopify. A webhook with this topic and address is used again. */
