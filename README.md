@@ -27,6 +27,7 @@ ZERODOT_NODE_PACKAGES=@zerodot/redis
 - [`google-drive`](packages/google-drive): find, upload, download, and share files
 - [`google-sheets`](packages/google-sheets): read and write rows in spreadsheets
 - [`higgsfield`](packages/higgsfield): AI image and video generation
+- [`hootsuite`](packages/hootsuite): schedule posts, upload media, and manage teams in Hootsuite
 - [`linear`](packages/linear): issues, comments, projects, and webhook triggers
 - [`mcp`](packages/mcp): call tools on an MCP server
 - [`mem0`](packages/mem0): long-term memory and AI Agent memory/tools for Mem0
