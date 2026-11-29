@@ -22,6 +22,7 @@ ZERODOT_NODE_PACKAGES=@zerodot/redis
 - [`edit-image`](packages/edit-image): resize, crop, rotate, and convert images
 - [`email`](packages/email): send email and react to new mail
 - [`feedbackjar`](packages/feedbackjar): posts, comments, votes, and webhook triggers
+- [`ghost`](packages/ghost): posts, pages, members, newsletters, content, and webhook events
 - [`github`](packages/github): issues, repos, files, and webhook triggers
 - [`gmail`](packages/gmail): send, read, and label emails in Gmail
 - [`google-calendar`](packages/google-calendar): events, availability, and new-event triggers
