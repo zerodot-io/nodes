@@ -1,6 +1,6 @@
 # @zerodot/ai-agent
 
-An AI agent with ports for a chat model, memory, and tools. Chat models of OpenAI, Anthropic, Google Gemini, Mistral, Groq, xAI, DeepSeek, OpenRouter, Ollama, Azure OpenAI, Amazon Bedrock, Google Vertex AI, or any OpenAI-compatible endpoint. Memory in the worker or in a data table. Other workflows, MCP servers, JavaScript, and vector stores as tools. Embedding models, text splitters, a data loader, and a reranker for vector stores. Needs zerodot with node SDK 1.5.
+An AI agent with ports for a chat model, memory, and tools. Chat models of OpenAI, Anthropic, Google Gemini, Mistral, Groq, xAI, DeepSeek, OpenRouter, Ollama, Azure OpenAI, Amazon Bedrock, Google Vertex AI, or any OpenAI-compatible endpoint. Memory in zerodot or in a data table. Other workflows, MCP servers, JavaScript, and vector stores as tools. Embedding models, text splitters, a data loader, and a reranker for vector stores. Needs zerodot with node SDK 1.5.
 
 ## Install
 
@@ -80,7 +80,9 @@ Lets the agent search a vector store. Connect a store in a retrieve mode, such a
 
 ### Simple Memory (`agent.memory.buffer`)
 
-Keeps the conversation in the memory of the worker process, with no database or credential. The agent reads the last **Context Window Length** runs of the session (default 5). The worker keeps at most 100 turns for each session and 1000 sessions. The memory goes when the worker restarts, and other workers do not see it, so use **Data Table Memory** or the Redis or Postgres memory when a conversation must last.
+Keeps the conversation in zerodot, with no database or credential. The agent reads the last **Context Window Length** runs of the session (default 5). Each session keeps at most 100 turns.
+
+From zerodot with node SDK 1.6, the memory is in the key-value store of the workflow: all workers share it, it stays when a worker restarts, and each workflow has its own sessions. A session that gets no new turn for 30 days goes. An older zerodot keeps the memory in the worker process (at most 1000 sessions): it goes when the worker restarts, and other workers do not see it.
 
 ### Data Table Memory (`agent.memory.table`)
 
