@@ -360,7 +360,7 @@ export function uaBody(config: AnalyticsConfig, dateRanges: DateRange[]): Rec {
       expressions: [filter.expressions],
     }),
   );
-  if (filters.length > 0) body.dimensionFilterClauses = { filters };
+  if (filters.length > 0) body.dimensionFilterClauses = [{ filters }];
 
   if (fields.includeEmptyRows) body.includeEmptyRows = true;
   if (fields.hideTotals) body.hideTotals = true;

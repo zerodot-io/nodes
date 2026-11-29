@@ -568,9 +568,13 @@ describe("report, Universal Analytics", () => {
             { alias: "refunds", expression: "ga:totalRefunds/ga:users", formattingType: "FLOAT" },
           ],
           dimensions: [{ name: "ga:country" }, { name: "ga:region" }],
-          dimensionFilterClauses: {
-            filters: [{ dimensionName: "ga:country", operator: "BEGINS_WITH", expressions: ["U"] }],
-          },
+          dimensionFilterClauses: [
+            {
+              filters: [
+                { dimensionName: "ga:country", operator: "BEGINS_WITH", expressions: ["U"] },
+              ],
+            },
+          ],
           includeEmptyRows: true,
           hideTotals: true,
           hideValueRanges: true,
