@@ -47,6 +47,7 @@ ZERODOT_NODE_PACKAGES=@zerodot/redis
 - [`slack`](packages/slack): messages, channels, files, and Slack events
 - [`spreadsheet`](packages/spreadsheet): read and write CSV and XLSX files
 - [`ssh`](packages/ssh): remote commands and file transfer over SSH, FTP, and SFTP
+- [`strapi`](packages/strapi): entries, single types, media, users, auth, and webhook events
 - [`stripe`](packages/stripe): customers, payments, subscriptions, and events
 - [`supermemory`](packages/supermemory): long-term memory, profiles, and AI Agent memory/tools for Supermemory
 - [`telegram`](packages/telegram): send messages and react to bot updates
