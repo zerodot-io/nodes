@@ -53,6 +53,7 @@ ZERODOT_NODE_PACKAGES=@zerodot/redis
 - [`supermemory`](packages/supermemory): long-term memory, profiles, and AI Agent memory/tools for Supermemory
 - [`telegram`](packages/telegram): send messages and react to bot updates
 - [`twilio`](packages/twilio): SMS, WhatsApp, calls, lookups, and message events
+- [`wordpress`](packages/wordpress): posts, pages, users, terms, comments, media, plugins, and settings
 
 ## Create your own node
 
