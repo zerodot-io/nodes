@@ -14,8 +14,8 @@ ZERODOT_NODE_PACKAGES=@zerodot/redis
 
 ## Nodes
 
-- [`ai`](packages/ai): text, images, audio, and embeddings from OpenAI, Anthropic, Gemini, Mistral, Groq, xAI, DeepSeek, OpenRouter, Ollama, Azure, Bedrock, Vertex, and compatible APIs
 - [`ai-agent`](packages/ai-agent): an AI agent with ports for a chat model, memory, and tools, and the embeddings, text splitters, loader, reranker, and tool for vector stores
+- [`ai`](packages/ai): text, images, audio, and embeddings from OpenAI, Anthropic, Gemini, Mistral, Groq, xAI, DeepSeek, OpenRouter, Ollama, Azure, Bedrock, Vertex, and compatible APIs
 - [`beehiiv`](packages/beehiiv): subscribers, posts, segments, automations, and webhook events
 - [`buffer`](packages/buffer): schedule and manage posts, ideas, tags, and channels in Buffer
 - [`discord`](packages/discord): bot messages, webhooks, and slash commands
@@ -54,6 +54,7 @@ ZERODOT_NODE_PACKAGES=@zerodot/redis
 - [`supermemory`](packages/supermemory): long-term memory, profiles, and AI Agent memory/tools for Supermemory
 - [`telegram`](packages/telegram): send messages and react to bot updates
 - [`twilio`](packages/twilio): SMS, WhatsApp, calls, lookups, and message events
+- [`whatsapp`](packages/whatsapp): send messages and templates, manage media, and WhatsApp events
 - [`wordpress`](packages/wordpress): posts, pages, users, terms, comments, media, plugins, and settings
 
 ## Create your own node
