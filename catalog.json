@@ -37,8 +37,8 @@
       "name": "@zerodot/ai-agent",
       "label": "AI Agent",
       "summary": "An AI agent with ports for a chat model, memory, and tools",
-      "description": "An AI agent with ports for a chat model, memory, and tools. Chat models of OpenAI, Anthropic, Google Gemini, Mistral, Groq, xAI, DeepSeek, OpenRouter, Ollama, Azure OpenAI, Amazon Bedrock, Google Vertex AI, or any OpenAI-compatible endpoint, memory in a data table, and other workflows, MCP servers, and vector stores as tools. Embedding models, text splitters, a data loader, and a Cohere reranker for vector stores.",
-      "version": "0.3.0",
+      "description": "An AI agent with ports for a chat model, memory, and tools. Chat models of OpenAI, Anthropic, Google Gemini, Mistral, Groq, xAI, DeepSeek, OpenRouter, Ollama, Azure OpenAI, Amazon Bedrock, Google Vertex AI, or any OpenAI-compatible endpoint, memory in zerodot or in a data table, and other workflows, MCP servers, and vector stores as tools. Embedding models, text splitters, a data loader, and a Cohere reranker for vector stores.",
+      "version": "0.4.0",
       "sdk": "^1.5",
       "icon": "BotIcon",
       "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xMiA4VjRIOCIvPjxyZWN0IHdpZHRoPSIxNiIgaGVpZ2h0PSIxMiIgeD0iNCIgeT0iOCIgcng9IjIiLz48cGF0aCBkPSJNMiAxNGgyIi8+PHBhdGggZD0iTTIwIDE0aDIiLz48cGF0aCBkPSJNMTUgMTN2MiIvPjxwYXRoIGQ9Ik05IDEzdjIiLz48L3N2Zz4K",
@@ -182,6 +182,11 @@
           "type": "agent.reranker.cohere",
           "label": "Reranker Cohere",
           "description": "Orders the chunks of a vector store search by relevance to the query"
+        },
+        {
+          "type": "agent.memory.buffer",
+          "label": "Simple Memory",
+          "description": "Keeps the conversation of the AI Agent in the memory of the worker, with no database"
         },
         {
           "type": "agent.memory.table",
@@ -350,7 +355,7 @@
       "label": "Gmail",
       "summary": "Send, read, and label emails in Gmail",
       "description": "Send, reply to, and draft emails in Gmail. Read, search, label, trash, and delete messages and threads, with attachments as binary data. A trigger starts a run for each new email that matches a query. Connect with Google sign-in or a service account.",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "sdk": "^1.2",
       "icon": "Mail01Icon",
       "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbDpzcGFjZT0icHJlc2VydmUiIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cGF0aCBkPSJNMzQuOSA0NDhoODEuNVYyNTAuMkwwIDE2M3YyNTAuMkMwIDQzMi41IDE1LjcgNDQ4IDM0LjkgNDQ4IiBzdHlsZT0iZmlsbDojNDI4NWY0Ii8+PHBhdGggZD0iTTM5NS42IDQ0OGg4MS41YzE5LjMgMCAzNC45LTE1LjcgMzQuOS0zNC45VjE2M2wtMTE2LjQgODcuMyIgc3R5bGU9ImZpbGw6IzM0YTg1MyIvPjxwYXRoIGQ9Ik0zOTUuNiA5OXYxNTEuM0w1MTIgMTYzdi00Ni41YzAtNDMuMi00OS4zLTY3LjgtODMuOC00MS45IiBzdHlsZT0iZmlsbDojZmJiYzA0Ii8+PHBhdGggZD0iTTExNi40IDI1MC4yVjk5TDI1NiAyMDMuNyAzOTUuNiA5OXYxNTEuM0wyNTYgMzU1IiBzdHlsZT0iZmlsbDojZWE0MzM1Ii8+PHBhdGggZD0iTTAgMTE2LjRWMTYzbDExNi40IDg3LjNWOTlMODMuOCA3NC41QzQ5LjIgNDguNiAwIDczLjIgMCAxMTYuNCIgc3R5bGU9ImZpbGw6I2M1MjIxZiIvPjwvc3ZnPg==",
@@ -361,7 +366,7 @@
           "description": "Send, read, search, and label emails in Gmail"
         },
         {
-          "type": "gmail.trigger",
+          "type": "trigger.gmail",
           "label": "On new email (Gmail)",
           "description": "Start a run when a new email matches a search or a label"
         }
