@@ -2,7 +2,7 @@
 import type { NodeDefinition } from "@zerodot/node-sdk";
 import { z } from "zod";
 import { CODE_ICON, MCP_ICON, MEMORY_ICON, WORKFLOW_ICON } from "./icon";
-import { bufferMemory, tableMemory } from "./memory";
+import { bufferMemory, kvMemory, kvOf, tableMemory } from "./memory";
 import { defineSupplyNode } from "./supply";
 import { MCP_CREDENTIAL_TYPES, mcpToolset, schemaOf, TOOL_NAME, workflowTool } from "./tools";
 import { KIND, type Tool } from "./types";
@@ -68,10 +68,13 @@ const bufferMemoryNode = defineSupplyNode({
   defaultConfig: { sessionId: "", turns: 5 },
   subtitle: (config) =>
     typeof config.sessionId === "string" && config.sessionId !== "" ? config.sessionId : undefined,
-  supply: ({ config }) => {
-    const sessionId = config.sessionId.trim();
+  supply: (context) => {
+    const sessionId = context.config.sessionId.trim();
     if (!sessionId) throw new Error('The node needs "sessionId"');
-    return bufferMemory(sessionId, config.turns);
+    const kv = kvOf(context);
+    return kv
+      ? kvMemory(kv, sessionId, context.config.turns)
+      : bufferMemory(sessionId, context.config.turns);
   },
 });
 

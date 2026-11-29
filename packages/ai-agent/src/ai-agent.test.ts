@@ -8,7 +8,14 @@ import { z } from "zod";
 import { credentialTypes as aiCredentialTypes } from "../../ai/src/index";
 import { resultText, runAgent } from "./agent";
 import { credentialTypes, nodes } from "./index";
-import { bufferMemory, clearBuffers, readMessages, tableMemory } from "./memory";
+import {
+  bufferMemory,
+  clearBuffers,
+  type KeyValueLists,
+  kvMemory,
+  readMessages,
+  tableMemory,
+} from "./memory";
 import type { Embeddings } from "./rag";
 import type { ChatModel, Memory, Message, ModelTurn, Tool } from "./types";
 
@@ -515,6 +522,69 @@ describe("buffer memory", () => {
     await first.save([user("hi")]);
     const next = (await supplyOf("agent.memory.buffer", { sessionId: "chat" })) as Memory;
     assert.deepEqual(await next.load(), [user("hi")]);
+  });
+});
+
+/** A key-value store of lists, as zerodot gives it from node SDK 1.6. */
+function fakeKv() {
+  const lists = new Map<string, string[]>();
+  const range = (items: string[], start = 0, stop = -1) => {
+    const from = start < 0 ? Math.max(items.length + start, 0) : start;
+    const to = stop < 0 ? items.length + stop : stop;
+    return items.slice(from, to + 1);
+  };
+  const kv: KeyValueLists = {
+    async delete(key) {
+      lists.delete(key);
+    },
+    async listPush(key, values, options) {
+      lists.set(key, [...(lists.get(key) ?? []), ...values].slice(-(options?.maxItems ?? 1000)));
+    },
+    async listRange(key, start, stop) {
+      return range(lists.get(key) ?? [], start, stop);
+    },
+    async listReplace(key, values) {
+      if (values.length === 0) lists.delete(key);
+      else lists.set(key, values);
+    },
+  };
+  return { kv, lists };
+}
+
+describe("kv memory", () => {
+  const user = (content: string): Message => ({ role: "user", content });
+
+  it("keeps the turns of the session in the key-value store", async () => {
+    const { kv, lists } = fakeKv();
+    const memory = kvMemory(kv, "s1", 2);
+    for (const text of ["one", "two", "three"]) await memory.save([user(text)]);
+    await kvMemory(kv, "s2", 2).save([user("other")]);
+    assert.deepEqual(await memory.load(), [user("two"), user("three")]);
+    assert.deepEqual(await memory.loadAll(), [user("one"), user("two"), user("three")]);
+    assert.deepEqual([...lists.keys()], ["memory:s1", "memory:s2"]);
+  });
+
+  it("deletes the last messages without an open tool call, or all of them", async () => {
+    const { kv } = fakeKv();
+    const memory = kvMemory(kv, "s1", 10);
+    await memory.save([user("one")]);
+    await memory.save([
+      user("find"),
+      { role: "assistant", content: "", toolCalls: [{ id: "c1", name: "find", input: {} }] },
+      { role: "tool", toolCallId: "c1", name: "find", content: "Ada" },
+    ]);
+    await memory.deleteLast(1);
+    assert.deepEqual(await memory.loadAll(), [user("one"), user("find")]);
+    await memory.clear();
+    assert.deepEqual(await memory.load(), []);
+  });
+
+  it("is what the supply node gives when zerodot has a key-value store", async () => {
+    const { kv, lists } = fakeKv();
+    const extra = { kv } as Partial<SupplyContext<unknown>>;
+    const memory = (await supplyOf("agent.memory.buffer", { sessionId: "chat" }, extra)) as Memory;
+    await memory.save([user("hi")]);
+    assert.deepEqual(lists.get("memory:chat"), [JSON.stringify([user("hi")])]);
   });
 });
 

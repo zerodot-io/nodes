@@ -137,10 +137,77 @@ export function withoutOpenToolCall(messages: Message[]): Message[] {
   return messages;
 }
 
-/** Sessions that the buffer memory keeps. The session that was used last goes last. */
-const MAX_SESSIONS = 1000;
-/** Turns that the buffer memory keeps for each session. */
+/**
+ * The turns, oldest first, without the last `count` messages. A turn keeps a tool call and its
+ * result together, so a cut inside a turn also removes an open tool call. Empty turns go.
+ */
+export function withoutLastMessages(turns: Message[][], count: number): Message[][] {
+  const kept = [...turns];
+  let left = count;
+  while (left > 0 && kept.length > 0) {
+    const last = kept.pop() ?? [];
+    if (last.length <= left) {
+      left -= last.length;
+      continue;
+    }
+    const cut = withoutOpenToolCall(last.slice(0, last.length - left));
+    if (cut.length > 0) kept.push(cut);
+    left = 0;
+  }
+  return kept;
+}
+
+/** Turns that the simple memory keeps for each session. */
 const MAX_TURNS = 100;
+
+/** The lists of the key-value store of the workflow (node SDK 1.6) that the memory uses. */
+export type KeyValueLists = {
+  delete(key: string): Promise<void>;
+  listPush(key: string, values: string[], options?: { maxItems?: number }): Promise<void>;
+  listRange(key: string, start?: number, stop?: number): Promise<string[]>;
+  listReplace(key: string, values: string[], options?: { maxItems?: number }): Promise<void>;
+};
+
+/**
+ * The key-value store of the workflow in the context of a supply node. zerodot gives it from node
+ * SDK 1.6. The SDK 1.5 types do not have the field, so this reads it without them.
+ */
+export function kvOf(context: object): KeyValueLists | undefined {
+  if (!("kv" in context) || !isRecord(context.kv)) return undefined;
+  const kv = context.kv;
+  const ok = ["delete", "listPush", "listRange", "listReplace"].every(
+    (name) => typeof kv[name] === "function",
+  );
+  return ok ? (kv as KeyValueLists) : undefined;
+}
+
+/**
+ * Memory in the key-value store of the workflow. All workers share it, and it stays when a worker
+ * restarts. Each item of the list is the messages of one turn as JSON text, oldest first. The
+ * agent reads the last `window` turns. The store deletes a session that nobody writes for 30 days.
+ */
+export function kvMemory(kv: KeyValueLists, sessionId: string, window: number): Required<Memory> {
+  const key = `memory:${sessionId}`;
+  const turns = async (start: number) =>
+    (await kv.listRange(key, start)).map((item) => readMessages(item, "messages"));
+  return {
+    load: async () => (await turns(-window)).flat(),
+    save: (messages) => kv.listPush(key, [JSON.stringify(messages)], { maxItems: MAX_TURNS }),
+    loadAll: async () => (await turns(0)).flat(),
+    clear: () => kv.delete(key),
+    async deleteLast(count) {
+      const kept = withoutLastMessages(await turns(0), count);
+      await kv.listReplace(
+        key,
+        kept.map((turn) => JSON.stringify(turn)),
+        { maxItems: MAX_TURNS },
+      );
+    },
+  };
+}
+
+/** Sessions that the memory of a worker with no key-value store keeps. */
+const MAX_SESSIONS = 1000;
 
 /** The turns of each session, oldest first, in the memory of the worker process. */
 const buffers = new Map<string, Message[][]>();
@@ -157,16 +224,14 @@ function bufferOf(sessionId: string): Message[][] {
   return turns;
 }
 
-/** Deletes all sessions of the buffer memory. For tests. */
+/** Deletes all sessions of the process memory. For tests. */
 export function clearBuffers(): void {
   buffers.clear();
 }
 
 /**
- * Memory in the worker process, with no database. Each run adds one turn to the session. The
- * agent reads the last `window` turns. A turn keeps a tool call and its result together, so a
- * window of turns never splits them. The memory goes when the worker stops, and other workers
- * do not see it.
+ * Memory in the worker process, for a zerodot with no key-value store (before node SDK 1.6).
+ * The memory goes when the worker stops, and other workers do not see it.
  */
 export function bufferMemory(sessionId: string, window: number): Required<Memory> {
   return {
@@ -185,19 +250,7 @@ export function bufferMemory(sessionId: string, window: number): Required<Memory
       buffers.delete(sessionId);
     },
     async deleteLast(count) {
-      const turns = bufferOf(sessionId);
-      let left = count;
-      while (left > 0 && turns.length > 0) {
-        const last = turns.pop() ?? [];
-        if (last.length <= left) {
-          left -= last.length;
-          continue;
-        }
-        // The cut is inside this turn. A tool call without its result cannot stay.
-        const kept = withoutOpenToolCall(last.slice(0, last.length - left));
-        if (kept.length > 0) turns.push(kept);
-        left = 0;
-      }
+      buffers.set(sessionId, withoutLastMessages(bufferOf(sessionId), count));
     },
   };
 }
