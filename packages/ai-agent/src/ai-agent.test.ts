@@ -8,9 +8,9 @@ import { z } from "zod";
 import { credentialTypes as aiCredentialTypes } from "../../ai/src/index";
 import { resultText, runAgent } from "./agent";
 import { credentialTypes, nodes } from "./index";
-import { readMessages, tableMemory } from "./memory";
+import { bufferMemory, clearBuffers, readMessages, tableMemory } from "./memory";
 import type { Embeddings } from "./rag";
-import type { ChatModel, Message, ModelTurn, Tool } from "./types";
+import type { ChatModel, Memory, Message, ModelTurn, Tool } from "./types";
 
 const signal = new AbortController().signal;
 // Built at run time, so secret scanners do not flag a fake key.
@@ -479,6 +479,45 @@ describe("table memory", () => {
   });
 });
 
+describe("buffer memory", () => {
+  const user = (content: string): Message => ({ role: "user", content });
+  afterEach(clearBuffers);
+
+  it("loads the last turns of the session, oldest first", async () => {
+    const memory = bufferMemory("s1", 2);
+    for (const text of ["one", "two", "three"]) await memory.save([user(text)]);
+    await bufferMemory("s2", 2).save([user("other")]);
+    assert.deepEqual(await memory.load(), [user("two"), user("three")]);
+    assert.deepEqual(await bufferMemory("s1", 10).loadAll(), [
+      user("one"),
+      user("two"),
+      user("three"),
+    ]);
+  });
+
+  it("deletes the last messages without an open tool call, or all of them", async () => {
+    const memory = bufferMemory("s1", 10);
+    await memory.save([user("one")]);
+    await memory.save([
+      user("find"),
+      { role: "assistant", content: "", toolCalls: [{ id: "c1", name: "find", input: {} }] },
+      { role: "tool", toolCallId: "c1", name: "find", content: "Ada" },
+    ]);
+    await memory.deleteLast(1);
+    assert.deepEqual(await memory.loadAll(), [user("one"), user("find")]);
+    await memory.clear();
+    assert.deepEqual(await memory.load(), []);
+  });
+
+  it("is a supply node that needs a session ID and keeps turns between runs", async () => {
+    await assert.rejects(async () => supplyOf("agent.memory.buffer", {}), /sessionId/);
+    const first = (await supplyOf("agent.memory.buffer", { sessionId: "chat" })) as Memory;
+    await first.save([user("hi")]);
+    const next = (await supplyOf("agent.memory.buffer", { sessionId: "chat" })) as Memory;
+    assert.deepEqual(await next.load(), [user("hi")]);
+  });
+});
+
 type Credential = { type: string; data: Record<string, unknown> };
 
 /** Builds the value of a supply node, as the engine does before the parent runs. */
@@ -569,6 +608,7 @@ describe("supply nodes", () => {
       "agent.splitter.token": "ai.textSplitter",
       "agent.document.default": "ai.document",
       "agent.reranker.cohere": "ai.reranker",
+      "agent.memory.buffer": "ai.memory",
       "agent.memory.table": "ai.memory",
       "agent.tool.workflow": "ai.tool",
       "agent.tool.mcp": "ai.tool",

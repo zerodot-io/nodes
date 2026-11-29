@@ -2,7 +2,7 @@
 import type { NodeDefinition } from "@zerodot/node-sdk";
 import { z } from "zod";
 import { CODE_ICON, MCP_ICON, MEMORY_ICON, WORKFLOW_ICON } from "./icon";
-import { tableMemory } from "./memory";
+import { bufferMemory, tableMemory } from "./memory";
 import { defineSupplyNode } from "./supply";
 import { MCP_CREDENTIAL_TYPES, mcpToolset, schemaOf, TOOL_NAME, workflowTool } from "./tools";
 import { KIND, type Tool } from "./types";
@@ -43,6 +43,35 @@ const tableMemoryNode = defineSupplyNode({
     if (!sessionId) throw new Error('The node needs "sessionId"');
     if (!tables) throw new Error("This worker has no data tables");
     return tableMemory(tables, table, sessionId, config.turns, config.trim);
+  },
+});
+
+const bufferMemoryNode = defineSupplyNode({
+  type: "agent.memory.buffer",
+  label: "Simple Memory",
+  description:
+    "Keeps the conversation of the AI Agent in the memory of the worker, with no database",
+  category: "integration",
+  icon: "BrainIcon",
+  iconUrl: MEMORY_ICON,
+  supplies: KIND.memory,
+  config: z.object({
+    sessionId: z.string().default("").meta({
+      title: "Session ID",
+      description: "One conversation, such as {{ $input.chatId }}. It reads the input of the agent",
+    }),
+    turns: z.number().int().min(1).max(100).default(5).meta({
+      title: "Context Window Length",
+      description: "How many earlier runs of the session the agent reads",
+    }),
+  }),
+  defaultConfig: { sessionId: "", turns: 5 },
+  subtitle: (config) =>
+    typeof config.sessionId === "string" && config.sessionId !== "" ? config.sessionId : undefined,
+  supply: ({ config }) => {
+    const sessionId = config.sessionId.trim();
+    if (!sessionId) throw new Error('The node needs "sessionId"');
+    return bufferMemory(sessionId, config.turns);
   },
 });
 
@@ -235,6 +264,7 @@ const codeToolNode = defineSupplyNode({
 });
 
 export const supplyNodes: NodeDefinition[] = [
+  bufferMemoryNode,
   tableMemoryNode,
   workflowToolNode,
   mcpToolNode,

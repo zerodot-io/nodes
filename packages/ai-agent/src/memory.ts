@@ -136,3 +136,68 @@ export function withoutOpenToolCall(messages: Message[]): Message[] {
   }
   return messages;
 }
+
+/** Sessions that the buffer memory keeps. The session that was used last goes last. */
+const MAX_SESSIONS = 1000;
+/** Turns that the buffer memory keeps for each session. */
+const MAX_TURNS = 100;
+
+/** The turns of each session, oldest first, in the memory of the worker process. */
+const buffers = new Map<string, Message[][]>();
+
+/** The turns of the session. It becomes the newest session, and the oldest go past the limit. */
+function bufferOf(sessionId: string): Message[][] {
+  const turns = buffers.get(sessionId) ?? [];
+  buffers.delete(sessionId);
+  buffers.set(sessionId, turns);
+  for (const oldest of buffers.keys()) {
+    if (buffers.size <= MAX_SESSIONS) break;
+    buffers.delete(oldest);
+  }
+  return turns;
+}
+
+/** Deletes all sessions of the buffer memory. For tests. */
+export function clearBuffers(): void {
+  buffers.clear();
+}
+
+/**
+ * Memory in the worker process, with no database. Each run adds one turn to the session. The
+ * agent reads the last `window` turns. A turn keeps a tool call and its result together, so a
+ * window of turns never splits them. The memory goes when the worker stops, and other workers
+ * do not see it.
+ */
+export function bufferMemory(sessionId: string, window: number): Required<Memory> {
+  return {
+    async load() {
+      return bufferOf(sessionId).slice(-window).flat();
+    },
+    async save(messages) {
+      const turns = bufferOf(sessionId);
+      turns.push(structuredClone(messages));
+      if (turns.length > MAX_TURNS) turns.splice(0, turns.length - MAX_TURNS);
+    },
+    async loadAll() {
+      return bufferOf(sessionId).flat();
+    },
+    async clear() {
+      buffers.delete(sessionId);
+    },
+    async deleteLast(count) {
+      const turns = bufferOf(sessionId);
+      let left = count;
+      while (left > 0 && turns.length > 0) {
+        const last = turns.pop() ?? [];
+        if (last.length <= left) {
+          left -= last.length;
+          continue;
+        }
+        // The cut is inside this turn. A tool call without its result cannot stay.
+        const kept = withoutOpenToolCall(last.slice(0, last.length - left));
+        if (kept.length > 0) turns.push(kept);
+        left = 0;
+      }
+    },
+  };
+}

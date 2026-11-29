@@ -1,6 +1,6 @@
 # @zerodot/ai-agent
 
-An AI agent with ports for a chat model, memory, and tools. Chat models of OpenAI, Anthropic, Google Gemini, Mistral, Groq, xAI, DeepSeek, OpenRouter, Ollama, Azure OpenAI, Amazon Bedrock, Google Vertex AI, or any OpenAI-compatible endpoint. Memory in a data table. Other workflows, MCP servers, JavaScript, and vector stores as tools. Embedding models, text splitters, a data loader, and a reranker for vector stores. Needs zerodot with node SDK 1.5.
+An AI agent with ports for a chat model, memory, and tools. Chat models of OpenAI, Anthropic, Google Gemini, Mistral, Groq, xAI, DeepSeek, OpenRouter, Ollama, Azure OpenAI, Amazon Bedrock, Google Vertex AI, or any OpenAI-compatible endpoint. Memory in the worker or in a data table. Other workflows, MCP servers, JavaScript, and vector stores as tools. Embedding models, text splitters, a data loader, and a reranker for vector stores. Needs zerodot with node SDK 1.5.
 
 ## Install
 
@@ -77,6 +77,10 @@ Orders the chunks of a search by relevance to the query (kind `ai.reranker`). Ne
 ### Vector Store Tool (`agent.tool.vectorStore`)
 
 Lets the agent search a vector store. Connect a store in a retrieve mode, such as **Postgres Vector Store** of `@zerodot/postgres` with **Retrieve Documents (As Vector Store for Chain/Tool)**, to **Vector Store**. To give the store to the agent with no Answer Model, use the store mode **Retrieve Documents (As Tool for AI Agent)**. Settings: Tool Name, Description, Limit, Include Metadata, and Metadata Filter. A reranker is optional. **Answer Model** is optional, and is not the model of the agent. With a chat model there, the tool answers the question from the chunks, and the agent gets only the answer.
+
+### Simple Memory (`agent.memory.buffer`)
+
+Keeps the conversation in the memory of the worker process, with no database or credential. The agent reads the last **Context Window Length** runs of the session (default 5). The worker keeps at most 100 turns for each session and 1000 sessions. The memory goes when the worker restarts, and other workers do not see it, so use **Data Table Memory** or the Redis or Postgres memory when a conversation must last.
 
 ### Data Table Memory (`agent.memory.table`)
 
