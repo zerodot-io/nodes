@@ -1,0 +1,61 @@
+# @zerodot/hubspot
+
+Manage HubSpot contacts, companies, deals, tickets, engagements, and contact lists, and start a workflow when a HubSpot app webhook event happens. Use it for CRM sync and sales automation.
+
+## Install
+
+In zerodot, go to **System > Nodes** and install **HubSpot**.
+
+Manual: install `@zerodot/hubspot` where the web app and the worker run, and add it to `ZERODOT_NODE_PACKAGES`.
+
+## Nodes
+
+### HubSpot (`hubspot.api`)
+
+Set **Authentication** to **Service Key** or **OAuth2**.
+
+- **Contact**: create or update (upsert), get, get many, get recently created/updated, search, delete
+- **Contact List**: add a contact, remove a contact
+- **Company**: create, update, get, get many, get recently created/updated, search by domain, delete
+- **Deal**: create, update, get, get many, get recently created/updated, search, delete
+- **Engagement**: create (call, email, meeting, task), get, get many, delete
+- **Ticket**: create, update, get, get many, delete
+
+Notes:
+
+- Lists have **Return All** (at most 5000 items) and **Limit**. The node reads the pages for you.
+- HubSpot has many dynamic lists (owners, pipelines, stages, property names). This node has no dynamic lists, so these fields are text. Enter the ID or the internal name, for example `hubspot_owner_id` values, pipeline IDs, and stage IDs. List fields such as **Properties** take many entries.
+- **Custom Properties** take the internal name of the property as the name.
+- **Dates** are ISO 8601 text, such as `2025-01-31T10:00:00Z`. The node changes them to the form that HubSpot wants.
+- **Contact > Create or Update** can link a company with **Associated Company ID**. When **Simplify Output** is off, the node gets the full profile of the contact and adds `isNew`.
+- **Contact > Search** and **Deal > Search** use the CRM search API: up to 3 filter groups (OR), and the filters of a group use AND.
+- **Deal > Create** needs a **Deal Stage** ID. **Associated Company IDs** and **Associated Contact IDs** have IDs with commas between.
+- **Ticket > Create** and **Update** link companies and contacts with the HubSpot defined associations.
+- **Engagement > Create** needs at least one metadata field. The task type has **Due Date**. Meeting times are sent as milliseconds.
+- A delete gives `{ "vid": "<id>", "deleted": true }`.
+
+### HubSpot Trigger (`trigger.hubspot`)
+
+Starts a run on an event of a HubSpot app. Choose one or more **Events**:
+
+Company Created, Company Deleted, Company Property Changed, Contact Created, Contact Deleted, Contact Privacy Deleted, Contact Property Changed, Conversation Creation, Conversation Deletion, Conversation New Message, Conversation Privacy Deletion, Conversation Property Change, Deal Created, Deal Deleted, Deal Property Changed, Ticket Created, Ticket Deleted, Ticket Property Changed.
+
+A property change event needs a **Property Name**. For a conversation use `assignedTo`, `isArchived`, or `status`. **Max Concurrent Requests** is at least 5.
+
+When the workflow is published, the trigger removes the old subscriptions and settings of the app, then sets the target address and one subscription for each event. HubSpot allows one address for each app, so use one trigger for each app. When the workflow stops, the trigger removes the subscriptions and the settings.
+
+Each request has a signature. The trigger accepts a valid `X-HubSpot-Signature` (v1: SHA-256 of the client secret and the body) or a valid `X-HubSpot-Signature-v3` (HMAC-SHA256, with a timestamp that is at most 5 minutes old). Other requests get status 401.
+
+The output is a list of events. HubSpot gives `objectId`. The trigger renames it to `contactId`, `companyId`, `dealId`, `ticketId`, or `conversationId`.
+
+## Credentials
+
+- **HubSpot service key** (`hubspot.appToken`): `appToken`, the token of a service key (private app) of your account. The **Test** button reads one deal.
+- **HubSpot OAuth2** (`hubspot.oauth2`): `clientId` and `clientSecret` of your public app. The scopes are `crm.lists.write`, `crm.objects.contacts.read/write`, `crm.objects.companies.read/write`, `crm.objects.deals.read/write`, `crm.objects.owners.read`, `crm.schemas.contacts/companies/deals.read`, `forms`, and `tickets`.
+- **HubSpot developer API** (`hubspot.developerApi`): `apiKey` (developer API key), `appId`, `clientSecret`, and `clientId`. Only the trigger uses it.
+
+The legacy HubSpot API key is not supported. HubSpot ended it.
+
+## License
+
+AGPL-3.0-only
