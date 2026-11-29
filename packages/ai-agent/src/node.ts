@@ -3,33 +3,44 @@ import { defineNode } from "@zerodot/node-sdk";
 import { z } from "zod";
 import { runAgent } from "./agent";
 import { AGENT_ICON } from "./icon";
-import { readMessages } from "./memory";
 import { isChatModel, isMemory, isTool, isToolset, KIND, type Tool, type Toolset } from "./types";
 
+const option = (title: string) => ({ option: true, title });
+
 const config = z.object({
-  systemPrompt: z.string().optional().meta({
-    ui: "textarea",
-    title: "System Prompt",
-    description: "Rules for the agent. For example its role, its tone, and when to use each tool",
-  }),
   prompt: z.string().default("").meta({
     ui: "textarea",
     title: "Prompt",
     description: "The message to the agent, such as {{ $input.message }}",
   }),
-  history: z.unknown().optional().meta({
-    title: "Previous Messages",
-    description:
-      'Optional. The "history" of an earlier agent run, such as {{ $input.history }}. It replaces the memory as the earlier messages',
-  }),
-  maxIterations: z.number().int().min(1).max(50).default(10).meta({
-    title: "Max Model Calls",
-    description: "The agent stops after this many calls to the model",
-  }),
-  maxResultChars: z.number().int().min(100).max(200_000).default(20_000).meta({
-    title: "Max Tool Result Length",
-    description: "A longer tool result is cut to this many characters",
-  }),
+  systemPrompt: z
+    .string()
+    .optional()
+    .meta({
+      ...option("System Message"),
+      ui: "textarea",
+      description: "Rules for the agent. For example its role, its tone, and when to use each tool",
+    }),
+  maxIterations: z
+    .number()
+    .int()
+    .min(1)
+    .max(50)
+    .default(10)
+    .meta({
+      ...option("Max Iterations"),
+      description: "The agent stops after this many calls to the model",
+    }),
+  maxResultChars: z
+    .number()
+    .int()
+    .min(100)
+    .max(200_000)
+    .default(20_000)
+    .meta({
+      ...option("Max Tool Result Length"),
+      description: "A longer tool result is cut to this many characters",
+    }),
 });
 
 /** The tools of the Tool port. A toolset opens here. The caller closes the opened toolsets. */
@@ -78,8 +89,7 @@ export default defineNode({
     if (memory !== undefined && !isMemory(memory)) {
       throw new Error('The node on "Memory" does not give a memory');
     }
-    const history = readMessages(config.history, "history");
-    const previous = history.length > 0 || !memory ? history : await memory.load();
+    const previous = memory ? await memory.load() : [];
 
     const opened: Toolset[] = [];
     try {
