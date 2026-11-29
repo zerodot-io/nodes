@@ -1,0 +1,267 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+import { createHash } from "node:crypto";
+import {
+  defineNode,
+  type WebhookContext,
+  type WebhookRequest,
+  type WebhookVerdict,
+} from "@zerodot/node-sdk";
+import { z } from "zod";
+import {
+  APIFY_API_CREDENTIAL,
+  APIFY_OAUTH2_CREDENTIAL,
+  type ApifyAccess,
+  ApifyError,
+  apifyAccess,
+  type CallOptions,
+  callApify,
+  dataOf,
+  segment,
+} from "./api";
+import { AUTHENTICATION_LABELS, AUTHENTICATIONS } from "./config";
+import { APIFY_ICON } from "./icon";
+import { rawId } from "./request";
+
+const TIMEOUT_MS = 15_000;
+
+/** The run events that Apify has. The value `any` means all of them. */
+export const RUN_EVENTS = [
+  "ACTOR.RUN.SUCCEEDED",
+  "ACTOR.RUN.FAILED",
+  "ACTOR.RUN.TIMED_OUT",
+  "ACTOR.RUN.ABORTED",
+] as const;
+export const EVENT_TYPES = [
+  "ACTOR.RUN.ABORTED",
+  "any",
+  "ACTOR.RUN.FAILED",
+  "ACTOR.RUN.SUCCEEDED",
+  "ACTOR.RUN.TIMED_OUT",
+] as const;
+
+export const triggerConfig = z.object({
+  authentication: z
+    .enum(AUTHENTICATIONS)
+    .default("apifyApi")
+    .meta({
+      title: "Authentication",
+      description: "Choose which authentication method to use",
+      labels: AUTHENTICATION_LABELS,
+      hints: {
+        apifyApi: "Use an API token from Apify Console",
+        apifyOAuth2Api: "Sign in with an Apify account",
+      },
+    }),
+  resource: z
+    .enum(["actor", "task"])
+    .default("actor")
+    .meta({
+      title: "Resource to Watch",
+      description: "Start the workflow when a run of an Actor or of a task ends",
+      labels: { actor: "Actor", task: "Task" },
+      hints: { actor: "Watch the runs of one Actor", task: "Watch the runs of one saved task" },
+    }),
+  actorId: z
+    .string()
+    .optional()
+    .meta({
+      showWhen: { resource: ["actor"] },
+      title: "Actor",
+      description:
+        'The ID of the Actor, as "username~actor-name" or a plain Actor ID. A URL from Apify Console works too',
+      placeholder: "janedoe~my-actor",
+    }),
+  actorTaskId: z
+    .string()
+    .optional()
+    .meta({
+      showWhen: { resource: ["task"] },
+      title: "Saved Tasks Name or ID",
+      description:
+        'The ID of the task to watch, as "username~task-name" or a plain task ID. A URL from Apify Console works too',
+      placeholder: "janedoe~my-task",
+    }),
+  eventType: z
+    .array(z.enum(EVENT_TYPES))
+    .min(1)
+    .default(["ACTOR.RUN.SUCCEEDED"])
+    .meta({
+      title: "Event Type",
+      description: "The status of the run that starts the workflow",
+      labels: {
+        "ACTOR.RUN.ABORTED": "Aborted",
+        any: "Any",
+        "ACTOR.RUN.FAILED": "Failed",
+        "ACTOR.RUN.SUCCEEDED": "Succeeded",
+        "ACTOR.RUN.TIMED_OUT": "Timed Out",
+      },
+      hints: {
+        "ACTOR.RUN.ABORTED": "The run was aborted",
+        any: "The run ended in any way",
+        "ACTOR.RUN.FAILED": "The run failed",
+        "ACTOR.RUN.SUCCEEDED": "The run ended with success",
+        "ACTOR.RUN.TIMED_OUT": "The run took more time than its limit",
+      },
+    }),
+});
+
+export type ApifyTriggerConfig = z.output<typeof triggerConfig>;
+
+/** The events to watch. `any` gives all four run events. */
+export function normalizeEventTypes(selected: readonly string[]): string[] {
+  return selected.includes("any") ? [...RUN_EVENTS] : [...selected];
+}
+
+/** The ID of the Actor or the task to watch. */
+export function watchedId(config: ApifyTriggerConfig): string {
+  return config.resource === "task"
+    ? rawId(config.actorTaskId, "actorTaskId", "trigger", "actorTask")
+    : rawId(config.actorId, "actorId", "trigger", "actor");
+}
+
+/** The condition of the webhook: the Actor or the task. */
+export function conditionOf(config: ApifyTriggerConfig): Record<string, string> {
+  const id = watchedId(config);
+  return config.resource === "task" ? { actorTaskId: id } : { actorId: id };
+}
+
+/**
+ * Apify keeps one webhook for one key. The key has the address, so two workflows that watch the
+ * same Actor each get their own webhook.
+ */
+export function idempotencyKey(config: ApifyTriggerConfig, url: string): string {
+  const events = normalizeEventTypes(config.eventType).sort().join(",");
+  const raw = `${config.resource}:${watchedId(config)}:${events}:${url}`;
+  return createHash("sha256").update(raw).digest("hex");
+}
+
+/**
+ * Decides about a request. Apify has no signature for a webhook. The secret address is the check.
+ * A body with an event that the config does not list is ignored.
+ */
+export function checkApifyEvent(
+  config: ApifyTriggerConfig,
+  request: Pick<WebhookRequest, "method" | "body">,
+): WebhookVerdict {
+  if (request.method.toUpperCase() !== "POST") {
+    return { verdict: "ignore", response: { status: 200, body: { ok: true } } };
+  }
+  const body = typeof request.body === "object" && request.body !== null ? request.body : {};
+  const eventType = (body as { eventType?: unknown }).eventType;
+  if (typeof eventType === "string" && !normalizeEventTypes(config.eventType).includes(eventType)) {
+    return { verdict: "ignore", response: { status: 200, body: { ok: true } } };
+  }
+  return { verdict: "accept", input: body };
+}
+
+type HookState = { webhookId: string };
+
+/** Deletes a webhook. A webhook that is gone already is fine. */
+async function deleteHook(access: ApifyAccess, webhookId: string, options: CallOptions) {
+  try {
+    await callApify(
+      access,
+      { method: "DELETE", path: `/v2/webhooks/${segment(webhookId, "webhookId")}` },
+      options,
+    );
+  } catch (error) {
+    if (!(error instanceof ApifyError && error.status === 404)) throw error;
+  }
+}
+
+/** Removes each webhook of the account that has this address. */
+async function removeHooks(access: ApifyAccess, url: string, options: CallOptions) {
+  const answer = await callApify(
+    access,
+    { method: "GET", path: "/v2/webhooks", query: { limit: 1000 } },
+    options,
+  );
+  const items = dataOf(answer).items;
+  for (const hook of (Array.isArray(items) ? items : []) as {
+    id?: string;
+    requestUrl?: string;
+  }[]) {
+    if (hook.requestUrl === url && hook.id) await deleteHook(access, hook.id, options);
+  }
+}
+
+export default defineNode({
+  type: "trigger.apify",
+  label: "Apify Trigger",
+  description: "Start the workflow when a run of an Apify Actor or task ends",
+  category: "trigger",
+  app: "Apify",
+  icon: "Globe02Icon",
+  iconUrl: APIFY_ICON,
+  config: triggerConfig,
+  defaultConfig: {
+    authentication: "apifyApi",
+    resource: "actor",
+    actorId: "",
+    eventType: ["ACTOR.RUN.SUCCEEDED"],
+  },
+  // The credential makes and removes the webhook at Apify.
+  credentialTypes: [APIFY_API_CREDENTIAL, APIFY_OAUTH2_CREDENTIAL],
+  credentialRules: {
+    [APIFY_API_CREDENTIAL]: { showWhen: { authentication: ["apifyApi"] } },
+    [APIFY_OAUTH2_CREDENTIAL]: { showWhen: { authentication: ["apifyOAuth2Api"] } },
+  },
+  ports: { in: [], out: ["out"] },
+  subtitle: (config) => {
+    const id = config.resource === "task" ? config.actorTaskId : config.actorId;
+    const events = Array.isArray(config.eventType) ? config.eventType.join(", ") : "";
+    return typeof id === "string" && id !== "" ? `${id}: ${events}` : events || undefined;
+  },
+  // The input is the body that Apify sends: { userId, createdAt, eventType, eventData, resource }.
+  run: ({ input }) => ({ port: "out", data: input }),
+  webhook: {
+    async receive({ config: raw, request }) {
+      return checkApifyEvent(triggerConfig.parse(raw), request);
+    },
+
+    /** Makes the webhook at Apify. A webhook with this address is removed first. */
+    async activate({ config: raw, credential, url, signal }: WebhookContext) {
+      const config = triggerConfig.parse(raw);
+      const access = apifyAccess(credential);
+      const options: CallOptions = { signal };
+      const condition = conditionOf(config);
+      await removeHooks(access, url, options);
+      const answer = dataOf(
+        await callApify(
+          access,
+          {
+            method: "POST",
+            path: "/v2/webhooks",
+            body: {
+              eventTypes: normalizeEventTypes(config.eventType),
+              requestUrl: url,
+              condition,
+              idempotencyKey: idempotencyKey(config, url),
+            },
+            timeoutMs: TIMEOUT_MS,
+          },
+          options,
+        ),
+      );
+      if (typeof answer.id !== "string")
+        throw new Error("Apify did not give the ID of the webhook");
+      return { webhookId: answer.id } satisfies HookState;
+    },
+
+    /** Removes the webhook. A webhook that is gone already is fine. */
+    async deactivate({ credential, url, state, signal }: WebhookContext) {
+      const access = apifyAccess(credential);
+      const options: CallOptions = { signal };
+      const saved = state as HookState | null | undefined;
+      if (saved?.webhookId) {
+        await deleteHook(access, saved.webhookId, options);
+      } else {
+        await removeHooks(access, url, options);
+      }
+      return null;
+    },
+  },
+  webhookTest: {
+    hint: "A test run makes a webhook at Apify for the test address. Run the Actor or the task to send an event",
+  },
+});
