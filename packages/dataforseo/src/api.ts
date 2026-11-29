@@ -7,6 +7,7 @@ export const DATAFORSEO_CREDENTIAL = "dataforseo.api";
 export const BASE_URL = "https://api.dataforseo.com/v3";
 
 /** DataForSEO status codes inside the answer. */
+const OK = 20000;
 const TASK_CREATED = 20100;
 /** "Task in queue" and "task handed to the worker": the result is not ready. */
 const NOT_READY = [40601, 40602, TASK_CREATED];
@@ -105,14 +106,37 @@ export async function callDataForSeo(
     signal: AbortSignal.any([options.signal, AbortSignal.timeout(options.timeoutMs)]),
   });
   const answer: unknown = await response.json().catch(() => null);
-  if (!response.ok) {
-    const label = `${call.method} ${call.path.split("/").slice(1, 3).join("/")}`;
-    throw dataForSeoErrorOf(label, response.status, answer);
+  const label = `${call.method} ${call.path.split("/").slice(1, 3).join("/")}`;
+  if (!response.ok) throw dataForSeoErrorOf(label, response.status, answer);
+  if (!isAnswer(answer)) {
+    throw new DataForSeoError(
+      `DataForSEO ${label} gave an answer that is not JSON`,
+      response.status,
+    );
   }
-  return answer ?? {};
+  if (typeof answer.status_code === "number" && answer.status_code !== OK) {
+    throw dataForSeoErrorOf(label, answer.status_code, answer);
+  }
+  return answer;
 }
 
 const taskOf = (answer: unknown) => (isAnswer(answer) ? answer.tasks?.[0] : undefined);
+
+/** A task with an error status is an error. A task that is not ready is not. */
+function checkTask(label: string, answer: unknown): void {
+  const task = taskOf(answer);
+  const status = task?.status_code;
+  if (status !== undefined && status >= 40000 && !NOT_READY.includes(status)) {
+    throw dataForSeoErrorOf(label, status, task);
+  }
+}
+
+/** A crawl query has the result when the crawl is finished. */
+const crawlDone = (answer: unknown): boolean => {
+  const result = (taskOf(answer) as { result?: { crawl_progress?: string }[] | null } | undefined)
+    ?.result;
+  return result?.[0]?.crawl_progress === "finished";
+};
 
 function sleep(ms: number, signal: AbortSignal): Promise<void> {
   if (ms <= 0) return Promise.resolve();
@@ -137,17 +161,23 @@ async function waitForTask(
   access: DataForSeoAccess,
   ask: () => Call,
   options: CallOptions,
+  finished: (answer: unknown) => boolean = () => true,
 ): Promise<unknown> {
   const interval = options.pollIntervalMs ?? POLL_INTERVAL_MS;
   const polls = options.maxPolls ?? MAX_POLLS;
-  let answer: unknown = {};
   for (let index = 0; index < polls; index++) {
     await sleep(interval, options.signal);
-    answer = await callDataForSeo(access, ask(), options);
+    const call = ask();
+    const answer = await callDataForSeo(access, call, options);
+    checkTask(call.path, answer);
     const status = taskOf(answer)?.status_code;
-    if (status === undefined || !NOT_READY.includes(status)) return answer;
+    const ready = status === undefined || !NOT_READY.includes(status);
+    if (ready && finished(answer)) return answer;
   }
-  return answer;
+  throw new DataForSeoError(
+    `DataForSEO task did not finish after ${polls} checks. Try again later`,
+    408,
+  );
 }
 
 /**
@@ -168,19 +198,26 @@ export async function runRequest(
       { method: "POST", path: plan.crawl.path, body: plan.crawl.body },
       options,
     );
+    checkTask(plan.crawl.path, created);
     const task = taskOf(created);
     if (task?.status_code !== TASK_CREATED || !task.id) return created;
     const body = plan.body.map((item, index) => (index === 0 ? { ...item, id: task.id } : item));
-    return await waitForTask(access, () => ({ method: "POST", path: plan.path, body }), options);
+    return await waitForTask(
+      access,
+      () => ({ method: "POST", path: plan.path, body }),
+      options,
+      crawlDone,
+    );
   }
   const first = await callDataForSeo(
     access,
     { method: "POST", path: plan.path, body: plan.body },
     options,
   );
+  checkTask(plan.path, first);
   if (plan.mode !== "task" || !plan.get) return first;
   const task = taskOf(first);
   if (task?.status_code !== TASK_CREATED || !task.id) return first;
-  const getPath = `${plan.get}${task.id}`;
+  const getPath = `${plan.get}${encodeURIComponent(task.id)}`;
   return await waitForTask(access, () => ({ method: "GET", path: getPath }), options);
 }

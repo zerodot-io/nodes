@@ -648,46 +648,92 @@ describe("calls", () => {
     });
   });
 
-  it("does not wait when the task answer is not a created task", async () => {
+  it("throws when the task answer has an error status", async () => {
     const calls = mockFetch([
-      { body: { tasks: [{ status_code: 40501, status_message: "Invalid" }] } },
+      { body: { tasks: [{ status_code: 40501, status_message: "Invalid Field: asin" }] } },
     ]);
-    const result = await runRequest(
-      access,
-      build(merchant, {
-        resource: "amazon",
-        operation: "get-amazon-sellers-advanced",
-        asin: "B000",
-        location_name: "United States",
-        language_name: "English (United States)",
-      }),
-      options,
+    await assert.rejects(
+      runRequest(
+        access,
+        build(merchant, {
+          resource: "amazon",
+          operation: "get-amazon-sellers-advanced",
+          asin: "B000",
+          location_name: "United States",
+          language_name: "English (United States)",
+        }),
+        options,
+      ),
+      /Invalid Field: asin/,
     );
     assert.equal(calls.length, 1);
-    assert.deepEqual(result, { tasks: [{ status_code: 40501, status_message: "Invalid" }] });
   });
 
-  it("stops after the most checks and gives the last answer", async () => {
+  it("throws when the top-level status is not 20000", async () => {
+    mockFetch([{ body: { status_code: 40501, status_message: "Invalid Field", tasks: [] } }]);
+    await assert.rejects(
+      callDataForSeo(access, { method: "GET", path: "/appendix/user_data" }, options),
+      /Invalid Field/,
+    );
+  });
+
+  it("throws when a 200 answer is not JSON", async () => {
+    mock.method(globalThis, "fetch", async () => new Response("<html>", { status: 200 }));
+    await assert.rejects(
+      callDataForSeo(access, { method: "GET", path: "/appendix/user_data" }, options),
+      /not JSON/,
+    );
+  });
+
+  it("throws when a task has an error while it is checked", async () => {
+    mockFetch([
+      task(20100),
+      { body: { tasks: [{ status_code: 40400, status_message: "Not Found" }] } },
+    ]);
+    await assert.rejects(
+      runRequest(
+        access,
+        build(merchant, {
+          resource: "amazon",
+          operation: "get-amazon-sellers-advanced",
+          asin: "B000",
+          location_name: "United States",
+          language_name: "English (United States)",
+        }),
+        options,
+      ),
+      /Not Found/,
+    );
+  });
+
+  it("throws a timeout error after the most checks", async () => {
     const calls = mockFetch([task(20100), task(40602)]);
-    const result = await runRequest(
-      access,
-      build(merchant, {
-        resource: "amazon",
-        operation: "get-amazon-sellers-advanced",
-        asin: "B000",
-        location_name: "United States",
-        language_name: "English (United States)",
-      }),
-      { ...options, maxPolls: 3 },
+    await assert.rejects(
+      runRequest(
+        access,
+        build(merchant, {
+          resource: "amazon",
+          operation: "get-amazon-sellers-advanced",
+          asin: "B000",
+          location_name: "United States",
+          language_name: "English (United States)",
+        }),
+        { ...options, maxPolls: 3 },
+      ),
+      /did not finish after 3 checks/,
     );
     assert.equal(calls.length, 4);
-    assert.deepEqual(result, task(40602).body);
   });
 
   it("crawls a site, then asks for the pages with the task ID", async () => {
     const calls = mockFetch([
       task(20100, "CRAWL"),
-      { body: { tasks: [{ status_code: 20000, result: [{ items: [] }] }] } },
+      { body: { tasks: [{ status_code: 20000, result: [{ crawl_progress: "in_progress" }] }] } },
+      {
+        body: {
+          tasks: [{ status_code: 20000, result: [{ crawl_progress: "finished", items: [] }] }],
+        },
+      },
     ]);
     const result = await wait(onPage, {
       operation: "get-pages",
@@ -695,7 +741,7 @@ describe("calls", () => {
       max_crawl_pages: 5,
       limit: 20,
     });
-    assert.equal(calls.length, 2);
+    assert.equal(calls.length, 3);
     assert.equal(calls[0]?.url, "https://api.dataforseo.com/v3/on_page/task_post");
     const crawl = (bodyOf(calls[0]) as Record<string, unknown>[])[0];
     assert.equal(crawl?.target, "example.com");
@@ -704,7 +750,7 @@ describe("calls", () => {
     assert.equal(calls[1]?.init.method, "POST");
     assert.deepEqual(bodyOf(calls[1]), [{ limit: 20, id: "CRAWL" }]);
     assert.deepEqual((result as { data: unknown }).data, {
-      tasks: [{ status_code: 20000, result: [{ items: [] }] }],
+      tasks: [{ status_code: 20000, result: [{ crawl_progress: "finished", items: [] }] }],
     });
   });
 
