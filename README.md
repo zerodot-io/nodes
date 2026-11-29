@@ -33,6 +33,7 @@ ZERODOT_NODE_PACKAGES=@zerodot/redis
 - [`google-sheets`](packages/google-sheets): read and write rows in spreadsheets
 - [`higgsfield`](packages/higgsfield): AI image and video generation
 - [`hootsuite`](packages/hootsuite): schedule posts, upload media, and manage teams in Hootsuite
+- [`hubspot`](packages/hubspot): contacts, companies, deals, tickets, engagements, lists, and app webhook events
 - [`linear`](packages/linear): issues, comments, projects, and webhook triggers
 - [`mailcheap`](packages/mailcheap): newsletters, contacts, segments, automations, and images
 - [`mailchimp`](packages/mailchimp): members, tags, groups, campaigns, and audience events
