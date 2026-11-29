@@ -25,9 +25,11 @@ jobs:
       - run: pnpm run build
       - run: pnpm run catalog
       - name: Commit catalog.json
+        id: commit
         run: |
           if git diff --quiet catalog.json; then
             echo "catalog.json is up to date"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git config user.name "github-actions[bot]"
@@ -35,3 +37,14 @@ jobs:
           git add catalog.json
           git commit -m "chore: update catalog"
           git push origin HEAD:main
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Trigger website build
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.WEBSITE_DISPATCH_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::error::WEBSITE_DISPATCH_TOKEN secret is not set"
+            exit 1
+          fi
+          gh workflow run pages.yml --repo zerodot-io/website --ref main
