@@ -448,7 +448,8 @@ export const hubspotConfig = z
       .meta({
         ...on({ contactList: ["add", "remove"] }),
         title: "List ID",
-        description: "The ID of the list. HubSpot allows only static lists",
+        description:
+          "The ID of the list, as HubSpot shows it (the ILS list ID). HubSpot allows only static lists",
       }),
 
     // COMPANY

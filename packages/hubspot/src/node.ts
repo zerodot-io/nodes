@@ -5,6 +5,7 @@ import {
   callHubspotList,
   HUBSPOT_OAUTH2_CREDENTIAL,
   HUBSPOT_TOKEN_CREDENTIAL,
+  HubspotError,
   hubspotAccess,
 } from "./api";
 import { hubspotConfig } from "./config";
@@ -146,7 +147,20 @@ export default defineNode({
       call = { ...call, body: [String(found.id)] };
     }
 
-    const answer = await callHubspot(access, call, options);
+    let answer: unknown;
+    try {
+      answer = await callHubspot(access, call, options);
+    } catch (error) {
+      // Active records first. A deleted (archived) record needs `archived=true`.
+      if (!(request.archivedFallback && error instanceof HubspotError && error.status === 404)) {
+        throw error;
+      }
+      answer = await callHubspot(
+        access,
+        { ...call, query: { ...call.query, archived: true } },
+        options,
+      );
+    }
 
     if (request.deletedId !== undefined) {
       return {
@@ -159,6 +173,11 @@ export default defineNode({
     if (config.resource === "contact" && config.operation === "upsert") {
       // The batch answer has one result for the one email address.
       const first = Array.isArray(result.results) ? result.results[0] : undefined;
+      if (first === undefined) {
+        const failed = Array.isArray(result.errors) ? asRecord(result.errors[0]) : {};
+        const reason = typeof failed.message === "string" ? failed.message : "no result";
+        throw new Error(`HubSpot did not upsert the contact: ${reason}`);
+      }
       result = asRecord(first);
       if (result.id === undefined) throw new Error("HubSpot did not give the ID of the contact");
     }

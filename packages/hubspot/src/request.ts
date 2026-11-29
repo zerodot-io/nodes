@@ -50,6 +50,8 @@ export type Built = {
   from?: ObjectType;
   /** Links to make after the call, with the default association of HubSpot. */
   links?: Link[];
+  /** Try the call as it is. On a 404, try again with `archived=true` to find a deleted record. */
+  archivedFallback?: boolean;
   /** Set when the call needs the ID of a contact. The node finds it by this email address first. */
   emailLookup?: string;
 };
@@ -193,11 +195,15 @@ export function searchBody(config: HubspotConfig): Record<string, unknown> {
   return body;
 }
 
+/** The search API gives at most 10000 results for one search. */
+export const SEARCH_MAX_RESULTS = 10_000;
+
 /** A list of the CRM API: `limit` (at most 100) and `after`. */
-const pagedList = (place: "query" | "body"): ListSpec => ({
+const pagedList = (place: "query" | "body", pageMax = 100, maxResults?: number): ListSpec => ({
   itemsKey: "results",
   sizeParam: "limit",
-  pageMax: 100,
+  pageMax,
+  ...(maxResults === undefined ? {} : { maxResults }),
   place,
   cursors: [{ param: "after", from: "paging.next.after" }],
   more: "paging",
@@ -365,12 +371,13 @@ const remove = (type: ObjectType, id: string): Built => ({
 
 const list = (type: ObjectType, query: Record<string, QueryValue> = {}): Built => ({
   call: { method: "GET", path: objectPath(type), query },
-  list: pagedList("query"),
+  // HubSpot allows at most 50 for each page when the answer has the history of properties.
+  list: pagedList("query", query.propertiesWithHistory ? 50 : 100),
 });
 
 const search = (type: ObjectType, body: Record<string, unknown>): Built => ({
   call: { method: "POST", path: `${objectPath(type)}/search`, body },
-  list: pagedList("body"),
+  list: pagedList("body", 100, SEARCH_MAX_RESULTS),
 });
 
 /** The call of one operation. A node with several calls (a create with links) adds the others. */
@@ -467,7 +474,11 @@ export function buildRequest(config: HubspotConfig, now: Date = new Date()): Bui
       };
     case "company.get":
       return {
-        call: { method: "GET", path: objectPath("company", need(config.companyId, "companyId")) },
+        call: {
+          method: "GET",
+          path: objectPath("company", need(config.companyId, "companyId")),
+          query: propertyQuery(asValues(config.companyGetOptions)),
+        },
       };
     case "company.getAll":
       return list("company", propertyQuery(asValues(config.companyListOptions)));
@@ -628,13 +639,13 @@ export function buildRequest(config: HubspotConfig, now: Date = new Date()): Bui
     case "ticket.get": {
       const options = asValues(config.ticketGetOptions);
       const query = propertyQuery(options);
-      if (isSet(options.includeDeleted)) query.archived = Boolean(options.includeDeleted);
       return {
         call: {
           method: "GET",
           path: objectPath("ticket", need(config.ticketId, "ticketId")),
           query,
         },
+        archivedFallback: options.includeDeleted === true,
       };
     }
     case "ticket.getAll":

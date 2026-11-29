@@ -152,6 +152,8 @@ export type ListSpec = {
   cursors: { param: string; from: string }[];
   /** How the answer says that there are more pages. */
   more: "flag" | "paging";
+  /** The most items that the endpoint gives in all. The search API stops at 10000. */
+  maxResults?: number;
 };
 
 const readPath = (value: unknown, path: string): unknown => {
@@ -177,11 +179,16 @@ export async function callHubspotList(
   limit: number | null,
   options: CallOptions,
 ): Promise<unknown[]> {
-  const wanted = Math.min(limit ?? MAX_ITEMS, MAX_ITEMS);
+  // A search can give 10000 results. Other lists stop at MAX_ITEMS.
+  const hardCap = spec.maxResults ?? MAX_ITEMS;
+  const wanted = Math.min(limit ?? hardCap, hardCap);
   const items: unknown[] = [];
   const cursor: Record<string, unknown> = {};
   while (items.length < wanted) {
-    const size = Math.min(spec.pageMax, wanted - items.length);
+    // The search API gives no result past the 10000th. A request with a later cursor fails.
+    const cap = spec.maxResults ?? Number.POSITIVE_INFINITY;
+    if (items.length >= cap) break;
+    const size = Math.min(spec.pageMax, wanted - items.length, cap - items.length);
     const query: Record<string, QueryValue> = { ...call.query };
     const body: Record<string, unknown> | undefined =
       call.body !== undefined && typeof call.body === "object" && call.body !== null

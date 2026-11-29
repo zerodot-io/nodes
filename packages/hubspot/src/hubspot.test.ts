@@ -702,8 +702,8 @@ describe("hubspot requests: ticket", () => {
     assert.deepEqual(get.call.query, {
       properties: "subject",
       propertiesWithHistory: "x",
-      archived: true,
     });
+    assert.equal(get.archivedFallback, true);
     const all = build({ resource: "ticket", operation: "getAll" });
     assert.equal(all.call.path, "/crm/v3/objects/tickets");
     assert.equal(all.list?.itemsKey, "results");
@@ -1103,5 +1103,90 @@ describe("hubspot trigger", () => {
     assert.equal(calls.length, 3);
     assert.equal(calls[2]?.init.method, "DELETE");
     assert.equal(urlOf(calls[2]).pathname, "/webhooks/v3/123/settings");
+  });
+});
+
+describe("hubspot review fixes", () => {
+  it("gets a ticket with no archived flag, and keeps the flag for the fallback only", async () => {
+    const plain = build({ resource: "ticket", operation: "get", ticketId: "8" });
+    assert.equal(plain.archivedFallback, false);
+    assert.equal(plain.call.query?.archived, undefined);
+    const calls = mockFetch([
+      { status: 404, body: { message: "not found" } },
+      { body: { id: "8" } },
+    ]);
+    const result = await run({
+      resource: "ticket",
+      operation: "get",
+      ticketId: "8",
+      ticketGetOptions: { includeDeleted: true },
+    });
+    assert.equal(calls.length, 2);
+    assert.equal(urlOf(calls[0]).searchParams.get("archived"), null);
+    assert.equal(urlOf(calls[1]).searchParams.get("archived"), "true");
+    assert.deepEqual(result.data, { id: "8" });
+  });
+
+  it("does not retry an active ticket, or when deleted tickets are not asked for", async () => {
+    const found = mockFetch([{ body: { id: "8" } }]);
+    await run({
+      resource: "ticket",
+      operation: "get",
+      ticketId: "8",
+      ticketGetOptions: { includeDeleted: true },
+    });
+    assert.equal(found.length, 1);
+    mock.restoreAll();
+    const missing = mockFetch([{ status: 404, body: {} }]);
+    await assert.rejects(run({ resource: "ticket", operation: "get", ticketId: "8" }), /404/);
+    assert.equal(missing.length, 1);
+  });
+
+  it("gets a company with the property query", () => {
+    const { call } = build({
+      resource: "company",
+      operation: "get",
+      companyId: "9",
+      companyGetOptions: { includeMergeAudits: true },
+    });
+    assert.equal(call.path, "/crm/v3/objects/companies/9");
+    assert.deepEqual(call.query, {});
+  });
+
+  it("stops a search at 10000 results", async () => {
+    const page = (n: number, after: string) => ({
+      body: {
+        results: Array.from({ length: n }, (_, at) => ({ id: String(at) })),
+        paging: { next: { after } },
+      },
+    });
+    const answers = Array.from({ length: 100 }, (_, at) => page(100, String((at + 1) * 100)));
+    const calls = mockFetch([...answers, page(100, "10100")]);
+    const built = build({ resource: "contact", operation: "search" });
+    if (!built.list) throw new Error("no list");
+    const items = await callHubspotList(bearer, built.call, built.list, null, options);
+    assert.equal(items.length, 10_000);
+    assert.equal(calls.length, 100);
+    const last = bodyOf(calls[99]) as { after: string };
+    assert.equal(last.after, "9900");
+  });
+
+  it("uses a page size of 50 when the query has the property history", () => {
+    const withHistory = build({
+      resource: "ticket",
+      operation: "getAll",
+      ticketListOptions: { propertiesWithHistory: ["subject"] },
+    });
+    assert.equal(withHistory.list?.pageMax, 50);
+    const plain = build({ resource: "ticket", operation: "getAll" });
+    assert.equal(plain.list?.pageMax, 100);
+  });
+
+  it("fails an upsert with no result and shows the first error", async () => {
+    mockFetch([{ body: { results: [], errors: [{ message: "Invalid email" }] } }]);
+    await assert.rejects(
+      run({ resource: "contact", operation: "upsert", email: "bad" }),
+      /did not upsert the contact: Invalid email/,
+    );
   });
 });
