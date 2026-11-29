@@ -138,6 +138,8 @@ export type Call = {
   timeoutMs?: number;
   /** Make the call one time only. For a call that can cost money. */
   noRetry?: boolean;
+  /** Try again only after a 429. Apify did not start work for a 429. For a call that starts a run. */
+  retryRateLimitOnly?: boolean;
 };
 
 /** The token goes only to the API of Apify and to the hosts of Actors. */
@@ -152,7 +154,17 @@ export function checkOrigin(origin: string): URL {
 
 /** The full address of a call. A value that is undefined or empty is not sent. */
 export function urlOf(call: Call): URL {
-  const url = new URL(call.path, checkOrigin(call.origin ?? APIFY_API_URL).origin);
+  const base = checkOrigin(call.origin ?? APIFY_API_URL);
+  // A path with a backslash or a leading // can point to another host.
+  if (call.path.includes("\\") || call.path.startsWith("//") || !call.path.startsWith("/")) {
+    throw new Error("Apify: the path is not valid");
+  }
+  const url = new URL(call.path, base.origin);
+  // Check the final address too. The path can have dot segments such as /a/..//host.
+  if (url.origin !== base.origin || url.pathname.startsWith("//")) {
+    throw new Error("Apify: the path is not valid");
+  }
+  checkOrigin(url.origin);
   for (const [key, value] of Object.entries(call.query ?? {})) {
     if (value === undefined || value === "") continue;
     url.searchParams.set(key, String(value));
@@ -160,7 +172,20 @@ export function urlOf(call: Call): URL {
   return url;
 }
 
-const defaultSleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
+/** Waits. It stops with an error when the signal aborts. */
+const defaultSleep = (ms: number, signal: AbortSignal) =>
+  new Promise<void>((resolve, reject) => {
+    if (signal.aborted) return reject(signal.reason);
+    const timer = setTimeout(() => {
+      signal.removeEventListener("abort", onAbort);
+      resolve();
+    }, ms);
+    const onAbort = () => {
+      clearTimeout(timer);
+      reject(signal.reason);
+    };
+    signal.addEventListener("abort", onAbort, { once: true });
+  });
 
 export type RawAnswer = { status: number; contentType: string; bytes: Uint8Array };
 
@@ -178,7 +203,7 @@ export async function sendApify(
   options: CallOptions,
 ): Promise<RawAnswer> {
   const url = urlOf(call);
-  const sleep = options.sleep ?? defaultSleep;
+  const sleep = options.sleep ?? ((ms: number) => defaultSleep(ms, options.signal));
   const tries = call.noRetry ? 1 : TRIES;
   for (let attempt = 0; ; attempt++) {
     const last = attempt >= tries - 1;
@@ -204,7 +229,7 @@ export async function sendApify(
         contentType: (response.headers.get("content-type") ?? "").split(";")[0]?.trim() ?? "",
         bytes,
       };
-      const again = response.status === 429 || response.status >= 500;
+      const again = response.status === 429 || (response.status >= 500 && !call.retryRateLimitOnly);
       if (!again || last) return answer;
     } catch (error) {
       // A stop of the run or a time limit is not tried again.
@@ -264,7 +289,7 @@ export async function pollRun(
   runId: string,
   options: CallOptions & { intervalMs?: number; now?: () => number },
 ): Promise<Record<string, unknown>> {
-  const sleep = options.sleep ?? defaultSleep;
+  const sleep = options.sleep ?? ((ms: number) => defaultSleep(ms, options.signal));
   const now = options.now ?? Date.now;
   const startedAt = now();
   let limit = POLL_MAX_MS;

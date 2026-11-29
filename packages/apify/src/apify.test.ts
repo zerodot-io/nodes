@@ -1162,8 +1162,14 @@ describe("apify trigger", () => {
     );
   });
 
+  const SECRET = "s3cret";
+  const signed = (event: { method: string; body: unknown }) => ({
+    ...event,
+    headers: { "X-Zerodot-Webhook-Secret": SECRET },
+  });
+
   it("accepts a listed event and gives the body as the input", () => {
-    const verdict = checkApifyEvent(config(), payload("ACTOR.RUN.SUCCEEDED"));
+    const verdict = checkApifyEvent(config(), signed(payload("ACTOR.RUN.SUCCEEDED")), SECRET);
     assert.ok(verdict.verdict === "accept");
     assert.deepEqual((verdict.input as { eventData: unknown }).eventData, {
       actorId: "A1",
@@ -1172,12 +1178,29 @@ describe("apify trigger", () => {
   });
 
   it("ignores an event that the config does not list, and any request that is not a POST", () => {
-    assert.equal(checkApifyEvent(config(), payload("ACTOR.RUN.FAILED")).verdict, "ignore");
+    const failed = signed(payload("ACTOR.RUN.FAILED"));
+    assert.equal(checkApifyEvent(config(), failed, SECRET).verdict, "ignore");
+    assert.equal(checkApifyEvent(config({ eventType: ["any"] }), failed, SECRET).verdict, "accept");
     assert.equal(
-      checkApifyEvent(config({ eventType: ["any"] }), payload("ACTOR.RUN.FAILED")).verdict,
-      "accept",
+      checkApifyEvent(config(), { method: "GET", body: null }, SECRET).verdict,
+      "ignore",
     );
-    assert.equal(checkApifyEvent(config(), { method: "GET", body: null }).verdict, "ignore");
+  });
+
+  it("ignores a body without an event type", () => {
+    const request = signed({ method: "POST", body: { hello: 1 } });
+    assert.equal(checkApifyEvent(config(), request, SECRET).verdict, "ignore");
+  });
+
+  it("refuses a request with a wrong or missing secret", () => {
+    const good = payload("ACTOR.RUN.SUCCEEDED");
+    assert.deepEqual(checkApifyEvent(config(), good, SECRET), {
+      verdict: "forbidden",
+      status: 401,
+    });
+    const wrong = { ...good, headers: { "x-zerodot-webhook-secret": "nope" } };
+    assert.equal(checkApifyEvent(config(), wrong, SECRET).verdict, "forbidden");
+    assert.equal(checkApifyEvent(config(), signed(good), null).verdict, "forbidden");
   });
 
   it("answers a request through the node", async () => {
@@ -1186,9 +1209,10 @@ describe("apify trigger", () => {
       config: { actorId: "a", eventType: ["ACTOR.RUN.SUCCEEDED"] },
       credential,
       url,
+      state: { webhookId: "h", secret: SECRET },
       request: {
         method: "POST",
-        headers: {},
+        headers: { "x-zerodot-webhook-secret": SECRET },
         query: {},
         body: payload("ACTOR.RUN.SUCCEEDED").body,
       },
@@ -1202,7 +1226,7 @@ describe("apify trigger", () => {
     assert.ok(webhook?.activate && webhook.deactivate);
     const calls = mockApify([
       [
-        `GET ${API}/v2/webhooks?limit=1000`,
+        `GET ${API}/v2/webhooks?limit=1000&offset=0`,
         {
           body: {
             data: {
@@ -1227,11 +1251,13 @@ describe("apify trigger", () => {
       node: { id: "n", name: "n" },
     };
     const state = await webhook.activate(context as never);
-    assert.deepEqual(state, { webhookId: "hook1" });
+    const secret = (state as { secret: string }).secret;
+    assert.match(secret, /^[0-9a-f]{64}$/);
+    assert.deepEqual(state, { webhookId: "hook1", secret });
     assert.deepEqual(
       calls.map((call) => `${call.method} ${call.url}`),
       [
-        `GET ${API}/v2/webhooks?limit=1000`,
+        `GET ${API}/v2/webhooks?limit=1000&offset=0`,
         `DELETE ${API}/v2/webhooks/old`,
         `POST ${API}/v2/webhooks`,
       ],
@@ -1246,6 +1272,7 @@ describe("apify trigger", () => {
       requestUrl: url,
       condition: { actorTaskId: "t1" },
       idempotencyKey: idempotencyKey(triggerConfig.parse(context.config), url),
+      headersTemplate: JSON.stringify({ "x-zerodot-webhook-secret": secret }),
     });
 
     const after = mockApify([
@@ -1288,5 +1315,73 @@ describe("apify trigger", () => {
         } as never),
       /did not give the ID of the webhook/,
     );
+  });
+});
+
+describe("apify safety", () => {
+  it("refuses paths that can send the token to another host", () => {
+    for (const path of ["\\evil.com/x", "/a/..//evil.com", "//evil.com/x", "/a\\b", "x"]) {
+      assert.throws(() => urlOf({ method: "GET", path }), /path is not valid/, path);
+      assert.throws(
+        () => urlOf({ method: "GET", path, origin: "https://a--b.apify.actor" }),
+        /path is not valid/,
+        path,
+      );
+    }
+  });
+
+  it("does not try a run start again after a 5xx, but after a 429", async () => {
+    const calls = mockApify([[/./, { status: 503 }]]);
+    await sendApify(
+      { token: TOKEN },
+      { method: "POST", path: "/v2/acts/a/runs", retryRateLimitOnly: true },
+      { signal, sleep },
+    );
+    assert.equal(calls.length, 1);
+    const answers: Answer[] = [{ status: 429 }, { body: { data: {} } }];
+    const again = mockApify([[/./, () => answers.shift() ?? {}]]);
+    await sendApify(
+      { token: TOKEN },
+      { method: "POST", path: "/v2/acts/a/runs", retryRateLimitOnly: true },
+      { signal, sleep },
+    );
+    assert.equal(again.length, 2);
+  });
+
+  it("stops a wait between tries when the run is aborted", async () => {
+    mockApify([[/./, { status: 503 }]]);
+    const controller = new AbortController();
+    const pending = sendApify(
+      { token: TOKEN },
+      { method: "GET", path: "/v2/x" },
+      { signal: controller.signal },
+    );
+    setTimeout(() => controller.abort(new Error("stopped")), 20);
+    await assert.rejects(async () => await pending, /stopped/);
+  });
+
+  it("reads all pages of webhooks before it deletes", async () => {
+    const full = Array.from({ length: 1000 }, (_, at) => ({ id: `x${at}`, requestUrl: "other" }));
+    const calls = mockApify([
+      [
+        /offset=0$/,
+        { body: { data: { items: [...full.slice(1), { id: "mine", requestUrl: "u" }] } } },
+      ],
+      [/offset=1000$/, { body: { data: { items: [{ id: "mine2", requestUrl: "u" }] } } }],
+      [/^DELETE/, { body: {} }],
+    ]);
+    await def("trigger.apify").webhook?.deactivate?.({
+      config: { actorId: "a", eventType: ["any"] },
+      credential,
+      url: "u",
+      state: null,
+      signal,
+    } as never);
+    assert.deepEqual(
+      calls.map((call) => call.method),
+      ["GET", "GET", "DELETE", "DELETE"],
+    );
+    assert.match(calls[2]?.url ?? "", /mine$/);
+    assert.match(calls[3]?.url ?? "", /mine2$/);
   });
 });

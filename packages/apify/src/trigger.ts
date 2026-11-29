@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-import { createHash } from "node:crypto";
+import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
 import {
   defineNode,
   type WebhookContext,
@@ -141,20 +141,44 @@ export function idempotencyKey(config: ApifyTriggerConfig, url: string): string 
  */
 export function checkApifyEvent(
   config: ApifyTriggerConfig,
-  request: Pick<WebhookRequest, "method" | "body">,
+  request: Pick<WebhookRequest, "method" | "body"> & { headers?: Record<string, string> },
+  secret?: string | null,
 ): WebhookVerdict {
   if (request.method.toUpperCase() !== "POST") {
     return { verdict: "ignore", response: { status: 200, body: { ok: true } } };
   }
+  // Apify sends the secret header that the webhook has. A request without it is not from Apify.
+  const sent = headerOf(request.headers, SECRET_HEADER);
+  if (!secret || !sent || !sameText(sent, secret)) return { verdict: "forbidden", status: 401 };
   const body = typeof request.body === "object" && request.body !== null ? request.body : {};
   const eventType = (body as { eventType?: unknown }).eventType;
-  if (typeof eventType === "string" && !normalizeEventTypes(config.eventType).includes(eventType)) {
+  if (typeof eventType !== "string") {
+    return { verdict: "ignore", response: { status: 200, body: { ok: true } } };
+  }
+  if (!normalizeEventTypes(config.eventType).includes(eventType)) {
     return { verdict: "ignore", response: { status: 200, body: { ok: true } } };
   }
   return { verdict: "accept", input: body };
 }
 
-type HookState = { webhookId: string };
+/** The header that has the secret of the webhook. */
+export const SECRET_HEADER = "x-zerodot-webhook-secret";
+
+function headerOf(headers: Record<string, string> | undefined, name: string): string | undefined {
+  for (const [key, value] of Object.entries(headers ?? {})) {
+    if (key.toLowerCase() === name) return value;
+  }
+  return undefined;
+}
+
+/** Compares two texts in constant time. */
+function sameText(a: string, b: string): boolean {
+  const left = createHash("sha256").update(a).digest();
+  const right = createHash("sha256").update(b).digest();
+  return timingSafeEqual(left, right);
+}
+
+type HookState = { webhookId: string; secret: string };
 
 /** Deletes a webhook. A webhook that is gone already is fine. */
 async function deleteHook(access: ApifyAccess, webhookId: string, options: CallOptions) {
@@ -169,20 +193,22 @@ async function deleteHook(access: ApifyAccess, webhookId: string, options: CallO
   }
 }
 
-/** Removes each webhook of the account that has this address. */
+/** Removes each webhook of the account that has this address. It reads all pages first. */
 async function removeHooks(access: ApifyAccess, url: string, options: CallOptions) {
-  const answer = await callApify(
-    access,
-    { method: "GET", path: "/v2/webhooks", query: { limit: 1000 } },
-    options,
-  );
-  const items = dataOf(answer).items;
-  for (const hook of (Array.isArray(items) ? items : []) as {
-    id?: string;
-    requestUrl?: string;
-  }[]) {
-    if (hook.requestUrl === url && hook.id) await deleteHook(access, hook.id, options);
+  const PAGE = 1000;
+  const found: string[] = [];
+  for (let offset = 0; ; offset += PAGE) {
+    const answer = await callApify(
+      access,
+      { method: "GET", path: "/v2/webhooks", query: { limit: PAGE, offset } },
+      options,
+    );
+    const items = dataOf(answer).items;
+    const page = (Array.isArray(items) ? items : []) as { id?: string; requestUrl?: string }[];
+    for (const hook of page) if (hook.requestUrl === url && hook.id) found.push(hook.id);
+    if (page.length < PAGE) break;
   }
+  for (const id of found) await deleteHook(access, id, options);
 }
 
 export default defineNode({
@@ -215,8 +241,9 @@ export default defineNode({
   // The input is the body that Apify sends: { userId, createdAt, eventType, eventData, resource }.
   run: ({ input }) => ({ port: "out", data: input }),
   webhook: {
-    async receive({ config: raw, request }) {
-      return checkApifyEvent(triggerConfig.parse(raw), request);
+    async receive({ config: raw, request, state }) {
+      const saved = state as Partial<HookState> | null | undefined;
+      return checkApifyEvent(triggerConfig.parse(raw), request, saved?.secret);
     },
 
     /** Makes the webhook at Apify. A webhook with this address is removed first. */
@@ -226,6 +253,7 @@ export default defineNode({
       const options: CallOptions = { signal };
       const condition = conditionOf(config);
       await removeHooks(access, url, options);
+      const secret = randomBytes(32).toString("hex");
       const answer = dataOf(
         await callApify(
           access,
@@ -237,6 +265,8 @@ export default defineNode({
               requestUrl: url,
               condition,
               idempotencyKey: idempotencyKey(config, url),
+              // Apify sends this header with each call. `receive` checks it.
+              headersTemplate: JSON.stringify({ [SECRET_HEADER]: secret }),
             },
             timeoutMs: TIMEOUT_MS,
           },
@@ -245,7 +275,7 @@ export default defineNode({
       );
       if (typeof answer.id !== "string")
         throw new Error("Apify did not give the ID of the webhook");
-      return { webhookId: answer.id } satisfies HookState;
+      return { webhookId: answer.id, secret } satisfies HookState;
     },
 
     /** Removes the webhook. A webhook that is gone already is fine. */

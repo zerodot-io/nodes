@@ -83,7 +83,8 @@ async function startRun(
   plan: Extract<Plan, { kind: "run" }>,
   options: CallOptions & { intervalMs?: number },
 ): Promise<unknown> {
-  const call = { ...plan.call, query: { ...plan.call.query } };
+  // A start can cost money. Try again only after a 429, so no run starts two times.
+  const call = { ...plan.call, query: { ...plan.call.query }, retryRateLimitOnly: true };
   if (plan.target === "actor") {
     const build = await buildNumberOf(access, plan.id, plan.buildTag, options);
     if (build) call.query.build = build;
