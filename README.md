@@ -18,6 +18,7 @@ ZERODOT_NODE_PACKAGES=@zerodot/redis
 - [`ai-agent`](packages/ai-agent): an AI agent with ports for a chat model, memory, and tools, and the embeddings, text splitters, loader, reranker, and tool for vector stores
 - [`beehiiv`](packages/beehiiv): subscribers, posts, segments, automations, and webhook events
 - [`buffer`](packages/buffer): schedule and manage posts, ideas, tags, and channels in Buffer
+- [`contentful`](packages/contentful): entries, assets, content types, and webhook events from the Delivery, Preview, and Management APIs
 - [`discord`](packages/discord): bot messages, webhooks, and slash commands
 - [`edit-image`](packages/edit-image): resize, crop, rotate, and convert images
 - [`email`](packages/email): send email and react to new mail
