@@ -47,6 +47,7 @@ ZERODOT_NODE_PACKAGES=@zerodot/redis
 - [`postiz`](packages/postiz): schedule and publish social media posts, channels, media, analytics, and AI videos with Postiz
 - [`redis`](packages/redis): keys, lists, messages, and AI Agent memory in Redis
 - [`s3`](packages/s3): files and buckets in S3 and compatible storage
+- [`shopify`](packages/shopify): orders, products, and store webhook events
 - [`slack`](packages/slack): messages, channels, files, and Slack events
 - [`spreadsheet`](packages/spreadsheet): read and write CSV and XLSX files
 - [`ssh`](packages/ssh): remote commands and file transfer over SSH, FTP, and SFTP
