@@ -385,7 +385,7 @@ function buildManagement(c: ContentfulConfig): ContentfulRequest {
     case "upload.create":
       return {
         upload: { property: need(c.binaryPropertyName, "binaryPropertyName", op).trim() },
-        call: { method: "POST", path: `${space(c, op)}/uploads`, upload: true },
+        call: { method: "POST", path: `${base(c, op)}/uploads`, upload: true },
       };
 
     // content type
@@ -524,7 +524,8 @@ function buildManagement(c: ContentfulConfig): ContentfulRequest {
     case "tag.update": {
       const tagId = id(c.tagId, "tagId", op);
       const path = `${base(c, op)}/tags/${tagId}`;
-      return versionedCall(c, { method: "PUT", path, body: tagBody(c, tagId, op) }, path);
+      // Contentful cannot change the visibility of a tag, so Update sends only the name.
+      return versionedCall(c, { method: "PUT", path, body: tagBody(c, tagId, op, false) }, path);
     }
     case "tag.delete": {
       const path = `${base(c, op)}/tags/${id(c.tagId, "tagId", op)}`;
@@ -585,10 +586,15 @@ function localeBody(c: ContentfulConfig, op: string): Record<string, unknown> {
   });
 }
 
-function tagBody(c: ContentfulConfig, tagId: string, op: string): Record<string, unknown> {
+function tagBody(
+  c: ContentfulConfig,
+  tagId: string,
+  op: string,
+  withVisibility = true,
+): Record<string, unknown> {
   return {
     name: need(c.name, "name", op).trim(),
-    sys: { id: tagId, visibility: c.tagVisibility },
+    sys: withVisibility ? { id: tagId, visibility: c.tagVisibility } : { id: tagId },
   };
 }
 

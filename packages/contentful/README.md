@@ -18,7 +18,7 @@ Use the **API** field to select the API:
 - **Preview**: reads draft and published content (Content Preview API). It needs a delivery credential with a preview token.
 - **Management**: reads and changes content and settings (Content Management API). It needs a management credential.
 
-All resources except Space, Webhook, Upload, and Environment, Get Many use the **Environment ID** (default `master`). The **Space ID** of the node replaces the space ID of the credential.
+All resources except Space, Webhook, and Environment, Get Many use the **Environment ID** (default `master`). The **Space ID** of the node replaces the space ID of the credential.
 
 Delivery and Preview (read only):
 
@@ -55,10 +55,11 @@ Notes:
 
 - **Update** operations send the full item. Contentful removes the fields that you do not send. Get the item first when you want to keep its other fields.
 - **Version**: a change needs the current version in the header `X-Contentful-Version`. If you leave **Version** empty, the node gets the current version first and sends it. Set it to let Contentful refuse the change when someone changed the item in the meantime (HTTP 409).
+- **Tag, Create** sets the visibility (private by default). Contentful cannot change it later, so Update does not send it.
 - **Entry, Create** sends the header `X-Contentful-Content-Type`. Set an **Entry ID** to make the entry with that ID. If you leave it empty, Contentful makes an ID.
 - **Fields** (entry) is a JSON object. Each key is a field ID and each value has locale codes as keys: `{"title": {"en-US": "Hello"}}`.
 - **Asset, Create** uses an **Upload ID** (from **Upload, Create**) or a **File URL**. Then use **Asset, Process** to make Contentful process the file. Publish the asset after that.
-- **Upload, Create** reads the **Binary Property** of the input and sends the bytes to `upload.contentful.com`. An upload ends after 24 hours.
+- **Upload, Create** reads the **Binary Property** of the input and sends the bytes to `upload.contentful.com` (in the space and the environment). An upload ends after 24 hours.
 - **Content Type, Create** and **Update** use a JSON list in **Fields**. A content type must be activated before entries can use it.
 - **Sync** follows all pages. **Initial Sync** gives all content. **Next Sync** needs the `syncToken` of an earlier sync. The output has `items`, `syncToken`, and `hasMore`. If `hasMore` is true, the sync has more than 5000 items, and the `syncToken` continues it with **Next Sync**.
 - A rate limit (HTTP 429) gives the time to wait from the header `X-Contentful-RateLimit-Reset`. The node does not try again by itself.
@@ -77,7 +78,7 @@ Setup:
 2. Set the **Space ID** (or put it in the credential), the **Environment ID**, and the topics. When the workflow is active, the trigger sets the signing secret for the space (`PUT /webhook_settings/signing_secret`) and makes the webhook definition (`POST /webhook_definitions`). When the workflow stops, it removes the webhook. It does not remove the signing secret.
 3. A space has one signing secret for all of its webhooks. If you set the secret by hand, turn off **Set The Signing Secret**. If you made the webhook by hand, turn off **Make The Webhook**. Use the address of the trigger and the same signing secret.
 
-The trigger checks the request signing of Contentful. It builds the canonical request (method, path with query, the signed headers, and the raw body, with new lines between), calculates the HMAC-SHA256 with the signing secret, and compares it with `x-contentful-signature`. The `x-contentful-timestamp` header must be in `x-contentful-signed-headers`, and it must be at most 60 seconds old. The trigger refuses a request that has no valid signature. Without the signing secret, the trigger refuses all requests. It also ignores an `x-contentful-idempotency-key` that it saw before. The path in the signature must be the path of the address that Contentful calls, so a proxy must not change it. Test listening is not available: publish the workflow to get events.
+The trigger checks the request signing of Contentful. It builds the canonical request (method, path with query, the signed headers, and the raw body, with new lines between), calculates the HMAC-SHA256 with the signing secret, and compares it with `x-contentful-signature`. It follows the node-apps-toolkit of Contentful: it trims header values, signs the headers in sorted order, and normalizes the path (`encodeURI`, with the query escaped by `querystring.escape`). The `x-contentful-timestamp` header must be in `x-contentful-signed-headers`, and it must be less than 30 seconds old. The trigger refuses a request that has no valid signature. Without the signing secret, the trigger refuses all requests. It also ignores an `x-contentful-idempotency-key` that it saw before. The path in the signature must be the path of the address that Contentful calls, so a proxy must not change it. Test listening is not available: publish the workflow to get events.
 
 ## Credentials
 

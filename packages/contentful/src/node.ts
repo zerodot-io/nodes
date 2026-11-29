@@ -125,7 +125,7 @@ export default defineNode({
     localeFields: {},
     webhookFields: {},
     binaryPropertyName: "data",
-    tagVisibility: "public",
+    tagVisibility: "private",
     syncType: "all",
     returnAll: false,
     limit: 50,

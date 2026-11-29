@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import { createHmac, timingSafeEqual } from "node:crypto";
+import { escape as escapeQuery } from "node:querystring";
 import { defineNode, type WebhookContext, type WebhookVerdict } from "@zerodot/node-sdk";
 import { z } from "zod";
 import {
@@ -108,8 +109,13 @@ export const triggerConfig = z.object({
 
 export type ContentfulTriggerConfig = z.output<typeof triggerConfig>;
 
-/** A request is too old after this time (seconds). The tolerance is the same for a replay. */
-export const TOLERANCE_SECONDS = 60;
+/**
+ * A request is too old after this time (seconds). The tolerance is the same as in the
+ * node-apps-toolkit of Contentful, and the same for a replay.
+ */
+export const TOLERANCE_SECONDS = 30;
+/** A timestamp can be a little in the future, because the clocks of two servers differ. */
+export const FUTURE_SKEW_MS = 5_000;
 
 /**
  * The value of a header. The SDK types do not say that the keys are lowercase, so this
@@ -121,6 +127,15 @@ export function headerOf(headers: Record<string, string>, name: string): string 
     if (key.toLowerCase() === wanted) return value;
   }
   return undefined;
+}
+
+/**
+ * The path as the toolkit of Contentful writes it: the query is escaped with `querystring.escape`,
+ * and the whole text is encoded with `encodeURI`.
+ */
+export function normalizedPath(uri: string): string {
+  const [pathname = "", search] = uri.split("?");
+  return encodeURI(search ? `${pathname}?${escapeQuery(search)}` : pathname);
 }
 
 /**
@@ -136,17 +151,24 @@ export function canonicalRequest(request: {
 }): string | undefined {
   const list = headerOf(request.headers, "x-contentful-signed-headers");
   if (list === undefined) return undefined;
+  // The toolkit of Contentful signs the headers in sorted order.
   const names = list
     .split(",")
     .map((name) => name.trim().toLowerCase())
-    .filter(Boolean);
+    .filter(Boolean)
+    .sort((a, b) => (a > b ? 1 : -1));
   const signed: string[] = [];
   for (const name of names) {
     const value = headerOf(request.headers, name);
     if (value === undefined) return undefined;
-    signed.push(`${name}:${value}`);
+    signed.push(`${name}:${value.trim()}`);
   }
-  return [request.method.toUpperCase(), request.path, signed.join(";"), request.rawBody].join("\n");
+  return [
+    request.method.toUpperCase(),
+    normalizedPath(request.path),
+    signed.join(";"),
+    request.rawBody,
+  ].join("\n");
 }
 
 /** The HMAC-SHA256 of the canonical request, as hexadecimal text. */
@@ -173,7 +195,8 @@ export function verifyContentfulRequest(
   // A timestamp that the signature does not cover can be changed to replay a request.
   const signedNames = signedList.split(",").map((name) => name.trim().toLowerCase());
   if (!signedNames.includes("x-contentful-timestamp")) return false;
-  if (Math.abs(now - Number(timestamp)) > toleranceSeconds * 1000) return false;
+  const age = now - Number(timestamp);
+  if (age >= toleranceSeconds * 1000 || age < -FUTURE_SKEW_MS) return false;
   const canonical = canonicalRequest({
     method: request.method,
     path: request.path,
@@ -214,9 +237,9 @@ export const clearSeenEvents = (): void => seen.clear();
 
 /** True if a topic like `Entry.publish` is in the list. A list item can have `*` for a part. */
 export function topicMatches(patterns: readonly string[], topic: string): boolean {
-  const [type, action] = topic.split(".");
+  const [type, action] = topic.toLowerCase().split(".");
   return patterns.some((pattern) => {
-    const [patternType, patternAction] = pattern.split(".");
+    const [patternType, patternAction] = pattern.toLowerCase().split(".");
     return (
       (patternType === "*" || patternType === type) &&
       (patternAction === "*" || patternAction === action)
@@ -248,7 +271,7 @@ export function checkContentfulEvent(
   const header = headerOf(headers, "x-contentful-topic");
   if (!header) return { verdict: "ignore" };
   // The header is `ContentManagement.Entry.publish`. The topic of the config is `Entry.publish`.
-  const topic = header.replace(/^ContentManagement\./, "");
+  const topic = header.trim().replace(/^ContentManagement\./i, "");
   if (!topicMatches(config.topics, topic)) return { verdict: "ignore" };
   const entity = data as Record<string, unknown>;
   const environmentId = sysId(entity, "environment");
@@ -412,7 +435,7 @@ export default defineNode({
           {
             method: "PUT",
             path: `/spaces/${spaceId}/webhook_settings/signing_secret`,
-            body: { secret: access.signingSecret },
+            body: { value: access.signingSecret },
           },
           options,
         );

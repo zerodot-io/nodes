@@ -264,6 +264,7 @@ export const contentfulConfig = z
           on([...READ, ...CMA], {
             entry: ["create", "get", "getAll", "update", "delete", "publish", "unpublish"],
             asset: ["create", "get", "getAll", "update", "delete", "process", "publish"],
+            upload: ["create"],
             contentType: ["create", "get", "getAll", "update", "delete", "activate", "deactivate"],
             locale: ["create", "get", "getAll", "update", "delete"],
             tag: ["create", "get", "getAll", "update", "delete"],
@@ -633,10 +634,11 @@ export const contentfulConfig = z
       }),
     tagVisibility: z
       .enum(["public", "private"])
-      .default("public")
+      .default("private")
       .meta({
-        ...on(CMA, { tag: ["create", "update"] }),
+        ...on(CMA, { tag: ["create"] }),
         title: "Visibility",
+        description: "Contentful cannot change the visibility of a tag later",
         labels: { public: "Public", private: "Private" },
         hints: {
           public: "The Delivery API gives the tag",

@@ -22,6 +22,7 @@ import {
   clearSeenEvents,
   contentfulSignature,
   isDuplicateEvent,
+  normalizedPath,
   pathOf,
   TOPIC_ACTIONS,
   TOPICS,
@@ -410,11 +411,11 @@ describe("contentful request: management other resources", () => {
   it("makes an upload call to the upload host", () => {
     const request = cma({ resource: "upload", operation: "create", binaryPropertyName: " file " });
     assert.deepEqual(request.upload, { property: "file" });
-    assert.equal(request.call.path, "/spaces/sp1/uploads");
+    assert.equal(request.call.path, "/spaces/sp1/environments/master/uploads");
     assert.equal(request.call.upload, true);
     assert.equal(
       urlOf({ source: "management", region: "eu" }, request.call).href,
-      "https://upload.eu.contentful.com/spaces/sp1/uploads",
+      "https://upload.eu.contentful.com/spaces/sp1/environments/master/uploads",
     );
   });
 
@@ -529,6 +530,17 @@ describe("contentful request: management other resources", () => {
       name: "News",
       sys: { id: "news", visibility: "private" },
     });
+    const byDefault = cma({ resource: "tag", operation: "create", tagId: "t", name: "T" });
+    assert.deepEqual(byDefault.call.body, { name: "T", sys: { id: "t", visibility: "private" } });
+    const update = cma({
+      resource: "tag",
+      operation: "update",
+      tagId: "news",
+      name: "News 2",
+      tagVisibility: "public",
+      version: 2,
+    });
+    assert.deepEqual(update.call.body, { name: "News 2", sys: { id: "news" } });
     const del = cma({ resource: "tag", operation: "delete", tagId: "news", version: 4 });
     assert.equal(del.call.method, "DELETE");
     assert.equal(del.call.headers?.["X-Contentful-Version"], "4");
@@ -872,7 +884,10 @@ describe("contentful node", () => {
       input,
     );
     assert.deepEqual(result, { port: "out", data: { sys: { id: "up1" } } });
-    assert.equal(calls[0]?.url, "https://upload.contentful.com/spaces/sp1/uploads");
+    assert.equal(
+      calls[0]?.url,
+      "https://upload.contentful.com/spaces/sp1/environments/master/uploads",
+    );
     const blob = calls[0]?.init.body as Blob;
     assert.equal(await blob.text(), "hello");
     await assert.rejects(
@@ -1058,9 +1073,13 @@ describe("contentful trigger", () => {
   });
 
   it("rejects an old or a bad timestamp, and a missing or changed header", () => {
-    const old = signed(SECRET, NOW - 61_000, body);
+    const old = signed(SECRET, NOW - 30_000, body);
     assert.equal(verifyContentfulRequest(SECRET, request(old), NOW), false);
-    const fresh = signed(SECRET, NOW - 59_000, body);
+    const future = signed(SECRET, NOW + 60_000, body);
+    assert.equal(verifyContentfulRequest(SECRET, request(future), NOW), false);
+    const skewed = signed(SECRET, NOW + 2_000, body);
+    assert.equal(verifyContentfulRequest(SECRET, request(skewed), NOW), true);
+    const fresh = signed(SECRET, NOW - 29_000, body);
     assert.equal(verifyContentfulRequest(SECRET, request(fresh), NOW), true);
     const bad = signed(SECRET, NOW, body, { "x-contentful-timestamp": "abc" });
     assert.equal(verifyContentfulRequest(SECRET, request(bad), NOW), false);
@@ -1085,6 +1104,49 @@ describe("contentful trigger", () => {
     assert.equal(verifyContentfulRequest(SECRET, request(headers), NOW), false);
   });
 
+  it("normalizes the path like the toolkit of Contentful", () => {
+    assert.equal(normalizedPath("/hooks/abc"), "/hooks/abc");
+    assert.equal(normalizedPath("/hooks/a b"), "/hooks/a%20b");
+    assert.equal(normalizedPath("/hooks/abc?a=1&b=x y"), "/hooks/abc?a%253D1%2526b%253Dx%2520y");
+  });
+
+  it("trims header values and signs the headers in sorted order", () => {
+    const headers: Record<string, string> = {
+      "x-contentful-topic": "  ContentManagement.Entry.publish ",
+      "x-contentful-timestamp": String(NOW),
+      "x-contentful-signed-headers": "x-contentful-topic,x-contentful-timestamp",
+    };
+    const canonical = canonicalRequest({ method: "post", path: "/p", headers, rawBody: "b" });
+    assert.equal(
+      canonical,
+      `POST\n/p\nx-contentful-timestamp:${NOW};x-contentful-topic:ContentManagement.Entry.publish\nb`,
+    );
+    headers["x-contentful-signature"] = contentfulSignature(SECRET, canonical ?? "");
+    assert.equal(
+      verifyContentfulRequest(SECRET, { method: "POST", path: "/p", headers, rawBody: "b" }, NOW),
+      true,
+    );
+  });
+
+  it("verifies a request with a query in the path", () => {
+    const headers: Record<string, string> = {
+      "x-contentful-timestamp": String(NOW),
+      "x-contentful-signed-headers": "x-contentful-timestamp",
+    };
+    const canonical = `POST\n/hooks/abc?a%253D1\nx-contentful-timestamp:${NOW}\n${body}`;
+    headers["x-contentful-signature"] = createHmac("sha256", SECRET)
+      .update(canonical)
+      .digest("hex");
+    assert.equal(
+      verifyContentfulRequest(
+        SECRET,
+        { method: "POST", path: "/hooks/abc?a=1", headers, rawBody: body },
+        NOW,
+      ),
+      true,
+    );
+  });
+
   it("uses the path and the query of the address", () => {
     assert.equal(pathOf("https://zerodot.test/hooks/abc"), "/hooks/abc");
     assert.equal(pathOf("https://zerodot.test/hooks/abc?x=1"), "/hooks/abc?x=1");
@@ -1094,6 +1156,8 @@ describe("contentful trigger", () => {
     assert.equal(topicMatches(["Entry.publish"], "Entry.publish"), true);
     assert.equal(topicMatches(["Entry.publish"], "Entry.unpublish"), false);
     assert.equal(topicMatches(["Entry.*"], "Entry.delete"), true);
+    assert.equal(topicMatches(["Task.*"], "task.create"), true);
+    assert.equal(topicMatches(["task.CREATE"], "Task.create"), true);
     assert.equal(topicMatches(["Entry.*"], "Asset.delete"), false);
     assert.equal(topicMatches(["*.*"], "ContentType.save"), true);
     assert.equal(topicMatches(["*.publish"], "Asset.publish"), true);
@@ -1203,7 +1267,7 @@ describe("contentful trigger", () => {
       calls[0]?.url,
       "https://api.contentful.com/spaces/sp1/webhook_settings/signing_secret",
     );
-    assert.deepEqual(JSON.parse(String(calls[0]?.init.body)), { secret: SECRET });
+    assert.deepEqual(JSON.parse(String(calls[0]?.init.body)), { value: SECRET });
     assert.equal(calls[1]?.init.method, "GET");
     assert.equal(calls[2]?.init.method, "DELETE");
     assert.ok(calls[2]?.url.endsWith("/spaces/sp1/webhook_definitions/wh_old"));
