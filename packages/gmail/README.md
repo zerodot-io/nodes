@@ -29,13 +29,14 @@ Manual: install `@zerodot/gmail` where the web app and the worker run, and add i
 
 **Get many threads** gives the ID of each thread. Use **Get** with a thread ID to read its messages.
 
-### On new email (Gmail) (`gmail.trigger`)
+### On new email (Gmail) (`trigger.gmail`)
 
 A polling trigger. It checks the mailbox on a timer (**Check Every**, 60 seconds by default). It starts one run for each new email. The first check starts no runs. It only sets the start time.
 
 - **Search**, **Labels**, **Sender**, and **Read Status** (unread by default) limit the mails.
 - **Include Spam and Trash** adds these folders.
-- **Simplify** and **Download Attachments** work as in the Gmail node.
+- **Include Drafts** (off by default) lets drafts start runs. Mail that you sent and that is not in the inbox never starts a run.
+- **Simplify** and **Download Attachments** work as in the Gmail node. **Attachment Prefix** (`attachment_` by default) sets the start of the binary names.
 - **Action**: **Mark as read** removes `UNREAD` from each mail after the run starts.
 - **Most Mails per Check** limits one check. The next check gets the others.
 

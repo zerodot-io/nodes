@@ -594,10 +594,11 @@ export async function shapeMessage(
   message: unknown,
   simplify: boolean,
   download: boolean,
+  prefix = "attachment_",
 ): Promise<unknown> {
   if (!simplify) return message;
   const item = toMailItem(message);
-  return download ? await withAttachments(call, item) : item;
+  return download ? await withAttachments(call, item, prefix) : item;
 }
 
 /** The IDs of a search, newest first, over all pages up to `limit`. */

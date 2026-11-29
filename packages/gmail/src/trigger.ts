@@ -64,6 +64,7 @@ const config = z.object({
       labels: { all: "All", unread: "Unread", read: "Read" },
     }),
   includeSpamTrash: z.boolean().default(false).meta({ title: "Include Spam and Trash" }),
+  includeDrafts: z.boolean().default(false).meta({ title: "Include Drafts" }),
   simplify: z.boolean().default(true).meta({
     title: "Simplify",
     description:
@@ -73,6 +74,14 @@ const config = z.object({
     title: "Download Attachments",
     description: "Add the files as binary data: attachment_0, attachment_1, and so on",
   }),
+  attachmentPrefix: z
+    .string()
+    .default("attachment_")
+    .meta({
+      title: "Attachment Prefix",
+      description: "The start of the binary names of the files. A number comes after it",
+      showWhen: [{ downloadAttachments: [true] }],
+    }),
   postProcessAction: z
     .enum(["nothing", "read"])
     .default("nothing")
@@ -145,6 +154,16 @@ export async function newMails(
   return found.slice(0, cfg.maxPerPoll);
 }
 
+/**
+ * True when a mail starts a run. A draft starts a run only when `includeDrafts` is on. A mail that
+ * you sent and that is not in the inbox does not start a run.
+ */
+export function startsRun(message: unknown, includeDrafts: boolean): boolean {
+  const labels = toMailItem(message).labelIds;
+  if (!includeDrafts && labels.includes("DRAFT")) return false;
+  return !(labels.includes("SENT") && !labels.includes("INBOX"));
+}
+
 /** The cursor after the mails in `sent`. The mails with the last time are kept by ID. */
 export function nextCursor(cursor: Cursor, sent: Found[]): Cursor {
   const last = sent.at(-1);
@@ -153,7 +172,7 @@ export function nextCursor(cursor: Cursor, sent: Found[]): Cursor {
 }
 
 export default defineNode({
-  type: "gmail.trigger",
+  type: "trigger.gmail",
   label: "On new email (Gmail)",
   description: "Start a run when a new email matches a search or a label",
   category: "trigger",
@@ -166,8 +185,10 @@ export default defineNode({
     intervalSeconds: 60,
     readStatus: "unread",
     includeSpamTrash: false,
+    includeDrafts: false,
     simplify: true,
     downloadAttachments: false,
+    attachmentPrefix: "attachment_",
     postProcessAction: "nothing",
     maxPerPoll: 50,
     timeoutMs: 30_000,
@@ -194,7 +215,15 @@ export default defineNode({
     const mails = await newMails(call, cfg, cursor);
     const items = [];
     for (const mail of mails) {
-      const data = await shapeMessage(call, mail.message, cfg.simplify, cfg.downloadAttachments);
+      // A mail that starts no run still moves the cursor.
+      if (!startsRun(mail.message, cfg.includeDrafts)) continue;
+      const data = await shapeMessage(
+        call,
+        mail.message,
+        cfg.simplify,
+        cfg.downloadAttachments,
+        cfg.attachmentPrefix || "attachment_",
+      );
       items.push({ key: mail.id, data });
       if (cfg.postProcessAction === "read") {
         await call(modifyMessageRequest(mail.id, [], ["UNREAD"]));

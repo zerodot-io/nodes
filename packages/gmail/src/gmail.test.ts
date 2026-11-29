@@ -22,7 +22,7 @@ import {
   splitAddresses,
   toMailItem,
 } from "./request";
-import { isCursor, nextCursor } from "./trigger";
+import { isCursor, nextCursor, startsRun } from "./trigger";
 
 const { privateKey, publicKey } = generateKeyPairSync("rsa", { modulusLength: 2048 });
 const PEM = privateKey.export({ type: "pkcs8", format: "pem" }).toString();
@@ -223,7 +223,7 @@ describe("config", () => {
   });
 
   it("is in the package with a trigger", () => {
-    assert.deepEqual(nodes.map((node) => node.type).sort(), ["gmail.api", "gmail.trigger"]);
+    assert.deepEqual(nodes.map((node) => node.type).sort(), ["gmail.api", "trigger.gmail"].sort());
   });
 });
 
@@ -647,7 +647,7 @@ describe("thread", () => {
 });
 
 describe("trigger", () => {
-  const trigger = find("gmail.trigger");
+  const trigger = find("trigger.gmail");
   const poll = async (
     cursor: unknown,
     firstPoll: boolean,
@@ -717,6 +717,26 @@ describe("trigger", () => {
     await poll({ after: 1_000_000, ids: [] }, false, { postProcessAction: "read" });
     assert.match(calls[2]?.url ?? "", /messages\/m1\/modify$/);
     assert.deepEqual(bodyOf(calls[2]), { addLabelIds: [], removeLabelIds: ["UNREAD"] });
+  });
+
+  it("skips drafts and sent mail, but moves the cursor past them", async () => {
+    mockFetch([
+      { body: { messages: [{ id: "s" }, { id: "d" }, { id: "m" }] } },
+      { body: { ...at("s", 7_000_000), labelIds: ["SENT"] } },
+      { body: { ...at("d", 6_000_000), labelIds: ["DRAFT"] } },
+      { body: { ...at("m", 5_000_000), labelIds: ["INBOX", "SENT"] } },
+    ]);
+    const result = await poll({ after: 1_000_000, ids: [] }, false);
+    assert.deepEqual(
+      result.items.map((item) => item.key),
+      ["m"],
+    );
+    assert.deepEqual(result.cursor, { after: 7_000_000, ids: ["s"] });
+  });
+
+  it("keeps drafts when asked", () => {
+    assert.equal(startsRun({ ...MESSAGE, labelIds: ["DRAFT"] }, true), true);
+    assert.equal(startsRun({ ...MESSAGE, labelIds: ["DRAFT"] }, false), false);
   });
 
   it("keeps the cursor when no mail is new, and passes the input through", async () => {
