@@ -57,6 +57,7 @@ ZERODOT_NODE_PACKAGES=@zerodot/redis
 - [`telegram`](packages/telegram): send messages and react to bot updates
 - [`twilio`](packages/twilio): SMS, WhatsApp, calls, lookups, and message events
 - [`whatsapp`](packages/whatsapp): send messages and templates, manage media, and WhatsApp events
+- [`woocommerce`](packages/woocommerce): customers, orders, products, and store events
 - [`wordpress`](packages/wordpress): posts, pages, users, terms, comments, media, plugins, and settings
 
 ## Create your own node
