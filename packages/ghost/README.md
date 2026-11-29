@@ -48,7 +48,8 @@ Notes:
 - **Copy** uses `POST /posts/{id}/copy/` or `POST /pages/{id}/copy/`. The official docs show the page path. The post path is the same in the Ghost code.
 - Ghost has no delete call for tiers, newsletters, and offers. Archive a newsletter or an offer with **Status** in Update. Turn off a tier with **Active** in Update.
 - The official docs list no delete call for members. The node still has Member > Delete, because the Ghost API accepts `DELETE /members/{id}/`.
-- Image upload gives the `url` of the stored file. **Purpose** is `image`, `profile_image`, or `icon`.
+- Offer > Update changes only the name, the code, the display title, the display description, and the status. Ghost fixes the other fields (type, amount, cadence, duration, tier) at create.
+- Image upload from an address refuses private and local hosts, follows at most 5 redirects, and stops at 25 MB. It gives the `url` of the stored file. **Purpose** is `image`, `profile_image`, or `icon`.
 - A webhook has no get call in Ghost. Keep the ID from Create.
 
 When Ghost gives an error, the node fails with the message and a short help text.
@@ -68,9 +69,9 @@ The output has `event` and `data` (the body that Ghost sent, for example `post.c
 Setup:
 
 1. Choose the events. When the workflow is active, the trigger makes one webhook in Ghost for each event, with the Admin API. When the workflow stops, it removes them. Turn off **Make The Webhooks** if you made the webhooks by hand. Add `?event=<event name>` to the address of each webhook, because Ghost does not send the event name in the body.
-2. Put a secret text in the **Webhook Secret** of the credential. The trigger sets it on each webhook.
+2. Put a secret text in the **Webhook Secret** of the credential (required). The trigger sets it on each webhook.
 
-Ghost signs each request with the header `X-Ghost-Signature` (`sha256=<hmac>, t=<timestamp>`). The HMAC-SHA256 is of the body followed by the timestamp, and the key is the secret. The trigger checks it, and refuses a request with a bad signature or a timestamp older than 5 minutes. Without a secret in the credential, Ghost does not sign the requests, and the trigger accepts them. Set a secret to protect the trigger. Test listening is not available: publish the workflow to get events.
+Ghost signs each request with the header `X-Ghost-Signature` (`sha256=<hmac>, t=<timestamp>`). The HMAC-SHA256 is of the body followed by the timestamp, and the key is the secret. The trigger checks it, and refuses a request with a bad signature or a timestamp older than 5 minutes. The **Webhook Secret** is required. Without it, the trigger refuses to make webhooks and refuses all requests. Test listening is not available: publish the workflow to get events.
 
 ## Credentials
 
@@ -79,9 +80,9 @@ Ghost signs each request with the header `X-Ghost-Signature` (`sha256=<hmac>, t=
 - `url`: the address of the site, for example `https://my-site.ghost.io`.
 - `apiKey`: the Admin API key of a custom integration (**Settings > Integrations**). It has the form `id:secret`. The node makes a short token (HS256 JWT, 5 minutes) from it for each request.
 - `apiVersion`: the `Accept-Version` header, for example `v5.0`.
-- `webhookSecret`: optional. For the trigger.
+- `webhookSecret`: required for the trigger. Ghost signs each webhook request with it.
 
-**Ghost Content API** (`ghost.contentApi`): `url` and `key` (the Content API key of the same integration). The node sends the key as the `key` query parameter.
+**Ghost Content API** (`ghost.contentApi`): `url`, `key` (the Content API key of the same integration), and `apiVersion` (the `Accept-Version` header, default `v5.0`). The node sends the key as the `key` query parameter.
 
 The `apiKey`, the `webhookSecret`, and the `key` are secret. The **Test** button reads one tag (Admin API) or the settings (Content API).
 

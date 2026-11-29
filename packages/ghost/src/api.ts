@@ -21,7 +21,7 @@ export type GhostAccess =
       version: string;
       webhookSecret?: string;
     }
-  | { kind: "content"; url: string; key: string };
+  | { kind: "content"; url: string; key: string; version: string };
 export type CallOptions = { signal: AbortSignal; timeoutMs: number };
 
 const text = (value: unknown): string | undefined =>
@@ -59,7 +59,7 @@ export function ghostAccess(
   if (kind === "content") {
     const key = text(credential.data.key);
     if (!key) throw new Error('The credential has no "key"');
-    return { kind, url, key };
+    return { kind, url, key, version: text(credential.data.apiVersion) ?? DEFAULT_API_VERSION };
   }
   const apiKey = text(credential.data.apiKey);
   if (!apiKey) throw new Error('The credential has no "apiKey"');
@@ -180,10 +180,8 @@ export async function callGhost(
   const url = urlOf(access, call);
   const label = `${call.method} ${call.path.split("/").filter(Boolean).slice(0, 2).join("/")}`;
   const headers: Record<string, string> = { accept: "application/json" };
-  if (access.kind === "admin") {
-    headers.authorization = `Ghost ${adminToken(access.apiKey)}`;
-    headers["accept-version"] = access.version;
-  }
+  headers["accept-version"] = access.version;
+  if (access.kind === "admin") headers.authorization = `Ghost ${adminToken(access.apiKey)}`;
   let body: string | FormData | undefined;
   if (call.multipart) {
     const form = new FormData();

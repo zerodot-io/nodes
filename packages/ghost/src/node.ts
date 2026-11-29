@@ -12,6 +12,7 @@ import {
   type Multipart,
 } from "./api";
 import { ghostConfig } from "./config";
+import { downloadFile } from "./download";
 import { GHOST_ICON } from "./icon";
 import { buildRequest, type GhostRequest } from "./request";
 
@@ -23,8 +24,6 @@ export function unwrap(answer: Record<string, unknown>, key: string): unknown {
   return found ?? answer;
 }
 
-/** The most bytes of an image that the node downloads. */
-const MAX_IMAGE_BYTES = 25 * 1024 * 1024;
 const IMAGE_TYPES: Record<string, string> = {
   png: "image/png",
   jpg: "image/jpeg",
@@ -52,18 +51,13 @@ export async function imageOf(
     return { name, mimeType: file.mimeType, bytes: Buffer.from(file.data, "base64") };
   }
   if (!upload.url) throw new Error('Ghost image.upload needs "imageUrl"');
-  const url = new URL(upload.url);
-  if (url.protocol !== "https:" && url.protocol !== "http:") {
-    throw new Error('"imageUrl" must start with https:// or http://');
-  }
-  const response = await fetch(url, {
-    signal: AbortSignal.any([options.signal, AbortSignal.timeout(options.timeoutMs)]),
-  });
-  if (!response.ok) throw new Error(`The download of the image failed (${response.status})`);
-  const bytes = new Uint8Array(await response.arrayBuffer());
-  if (bytes.byteLength > MAX_IMAGE_BYTES) throw new Error("The image is too large");
+  // The download checks each address, so the node does not call a private network.
+  const { bytes, url, contentType } = await downloadFile(
+    upload.url,
+    AbortSignal.any([options.signal, AbortSignal.timeout(options.timeoutMs)]),
+  );
   const name = upload.fileName ?? decodeURIComponent(url.pathname.split("/").pop() || "image.png");
-  const header = response.headers.get("content-type")?.split(";")[0]?.trim();
+  const header = contentType?.split(";")[0]?.trim();
   return {
     name,
     mimeType: header?.startsWith("image/") ? header : typeOfName(name),
@@ -165,6 +159,7 @@ export default defineNode({
     tierFields: {},
     newsletterFields: {},
     offerFields: {},
+    offerCreateFields: {},
     memberFields: {},
     webhookFields: {},
     imageSource: "binary",

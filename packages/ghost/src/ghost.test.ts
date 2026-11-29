@@ -14,6 +14,7 @@ import {
 } from "./api";
 import { ghostConfig, WEBHOOK_EVENTS } from "./config";
 import { ghostAdminCredential, ghostContentCredential } from "./credential";
+import { downloadFile, isBlockedAddress } from "./download";
 import { credentialTypes, nodes } from "./index";
 import { unwrap } from "./node";
 import { buildRequest, csv } from "./request";
@@ -33,7 +34,7 @@ const SECRET_HEX = "0123456789abcdef0123456789abcdef";
 const KEY = `64f0aa11bb22cc33dd44ee55:${SECRET_HEX}`;
 const SITE = "https://blog.example.com";
 const admin = { kind: "admin", url: SITE, apiKey: KEY, version: "v5.0" } as const;
-const content = { kind: "content", url: SITE, key: "content-key" } as const;
+const content = { kind: "content", url: SITE, key: "content-key", version: "v5.0" } as const;
 type Cred = { type: string; data: Record<string, unknown> };
 const adminCredential: Cred = {
   type: "ghost.adminApi",
@@ -41,7 +42,7 @@ const adminCredential: Cred = {
 };
 const contentCredential: Cred = {
   type: "ghost.contentApi",
-  data: { url: SITE, key: "content-key" },
+  data: { url: SITE, key: "content-key", apiVersion: "v5.0" },
 };
 
 const def = (type: string): NodeDefinition => {
@@ -236,6 +237,7 @@ describe("ghost api", () => {
     assert.equal(headers["accept-version"], "v5.0");
     const contentHeaders = calls[1]?.init.headers as Record<string, string>;
     assert.equal(contentHeaders.authorization, undefined);
+    assert.equal(contentHeaders["accept-version"], "v5.0");
     assert.ok(calls[1]?.url.includes("key=content-key"));
   });
 
@@ -469,8 +471,8 @@ describe("ghost request: other resources", () => {
       resource: "offer",
       operation: "create",
       name: "Spring",
-      offerFields: {
-        code: "spring",
+      offerFields: { code: "spring" },
+      offerCreateFields: {
         type: "percent",
         amount: 20,
         cadence: "month",
@@ -495,6 +497,29 @@ describe("ghost request: other resources", () => {
       () => build({ resource: "offer", operation: "create", name: "X" }),
       /needs "code"/,
     );
+  });
+
+  it("changes only the fields of an offer that Ghost lets change", () => {
+    const { call } = build({
+      resource: "offer",
+      operation: "update",
+      itemId: "o1",
+      name: "New",
+      offerFields: { code: "c", displayTitle: "T", displayDescription: "D", status: "archived" },
+      offerCreateFields: { type: "fixed", amount: 5, cadence: "year", tierId: "t1" },
+    });
+    assert.equal(call.method, "PUT");
+    assert.deepEqual(call.body, {
+      offers: [
+        {
+          name: "New",
+          code: "c",
+          display_title: "T",
+          display_description: "D",
+          status: "archived",
+        },
+      ],
+    });
   });
 
   it("creates, updates, filters, and deletes members", () => {
@@ -591,10 +616,12 @@ describe("ghost request: other resources", () => {
       operation: "update",
       itemId: "w1",
       targetUrl: "https://example.com/new",
-      webhookFields: { secret: "ignored" },
+      webhookFields: { secret: "new-secret" },
     });
     assert.equal(update.call.method, "PUT");
-    assert.deepEqual(update.call.body, { webhooks: [{ target_url: "https://example.com/new" }] });
+    assert.deepEqual(update.call.body, {
+      webhooks: [{ target_url: "https://example.com/new", secret: "new-secret" }],
+    });
     assert.equal(
       build({ resource: "webhook", operation: "delete", itemId: "w1" }).call.path,
       "/webhooks/w1/",
@@ -740,9 +767,9 @@ describe("ghost node", () => {
       resource: "image",
       operation: "upload",
       imageSource: "url",
-      imageUrl: "https://cdn.example.com/photos/y.jpg",
+      imageUrl: "https://8.8.8.8/photos/y.jpg",
     });
-    assert.equal(calls[0]?.url, "https://cdn.example.com/photos/y.jpg");
+    assert.equal(calls[0]?.url, "https://8.8.8.8/photos/y.jpg");
     const body = calls[1]?.init.body as FormData;
     const file = body.get("file") as File;
     assert.equal(file.name, "y.jpg");
@@ -895,8 +922,13 @@ describe("ghost trigger", () => {
     );
   });
 
-  it("accepts an unsigned request when no secret is set, and refuses another credential", async () => {
-    assert.equal((await receive({}, body, { url: SITE, apiKey: KEY }))?.verdict, "accept");
+  it("refuses every request when no secret is set, and refuses another credential", async () => {
+    assert.equal((await receive({}, body, { url: SITE, apiKey: KEY }))?.verdict, "forbidden");
+    assert.equal(
+      (await receive(signedHeader(SECRET, body, Date.now()), body, { url: SITE, apiKey: KEY }))
+        ?.verdict,
+      "forbidden",
+    );
     const trigger = def("trigger.ghost");
     const verdict = await trigger.webhook?.receive({
       config: { events: ["post.published"] },
@@ -908,7 +940,10 @@ describe("ghost trigger", () => {
 
   const context = {
     config: { events: ["post.published", "member.added"] },
-    credential: adminCredential,
+    credential: {
+      ...adminCredential,
+      data: { ...adminCredential.data, webhookSecret: "s3" },
+    },
     url: "https://zerodot.test/hooks/abc",
     workflow: { id: "w", name: "w" },
     node: { id: "n", name: "n" },
@@ -924,11 +959,7 @@ describe("ghost trigger", () => {
       { status: 204 },
       { status: 404, body: { errors: [{ message: "Not found" }] } },
     ]);
-    const withSecret = {
-      ...context,
-      credential: { ...adminCredential, data: { ...adminCredential.data, webhookSecret: "s3" } },
-    };
-    const state = await trigger.webhook?.activate?.(withSecret as never);
+    const state = await trigger.webhook?.activate?.(context as never);
     assert.deepEqual(state, { webhookIds: ["wh1", "wh2"] });
     assert.equal(calls[0]?.init.method, "POST");
     assert.ok(calls[0]?.url.endsWith("/ghost/api/admin/webhooks/"));
@@ -951,6 +982,17 @@ describe("ghost trigger", () => {
     assert.ok(calls[3]?.url.endsWith("/webhooks/wh2/"));
   });
 
+  it("refuses to activate without a secret", async () => {
+    const trigger = def("trigger.ghost");
+    const calls = mockFetch([]);
+    await assert.rejects(
+      trigger.webhook?.activate?.({ ...context, credential: adminCredential } as never) ??
+        Promise.resolve(),
+      /webhookSecret/,
+    );
+    assert.equal(calls.length, 0);
+  });
+
   it("removes the made webhooks when one call fails, and leaves a webhook made by hand", async () => {
     const trigger = def("trigger.ghost");
     const calls = mockFetch([
@@ -967,5 +1009,77 @@ describe("ghost trigger", () => {
     const manual = { ...context, config: { ...context.config, registerWebhook: false } };
     assert.equal(await trigger.webhook?.activate?.(manual as never), null);
     assert.equal(calls.length, 0);
+  });
+});
+
+describe("ghost download", () => {
+  const publicHost = async () => [{ address: "93.184.216.34" }];
+
+  it("blocks private, loopback, link-local, metadata, and mapped addresses", () => {
+    for (const address of [
+      "10.0.0.1",
+      "127.0.0.1",
+      "172.16.0.1",
+      "192.168.1.1",
+      "169.254.169.254",
+      "0.0.0.0",
+      "::1",
+      "fe80::1",
+      "fc00::1",
+      "::ffff:127.0.0.1",
+      "::ffff:a9fe:a9fe",
+    ]) {
+      assert.equal(isBlockedAddress(address), true, address);
+    }
+    assert.equal(isBlockedAddress("8.8.8.8"), false);
+    assert.equal(isBlockedAddress("2606:4700::1111"), false);
+  });
+
+  it("refuses a private host, a host that resolves to one, a bad scheme, and a login", async () => {
+    await assert.rejects(downloadFile("http://169.254.169.254/x", signal, publicHost), /private/);
+    await assert.rejects(downloadFile("http://[::1]/x", signal, publicHost), /private/);
+    await assert.rejects(
+      downloadFile("http://evil.test/x", signal, async () => [
+        { address: "93.184.216.34" },
+        { address: "10.0.0.5" },
+      ]),
+      /private/,
+    );
+    await assert.rejects(downloadFile("file:///etc/passwd", signal, publicHost), /https/);
+    await assert.rejects(downloadFile("https://u:p@a.test/x", signal, publicHost), /user name/);
+  });
+
+  it("checks each redirect and stops after 5", async () => {
+    mockFetch([{ status: 302, headers: { location: "http://127.0.0.1/secret" } }]);
+    await assert.rejects(downloadFile("https://a.test/start", signal, publicHost), /private/);
+    mock.restoreAll();
+    mock.method(
+      globalThis,
+      "fetch",
+      async () =>
+        new Response(null, { status: 302, headers: { location: "https://a.test/again" } }),
+    );
+    await assert.rejects(
+      downloadFile("https://a.test/start", signal, publicHost),
+      /too many redirects/,
+    );
+  });
+
+  it("stops at the size limit", async () => {
+    mockFetch([{ body: "x".repeat(100) }]);
+    await assert.rejects(downloadFile("https://a.test/big", signal, publicHost, 10), /too big/);
+  });
+
+  it("refuses a private image address in the node", async () => {
+    mockFetch([]);
+    await assert.rejects(
+      run({
+        resource: "image",
+        operation: "upload",
+        imageSource: "url",
+        imageUrl: "http://169.254.169.254/latest/meta-data",
+      }),
+      /private/,
+    );
   });
 });

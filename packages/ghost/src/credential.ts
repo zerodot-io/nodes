@@ -38,7 +38,7 @@ export const ghostAdminCredential: CredentialTypeDefinition = {
     webhookSecret: z.string().optional().meta({
       title: "Webhook Secret",
       description:
-        "A secret text for the trigger. Ghost signs each webhook with it, and the trigger checks the signature",
+        "Needed by the trigger. A secret text that the trigger sets on each webhook. Ghost signs each request with it, and the trigger refuses a request that it cannot check",
     }),
   }),
   secretFields: ["apiKey", "webhookSecret"],
@@ -68,6 +68,12 @@ export const ghostContentCredential: CredentialTypeDefinition = {
       title: "Content API Key",
       placeholder: "Content API key",
       description: "The Content API key of a custom integration",
+    }),
+    apiVersion: z.string().default(DEFAULT_API_VERSION).meta({
+      title: "Accept Version",
+      placeholder: DEFAULT_API_VERSION,
+      description:
+        "The version of the Content API, for example v5.0. It is the Accept-Version header",
     }),
   }),
   secretFields: ["key"],

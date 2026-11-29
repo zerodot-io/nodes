@@ -154,8 +154,8 @@ export default defineNode({
       } catch {
         return { verdict: "forbidden", status: 401 };
       }
-      // With a secret, Ghost signs each request. The trigger refuses a bad signature.
-      if (secret && !verifyGhostRequest(secret, request)) {
+      // Without the secret, the trigger cannot check a request, so it refuses all of them.
+      if (!secret || !verifyGhostRequest(secret, request)) {
         return { verdict: "forbidden", status: 401 };
       }
       return checkGhostEvent(
@@ -174,6 +174,11 @@ export default defineNode({
       if (!config.registerWebhook) return null;
       const access = ghostAccess(credential, "admin");
       const secret = access.kind === "admin" ? access.webhookSecret : undefined;
+      if (!secret) {
+        throw new Error(
+          'The trigger needs a "webhookSecret" in the credential. Ghost signs each request with it',
+        );
+      }
       const options = { signal, timeoutMs: TIMEOUT_MS };
       const webhookIds: string[] = [];
       try {
@@ -189,7 +194,7 @@ export default defineNode({
                     event,
                     target_url: targetOf(url, event),
                     name: `zerodot ${event}`,
-                    ...(secret ? { secret } : {}),
+                    secret,
                   },
                 ],
               },

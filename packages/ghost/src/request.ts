@@ -317,29 +317,33 @@ export function buildRequest(c: GhostConfig): GhostRequest {
     case "offer.update": {
       const f = c.offerFields;
       const create = c.operation === "create";
-      const tier = trimmed(f.tierId);
+      // Ghost changes only these fields of an offer after create.
+      const base = {
+        name: create ? need(c.name, "name", op) : trimmed(c.name),
+        code: create ? need(f.code, "code", op).trim() : trimmed(f.code),
+        display_title: f.displayTitle,
+        display_description: f.displayDescription,
+        status: f.status,
+      };
+      const g = c.offerCreateFields;
+      const item = create
+        ? {
+            ...base,
+            type: need(g.type, "type", op),
+            amount: need(g.amount, "amount", op),
+            cadence: need(g.cadence, "cadence", op),
+            duration: need(g.duration, "duration", op),
+            duration_in_months: g.durationInMonths,
+            currency: trimmed(g.currency),
+            tier: { id: id(trimmed(g.tierId), "tierId", op) },
+          }
+        : base;
       return {
         key,
         call: {
           method: create ? "POST" : "PUT",
           path: create ? path : `${path}${id(c.itemId, "itemId", op)}/`,
-          body: wrap(
-            key,
-            compact({
-              name: create ? need(c.name, "name", op) : trimmed(c.name),
-              code: create ? need(f.code, "code", op).trim() : trimmed(f.code),
-              display_title: f.displayTitle,
-              display_description: f.displayDescription,
-              type: create ? need(f.type, "type", op) : f.type,
-              amount: create ? need(f.amount, "amount", op) : f.amount,
-              cadence: create ? need(f.cadence, "cadence", op) : f.cadence,
-              duration: create ? need(f.duration, "duration", op) : f.duration,
-              duration_in_months: f.durationInMonths,
-              currency: trimmed(f.currency),
-              status: f.status,
-              tier: create ? { id: id(tier, "tierId", op) } : tier ? { id: tier } : undefined,
-            }),
-          ),
+          body: wrap(key, compact(item)),
         },
       };
     }
@@ -395,8 +399,7 @@ export function buildRequest(c: GhostConfig): GhostRequest {
               event: create ? need(c.webhookEvent, "webhookEvent", op) : c.webhookEvent,
               target_url: create ? need(c.targetUrl, "targetUrl", op).trim() : trimmed(c.targetUrl),
               name: trimmed(c.name),
-              // Ghost does not let a webhook change its secret after create.
-              secret: create ? trimmed(f.secret) : undefined,
+              secret: trimmed(f.secret),
               api_version: trimmed(f.apiVersion),
             }),
           ),

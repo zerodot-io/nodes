@@ -497,6 +497,14 @@ export const ghostConfig = z
         code: z.string().meta({ description: "The code for the link of the offer" }),
         displayTitle: z.string().meta({ title: "Display Title" }),
         displayDescription: z.string().meta({ title: "Display Description" }),
+        status: z.enum(OFFER_STATUS.values).meta(OFFER_STATUS.meta),
+      })
+      .partial()
+      .default({})
+      .meta({ ...on({ offer: ["create", "update"] }), title: "Additional Fields" }),
+    // Ghost cannot change these fields of an offer after create.
+    offerCreateFields: z
+      .object({
         type: z.enum(OFFER_TYPE.values).meta(OFFER_TYPE.meta),
         amount: num("Amount", "A percent, a sum in the smallest unit of the currency, or days"),
         cadence: z.enum(OFFER_CADENCE.values).meta(OFFER_CADENCE.meta),
@@ -504,11 +512,10 @@ export const ghostConfig = z
         durationInMonths: num("Duration In Months", "For the duration Repeating"),
         currency: z.string().meta({ placeholder: "usd", description: "For the type Fixed" }),
         tierId: z.string().meta({ title: "Tier ID", description: "The tier of the offer" }),
-        status: z.enum(OFFER_STATUS.values).meta(OFFER_STATUS.meta),
       })
       .partial()
       .default({})
-      .meta({ ...on({ offer: ["create", "update"] }), title: "Additional Fields" }),
+      .meta({ ...on({ offer: ["create"] }), title: "Create Fields" }),
 
     // member
     memberFields: z
@@ -587,7 +594,7 @@ export const ghostConfig = z
     webhookFields: z
       .object({
         secret: z.string().meta({
-          description: "Ghost signs each request with this secret. It cannot change after create",
+          description: "Ghost signs each request with this secret",
         }),
         apiVersion: z.string().meta({
           title: "API Version",
