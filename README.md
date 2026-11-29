@@ -25,6 +25,7 @@ ZERODOT_NODE_PACKAGES=@zerodot/redis
 - [`ghost`](packages/ghost): posts, pages, members, newsletters, content, and webhook events
 - [`github`](packages/github): issues, repos, files, and webhook triggers
 - [`gmail`](packages/gmail): send, read, and label emails in Gmail
+- [`google-analytics`](packages/google-analytics): reports and user activity from Google Analytics
 - [`google-calendar`](packages/google-calendar): events, availability, and new-event triggers
 - [`google-drive`](packages/google-drive): find, upload, download, and share files
 - [`google-sheets`](packages/google-sheets): read and write rows in spreadsheets
