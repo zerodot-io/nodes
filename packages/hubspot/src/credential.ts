@@ -113,7 +113,8 @@ export const hubspotDeveloperCredential: CredentialTypeDefinition = {
     /** The key of the developer account. It sets the webhook settings of the app. */
     apiKey: z.string().min(1).meta({ title: "Developer API Key" }),
     appId: z.string().min(1).meta({ title: "App ID" }),
-    clientId: z.string().min(1).meta({ title: "Client ID" }),
+    /** Only for the OAuth2 sign-in that loads property names in the editor. */
+    clientId: z.string().min(1).optional().meta({ title: "Client ID" }),
     /** HubSpot signs each webhook request with the client secret of the app. */
     clientSecret: z.string().min(1).meta({ title: "Client Secret" }),
     accessToken: z.string().min(1).optional(),
