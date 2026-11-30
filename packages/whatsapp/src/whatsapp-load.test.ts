@@ -30,6 +30,7 @@ afterEach(() => mock.restoreAll());
 
 const loadCtx = (extra: Record<string, unknown> = {}) => ({
   config: {},
+  path: ["phoneNumberId"],
   credential,
   signal,
   ...extra,

@@ -392,11 +392,13 @@ export const whatsappConfig = z
       .optional()
       .meta({
         ...on({ operation: ["sendAndWait"] }),
+        ui: "collection",
         description: "limitWaitTimeHours: how long to wait for an answer. Default 168 (7 days).",
       }),
-    additionalFields: additionalFields
-      .default({})
-      .meta(on({ operation: ["send"] }, { resource: ["media"], operation: ["mediaUpload"] })),
+    additionalFields: additionalFields.default({}).meta({
+      ...on({ operation: ["send"] }, { resource: ["media"], operation: ["mediaUpload"] }),
+      ui: "collection",
+    }),
     timeoutMs: z.number().int().min(1).max(300_000).default(30_000),
   })
   .superRefine((config, context) => {
