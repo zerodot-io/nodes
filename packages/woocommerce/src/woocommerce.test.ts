@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import assert from "node:assert/strict";
 import { afterEach, describe, it, mock } from "node:test";
-import type { NodeDefinition, WebhookContext } from "@zerodot/node-sdk";
+import { loadOptionsProblems, type NodeDefinition, type WebhookContext } from "@zerodot/node-sdk";
+import { z } from "zod";
 import { basicAuth, callWoo, callWooList, storeUrlOf, WooError, wooAccess } from "./api";
 import { woocommerceConfig } from "./config";
 import { credentialTypes, nodes } from "./index";
@@ -955,5 +956,97 @@ describe("woocommerce webhook cleanup", () => {
     const a = (await activate?.(ctx)) as { secret: string };
     const b = (await activate?.(ctx)) as { secret: string };
     assert.notEqual(a.secret, b.secret);
+  });
+});
+
+describe("woocommerce load options", () => {
+  const ctx = (extra: Record<string, unknown> = {}) =>
+    ({ config: {}, credential, signal, ...extra }) as never;
+  const loader = (name: "categories" | "tags") => {
+    const found = def("woocommerce.api").loadOptions?.[name];
+    if (!found) throw new Error(`no loader ${name}`);
+    return found;
+  };
+
+  it("has no problems in the options fields of the nodes", () => {
+    for (const node of nodes) assert.deepEqual(loadOptionsProblems(node), []);
+  });
+
+  it("loads the categories with name and ID", async () => {
+    const calls = mockFetch([
+      {
+        body: [
+          { id: 12, name: "Shirts" },
+          { id: 15, name: "Hats" },
+        ],
+      },
+    ]);
+    const result = await loader("categories")(ctx());
+    assert.deepEqual(result, {
+      options: [
+        { label: "Shirts", value: "12" },
+        { label: "Hats", value: "15" },
+      ],
+      nextCursor: null,
+    });
+    assert.equal(urlOf(calls[0]).pathname, "/wp-json/wc/v3/products/categories");
+    assert.equal(urlOf(calls[0]).searchParams.get("per_page"), "100");
+    assert.equal(urlOf(calls[0]).searchParams.get("page"), "1");
+    assert.equal(urlOf(calls[0]).searchParams.has("search"), false);
+  });
+
+  it("loads the tags with search and the next page", async () => {
+    const full = Array.from({ length: 100 }, (_, at) => ({ id: at + 1, name: `T${at}` }));
+    const calls = mockFetch([{ body: full }]);
+    const result = (await loader("tags")(ctx({ search: " sale ", cursor: "2" }))) as {
+      options: unknown[];
+      nextCursor: string | null;
+    };
+    assert.equal(result.options.length, 100);
+    assert.equal(result.nextCursor, "3");
+    assert.equal(urlOf(calls[0]).pathname, "/wp-json/wc/v3/products/tags");
+    assert.equal(urlOf(calls[0]).searchParams.get("page"), "2");
+    assert.equal(urlOf(calls[0]).searchParams.get("search"), "sale");
+  });
+
+  it("needs a credential", async () => {
+    await assert.rejects(
+      Promise.resolve(loader("tags")(ctx({ credential: null }))),
+      /WooCommerce credential/,
+    );
+  });
+
+  it("takes a list or old text with commas in the nested fields", () => {
+    const list = build({
+      resource: "product",
+      operation: "create",
+      name: "A",
+      productAdditionalFields: { categories: ["12", "15"], tags: ["3"] },
+    });
+    assert.deepEqual(list.call.body, {
+      name: "A",
+      categories: [{ id: 12 }, { id: 15 }],
+      tags: [{ id: 3 }],
+    });
+    const old = build({
+      resource: "product",
+      operation: "update",
+      productId: "5",
+      productUpdateFields: { categories: "99, 98", tags: "7" },
+    });
+    assert.deepEqual(old.call.body, { categories: [{ id: 99 }, { id: 98 }], tags: [{ id: 7 }] });
+    const query = build({
+      resource: "product",
+      operation: "getAll",
+      productOptions: { category: "12", tag: "3" },
+    });
+    assert.deepEqual(query.call.query, { category: "12", tag: "3" });
+  });
+
+  it("has no top-level duplicates of the nested loader fields", () => {
+    const schema = z.toJSONSchema(woocommerceConfig, { io: "input", unrepresentable: "any" });
+    const props = schema.properties as Record<string, Record<string, unknown>>;
+    for (const key of ["categories", "tags", "category", "tag"]) assert.equal(key in props, false);
+    assert.deepEqual(loadOptionsProblems(def("woocommerce.api")), []);
   });
 });

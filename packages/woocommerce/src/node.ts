@@ -3,6 +3,7 @@ import { defineNode } from "@zerodot/node-sdk";
 import { callWoo, callWooList, WOOCOMMERCE_CREDENTIAL, wooAccess } from "./api";
 import { woocommerceConfig } from "./config";
 import { WOOCOMMERCE_ICON } from "./icon";
+import { loaders } from "./loaders";
 import { buildRequest } from "./request";
 
 export default defineNode({
@@ -32,6 +33,7 @@ export default defineNode({
   icon: "ShoppingCart01Icon",
   iconUrl: WOOCOMMERCE_ICON,
   config: woocommerceConfig,
+  loadOptions: loaders,
   defaultConfig: {
     resource: "product",
     operation: "create",

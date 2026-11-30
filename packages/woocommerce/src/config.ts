@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
+import type { LoadOptionsField } from "@zerodot/node-sdk";
 import { z } from "zod";
 
 // Resource and operation names follow the WooCommerce REST API (v3).
@@ -33,6 +34,12 @@ const on = (
 const ISO_HINT = "A date and time as ISO 8601, such as 2025-01-31T10:00:00";
 const IDS_HINT = "IDs with commas between, such as 12,15";
 
+/** The meta of a field that loads its options from the store, with a search in the store. */
+const loads = (loadOptions: string): LoadOptionsField => ({ loadOptions, searchable: true });
+
+/** A list of IDs from the store. Old workflows have text with commas, such as "12,15". */
+const idList = z.union([z.array(z.string()), z.string()]);
+
 const sortLabels = { asc: "ASC", desc: "DESC" };
 
 // ----- shared parts -----
@@ -62,11 +69,11 @@ const customerAddress = z
 
 const customerUpdateFields = z
   .object({
-    billing: customerAddress.meta({ title: "Billing Address" }),
+    billing: customerAddress.meta({ title: "Billing Address", ui: "collection" }),
     first_name: z.string(),
     last_name: z.string(),
     meta_data: z.array(metaPair).meta({ title: "Metadata" }),
-    shipping: customerAddress.meta({ title: "Shipping Address" }),
+    shipping: customerAddress.meta({ title: "Shipping Address", ui: "collection" }),
   })
   .partial();
 
@@ -88,9 +95,10 @@ const productFields = {
   catalogVisibility: z.enum(["visible", "catalog", "search", "hidden"]).meta({
     labels: { visible: "Visible", catalog: "Catalog", search: "Search", hidden: "Hidden" },
   }),
-  categories: z.string().meta({
-    title: "Category IDs",
-    description: `The categories of the product. ${IDS_HINT}`,
+  categories: idList.meta({
+    title: "Category Names or IDs",
+    description: "The categories of the product",
+    ...loads("categories"),
   }),
   crossSellIds: z.string().meta({
     title: "Cross Sell IDs",
@@ -134,7 +142,11 @@ const productFields = {
     labels: { instock: "In Stock", outofstock: "Out Of Stock", onbackorder: "On Back Order" },
     description: "Controls the stock status of the product",
   }),
-  tags: z.string().meta({ title: "Tag IDs", description: `The tags of the product. ${IDS_HINT}` }),
+  tags: idList.meta({
+    title: "Tag Names or IDs",
+    description: "The tags of the product",
+    ...loads("tags"),
+  }),
   taxClass: z.string(),
   taxStatus: z.enum(["taxable", "shipping", "none"]).meta({
     labels: { taxable: "Taxable", shipping: "Shipping", none: "None" },
@@ -297,8 +309,9 @@ const productOptions = z
       .string()
       .meta({ description: `Only products published before this time. ${ISO_HINT}` }),
     category: z.string().meta({
-      title: "Category ID",
+      title: "Category Name or ID",
       description: "Limit result set to products assigned a specific category ID",
+      ...loads("categories"),
     }),
     context: z.enum(["view", "embed", "edit"]).meta({
       labels: { view: "View", embed: "Embed", edit: "Edit" },
@@ -336,8 +349,9 @@ const productOptions = z
       description: "Controls the stock status of the product",
     }),
     tag: z.string().meta({
-      title: "Tag ID",
+      title: "Tag Name or ID",
       description: "Limit result set to products assigned a specific tag ID",
+      ...loads("tags"),
     }),
     taxClass: z.enum(["standard", "reduced-rate", "zero-rate"]).meta({
       labels: { standard: "Standard", "reduced-rate": "Reduced Rate", "zero-rate": "Zero Rate" },
@@ -437,13 +451,13 @@ export const woocommerceConfig = z.object({
     }),
   customerAdditionalFields: customerCreateFields
     .default({})
-    .meta({ ...on(["customer"], ["create"]), title: "Additional Fields" }),
+    .meta({ ...on(["customer"], ["create"]), title: "Additional Fields", ui: "collection" }),
   customerUpdateFields: customerUpdateFields
     .default({})
-    .meta({ ...on(["customer"], ["update"]), title: "Update Fields" }),
+    .meta({ ...on(["customer"], ["update"]), title: "Update Fields", ui: "collection" }),
   customerFilters: customerFilters
     .default({})
-    .meta({ ...on(["customer"], ["getAll"]), title: "Filters" }),
+    .meta({ ...on(["customer"], ["getAll"]), title: "Filters", ui: "collection" }),
   // product
   name: z
     .string()
@@ -459,10 +473,10 @@ export const woocommerceConfig = z.object({
     }),
   productAdditionalFields: productCreateFields
     .default({})
-    .meta({ ...on(["product"], ["create"]), title: "Additional Fields" }),
+    .meta({ ...on(["product"], ["create"]), title: "Additional Fields", ui: "collection" }),
   productUpdateFields: productUpdateFields
     .default({})
-    .meta({ ...on(["product"], ["update"]), title: "Update Fields" }),
+    .meta({ ...on(["product"], ["update"]), title: "Update Fields", ui: "collection" }),
   dimensions: dimensions.optional().meta({ ...productWrite, description: "Product dimensions" }),
   images: z
     .array(image)
@@ -470,7 +484,7 @@ export const woocommerceConfig = z.object({
     .meta({ ...productWrite, description: "Product images" }),
   productOptions: productOptions
     .default({})
-    .meta({ ...on(["product"], ["getAll"]), title: "Options" }),
+    .meta({ ...on(["product"], ["getAll"]), title: "Options", ui: "collection" }),
   // order
   orderId: z
     .string()
@@ -482,10 +496,10 @@ export const woocommerceConfig = z.object({
     }),
   orderAdditionalFields: orderCreateFields
     .default({})
-    .meta({ ...on(["order"], ["create"]), title: "Additional Fields" }),
+    .meta({ ...on(["order"], ["create"]), title: "Additional Fields", ui: "collection" }),
   orderUpdateFields: orderUpdateFields
     .default({})
-    .meta({ ...on(["order"], ["update"]), title: "Update Fields" }),
+    .meta({ ...on(["order"], ["update"]), title: "Update Fields", ui: "collection" }),
   billing: billingAddress.optional().meta({ ...orderWrite, description: "Billing address" }),
   shipping: shippingAddress.optional().meta({ ...orderWrite, description: "Shipping address" }),
   couponLines: z
@@ -512,7 +526,9 @@ export const woocommerceConfig = z.object({
     title: "Metadata",
     description: "Meta data",
   }),
-  orderOptions: orderOptions.default({}).meta({ ...on(["order"], ["getAll"]), title: "Options" }),
+  orderOptions: orderOptions
+    .default({})
+    .meta({ ...on(["order"], ["getAll"]), title: "Options", ui: "collection" }),
   // lists
   returnAll: z
     .boolean()

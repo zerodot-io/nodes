@@ -25,6 +25,7 @@ Details:
 - **Customer** create and update take billing and shipping addresses, names, and metadata. Create also takes a username and a password. **Get Many** filters by email and sorts.
 - **Product** create and update take the price, stock, status, type, sale dates, SKU, slug, descriptions, and more. **Dimensions**, **Images**, and **Metadata** are separate fields. **Categories**, **Tags**, **Cross Sell IDs**, and **Upsell IDs** are IDs with commas between, such as `12,15`. **Get Many** has the filters of the products list (search, SKU, category, tag, price range, status, stock status, and more).
 - **Order** create and update take **Billing**, **Shipping**, **Coupon Lines**, **Fee Lines**, **Line Items**, **Shipping Lines**, and **Metadata**. Create also has **Set Paid**. **Get Many** filters by customer, product, status, dates, and search.
+- **Category** and **Tag** fields (Product create, update, and get many) load their options from the store (`GET /products/categories`, `GET /products/tags`). You can also type IDs. The old text fields in the collections still work.
 - A date is ISO 8601, such as `2025-01-31T10:00:00`.
 
 When WooCommerce gives an error, the node fails with the message and the code of WooCommerce.
