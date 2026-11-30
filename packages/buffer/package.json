@@ -23,7 +23,11 @@
   "zerodot": {
     "sdk": "^1.5",
     "label": "Buffer",
-    "summary": "Posts, scheduling, ideas, tags, and channels with Buffer"
+    "summary": "Posts, scheduling, ideas, tags, and channels with Buffer",
+    "categories": [
+      "social",
+      "marketing"
+    ]
   },
   "scripts": {
     "build": "tsdown",

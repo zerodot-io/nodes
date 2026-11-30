@@ -23,7 +23,10 @@
   "zerodot": {
     "sdk": "^1.1",
     "label": "Spreadsheet File",
-    "summary": "Read and write CSV and XLSX files"
+    "summary": "Read and write CSV and XLSX files",
+    "categories": [
+      "files"
+    ]
   },
   "scripts": {
     "build": "tsdown",

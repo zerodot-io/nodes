@@ -23,7 +23,10 @@
   "zerodot": {
     "sdk": "^1.2",
     "label": "Stripe",
-    "summary": "Customers, payments, subscriptions, and events"
+    "summary": "Customers, payments, subscriptions, and events",
+    "categories": [
+      "commerce"
+    ]
   },
   "scripts": {
     "build": "tsdown",

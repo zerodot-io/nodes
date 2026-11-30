@@ -23,7 +23,10 @@
   "zerodot": {
     "sdk": "^1.2",
     "label": "Google Sheets",
-    "summary": "Read and write rows in spreadsheets"
+    "summary": "Read and write rows in spreadsheets",
+    "categories": [
+      "productivity"
+    ]
   },
   "scripts": {
     "build": "tsdown",

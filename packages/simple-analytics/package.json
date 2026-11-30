@@ -23,7 +23,10 @@
   "zerodot": {
     "sdk": "^1.2",
     "label": "Simple Analytics",
-    "summary": "Stats, events, raw data export, and websites"
+    "summary": "Stats, events, raw data export, and websites",
+    "categories": [
+      "analytics"
+    ]
   },
   "scripts": {
     "build": "tsdown",

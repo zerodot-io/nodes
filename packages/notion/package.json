@@ -23,7 +23,10 @@
   "zerodot": {
     "sdk": "^1.2",
     "label": "Notion",
-    "summary": "Search, pages, databases, and blocks"
+    "summary": "Search, pages, databases, and blocks",
+    "categories": [
+      "productivity"
+    ]
   },
   "scripts": {
     "build": "tsdown",

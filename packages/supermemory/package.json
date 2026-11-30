@@ -23,7 +23,10 @@
   "zerodot": {
     "sdk": "^1.5",
     "label": "Supermemory",
-    "summary": "Long-term memory, profiles, and search with Supermemory"
+    "summary": "Long-term memory, profiles, and search with Supermemory",
+    "categories": [
+      "ai"
+    ]
   },
   "scripts": {
     "build": "tsdown",

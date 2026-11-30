@@ -23,7 +23,11 @@
   "zerodot": {
     "sdk": "^1.2",
     "label": "Mailgun",
-    "summary": "Send email and get delivery events"
+    "summary": "Send email and get delivery events",
+    "categories": [
+      "email",
+      "developer"
+    ]
   },
   "scripts": {
     "build": "tsdown",

@@ -23,7 +23,10 @@
   "zerodot": {
     "sdk": "^1.1",
     "label": "PDF",
-    "summary": "Create, read, merge, split, and rotate PDF files"
+    "summary": "Create, read, merge, split, and rotate PDF files",
+    "categories": [
+      "files"
+    ]
   },
   "scripts": {
     "build": "tsdown",

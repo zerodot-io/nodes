@@ -23,7 +23,10 @@
   "zerodot": {
     "sdk": "^1.4",
     "label": "Redis",
-    "summary": "Keys, lists, and messages in Redis"
+    "summary": "Keys, lists, and messages in Redis",
+    "categories": [
+      "database"
+    ]
   },
   "scripts": {
     "build": "tsdown",

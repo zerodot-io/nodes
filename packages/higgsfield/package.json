@@ -23,7 +23,11 @@
   "zerodot": {
     "sdk": "^1.2",
     "label": "Higgsfield",
-    "summary": "AI image and video generation"
+    "summary": "AI image and video generation",
+    "categories": [
+      "ai",
+      "media"
+    ]
   },
   "scripts": {
     "build": "tsdown",

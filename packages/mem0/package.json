@@ -23,7 +23,10 @@
   "zerodot": {
     "sdk": "^1.5",
     "label": "Mem0",
-    "summary": "Long-term memory for AI agents via Mem0"
+    "summary": "Long-term memory for AI agents via Mem0",
+    "categories": [
+      "ai"
+    ]
   },
   "scripts": {
     "build": "tsdown",

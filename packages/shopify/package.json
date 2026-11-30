@@ -23,7 +23,10 @@
   "zerodot": {
     "sdk": "^1.7",
     "label": "Shopify",
-    "summary": "Orders, products, and store events"
+    "summary": "Orders, products, and store events",
+    "categories": [
+      "commerce"
+    ]
   },
   "scripts": {
     "build": "tsdown",

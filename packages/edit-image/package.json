@@ -22,7 +22,11 @@
   "zerodot": {
     "sdk": "^1.1",
     "label": "Edit Image",
-    "summary": "Resize, crop, rotate, and convert images"
+    "summary": "Resize, crop, rotate, and convert images",
+    "categories": [
+      "media",
+      "files"
+    ]
   },
   "scripts": {
     "build": "tsdown",

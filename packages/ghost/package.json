@@ -23,7 +23,11 @@
   "zerodot": {
     "sdk": "^1.2",
     "label": "Ghost",
-    "summary": "Posts, pages, members, newsletters, content, and webhook events"
+    "summary": "Posts, pages, members, newsletters, content, and webhook events",
+    "categories": [
+      "cms",
+      "email"
+    ]
   },
   "scripts": {
     "build": "tsdown",

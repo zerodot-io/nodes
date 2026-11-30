@@ -23,7 +23,10 @@
   "zerodot": {
     "sdk": "^1.2",
     "label": "Gmail",
-    "summary": "Send, read, and label emails in Gmail"
+    "summary": "Send, read, and label emails in Gmail",
+    "categories": [
+      "email"
+    ]
   },
   "scripts": {
     "build": "tsdown",

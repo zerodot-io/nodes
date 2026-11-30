@@ -23,7 +23,11 @@
   "zerodot": {
     "sdk": "^1.2",
     "label": "Meta",
-    "summary": "Publish to Instagram, Facebook Pages, and Threads"
+    "summary": "Publish to Instagram, Facebook Pages, and Threads",
+    "categories": [
+      "social",
+      "marketing"
+    ]
   },
   "scripts": {
     "build": "tsdown",

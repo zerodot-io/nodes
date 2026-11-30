@@ -23,7 +23,11 @@
   "zerodot": {
     "sdk": "^1.2",
     "label": "DataForSEO",
-    "summary": "SERP, keywords, backlinks, on-page, labs, business, app, merchant, content, and AI data"
+    "summary": "SERP, keywords, backlinks, on-page, labs, business, app, merchant, content, and AI data",
+    "categories": [
+      "marketing",
+      "analytics"
+    ]
   },
   "scripts": {
     "build": "tsdown",

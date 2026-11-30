@@ -8,6 +8,34 @@ import { pathToFileURL } from "node:url";
 const root = resolve(import.meta.dirname, "..");
 const packages = [];
 
+// The categories a package can set in `zerodot.categories`. A package can have more than one.
+const categories = [
+  { id: "ai", label: "AI" },
+  { id: "analytics", label: "Analytics" },
+  { id: "cms", label: "CMS" },
+  { id: "commerce", label: "Commerce" },
+  { id: "communication", label: "Communication" },
+  { id: "crm", label: "CRM" },
+  { id: "database", label: "Databases" },
+  { id: "developer", label: "Developer tools" },
+  { id: "email", label: "Email" },
+  { id: "files", label: "Files" },
+  { id: "marketing", label: "Marketing" },
+  { id: "media", label: "Media" },
+  { id: "productivity", label: "Productivity" },
+  { id: "social", label: "Social media" },
+];
+const categoryIds = new Set(categories.map((category) => category.id));
+
+// Returns the categories of a package. Stops the build on a category that is not in the list.
+function categoriesOf(json) {
+  const list = json.zerodot.categories ?? [];
+  for (const id of list)
+    if (!categoryIds.has(id))
+      throw new Error(`${json.name}: unknown category "${id}". Use one of: ${[...categoryIds].join(", ")}`);
+  return list;
+}
+
 // The catalog that is on disk now. A package keeps its entry from here while npm
 // does not show its new version yet.
 const catalogPath = join(root, "catalog.json");
@@ -36,7 +64,8 @@ for (const folder of readdirSync(join(root, "packages")).sort()) {
     const old = oldEntries.get(json.name);
     if (old) {
       console.log(`keep ${json.name}@${old.version}: ${json.version} is not on npm`);
-      packages.push(old);
+      // The categories come from the repository, so they change without a new version.
+      packages.push({ ...old, categories: categoriesOf(json) });
     } else {
       console.log(`skip ${json.name}@${json.version}: not on npm`);
     }
@@ -53,6 +82,7 @@ for (const folder of readdirSync(join(root, "packages")).sort()) {
     description: json.description ?? "",
     version: json.version,
     sdk: json.zerodot.sdk,
+    categories: categoriesOf(json),
     ...(icon?.icon ? { icon: icon.icon } : {}),
     ...(icon?.iconUrl ? { iconUrl: icon.iconUrl } : {}),
     nodes: loaded.nodes.map((node) => ({
@@ -64,5 +94,5 @@ for (const folder of readdirSync(join(root, "packages")).sort()) {
   });
 }
 
-writeFileSync(catalogPath, `${JSON.stringify({ version: 1, packages }, null, 2)}\n`);
+writeFileSync(catalogPath, `${JSON.stringify({ version: 1, categories, packages }, null, 2)}\n`);
 console.log(`catalog.json: ${packages.length} package(s)`);

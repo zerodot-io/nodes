@@ -22,7 +22,11 @@
   "zerodot": {
     "sdk": "^1.1",
     "label": "SSH, FTP and SFTP",
-    "summary": "Remote commands and file transfer"
+    "summary": "Remote commands and file transfer",
+    "categories": [
+      "developer",
+      "files"
+    ]
   },
   "scripts": {
     "build": "tsdown",

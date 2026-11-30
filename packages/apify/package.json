@@ -23,7 +23,10 @@
   "zerodot": {
     "sdk": "^1.7",
     "label": "Apify",
-    "summary": "Actors, tasks, runs, datasets, records, and run events"
+    "summary": "Actors, tasks, runs, datasets, records, and run events",
+    "categories": [
+      "developer"
+    ]
   },
   "scripts": {
     "build": "tsdown",

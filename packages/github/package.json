@@ -23,7 +23,10 @@
   "zerodot": {
     "sdk": "^1.1",
     "label": "GitHub",
-    "summary": "Issues, repos, files, and webhook triggers"
+    "summary": "Issues, repos, files, and webhook triggers",
+    "categories": [
+      "developer"
+    ]
   },
   "scripts": {
     "build": "tsdown",

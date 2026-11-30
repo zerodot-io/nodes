@@ -23,7 +23,10 @@
   "zerodot": {
     "sdk": "^1.7",
     "label": "WooCommerce",
-    "summary": "Customers, orders, products, and store events"
+    "summary": "Customers, orders, products, and store events",
+    "categories": [
+      "commerce"
+    ]
   },
   "scripts": {
     "build": "tsdown",

@@ -23,7 +23,10 @@
   "zerodot": {
     "sdk": "^1.2",
     "label": "Google Calendar",
-    "summary": "Events, availability, and new-event triggers"
+    "summary": "Events, availability, and new-event triggers",
+    "categories": [
+      "productivity"
+    ]
   },
   "scripts": {
     "build": "tsdown",

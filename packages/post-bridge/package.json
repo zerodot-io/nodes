@@ -23,7 +23,10 @@
   "zerodot": {
     "sdk": "^1.5",
     "label": "Post Bridge",
-    "summary": "Publish and schedule social media posts with Post Bridge"
+    "summary": "Publish and schedule social media posts with Post Bridge",
+    "categories": [
+      "social"
+    ]
   },
   "scripts": {
     "build": "tsdown",

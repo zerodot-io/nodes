@@ -23,7 +23,10 @@
   "zerodot": {
     "sdk": "^1.1",
     "label": "MongoDB",
-    "summary": "Documents in MongoDB"
+    "summary": "Documents in MongoDB",
+    "categories": [
+      "database"
+    ]
   },
   "scripts": {
     "build": "tsdown",

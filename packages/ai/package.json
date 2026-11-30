@@ -23,7 +23,10 @@
   "zerodot": {
     "sdk": "^1.2",
     "label": "AI",
-    "summary": "Text, images, audio, and embeddings from many AI providers"
+    "summary": "Text, images, audio, and embeddings from many AI providers",
+    "categories": [
+      "ai"
+    ]
   },
   "scripts": {
     "build": "tsdown",

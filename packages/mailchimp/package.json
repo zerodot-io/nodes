@@ -23,7 +23,11 @@
   "zerodot": {
     "sdk": "^1.2",
     "label": "Mailchimp",
-    "summary": "Members, tags, groups, campaigns, and audience events"
+    "summary": "Members, tags, groups, campaigns, and audience events",
+    "categories": [
+      "email",
+      "marketing"
+    ]
   },
   "scripts": {
     "build": "tsdown",

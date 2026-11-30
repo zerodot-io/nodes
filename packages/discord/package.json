@@ -23,7 +23,10 @@
   "zerodot": {
     "sdk": "^1.2",
     "label": "Discord",
-    "summary": "Bot messages, webhooks, and slash commands"
+    "summary": "Bot messages, webhooks, and slash commands",
+    "categories": [
+      "communication"
+    ]
   },
   "scripts": {
     "build": "tsdown",

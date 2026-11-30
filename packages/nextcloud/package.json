@@ -23,7 +23,11 @@
   "zerodot": {
     "sdk": "^1.7",
     "label": "Nextcloud",
-    "summary": "Files, folders, shares, trashbin, users, and groups in Nextcloud"
+    "summary": "Files, folders, shares, trashbin, users, and groups in Nextcloud",
+    "categories": [
+      "files",
+      "productivity"
+    ]
   },
   "scripts": {
     "build": "tsdown",

@@ -23,7 +23,10 @@
   "zerodot": {
     "sdk": "^1.2",
     "label": "FeedbackJar",
-    "summary": "Posts, comments, votes, and webhook triggers"
+    "summary": "Posts, comments, votes, and webhook triggers",
+    "categories": [
+      "productivity"
+    ]
   },
   "scripts": {
     "build": "tsdown",

@@ -23,7 +23,11 @@
   "zerodot": {
     "sdk": "^1.2",
     "label": "Google Drive",
-    "summary": "Find, upload, download, and share files"
+    "summary": "Find, upload, download, and share files",
+    "categories": [
+      "files",
+      "productivity"
+    ]
   },
   "scripts": {
     "build": "tsdown",

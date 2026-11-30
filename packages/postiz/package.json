@@ -23,7 +23,10 @@
   "zerodot": {
     "sdk": "^1.5",
     "label": "Postiz",
-    "summary": "Schedule and publish social media posts with Postiz"
+    "summary": "Schedule and publish social media posts with Postiz",
+    "categories": [
+      "social"
+    ]
   },
   "scripts": {
     "build": "tsdown",

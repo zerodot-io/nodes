@@ -74,6 +74,7 @@ Start from the [create](https://github.com/zerodot-io/create) template:
 
 1. Click **Use this template** on GitHub.
 2. Rename `packages/example`, and set `name`, `description`, and `zerodot.label` in its `package.json`. The name must start with `zerodot-`, such as `zerodot-slack` or `@acme/zerodot-slack`.
+   To list the package in this repository, also set `zerodot.categories`, such as `["email", "marketing"]`. The list of categories is in `scripts/build-catalog.mjs`.
 3. Change the nodes in `src`. Start each node type with your own prefix, such as `acme.slack.send`.
 4. Run `pnpm test`, then publish the package to npm.
 

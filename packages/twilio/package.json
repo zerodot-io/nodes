@@ -23,7 +23,10 @@
   "zerodot": {
     "sdk": "^1.2",
     "label": "Twilio",
-    "summary": "SMS, WhatsApp, calls, lookups, and message events"
+    "summary": "SMS, WhatsApp, calls, lookups, and message events",
+    "categories": [
+      "communication"
+    ]
   },
   "scripts": {
     "build": "tsdown",

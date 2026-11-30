@@ -23,7 +23,10 @@
   "zerodot": {
     "sdk": "^1.5",
     "label": "Postgres",
-    "summary": "Queries, rows, and change triggers for Postgres"
+    "summary": "Queries, rows, and change triggers for Postgres",
+    "categories": [
+      "database"
+    ]
   },
   "scripts": {
     "build": "tsdown",

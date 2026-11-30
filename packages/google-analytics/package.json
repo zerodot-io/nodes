@@ -23,7 +23,10 @@
   "zerodot": {
     "sdk": "^1.7",
     "label": "Google Analytics",
-    "summary": "Get reports and user activity"
+    "summary": "Get reports and user activity",
+    "categories": [
+      "analytics"
+    ]
   },
   "scripts": {
     "build": "tsdown",

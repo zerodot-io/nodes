@@ -23,7 +23,11 @@
   "zerodot": {
     "sdk": "^1.2",
     "label": "MailCheap",
-    "summary": "Newsletters, contacts, segments, automations, and images"
+    "summary": "Newsletters, contacts, segments, automations, and images",
+    "categories": [
+      "email",
+      "marketing"
+    ]
   },
   "scripts": {
     "build": "tsdown",

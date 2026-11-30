@@ -23,7 +23,11 @@
   "zerodot": {
     "sdk": "^1.7",
     "label": "HubSpot",
-    "summary": "Contacts, companies, deals, tickets, engagements, lists, and app webhook events"
+    "summary": "Contacts, companies, deals, tickets, engagements, lists, and app webhook events",
+    "categories": [
+      "crm",
+      "marketing"
+    ]
   },
   "scripts": {
     "build": "tsdown",

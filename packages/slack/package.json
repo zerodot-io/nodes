@@ -23,7 +23,10 @@
   "zerodot": {
     "sdk": "^1.2",
     "label": "Slack",
-    "summary": "Messages, channels, files, and Slack events"
+    "summary": "Messages, channels, files, and Slack events",
+    "categories": [
+      "communication"
+    ]
   },
   "scripts": {
     "build": "tsdown",

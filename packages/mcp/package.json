@@ -23,7 +23,11 @@
   "zerodot": {
     "sdk": "^1.2",
     "label": "MCP Call Tool",
-    "summary": "Call tools on an MCP server"
+    "summary": "Call tools on an MCP server",
+    "categories": [
+      "ai",
+      "developer"
+    ]
   },
   "scripts": {
     "build": "tsdown",

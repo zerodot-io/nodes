@@ -23,7 +23,11 @@
   "zerodot": {
     "sdk": "^1.2",
     "label": "Hootsuite",
-    "summary": "Schedule posts, upload media, and manage teams in Hootsuite"
+    "summary": "Schedule posts, upload media, and manage teams in Hootsuite",
+    "categories": [
+      "social",
+      "marketing"
+    ]
   },
   "scripts": {
     "build": "tsdown",

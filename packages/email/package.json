@@ -22,7 +22,10 @@
   "zerodot": {
     "sdk": "^1.1",
     "label": "Email",
-    "summary": "Send email and react to new mail"
+    "summary": "Send email and react to new mail",
+    "categories": [
+      "email"
+    ]
   },
   "scripts": {
     "build": "tsdown",

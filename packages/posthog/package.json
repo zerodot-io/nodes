@@ -23,7 +23,11 @@
   "zerodot": {
     "sdk": "^1.2",
     "label": "PostHog",
-    "summary": "Events, persons, feature flags, insights, experiments, and surveys"
+    "summary": "Events, persons, feature flags, insights, experiments, and surveys",
+    "categories": [
+      "analytics",
+      "developer"
+    ]
   },
   "scripts": {
     "build": "tsdown",

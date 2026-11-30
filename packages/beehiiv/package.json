@@ -23,7 +23,11 @@
   "zerodot": {
     "sdk": "^1.2",
     "label": "beehiiv",
-    "summary": "Subscribers, posts, segments, automations, and webhook events"
+    "summary": "Subscribers, posts, segments, automations, and webhook events",
+    "categories": [
+      "email",
+      "marketing"
+    ]
   },
   "scripts": {
     "build": "tsdown",

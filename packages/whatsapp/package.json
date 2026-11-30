@@ -23,7 +23,10 @@
   "zerodot": {
     "sdk": "^1.7",
     "label": "WhatsApp",
-    "summary": "Send WhatsApp messages and react to webhook events"
+    "summary": "Send WhatsApp messages and react to webhook events",
+    "categories": [
+      "communication"
+    ]
   },
   "scripts": {
     "build": "tsdown",

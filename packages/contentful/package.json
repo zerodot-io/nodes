@@ -23,7 +23,10 @@
   "zerodot": {
     "sdk": "^1.2",
     "label": "Contentful",
-    "summary": "Entries, assets, content types, and webhook events from the Delivery, Preview, and Management APIs"
+    "summary": "Entries, assets, content types, and webhook events from the Delivery, Preview, and Management APIs",
+    "categories": [
+      "cms"
+    ]
   },
   "scripts": {
     "build": "tsdown",

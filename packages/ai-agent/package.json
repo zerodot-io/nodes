@@ -45,7 +45,10 @@
   "zerodot": {
     "sdk": "^1.5",
     "label": "AI Agent",
-    "summary": "An AI agent with ports for a chat model, memory, and tools"
+    "summary": "An AI agent with ports for a chat model, memory, and tools",
+    "categories": [
+      "ai"
+    ]
   },
   "scripts": {
     "build": "tsdown",

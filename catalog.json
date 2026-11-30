@@ -1,5 +1,63 @@
 {
   "version": 1,
+  "categories": [
+    {
+      "id": "ai",
+      "label": "AI"
+    },
+    {
+      "id": "analytics",
+      "label": "Analytics"
+    },
+    {
+      "id": "cms",
+      "label": "CMS"
+    },
+    {
+      "id": "commerce",
+      "label": "Commerce"
+    },
+    {
+      "id": "communication",
+      "label": "Communication"
+    },
+    {
+      "id": "crm",
+      "label": "CRM"
+    },
+    {
+      "id": "database",
+      "label": "Databases"
+    },
+    {
+      "id": "developer",
+      "label": "Developer tools"
+    },
+    {
+      "id": "email",
+      "label": "Email"
+    },
+    {
+      "id": "files",
+      "label": "Files"
+    },
+    {
+      "id": "marketing",
+      "label": "Marketing"
+    },
+    {
+      "id": "media",
+      "label": "Media"
+    },
+    {
+      "id": "productivity",
+      "label": "Productivity"
+    },
+    {
+      "id": "social",
+      "label": "Social media"
+    }
+  ],
   "packages": [
     {
       "name": "@zerodot/ai",
@@ -8,6 +66,9 @@
       "description": "Generate text, embeddings, images, and audio with OpenAI, Anthropic, Google Gemini, Mistral, Groq, xAI, DeepSeek, OpenRouter, Ollama, Azure OpenAI, Amazon Bedrock, Google Vertex AI, or any OpenAI-compatible endpoint, in one node. Use it to add AI steps to a workflow.",
       "version": "1.1.0",
       "sdk": "^1.2",
+      "categories": [
+        "ai"
+      ],
       "icon": "SparklesIcon",
       "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik05LjkzNyAxNS41QTIgMiAwIDAgMCA4LjUgMTQuMDYzbC02LjEzNS0xLjU4MmEuNS41IDAgMCAxIDAtLjk2Mkw4LjUgOS45MzZBMiAyIDAgMCAwIDkuOTM3IDguNWwxLjU4Mi02LjEzNWEuNS41IDAgMCAxIC45NjMgMEwxNC4wNjMgOC41QTIgMiAwIDAgMCAxNS41IDkuOTM3bDYuMTM1IDEuNTgxYS41LjUgMCAwIDEgMCAuOTY0TDE1LjUgMTQuMDYzYTIgMiAwIDAgMC0xLjQzNyAxLjQzN2wtMS41ODIgNi4xMzVhLjUuNSAwIDAgMS0uOTYzIDB6Ii8+PHBhdGggZD0iTTIwIDN2NCIvPjxwYXRoIGQ9Ik0yMiA1aC00Ii8+PHBhdGggZD0iTTQgMTd2MiIvPjxwYXRoIGQ9Ik01IDE4SDMiLz48L3N2Zz4K",
       "nodes": [
@@ -40,6 +101,9 @@
       "description": "An AI agent with ports for a chat model, memory, and tools. Chat models of OpenAI, Anthropic, Google Gemini, Mistral, Groq, xAI, DeepSeek, OpenRouter, Ollama, Azure OpenAI, Amazon Bedrock, Google Vertex AI, or any OpenAI-compatible endpoint, memory in zerodot or in a data table, and other workflows, MCP servers, and vector stores as tools. Embedding models, text splitters, a data loader, and a Cohere reranker for vector stores.",
       "version": "0.4.0",
       "sdk": "^1.5",
+      "categories": [
+        "ai"
+      ],
       "icon": "BotIcon",
       "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xMiA4VjRIOCIvPjxyZWN0IHdpZHRoPSIxNiIgaGVpZ2h0PSIxMiIgeD0iNCIgeT0iOCIgcng9IjIiLz48cGF0aCBkPSJNMiAxNGgyIi8+PHBhdGggZD0iTTIwIDE0aDIiLz48cGF0aCBkPSJNMTUgMTN2MiIvPjxwYXRoIGQ9Ik05IDEzdjIiLz48L3N2Zz4K",
       "nodes": [
@@ -238,6 +302,9 @@
       "description": "Run Apify Actors and tasks, get runs, dataset items, and key-value store records, fetch web pages, and start a workflow when a run of an Actor or task ends. Use it for web scraping and data extraction.",
       "version": "1.1.0",
       "sdk": "^1.7",
+      "categories": [
+        "developer"
+      ],
       "icon": "Globe02Icon",
       "iconUrl": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTUwIiBoZWlnaHQ9IjE1MCIgdmlld0JveD0iMCAwIDE1MCAxNTAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxwYXRoIGQ9Ik04Ni4wMjE0IDBIMTQ3LjcyN0MxNDguOTgyIDAgMTUwIDEuMDE3NTMgMTUwIDIuMjcyNzNWOTYuNTc0NEMxNTAgOTguODMzMiAxNDcuMDYyIDk5LjcwODkgMTQ1LjgyNiA5Ny44MTg4TDg0LjExOTYgMy41MTcxNEM4My4xMzA1IDIuMDA1NTkgODQuMjE1IDAgODYuMDIxNCAwWiIgZmlsbD0iIzI0NkRGRiIvPgo8cGF0aCBkPSJNNjMuOTc4NiAwSDIuMjcyNzNDMS4wMTc1MyAwIDAgMS4wMTc1MyAwIDIuMjcyNzNWOTYuNTc0NEMwIDk4LjgzMzIgMi45Mzc3NCA5OS43MDg5IDQuMTc0NSA5Ny44MTg4TDY1Ljg4MDQgMy41MTcxNEM2Ni44Njk1IDIuMDA1NTkgNjUuNzg1IDAgNjMuOTc4NiAwWiIgZmlsbD0iIzIwQTM0RSIvPgo8cGF0aCBkPSJNNzMuOTQyOSA3NS41MDEyTDMuODQ0ODUgMTQ2LjEyNkMyLjQyMTM3IDE0Ny41NiAzLjQzNzI0IDE1MCA1LjQ1NzkyIDE1MEgxNDQuNkMxNDYuNjEyIDE1MCAxNDcuNjMyIDE0Ny41NzggMTQ2LjIyNSAxNDYuMTM5TDc3LjE4MTEgNzUuNTEzNUM3Ni4yOTQyIDc0LjYwNjMgNzQuODM2NSA3NC42MDA4IDczLjk0MjkgNzUuNTAxMloiIGZpbGw9IiNGODY2MDYiLz4KPC9zdmc+Cg==",
       "nodes": [
@@ -264,6 +331,10 @@
       "description": "Manage beehiiv subscriptions, posts, segments, custom fields, automations, and tiers, and start a workflow on a subscription or post event. Use it to grow and sync a newsletter audience.",
       "version": "1.0.0",
       "sdk": "^1.2",
+      "categories": [
+        "email",
+        "marketing"
+      ],
       "icon": "Mail01Icon",
       "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjUuOCAzMDguNzgiPgogIDxzdHlsZT4KICAgIHBhdGggeyBmaWxsOiAjMGEwYTBhOyB9CiAgICBAbWVkaWEgKHByZWZlcnMtY29sb3Itc2NoZW1lOiBkYXJrKSB7CiAgICAgIHBhdGggeyBmaWxsOiAjZmFmYWZhOyB9CiAgICB9CiAgPC9zdHlsZT4KICA8cGF0aCBkPSJNMjgzLjE5IDE0NS4xNEg0Mi42Yy02LjEzIDAtMTEuMTQtNS4wNC0xMS4xNC0xMS4yMXYtMTcuMDljMC0xOS4zMyAxNS41OS0zNS4wMiAzNC44MS0zNS4wMmgxOTIuOTdjMTkuMjEgMCAzNC44MSAxNS42OSAzNC44MSAzNS4wMnYxNy4wOWMuMjggNi4xNi00LjczIDExLjIxLTEwLjg2IDExLjIxWk0yMzIuNTEgNjMuMzJIOTMuMjhjLTYuMTMgMC0xMS40Mi01LjA0LTExLjQyLTExLjQ5QzgxLjg3IDIzLjI2IDEwNC45OCAwIDEzMy4zOCAwaDU5LjAzYzI4LjQgMCA1MS41MSAyMy4yNiA1MS41MSA1MS44NCAwIDYuNDQtNS4wMSAxMS40OS0xMS40MiAxMS40OVpNMjk0LjMzIDE2My42M0gzMS40N0MxNC4yMSAxNjMuNjMgMCAxNzcuOTIgMCAxOTUuMjlzMTQuMiAzMS42NiAzMS40NyAzMS42Nmg5My4yOGMzLjM0LTE3LjkzIDE4LjkzLTMxLjY2IDM3Ljg3LTMxLjY2czM0LjgxIDEzLjczIDM4LjE1IDMxLjY2aDkzLjI4YzE3LjI2IDAgMzEuNDctMTQuMjkgMzEuNDctMzEuNjZzLTEzLjkyLTMxLjY2LTMxLjE5LTMxLjY2Wk0yODIuOTEgMjQ1LjQ1aC04MS41OXY2My4zMmg2MS4yNmMxNy4yNiAwIDMxLjQ3LTE0LjI5IDMxLjQ3LTMxLjY2di0yMC4xN2MuMjgtNi4xNi00LjczLTExLjQ5LTExLjE0LTExLjQ5Wk00Mi42IDI0NS40NWMtNi4xMyAwLTExLjQyIDUuMDQtMTEuNDIgMTEuNDl2MjAuMTdjMCAxNy4zNyAxNC4yIDMxLjY2IDMxLjQ3IDMxLjY2aDYxLjI2di02My4zMkg0Mi42WiIvPgo8L3N2Zz4K",
       "nodes": [
@@ -289,6 +360,10 @@
       "description": "Create, schedule, edit, and delete posts, manage ideas, tags, notes, and content items, and read channels and metrics in Buffer.",
       "version": "1.0.0",
       "sdk": "^1.5",
+      "categories": [
+        "social",
+        "marketing"
+      ],
       "icon": "Share08Icon",
       "iconUrl": "data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjMjMxRjIwIiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+QnVmZmVyPC90aXRsZT48cGF0aCBkPSJNMS4zNzEgNS40NzZMMTEuOTQzIDBsMTAuNjg2IDUuNDc2LTEwLjY4NiA1LjQ5NXptMy4zNiA0LjgxbDcuMjEyIDMuNTQ3IDcuMjg4LTMuNTQ3IDMuMzk4IDEuNjU1LTEwLjY4NiA1LjIwMkwxLjM3MSAxMS45NHptMCA2LjE3MWw3LjIxMiAzLjkxMSA3LjI4OC0zLjkxIDMuMzk4IDEuODE1TDExLjk0MyAyNCAxLjM3MSAxOC4yNzN6Ii8+PC9zdmc+",
       "nodes": [
@@ -309,6 +384,9 @@
       "description": "Read and manage Contentful entries, assets, content types, locales, tags, environments, and webhooks with the Delivery, Preview, and Management APIs, and start a workflow on a content event.",
       "version": "1.0.0",
       "sdk": "^1.2",
+      "categories": [
+        "cms"
+      ],
       "icon": "Database01Icon",
       "iconUrl": "data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjMjQ3OENDIiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+Q29udGVudGZ1bDwvdGl0bGU+PHBhdGggZD0iTTIxLjg3NSAxNi4zNjFjLS4wNDMtLjA0OC0xLjA2Ny0xLjE4LTIuMzY1LTEuMTktLjY4IDAtMS4yODguMjgzLTEuODE1Ljg1OC0uNzczLjg0Mi0yLjM1IDEuODUtNC4yNSAxLjkyMS0xLjU5OC4wNTktMy4wODUtLjU0OC00LjQyMy0xLjgwNS0xLjY0NC0xLjU0NC0yLjE1NS00LjAxNi0xLjMwMi02LjI5Ny44MzQtMi4yMyAyLjc1Mi0zLjYxNiA1LjEzMS0zLjcwN2wuMDQ0LS4wMDRjLjAyNC0uMDAzIDIuMzAyLS4yNTggNC4zMjUgMS41NDguMTcuMTg1IDEuMTU0IDEuMTk3IDIuNDc1IDEuMjI4LjgyMy4wMTggMS41ODYtLjMzNiAyLjI3LTEuMDU1LjYwMi0uNjMyLjg3LTEuMzQyLjc5Ny0yLjExMi0uMTU0LTEuNjEtMS44MDYtMi44NzYtMi4wMy0zLjA0LS4yMTItLjE4NC0xLjg3OC0xLjU3OC00LjQ3Ni0yLjI5NC0yLjUyLS42OTUtNi40Mi0uODUzLTEwLjY4NSAyLjM0OWE3LjMxIDcuMzEgMCAwIDAtLjU1Ny40OWMtLjI4LjIwOC0uNTIzLjQ2Mi0uNzE2Ljc1M2ExMi40NjkgMTIuNDY5IDAgMCAwLTMuMDY0IDguNjc3Yy4yMDcgNi4yODMgNS4yNjUgOS4yOTMgNS42NDYgOS41MS4yNjIuMTcgMi45MDYgMS44MSA2LjQ5NSAxLjgwOSAyLjEwNiAwIDQuNTM4LS41NjUgNy4wMDUtMi4zMjIuMjQ4LS4xMzggMS43MTQtMS4wMTIgMi4xMDMtMi41Mi4yMy0uODk0LjA0Mi0xLjgxNS0uNTYyLTIuNzM3bC0uMDQ2LS4wNnptLTE2LjkzMiAxLjk3YzAtMS4wOS44ODctMS45NzcgMS45NzctMS45NzdzMS45NzcuODg2IDEuOTc3IDEuOTc3YzAgMS4wOS0uODg3IDEuOTc3LTEuOTc3IDEuOTc3cy0xLjk3Ny0uODg3LTEuOTc3LTEuOTc3em0uMTM5LTEzLjY1N2MuMjM2LS4yNzUuNDUxLS40OTguNjI4LS42N2ExLjk2NSAxLjk2NSAwIDAgMSAxLjA4OC0uMzI5YzEuMDkgMCAxLjk3Ny44ODcgMS45NzcgMS45NzdTNy44ODggNy42MyA2Ljc5OCA3LjYzcy0xLjk3Ny0uODg3LTEuOTc3LTEuOTc3YzAtLjM1Ni4wOTYtLjY5LjI2MS0uOTc4ek0xMy4yNDkuOTk5YzMuOTU0IDAgNi42NTcgMi4zMzYgNi44MjYgMi40ODZsLjA0My4wMzRjLjQyLjMgMS41MzIgMS4zMDEgMS42MyAyLjMyNC4wNDQuNDY5LS4xMjYuODk4LS41MiAxLjMxMy0uNDc3LjUtLjk4My43NTItMS41MDQuNzM4LS45NjQtLjAxOS0xLjc0My0uODg3LTEuNzYtLjkwNWwtLjA0Mi0uMDQ0Yy0yLjI5Mi0yLjA2My00LjgzLTEuODU1LTUuMTMtMS44MjJhNi44MiA2LjgyIDAgMCAwLTMuMDEyLjgxOCAzIDMgMCAwIDAtMi4zNC0zLjIxNEM5LjU0MyAxLjQ1IDExLjUxNi45OTkgMTMuMjQ4Ljk5OXpNMy44ODQgNi4zNGEzIDMgMCAwIDAgMi45MTQgMi4zMWMuMTIyIDAgLjI0LS4wMS4zNTgtLjAyNGE3LjMzNiA3LjMzNiAwIDAgMC0uMzkuODY2Yy0uNzUgMi4wMDMtLjU5IDQuMTQuMzU5IDUuODU0LS4wNjgtLjAwNS0uMTM2LS4wMS0uMjA1LS4wMWEyLjk5OSAyLjk5OSAwIDAgMC0yLjk2NyAyLjYgMTAuMDc1IDEwLjA3NSAwIDAgMS0xLjctNS4yODggMTEuNDMgMTEuNDMgMCAwIDEgMS42My02LjMwOXpNMjEuNDk3IDE4LjljLS4zIDEuMTc0LTEuNjE1IDEuODktMS42MjcgMS44OTZsLS4wNTguMDM2Yy02LjI4NyA0LjQ5OS0xMi4xMzcuNjY3LTEyLjM4Mi41MDJsLS4wMzYtLjAyMmEyLjg0OCAyLjg0OCAwIDAgMS0uMDM0LS4wMiAyLjk5OCAyLjk5OCAwIDAgMCAyLjU0My0zLjIyOGMxLjEyNC42NCAyLjMzNi45NTEgMy41OC45MDYgMi4yMTQtLjA4MyA0LjA1Ny0xLjI2NCA0Ljk2Mi0yLjI1LjMyNy0uMzU2LjY3LS41MyAxLjA0OC0uNTNoLjAwNWMuNzYyLjAwNCAxLjQ2LjY4OCAxLjU5My44MjYuNDIxLjY1OC41NTggMS4yOTEuNDA2IDEuODg0eiIvPjwvc3ZnPg==",
       "nodes": [
@@ -335,6 +413,10 @@
       "description": "Use the DataForSEO API for SERP results, keyword data, backlinks, on-page audits, domain analytics, business data, app data, merchant data, content analysis, content generation, and AI optimization. Use it for SEO research and reports.",
       "version": "1.0.0",
       "sdk": "^1.2",
+      "categories": [
+        "marketing",
+        "analytics"
+      ],
       "icon": "Search01Icon",
       "iconUrl": "data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyBpZD0iX9Ch0LvQvtC5XzIiIGRhdGEtbmFtZT0i0KHQu9C+0LkgMiIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSIwIDAgMTQxLjczIDE0MS43MyI+CiAgPGRlZnM+CiAgICA8c3R5bGU+CiAgICAgIC5jbHMtMSB7CiAgICAgICAgZmlsbDogIzJkM2E4YTsKICAgICAgfQoKICAgICAgLmNscy0xLCAuY2xzLTIgewogICAgICAgIHN0cm9rZS13aWR0aDogMHB4OwogICAgICB9CgogICAgICAuY2xzLTIgewogICAgICAgIGZpbGw6ICNlZWNmM2E7CiAgICAgIH0KICAgIDwvc3R5bGU+CiAgPC9kZWZzPgogIDxnIGlkPSJEYXRhRm9yU0VPLWZhdmljb24iPgogICAgPGcgaWQ9ImZhdi0yIj4KICAgICAgPHBhdGggaWQ9Il9jb250b3VyXyIgZGF0YS1uYW1lPSImYW1wO2x0O2NvbnRvdXImYW1wO2d0OyIgY2xhc3M9ImNscy0yIiBkPSJNNDIuMzksNzFjMCwxNS43MywxMi43NSwyOC40OCwyOC40OCwyOC40OHMyOC40OC0xMi43NSwyOC40OC0yOC40OGMwLS4wNC0uMDEtLjA3LS4wMS0uMTFoLTU2Ljk0cy0uMDEuMDctLjAxLjExWiIvPgogICAgICA8cGF0aCBpZD0iX2NvbnRvdXJfLTIiIGRhdGEtbmFtZT0iJmFtcDtsdDtjb250b3VyJmFtcDtndDsiIGNsYXNzPSJjbHMtMiIgZD0iTTcwLjg3LDExNi40OWMtMjQuOTEsMC00NS4xLTIwLjE5LTQ1LjEtNDUuMSwwLS4xNy4wMi0uMzMuMDMtLjVIMGMuMDEsMzkuMTMsMzEuNzMsNzAuODUsNzAuODcsNzAuODUsMTMuOTksMCwyNy4wMS00LjA3LDM4LTExLjA2bC0xNy45Ny0xOC44N2MtNi4wNCwzLTEyLjgzLDQuNjktMjAuMDMsNC42OVoiLz4KICAgICAgPHBhdGggaWQ9Il9jb250b3VyXy0zIiBkYXRhLW5hbWU9IiZhbXA7bHQ7Y29udG91ciZhbXA7Z3Q7IiBjbGFzcz0iY2xzLTIiIGQ9Ik0xMTUuOTQsNzAuODljMCwuMTcuMDMuMzMuMDMuNSwwLDEwLjEtMy4zMiwxOS40My04Ljk0LDI2Ljk1bDE3LjY4LDE4LjU3YzEwLjYtMTIuMzgsMTcuMDEtMjguNDUsMTcuMDItNDYuMDJoLTI1Ljc5WiIvPgogICAgPC9nPgogICAgPGcgaWQ9ImZhdi0xIj4KICAgICAgPHBhdGggaWQ9Il9jb250b3VyXy00IiBkYXRhLW5hbWU9IiZhbXA7bHQ7Y29udG91ciZhbXA7Z3Q7IiBjbGFzcz0iY2xzLTEiIGQ9Ik0yNS43OSw3MC44OGMuMjgtMjQuNjcsMjAuMzQtNDQuNTksNDUuMDgtNDQuNTlzNDQuOCwxOS45Miw0NS4wOCw0NC41OWgyNS43OXMwLDAsMC0uMDFDMTQxLjczLDMxLjczLDExMCwwLDcwLjg3LDBTMCwzMS43MywwLDcwLjg3YzAsMCwwLDAsMCwuMDFoMjUuNzlaIi8+CiAgICAgIDxwYXRoIGlkPSJfY29udG91cl8tNSIgZGF0YS1uYW1lPSImYW1wO2x0O2NvbnRvdXImYW1wO2d0OyIgY2xhc3M9ImNscy0xIiBkPSJNNzAuODcsNDIuNTJjLTE1LjY5LDAtMjguNCwxMi42OS0yOC40NywyOC4zNmg1Ni45NGMtLjA3LTE1LjY3LTEyLjc4LTI4LjM2LTI4LjQ3LTI4LjM2WiIvPgogICAgPC9nPgogIDwvZz4KPC9zdmc+",
       "nodes": [
@@ -415,6 +497,9 @@
       "description": "Send, edit, and react to messages, manage channels, members, and roles with a Discord bot, post with a webhook, and start a workflow on a slash command or a button click. Use it to build Discord bots, alerts, and moderation flows.",
       "version": "1.0.1",
       "sdk": "^1.2",
+      "categories": [
+        "communication"
+      ],
       "icon": "Message01Icon",
       "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbDpzcGFjZT0icHJlc2VydmUiIHZpZXdCb3g9IjAuMDIgNTcuOCA1MTEuOTIgMzk2LjMiPjxwYXRoIGQ9Ik00MzMuNyA5MWE0MTYuNSA0MTYuNSAwIDAgMC0xMDUuNi0zMy4yYy00LjYgOC4yLTkuOSAxOS4zLTEzLjUgMjguMS0zOS40LTUuOS03OC40LTUuOS0xMTcuMSAwLTMuNy04LjgtOS4xLTE5LjktMTMuNy0yOC4xLTM3LjEgNi40LTcyLjYgMTcuNy0xMDUuNyAzMy4zLTY2LjggMTAxLTg1IDE5OS41LTc1LjkgMjk2LjYgNDQuMyAzMy4xIDg3LjMgNTMuMiAxMjkuNiA2Ni40IDEwLjQtMTQuNCAxOS43LTI5LjYgMjcuNy00NS43LTE1LjMtNS44LTI5LjktMTMtNDMuNy0yMS4zIDMuNy0yLjcgNy4yLTUuNiAxMC43LTguNSA4NC4yIDM5LjQgMTc1LjggMzkuNCAyNTkgMCAzLjUgMi45IDcuMSA1LjggMTAuNyA4LjUtMTMuOSA4LjMtMjguNSAxNS41LTQzLjggMjEuMyA4IDE2IDE3LjMgMzEuMyAyNy43IDQ1LjcgNDIuMy0xMy4yIDg1LjMtMzMuMyAxMjkuNi02Ni40IDEwLjgtMTEyLjUtMTgtMjEwLjEtNzYtMjk2LjdNMTcwLjkgMzI4Yy0yNS4zIDAtNDYtMjMuNi00Ni01Mi40czIwLjMtNTIuNCA0Ni01Mi40IDQ2LjUgMjMuNiA0NiA1Mi40Yy4xIDI4LjgtMjAuMiA1Mi40LTQ2IDUyLjRtMTcwLjIgMGMtMjUuMyAwLTQ2LTIzLjYtNDYtNTIuNHMyMC4zLTUyLjQgNDYtNTIuNCA0Ni41IDIzLjYgNDYgNTIuNGMwIDI4LjgtMjAuMyA1Mi40LTQ2IDUyLjQiIHN0eWxlPSJmaWxsOiM1ODY1ZjIiLz48L3N2Zz4=",
       "nodes": [
@@ -441,6 +526,10 @@
       "description": "Change an image: get its size, resize, crop, rotate, blur, make it gray, or convert it to JPEG, PNG, WebP, or AVIF. Use it to prepare images before you upload or send them.",
       "version": "1.1.1",
       "sdk": "^1.1",
+      "categories": [
+        "media",
+        "files"
+      ],
       "icon": "Image01Icon",
       "nodes": [
         {
@@ -458,6 +547,9 @@
       "description": "Send email through an SMTP server, and start a workflow when a new email arrives in an IMAP mailbox. Use it for notifications and reports, or to react to incoming mail.",
       "version": "1.1.1",
       "sdk": "^1.1",
+      "categories": [
+        "email"
+      ],
       "icon": "Mail01Icon",
       "nodes": [
         {
@@ -483,6 +575,9 @@
       "description": "Manage feedback posts, comments, votes, boards, and tags in FeedbackJar, and start a workflow when a post or comment changes. Use it to move user feedback into your other tools.",
       "version": "1.0.1",
       "sdk": "^1.2",
+      "categories": [
+        "productivity"
+      ],
       "icon": "BubbleChatIcon",
       "iconUrl": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDY2IiBoZWlnaHQ9IjM1NSIgdmlld0JveD0iMCAwIDQ2NiAzNTUiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0xNS40NDQgMzU0Ljk5MUgyMDcuODI4SDQwMy45NDZDNDM4LjAwOSAzNTQuOTkxIDQ2NS42MjQgMzI3LjM0OSA0NjUuNjI0IDI5My4yNTJWNjEuNzQ0MUM0NjUuNjI0IDI3LjY0NjkgNDM4LjAwOSAwLjAwNTYyMTM1IDQwMy45NDYgMC4wMDUwMDY4NkwxMjYuMzk5IDEuMDI0NTRlLTA4QzkyLjMzNDcgLTAuMDAwNjE0NDg4IDY0LjcyMDIgMjcuNjQxMSA2NC43MjAyIDYxLjczOTFWMjIyLjY2N0M2NC43MjAyIDIyOC40NTMgNjMuMDk1OCAyMzQuMTIyIDYwLjAzMjEgMjM5LjAyOUwyLjM2ODcyIDMzMS4zNzZDLTQuMDUwNTQgMzQxLjY1NSAzLjMzMjgzIDM1NC45OTEgMTUuNDQ0IDM1NC45OTFaTTM2NS4zOTcgMTc3LjQ5OEMzMjAuOTcyIDE1Ny4yODIgMjg1LjM2NyAxMjEuNjQyIDI2NS4xNzEgNzcuMTcyOEMyNDQuOTczIDEyMS42NDIgMjA5LjM2OCAxNTcuMjgyIDE2NC45NDUgMTc3LjQ5OEMyMDkuMzY4IDE5Ny43MTYgMjQ0Ljk3MyAyMzMuMzU3IDI2NS4xNzEgMjc3LjgyNUMyODUuMzY3IDIzMy4zNTcgMzIwLjk3MiAxOTcuNzE2IDM2NS4zOTcgMTc3LjQ5OFoiIGZpbGw9IiNGNjQyNDIiLz48L3N2Zz4K",
       "nodes": [
@@ -508,6 +603,10 @@
       "description": "Manage Ghost posts, pages, tags, tiers, newsletters, offers, members, images, and webhooks with the Admin API, read published content with the Content API, and start a workflow on a Ghost webhook event.",
       "version": "1.0.0",
       "sdk": "^1.2",
+      "categories": [
+        "cms",
+        "email"
+      ],
       "icon": "Edit02Icon",
       "iconUrl": "data:image/svg+xml;base64,PHN2ZyByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8c3R5bGU+CiAgICBwYXRoIHsgZmlsbDogIzBhMGEwYTsgfQogICAgQG1lZGlhIChwcmVmZXJzLWNvbG9yLXNjaGVtZTogZGFyaykgewogICAgICBwYXRoIHsgZmlsbDogI2ZhZmFmYTsgfQogICAgfQogIDwvc3R5bGU+CiAgPHRpdGxlPkdob3N0PC90aXRsZT4KICA8cGF0aCBkPSJNMTIgMEM1LjM3MyAwIDAgNS4zNzMgMCAxMnM1LjM3MyAxMiAxMiAxMiAxMi01LjM3MyAxMi0xMlMxOC42MjcgMCAxMiAwem0uMjU2IDIuMzEzYzIuNDcuMDA1IDUuMTE2IDIuMDA4IDUuODk4IDIuOTYybC4yNDQuM2MxLjY0IDEuOTk0IDMuNTY5IDQuMzQgMy41NjkgNi45NjYgMCAzLjcxOS0yLjk4IDUuODA4LTYuMTU4IDcuNTA4LTEuNDMzLjc2Ni0yLjk4IDEuNTA4LTQuNzQ4IDEuNTA4LTQuNTQzIDAtOC4zNjYtMy41NjktOC4zNjYtOC4xMTIgMC0uNzA2LjE3LTEuNDI1LjM0Mi0yLjE1LjEyMi0uNTE1LjI0NC0xLjAzMy4zMDctMS41NDkuNTQ4LTQuNTM5IDIuOTY3LTYuNzk1IDguNDIyLTcuNDA4YTQuMjkgNC4yOSAwIDAxLjQ5LS4wMjZaIi8+Cjwvc3ZnPgo=",
       "nodes": [
@@ -534,6 +633,9 @@
       "description": "Work with issues, repositories, files, and releases on GitHub, and start a workflow on an event in a repository, such as a push or a new issue. Use it to automate your development work.",
       "version": "1.1.1",
       "sdk": "^1.1",
+      "categories": [
+        "developer"
+      ],
       "icon": "GitBranchIcon",
       "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbDpzcGFjZT0icHJlc2VydmUiIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cGF0aCBkPSJNMjU2IDYuM0MxMTQuNiA2LjMgMCAxMjAuOSAwIDI2Mi4zYzAgMTEzLjMgNzMuMyAyMDkgMTc1IDI0Mi45IDEyLjggMi4yIDE3LjYtNS40IDE3LjYtMTIuMiAwLTYuMS0uMy0yNi4yLS4zLTQ3LjctNjQuMyAxMS44LTgxLTE1LjctODYuMS0zMC4xLTIuOS03LjQtMTUuNC0zMC4xLTI2LjItMzYuMi05LTQuOC0yMS44LTE2LjYtLjMtMTcgMjAuMi0uMyAzNC42IDE4LjYgMzkuNCAyNi4yIDIzIDM4LjcgNTkuOCAyNy44IDc0LjYgMjEuMSAyLjItMTYuNiA5LTI3LjggMTYuMy0zNC4yLTU3LTYuNC0xMTYuNS0yOC41LTExNi41LTEyNi40IDAtMjcuOCA5LjktNTAuOSAyNi4yLTY4LjgtMi42LTYuNC0xMS41LTMyLjYgMi42LTY3LjggMCAwIDIxLjQtNi43IDcwLjQgMjYuMiAyMC41LTUuOCA0Mi4yLTguNiA2NC04LjZzNDMuNSAyLjkgNjQgOC42YzQ5LTMzLjMgNzAuNC0yNi4yIDcwLjQtMjYuMiAxNC4xIDM1LjIgNS4xIDYxLjQgMi42IDY3LjggMTYuMyAxNy45IDI2LjIgNDAuNiAyNi4yIDY4LjggMCA5OC4yLTU5LjggMTIwLTExNi44IDEyNi40IDkuMyA4IDE3LjMgMjMuNCAxNy4zIDQ3LjQgMCAzNC4yLS4zIDYxLjgtLjMgNzAuNCAwIDYuNyA0LjggMTQuNyAxNy42IDEyLjJDNDM4LjcgNDcxLjMgNTEyIDM3NS4zIDUxMiAyNjIuM2MwLTE0MS40LTExNC42LTI1Ni0yNTYtMjU2IiBzdHlsZT0iZmlsbC1ydWxlOmV2ZW5vZGQ7Y2xpcC1ydWxlOmV2ZW5vZGQ7ZmlsbDojMWIxZjIzIi8+PC9zdmc+Cg==",
       "nodes": [
@@ -560,6 +662,9 @@
       "description": "Send, reply to, and draft emails in Gmail. Read, search, label, trash, and delete messages and threads, with attachments as binary data. A trigger starts a run for each new email that matches a query. Connect with Google sign-in or a service account.",
       "version": "1.1.0",
       "sdk": "^1.2",
+      "categories": [
+        "email"
+      ],
       "icon": "Mail01Icon",
       "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbDpzcGFjZT0icHJlc2VydmUiIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cGF0aCBkPSJNMzQuOSA0NDhoODEuNVYyNTAuMkwwIDE2M3YyNTAuMkMwIDQzMi41IDE1LjcgNDQ4IDM0LjkgNDQ4IiBzdHlsZT0iZmlsbDojNDI4NWY0Ii8+PHBhdGggZD0iTTM5NS42IDQ0OGg4MS41YzE5LjMgMCAzNC45LTE1LjcgMzQuOS0zNC45VjE2M2wtMTE2LjQgODcuMyIgc3R5bGU9ImZpbGw6IzM0YTg1MyIvPjxwYXRoIGQ9Ik0zOTUuNiA5OXYxNTEuM0w1MTIgMTYzdi00Ni41YzAtNDMuMi00OS4zLTY3LjgtODMuOC00MS45IiBzdHlsZT0iZmlsbDojZmJiYzA0Ii8+PHBhdGggZD0iTTExNi40IDI1MC4yVjk5TDI1NiAyMDMuNyAzOTUuNiA5OXYxNTEuM0wyNTYgMzU1IiBzdHlsZT0iZmlsbDojZWE0MzM1Ii8+PHBhdGggZD0iTTAgMTE2LjRWMTYzbDExNi40IDg3LjNWOTlMODMuOCA3NC41QzQ5LjIgNDguNiAwIDczLjIgMCAxMTYuNCIgc3R5bGU9ImZpbGw6I2M1MjIxZiIvPjwvc3ZnPg==",
       "nodes": [
@@ -586,6 +691,9 @@
       "description": "Get reports and user activity from Google Analytics. Connect with Google sign-in.",
       "version": "1.1.0",
       "sdk": "^1.7",
+      "categories": [
+        "analytics"
+      ],
       "icon": "Analytics01Icon",
       "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbDpzcGFjZT0icHJlc2VydmUiIGlkPSJzdmc0MjQzIiB4PSIwIiB5PSIwIiB2ZXJzaW9uPSIxLjEiIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48c3R5bGU+LnN0MXtmaWxsOiNlMzczMDB9PC9zdHlsZT48ZyBpZD0iZzY2MjgiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0xNzQuOTUgLTMzOS4xOClzY2FsZSgzLjU0ODU2KSI+PHBhdGggaWQ9InBhdGgzODA2IiBkPSJNMTQ5LjMgMTEyLjhWMjIxYzAgMTIuMSA4LjQgMTguOSAxNy4yIDE4LjkgOC4yIDAgMTcuMi01LjcgMTcuMi0xOC45VjExMy42YzAtMTEuMS04LjItMTgtMTcuMi0xOHMtMTcuMiA3LjYtMTcuMiAxNy4yIiBzdHlsZT0iZmlsbDojZjhhYjAwIi8+PHBhdGggaWQ9InBhdGgzODA4IiBkPSJNMTA0LjIgMTY3LjdWMjIxYzAgMTIuMSA4LjQgMTguOSAxNy4yIDE4LjkgOC4yIDAgMTcuMi01LjcgMTcuMi0xOC45di01Mi41YzAtMTEuMS04LjItMTgtMTcuMi0xOHMtMTcuMiA3LjctMTcuMiAxNy4yIiBjbGFzcz0ic3QxIi8+PHBhdGggaWQ9InBhdGgzODEwIiBkPSJNOTMuNiAyMjIuN2MwIDkuNS03LjcgMTcuMi0xNy4yIDE3LjJzLTE3LjItNy43LTE3LjItMTcuMiA3LjctMTcuMiAxNy4yLTE3LjIgMTcuMiA3LjYgMTcuMiAxNy4yIiBjbGFzcz0ic3QxIi8+PC9nPjwvc3ZnPg==",
       "nodes": [
@@ -606,6 +714,9 @@
       "description": "Create, read, update, and delete events in Google Calendar. List calendars, quick add an event, check free and busy times, and start a workflow on new or changed events. Connect with Google sign-in or a service account.",
       "version": "1.0.1",
       "sdk": "^1.2",
+      "categories": [
+        "productivity"
+      ],
       "icon": "Calendar01Icon",
       "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbDpzcGFjZT0icHJlc2VydmUiIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cGF0aCBkPSJNMzg3IDExNy41IDI2NS43IDEwNGwtMTQ4LjIgMTMuNUwxMDQgMjUyLjIgMTE3LjUgMzg3bDEzNC43IDE2LjhMMzg3IDM4N2wxMy41LTEzOC4xeiIgc3R5bGU9ImZpbGw6I2ZmZiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMy43NSAzLjc1KSIvPjxwYXRoIGQ9Ik0xNzYuNTUgMzMwLjM1Yy0xMC4xLTYuOC0xNy0xNi43LTIwLjktMjkuOWwyMy40LTkuNmMyLjEgOC4xIDUuOCAxNC4zIDExLjEgMTguOCA1LjMgNC40IDExLjcgNi42IDE5LjEgNi42IDcuNiAwIDE0LjItMi4zIDE5LjctN3M4LjMtMTAuNiA4LjMtMTcuOHEwLTEwLjk1LTguNy0xOGMtNS44LTQuNi0xMy4xLTctMjEuOC03aC0xMy41di0yMy4xaDEyLjFjNy41IDAgMTMuOC0yIDE4LjktNi4xIDUuMS00IDcuNy05LjYgNy43LTE2LjZxMC05LjQ1LTYuOS0xNWMtNC42LTMuNy0xMC40LTUuNi0xNy40LTUuNi02LjkgMC0xMi4zIDEuOC0xNi40IDUuNS00IDMuNy03IDguMi04LjggMTMuNWwtMjMuMS05LjZjMy4xLTguNyA4LjctMTYuNCAxNi45LTIzIDguMy02LjYgMTguOC0xMCAzMS42LTEwIDkuNSAwIDE4IDEuOCAyNS41IDUuNXMxMy41IDguOCAxNy44IDE1LjJjNC4zIDYuNSA2LjQgMTMuOCA2LjQgMjEuOSAwIDguMy0yIDE1LjItNiAyMXEtNiA4LjU1LTE0LjcgMTMuMnYxLjRjNy42IDMuMiAxMy45IDguMSAxOC44IDE0LjdzNy4zIDE0LjQgNy4zIDIzLjYtMi4zIDE3LjMtNyAyNC41Yy00LjYgNy4yLTExLjEgMTIuOC0xOS4yIDE2LjktOC4yIDQuMS0xNy40IDYuMi0yNy42IDYuMi0xMS42IDAtMjIuNS0zLjQtMzIuNi0xMC4ybTE0My40LTExNi0yNS41IDE4LjYtMTIuOC0xOS41IDQ2LTMzLjJoMTcuN3YxNTYuN2gtMjUuM3YtMTIyLjZ6IiBzdHlsZT0iZmlsbDojMWE3M2U4Ii8+PHBhdGggZD0iTTM4NyA1MDguMiA1MDguMiAzODdsLTYwLjYtMjctNjAuNiAyNy0yNyA2MC42eiIgc3R5bGU9ImZpbGw6I2VhNDMzNSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMy43NSAzLjc1KSIvPjxwYXRoIGQ9Im05MC42IDQ0Ny42IDI2LjkgNjAuNkgzODdWMzg3SDExNy41eiIgc3R5bGU9ImZpbGw6IzM0YTg1MyIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMy43NSAzLjc1KSIvPjxwYXRoIGQ9Ik0zNi43LTMuOEMxNC4zLTMuOC0zLjggMTQuMy0zLjggMzYuN1YzODdsNjAuNiAyNi45IDYwLjYtMjYuOVYxMTcuNUgzODdsMjYuOS02MC42TDM4Ny0zLjh6IiBzdHlsZT0iZmlsbDojNDI4NWY0IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzLjc1IDMuNzUpIi8+PHBhdGggZD0iTS0zLjggMzg3djgwLjhjMCAyMi4zIDE4LjEgNDAuNCA0MC40IDQwLjRoODAuOFYzODd6IiBzdHlsZT0iZmlsbDojMTg4MDM4IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzLjc1IDMuNzUpIi8+PHBhdGggZD0iTTM4NyAxMTcuNVYzODdoMTIxLjNWMTE3LjVsLTYwLjYtMjYuOXoiIHN0eWxlPSJmaWxsOiNmYmJjMDQiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMuNzUgMy43NSkiLz48cGF0aCBkPSJNNTA4LjIgMTE3LjVWMzYuN2MwLTIyLjMtMTguMS00MC40LTQwLjQtNDAuNEgzODd2MTIxLjNoMTIxLjJ6IiBzdHlsZT0iZmlsbDojMTk2N2QyIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzLjc1IDMuNzUpIi8+PC9zdmc+",
       "nodes": [
@@ -632,6 +743,10 @@
       "description": "Find, upload, download, copy, move, delete, and share files and folders in Google Drive. Start a workflow when a file is new or changed. Connect with Google sign-in or a service account.",
       "version": "1.0.1",
       "sdk": "^1.2",
+      "categories": [
+        "files",
+        "productivity"
+      ],
       "icon": "HardDriveIcon",
       "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbDpzcGFjZT0icHJlc2VydmUiIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cGF0aCBkPSJtMzguNyA0MTkuMyAyMi42IDM5YzQuNyA4LjIgMTEuNCAxNC43IDE5LjQgMTkuNGw4MC42LTEzOS42SDBjMCA5LjEgMi4zIDE4LjIgNyAyNi40eiIgc3R5bGU9ImZpbGw6IzAwNjZkYSIvPjxwYXRoIGQ9Ik0yNTYgMTczLjkgMTc1LjQgMzQuM2MtNy45IDQuNy0xNC43IDExLjEtMTkuNCAxOS40TDcgMzExLjdjLTQuNiA4LTcgMTcuMS03IDI2LjRoMTYxLjN6IiBzdHlsZT0iZmlsbDojMDBhYzQ3Ii8+PHBhdGggZD0iTTQzMS40IDQ3Ny43YzcuOS00LjcgMTQuNy0xMS4xIDE5LjQtMTkuNGw5LjQtMTYuMSA0NC45LTc3LjdjNC43LTguMiA3LTE3LjMgNy0yNi40SDM1MC43bDM0LjMgNjcuNHoiIHN0eWxlPSJmaWxsOiNlYTQzMzUiLz48cGF0aCBkPSJtMjU2IDE3My45IDgwLjYtMTM5LjZjLTcuOS00LjctMTctNy0yNi40LTdIMjAxLjhjLTkuNCAwLTE4LjUgMi42LTI2LjQgN3oiIHN0eWxlPSJmaWxsOiMwMDgzMmQiLz48cGF0aCBkPSJNMzUwLjcgMzM4LjFIMTYxLjNMODAuNiA0NzcuN2M3LjkgNC43IDE3IDcgMjYuNCA3aDI5OGM5LjQgMCAxOC41LTIuNiAyNi40LTd6IiBzdHlsZT0iZmlsbDojMjY4NGZjIi8+PHBhdGggZD0iTTQzMC41IDE4Mi43IDM1NiA1My43Yy00LjctOC4yLTExLjQtMTQuNy0xOS40LTE5LjRMMjU2IDE3My45bDk0LjcgMTY0LjJoMTYxYzAtOS4xLTIuMy0xOC4yLTctMjYuNHoiIHN0eWxlPSJmaWxsOiNmZmJhMDAiLz48L3N2Zz4=",
       "nodes": [
@@ -658,6 +773,9 @@
       "description": "Read, append, update, and delete rows in Google Sheets, with a header row that maps each row to an object. Create spreadsheets and tabs, and clear ranges. Connect with Google sign-in or a service account.",
       "version": "1.0.1",
       "sdk": "^1.2",
+      "categories": [
+        "productivity"
+      ],
       "icon": "Table01Icon",
       "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB3aWR0aD0iNDkiIGhlaWdodD0iNjciPjxkZWZzPjxwYXRoIGlkPSJhIiBkPSJNMjkuNTgzIDBINC40MzhBNC40NSA0LjQ1IDAgMCAwIDAgNC40Mzh2NTYuMjA4YTQuNDUgNC40NSAwIDAgMCA0LjQzOCA0LjQzN2gzOC40NThhNC40NSA0LjQ1IDAgMCAwIDQuNDM3LTQuNDM3VjE3Ljc1eiIvPjxwYXRoIGlkPSJjIiBkPSJNMjkuNTgzIDBINC40MzhBNC40NSA0LjQ1IDAgMCAwIDAgNC40Mzh2NTYuMjA4YTQuNDUgNC40NSAwIDAgMCA0LjQzOCA0LjQzN2gzOC40NThhNC40NSA0LjQ1IDAgMCAwIDQuNDM3LTQuNDM3VjE3Ljc1eiIvPjxwYXRoIGlkPSJlIiBkPSJNMjkuNTgzIDBINC40MzhBNC40NSA0LjQ1IDAgMCAwIDAgNC40Mzh2NTYuMjA4YTQuNDUgNC40NSAwIDAgMCA0LjQzOCA0LjQzN2gzOC40NThhNC40NSA0LjQ1IDAgMCAwIDQuNDM3LTQuNDM3VjE3Ljc1eiIvPjxwYXRoIGlkPSJoIiBkPSJNMjkuNTgzIDBINC40MzhBNC40NSA0LjQ1IDAgMCAwIDAgNC40Mzh2NTYuMjA4YTQuNDUgNC40NSAwIDAgMCA0LjQzOCA0LjQzN2gzOC40NThhNC40NSA0LjQ1IDAgMCAwIDQuNDM3LTQuNDM3VjE3Ljc1eiIvPjxwYXRoIGlkPSJqIiBkPSJNMjkuNTgzIDBINC40MzhBNC40NSA0LjQ1IDAgMCAwIDAgNC40Mzh2NTYuMjA4YTQuNDUgNC40NSAwIDAgMCA0LjQzOCA0LjQzN2gzOC40NThhNC40NSA0LjQ1IDAgMCAwIDQuNDM3LTQuNDM3VjE3Ljc1eiIvPjxwYXRoIGlkPSJsIiBkPSJNMjkuNTgzIDBINC40MzhBNC40NSA0LjQ1IDAgMCAwIDAgNC40Mzh2NTYuMjA4YTQuNDUgNC40NSAwIDAgMCA0LjQzOCA0LjQzN2gzOC40NThhNC40NSA0LjQ1IDAgMCAwIDQuNDM3LTQuNDM3VjE3Ljc1eiIvPjxwYXRoIGlkPSJuIiBkPSJNMjkuNTgzIDBINC40MzhBNC40NSA0LjQ1IDAgMCAwIDAgNC40Mzh2NTYuMjA4YTQuNDUgNC40NSAwIDAgMCA0LjQzOCA0LjQzN2gzOC40NThhNC40NSA0LjQ1IDAgMCAwIDQuNDM3LTQuNDM3VjE3Ljc1eiIvPjxyYWRpYWxHcmFkaWVudCBpZD0icCIgY3g9IjMuMTY4JSIgY3k9IjIuNzE3JSIgcj0iMTYxLjI0OSUiIGZ4PSIzLjE2OCUiIGZ5PSIyLjcxNyUiIGdyYWRpZW50VHJhbnNmb3JtPSJtYXRyaXgoMSAwIDAgLjcyNzI3IDAgLjAwNykiPjxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNGRkYiIHN0b3Atb3BhY2l0eT0iLjEiLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNGRkYiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJmIiB4MT0iNTAuMDA1JSIgeDI9IjUwLjAwNSUiIHkxPSI4LjU4NiUiIHkyPSIxMDAuMDE0JSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzI2MzIzOCIgc3RvcC1vcGFjaXR5PSIuMiIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzI2MzIzOCIgc3RvcC1vcGFjaXR5PSIuMDIiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKC44MzMgLjk1OCkiPjxtYXNrIGlkPSJiIiBmaWxsPSIjZmZmIj48dXNlIHhsaW5rOmhyZWY9IiNhIi8+PC9tYXNrPjxwYXRoIGZpbGw9IiMwRjlENTgiIGZpbGwtcnVsZT0ibm9uemVybyIgZD0iTTI5LjU4MyAwSDQuNDM4QTQuNDUgNC40NSAwIDAgMCAwIDQuNDM4djU2LjIwOGE0LjQ1IDQuNDUgMCAwIDAgNC40MzggNC40MzdoMzguNDU4YTQuNDUgNC40NSAwIDAgMCA0LjQzNy00LjQzN1YxNy43NUwzNi45OCAxMC4zNTR6IiBtYXNrPSJ1cmwoI2IpIi8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKC44MzMgLjk1OCkiPjxtYXNrIGlkPSJkIiBmaWxsPSIjZmZmIj48dXNlIHhsaW5rOmhyZWY9IiNjIi8+PC9tYXNrPjxwYXRoIGZpbGw9IiNGMUYxRjEiIGZpbGwtcnVsZT0ibm9uemVybyIgZD0iTTExLjgzMyAzMS44MDJWNTMuMjVIMzUuNVYzMS44MDJ6bTEwLjM1NSAxOC40OWgtNy4zOTZ2LTMuNjk4aDcuMzk2em0wLTUuOTE3aC03LjM5NnYtMy42OThoNy4zOTZ6bTAtNS45MTdoLTcuMzk2VjM0Ljc2aDcuMzk2em0xMC4zNTQgMTEuODM0aC03LjM5NnYtMy42OThoNy4zOTZ6bTAtNS45MTdoLTcuMzk2di0zLjY5OGg3LjM5NnptMC01LjkxN2gtNy4zOTZWMzQuNzZoNy4zOTZ6IiBtYXNrPSJ1cmwoI2QpIi8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKC44MzMgLjk1OCkiPjxtYXNrIGlkPSJnIiBmaWxsPSIjZmZmIj48dXNlIHhsaW5rOmhyZWY9IiNlIi8+PC9tYXNrPjxwYXRoIGZpbGw9InVybCgjZikiIGZpbGwtcnVsZT0ibm9uemVybyIgZD0iTTMwLjg4MSAxNi40NTIgNDcuMzMzIDMyLjlWMTcuNzV6IiBtYXNrPSJ1cmwoI2cpIi8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKC44MzMgLjk1OCkiPjxtYXNrIGlkPSJpIiBmaWxsPSIjZmZmIj48dXNlIHhsaW5rOmhyZWY9IiNoIi8+PC9tYXNrPjxnIG1hc2s9InVybCgjaSkiPjxwYXRoIGZpbGw9IiM4N0NFQUMiIGZpbGwtcnVsZT0ibm9uemVybyIgZD0iTTI5LjU4MyAwdjEzLjMxM2E0LjQzNiA0LjQzNiAwIDAgMCA0LjQzOCA0LjQzN2gxMy4zMTJ6Ii8+PC9nPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSguODMzIC45NTgpIj48bWFzayBpZD0iayIgZmlsbD0iI2ZmZiI+PHVzZSB4bGluazpocmVmPSIjaiIvPjwvbWFzaz48cGF0aCBmaWxsPSIjRkZGIiBmaWxsLW9wYWNpdHk9Ii4yIiBmaWxsLXJ1bGU9Im5vbnplcm8iIGQ9Ik00LjQzOCAwQTQuNDUgNC40NSAwIDAgMCAwIDQuNDM4di4zN0E0LjQ1IDQuNDUgMCAwIDEgNC40MzguMzdoMjUuMTQ1VjB6IiBtYXNrPSJ1cmwoI2spIi8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKC44MzMgLjk1OCkiPjxtYXNrIGlkPSJtIiBmaWxsPSIjZmZmIj48dXNlIHhsaW5rOmhyZWY9IiNsIi8+PC9tYXNrPjxwYXRoIGZpbGw9IiMyNjMyMzgiIGZpbGwtb3BhY2l0eT0iLjIiIGZpbGwtcnVsZT0ibm9uemVybyIgZD0iTTQyLjg5NiA2NC43MTRINC40MzhBNC40NSA0LjQ1IDAgMCAxIDAgNjAuMjc2di4zN2E0LjQ1IDQuNDUgMCAwIDAgNC40MzggNC40MzdoMzguNDU4YTQuNDUgNC40NSAwIDAgMCA0LjQzNy00LjQzN3YtLjM3YTQuNDUgNC40NSAwIDAgMS00LjQzNyA0LjQzOCIgbWFzaz0idXJsKCNtKSIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSguODMzIC45NTgpIj48bWFzayBpZD0ibyIgZmlsbD0iI2ZmZiI+PHVzZSB4bGluazpocmVmPSIjbiIvPjwvbWFzaz48cGF0aCBmaWxsPSIjMjYzMjM4IiBmaWxsLW9wYWNpdHk9Ii4xIiBmaWxsLXJ1bGU9Im5vbnplcm8iIGQ9Ik0zNC4wMiAxNy43NWE0LjQzNiA0LjQzNiAwIDAgMS00LjQzNy00LjQzN3YuMzdhNC40MzYgNC40MzYgMCAwIDAgNC40MzggNC40MzdoMTMuMzEydi0uMzd6IiBtYXNrPSJ1cmwoI28pIi8+PC9nPjxwYXRoIGZpbGw9InVybCgjcCkiIGZpbGwtcnVsZT0ibm9uemVybyIgZD0iTTI5LjU4MyAwSDQuNDM4QTQuNDUgNC40NSAwIDAgMCAwIDQuNDM4djU2LjIwOGE0LjQ1IDQuNDUgMCAwIDAgNC40MzggNC40MzdoMzguNDU4YTQuNDUgNC40NSAwIDAgMCA0LjQzNy00LjQzN1YxNy43NXoiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC44MzMgLjk1OCkiLz48L2c+PC9zdmc+",
       "nodes": [
@@ -679,6 +797,10 @@
       "description": "Make images and videos with the Higgsfield API: run any Higgsfield model, wait for the result or check it later, and cancel or delete a request. Use it for AI video, ads, and image steps in a workflow.",
       "version": "1.0.1",
       "sdk": "^1.2",
+      "categories": [
+        "ai",
+        "media"
+      ],
       "icon": "Video01Icon",
       "iconUrl": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgdmlld0JveD0iMCAwIDUxMiA1MTIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwMF8yMDU5XzI1KSI+CjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iOTIiIGZpbGw9IiNEMUZFMTciLz4KPHBhdGggZD0iTTQxOS4wNTUgMjUzLjkxMUw0MTguNzUzIDI1MC41MDVDNDE1Ljg5MyAyMTcuODIzIDM5NS4yOCAxNTYuMzM0IDMzOC4wOTkgMTU2LjMzNEMyOTUuNjY4IDE1Ni4zMzQgMjYzLjYxNCAxOTkuNTQ4IDIzNS4zMjYgMjM3LjY0N0MyMTIuNzU0IDI2OC4xNTggMTkzLjE5NiAyOTQuMzMzIDE3MS42NzYgMjk0LjMzM0MxNjUuOTU2IDI5My43MTUgMTU4LjU4NSAyOTAuNzcxIDE1NC4wNzMgMjg0LjExMkMxNTAuMDA5IDI3OC4wNjkgMTQ4Ljk1NyAyNzAuMzI2IDE1MS4wNjIgMjYxLjAzMkMxNTQuMzcgMjQ2LjMxOCAxNzMuMzMyIDIzMi42ODggMTkzLjM0MyAyMTguMTI5QzIwNC4zMjUgMjEwLjM4NiAyMTUuNjEzIDIwMi4xNzYgMjIzLjQzOCAxOTQuMjc4QzI0Ni4wMTEgMTcxLjgyIDI1Ny40NDYgMTU1LjU1NyAyNTcuNDQ2IDEyOS4zODNDMjU3LjQ0NiAxMDMuMjEgMjQzLjQ1MyA5MC4xOTY0IDIzMS43MTYgODQuNjE5OEMyMDguMjQyIDczLjQ3MSAxNzMuNzg1IDc5Ljk3NTYgMTUxLjgxNyA5OS40OTM3QzE0OC41MDggMTAyLjU5MyAxNDUuMTk1IDEwNS41MzIgMTQyLjE4NSAxMDguMzJDMTIwLjA2NSAxMjguNjExIDEwNS4xNyAxNDIuMzk3IDcxLjAxMTcgMTMxLjg2MVYxNzQuMjk4QzExNi4zMDQgMTk0Ljg5OSAxNTQuMzc1IDE1NS41NTcgMTY4LjgyMSAxMzcuNDM3QzE3OS45NTQgMTI1LjUxMiAxOTEuNjkxIDExOC41NDEgMjAwLjQyMSAxMTguNTQxSDIwMC44NzRDMjA0Ljc4NyAxMTguNjk2IDIwOC4wOTUgMTIwLjI0NiAyMTAuNTA2IDEyMy4wMzRDMjE0LjQxOSAxMjcuNjgzIDIxNS45MjQgMTMzLjEwNCAyMTUuMTY5IDEzOS4xNDJDMjEzLjUxMyAxNTEuODQ1IDIwMC43MjMgMTY2LjcxIDE3Ny4yNDkgMTgyLjk3NEMxNDkuNzEyIDIwMi4wMjUgMTAzLjY2OSAyMzMuOTMxIDEwMC4wNTUgMjc0LjA0NkM5Ny4zNDU3IDMwMi44NTcgMTExLjc5MiAzMzEuNjY0IDEzNC4zNjQgMzQyLjgxM0MxODcuMDI4IDM2OC41MjMgMjE5LjA4MiAzMjQuMjI3IDI1My4wODUgMjc3LjQ1MkMyNzkuMTE3IDI0MS4zNjQgMzAzLjc5NSAyMDcuMTM2IDMzOC4xMDMgMjA3LjEzNkMzNjguOTQ5IDIwNy4xMzYgMzgwLjM4NSAyMzMuNDY1IDM4MC4zODUgMjUwLjAzOVYyNTMuMjk0TDM3Ny4zNzUgMjUzLjkxMUMzMDIuNTkxIDI2Ny41NDIgMjYxLjgxMiAzMzkuNzE4IDI2MS44MTIgMzczLjAxNkMyNjEuODEyIDQwNi4zMTcgMjg5LjE5OCA0MzQuODE3IDMyMi45MDMgNDM0LjgxN0MzNjIuMzI4IDQzNC44MTcgNDExLjA3OSA0MDAuMTIyIDQxOC45MDUgMzAyLjU0Nkw0MTkuMjA3IDI5OC45ODZINDUwLjM1NFYyNTMuOTE1TDQxOS4wNTUgMjUzLjkxMVpNMzc4LjI3NiAzMDMuOTM2QzM3Mi4yNTkgMzYyLjMyNiAzNDMuMjE1IDM4OS41ODggMzI1LjYxMSAzODkuNTg4QzMxNy42MzYgMzg5LjU4OCAzMDYuNTA0IDM4Mi43NzEgMzA2LjUwNCAzNzAuMDczQzMwNi41MDQgMzU1LjgyNiAzMjcuMTE3IDMxMi42MTIgMzczLjQ2MiAyOTkuNzU4TDM3OC44NzkgMjk4LjM2NEwzNzguMjc2IDMwMy45MzZaIiBmaWxsPSJibGFjayIvPgo8L2c+CjxkZWZzPgo8Y2xpcFBhdGggaWQ9ImNsaXAwXzIwNTlfMjUiPgo8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgZmlsbD0id2hpdGUiLz4KPC9jbGlwUGF0aD4KPC9kZWZzPgo8L3N2Zz4K",
       "nodes": [
@@ -699,6 +821,10 @@
       "description": "Schedule and manage social media posts, upload media, and read profiles, teams, and members in Hootsuite. Use it to automate your social publishing.",
       "version": "1.0.0",
       "sdk": "^1.2",
+      "categories": [
+        "social",
+        "marketing"
+      ],
       "icon": "Share2Icon",
       "iconUrl": "data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjRkY0QzQ2IiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+SG9vdHN1aXRlPC90aXRsZT48cGF0aCBkPSJNMTEuNDE3IDExLjE0Yy41MDUuNzUuMjggMS41NzItLjM4IDIuMDE3LS42Ni40NDQtMS41MDUuMzQzLTIuMDEtLjQwNy0uNTA2LS43NS0uMjgyLTEuNTcyLjM3OC0yLjAxNy42Ni0uNDQ0IDEuNTA2LS4zNDMgMi4wMTIuNDA3em01LjAxNy0uMjc0Yy0uNjYuNDQ0LS44ODQgMS4yNjYtLjM3OSAyLjAxNi41MDYuNzUgMS4zNTIuODUyIDIuMDEyLjQwNy42Ni0uNDQ0Ljg4NC0xLjI2Ni4zNzktMi4wMTYtLjUwNi0uNzUtMS4zNTItLjg1Mi0yLjAxMi0uNDA3em03LjQyMi03LjA4NkwxOS4wMyA2LjYzOGwuMjM2LjI3MmMyLjIyNCAyLjYxMyAzLjU5MSA2LjQwOSA0LjI0NyA4LjYwNmE0LjM2MiA0LjM2MiAwIDAgMS0uNjM4IDMuOEMyMS40NDkgMjEuMjk1IDE4LjM5OCAyNCAxMi4zNjkgMjRjLTYuNTggMC0xMC0zLjI1LTExLjY0NC01LjI1MWEzLjExNyAzLjExNyAwIDAgMS0uNTEtMy4wNjdjLjkwOS0yLjQ0NCAyLjc2Ni03LjEyNiA0LjI1Ny04LjgyNWExMy4xNTggMTMuMTU4IDAgMCAxIDIuODk3LTIuNDc4TDIuNC41MzRjLS4yNy0uMjA4LS4wMzQtLjYzMi4yODUtLjUxM2w4LjA3NyAzLjAwNmMuMzgtLjA2Ni43NTgtLjEgMS4xMy0uMSAxLjQwNyAwIDIuNzM3LjMwNyA0LjA3NCAxLjA4NGw3Ljc0NC0uNjk1Yy4yNjYtLjAyNC4zNzguMzMxLjE0Ny40NjR6bS04LjIxOCAxMy42NTZhNC4xMjYgNC4xMjYgMCAwIDEtMy4zMTYtLjIzMmMtLjA3My0uMDM3LS4xNDMuMDU1LS4wODcuMTE1LjQ1Ny40OSAxLjI3MyAxLjM1IDEuNzY2IDEuNzc1LjEwMi4wODguMjU5LjA3Ny4zNS0uMDIzbDEuMzY5LTEuNTEyYy4wNTMtLjA1OS0uMDA4LS4xNS0uMDgyLS4xMjN6bS4yNC0xLjE1Ni0xLjc5Ni0yLjAxOGEuMzQuMzQgMCAwIDAtLjUxMy4wMDhsLTEuNDQgMS43MTZhLjE4LjE4IDAgMCAwIC4wMzEuMjYyYy4zMzMuMjM5IDEuMTQ4Ljc2IDEuOTQyLjc2LjczNCAwIDEuNDAyLS4yODUgMS43MjQtLjQ0N2EuMTguMTggMCAwIDAgLjA1Mi0uMjgxem0xLjYxNi04LjQwOWMtLjMtLjAzNC0uNjAzLjAzNS0uODYyLjE4OGwtMS44MDggMS4wN2MtLjQ1LjI2OC0xLjAyLjIzMS0xLjQzMi0uMDkxTDExLjgxOSA3LjgyYTQuNjY5IDQuNjY5IDAgMCAwLTEuNzc2LS44NThjLTIuNjk4LS42MzgtNC41MzIuNzgtNS45MTQgMy40NC0xLjMyIDIuNTM5LS41ODMgNi4xODQgMi42NzIgNy4wNSAzLjQzOC45MTQgNS43MS0yLjkwMyA2LjYxOC00LjE3NWEuNDM5LjQzOSAwIDAgMSAuNzEyLS4wMDJjMS40MDggMS45MTYgMy4zMDYgMy45NjggNS4zNCAzLjU1NyAyLjY1Ni0uNTM1IDIuMzQyLTMuOTA1IDEuNTEyLTUuNy0uNzM1LTEuNTg4LTEuODMtMy4wNzQtMy40OS0zLjI2MnoiLz48L3N2Zz4=",
       "nodes": [
@@ -719,6 +845,10 @@
       "description": "Manage HubSpot contacts, companies, deals, tickets, engagements, and contact lists, and start a workflow when a HubSpot app webhook event happens. Use it for CRM sync and sales automation.",
       "version": "1.1.0",
       "sdk": "^1.7",
+      "categories": [
+        "crm",
+        "marketing"
+      ],
       "icon": "UserGroupIcon",
       "iconUrl": "data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjRkY3QTU5IiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+SHViU3BvdDwvdGl0bGU+PHBhdGggZD0iTTE4LjE2NCA3LjkzVjUuMDg0YTIuMTk4IDIuMTk4IDAgMDAxLjI2Ny0xLjk3OHYtLjA2N0EyLjIgMi4yIDAgMDAxNy4yMzguODQ1aC0uMDY3YTIuMiAyLjIgMCAwMC0yLjE5MyAyLjE5M3YuMDY3YTIuMTk2IDIuMTk2IDAgMDAxLjI1MiAxLjk3M2wuMDEzLjAwNnYyLjg1MmE2LjIyIDYuMjIgMCAwMC0yLjk2OSAxLjMxbC4wMTItLjAxLTcuODI4LTYuMDk1QTIuNDk3IDIuNDk3IDAgMTA0LjMgNC42NTZsLS4wMTIuMDA2IDcuNjk3IDUuOTkxYTYuMTc2IDYuMTc2IDAgMDAtMS4wMzggMy40NDZjMCAxLjM0My40MjUgMi41ODggMS4xNDcgMy42MDdsLS4wMTMtLjAyLTIuMzQyIDIuMzQzYTEuOTY4IDEuOTY4IDAgMDAtLjU4LS4wOTVoLS4wMDJhMi4wMzMgMi4wMzMgMCAxMDIuMDMzIDIuMDMzIDEuOTc4IDEuOTc4IDAgMDAtLjEtLjU5NWwuMDA1LjAxNCAyLjMxNy0yLjMxN2E2LjI0NyA2LjI0NyAwIDEwNC43ODItMTEuMTM0bC0uMDM2LS4wMDV6bS0uOTY0IDkuMzc4YTMuMjA2IDMuMjA2IDAgMTEzLjIxNS0zLjIwN3YuMDAyYTMuMjA2IDMuMjA2IDAgMDEtMy4yMDcgMy4yMDd6Ii8+PC9zdmc+",
       "nodes": [
@@ -746,6 +876,10 @@
       "description": "Work with issues, comments, projects, teams, and cycles in Linear, and start a workflow on an event, such as a new issue or comment. Use it to automate your product work.",
       "version": "1.0.1",
       "sdk": "^1.1",
+      "categories": [
+        "productivity",
+        "developer"
+      ],
       "icon": "CheckListIcon",
       "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGZpbGw9Im5vbmUiIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgMTAwIDEwMCI+PHBhdGggZmlsbD0iIzIyMjMyNiIgZD0iTTEuMjI1NDEgNjEuNTIyOGMtLjIyMjUtLjk0ODUuOTA3NDgtMS41NDU5IDEuNTk2MzgtLjg1N0wzOS4zMzQyIDk3LjE3ODJjLjY4ODkuNjg4OS4wOTE1IDEuODE4OS0uODU3IDEuNTk2NEMyMC4wNTE1IDk0LjQ1MjIgNS41NDc3OSA3OS45NDg1IDEuMjI1NDEgNjEuNTIyOFpNLjAwMTg5MTM1IDQ2Ljg4OTFjLS4wMTc2NDM3NS4yODMzLjA4ODg3MjE1LjU1OTkuMjg5NTcxNjUuNzYwNkw1Mi4zNTAzIDk5LjcwODVjLjIwMDcuMjAwNy40NzczLjMwNzUuNzYwNi4yODk2IDIuMzY5Mi0uMTQ3NiA0LjY5MzgtLjQ2IDYuOTYyNC0uOTI1OS43NjQ1LS4xNTcgMS4wMzAxLTEuMDk2My40NzgyLTEuNjQ4MUwyLjU3NTk1IDM5LjQ0ODVjLS41NTE4Ni0uNTUxOS0xLjQ5MTE3LS4yODYzLTEuNjQ4MTc0LjQ3ODItLjQ2NTkxNSAyLjI2ODYtLjc3ODMyIDQuNTkzMi0uOTI1ODg0NjUgNi45NjI0Wk00LjIxMDkzIDI5LjcwNTRjLS4xNjY0OS4zNzM4LS4wODE2OS44MTA2LjIwNzY1IDEuMWw2NC43NzYwMiA2NC43NzZjLjI4OTQuMjg5NC43MjYyLjM3NDIgMS4xLjIwNzcgMS43ODYxLS43OTU2IDMuNTE3MS0xLjY5MjcgNS4xODU1LTIuNjg0LjU1MjEtLjMyOC42MzczLTEuMDg2Ny4xODMyLTEuNTQwN0w4LjQzNTY2IDI0LjMzNjdjLS40NTQwOS0uNDU0MS0xLjIxMjcxLS4zNjg5LTEuNTQwNzQuMTgzMi0uOTkxMzIgMS42Njg0LTEuODg4NDMgMy4zOTk0LTIuNjgzOTkgNS4xODU1Wk0xMi42NTg3IDE4LjA3NGMtLjM3MDEtLjM3MDEtLjM5My0uOTYzNy0uMDQ0My0xLjM1NDFDMjEuNzc5NSA2LjQ1OTMxIDM1LjExMTQgMCA0OS45NTE5IDAgNzcuNTkyNyAwIDEwMCAyMi40MDczIDEwMCA1MC4wNDgxYzAgMTQuODQwNS02LjQ1OTMgMjguMTcyNC0xNi43MTk5IDM3LjMzNzUtLjM5MDMuMzQ4Ny0uOTg0LjMyNTgtMS4zNTQyLS4wNDQzTDEyLjY1ODcgMTguMDc0WiIvPjwvc3ZnPg==",
       "nodes": [
@@ -772,6 +906,10 @@
       "description": "Write, schedule, and send newsletters, manage contacts, segments, authors, automations, images, and sender domains, and read campaign reports with MailCheap. Use it to run a newsletter from a workflow.",
       "version": "1.0.0",
       "sdk": "^1.2",
+      "categories": [
+        "email",
+        "marketing"
+      ],
       "icon": "Mail01Icon",
       "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjExIDkgNDUgNDUiPgogIDxzdHlsZT4KICAgIHBhdGggeyBmaWxsOiAjMGEwYTBhOyB9CiAgICBAbWVkaWEgKHByZWZlcnMtY29sb3Itc2NoZW1lOiBkYXJrKSB7CiAgICAgIHBhdGggeyBmaWxsOiAjZmFmYWZhOyB9CiAgICB9CiAgPC9zdHlsZT4KICA8cGF0aCBkPSJNMTMgMzEgNTIgMTQgMzEgMzdaIi8+CiAgPHBhdGggZD0iTTMxIDM3IDUyIDE0IDQxLjUgNTBaIiBmaWxsLW9wYWNpdHk9IjAuMzUiLz4KPC9zdmc+Cg==",
       "nodes": [
@@ -792,6 +930,10 @@
       "description": "Manage Mailchimp audience members, tags, groups, and campaigns, and start a workflow when someone subscribes, unsubscribes, changes a profile, or a campaign is sent. Use it for newsletters and list sync.",
       "version": "1.0.0",
       "sdk": "^1.2",
+      "categories": [
+        "email",
+        "marketing"
+      ],
       "icon": "Mail01Icon",
       "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbDpzcGFjZT0icHJlc2VydmUiIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cGF0aCBkPSJNMjQwLjQgMEMxNDQuOS0uMy0zOC44IDIxOC42IDI5LjggMjc2LjZsMTYuOSAxNC4zYy00LjUgMTIuMi02LjIgMjUuMy00LjcgMzguMiAxLjggMTcuOSAxMS4xIDM1LjEgMjYgNDguM0M4Mi4yIDM5MCAxMDAuOSAzOTggMTE5IDM5OGMzMCA2OS4xIDk4LjYgMTExLjUgMTc4LjkgMTEzLjkgODYuMiAyLjYgMTU4LjYtMzcuOSAxODguOS0xMTAuNSAyLTUuMSAxMC40LTI4LjEgMTAuNC00OC40IDAtMjAuNC0xMS41LTI4LjgtMTguOS0yOC44LS4yLS44LTEuNy02LjEtMy43LTEyLjVzLTQuMS0xMC45LTQuMS0xMC45YzgtMTIgOC4xLTIyLjcgNy4xLTI4LjgtMS4xLTcuNS00LjMtMTMuOS0xMC42LTIwLjYtNi4zLTYuNi0xOS4yLTEzLjQtMzcuNC0xOC41bC05LjUtMi42YzAtLjQtLjUtMjIuNS0uOS0zMS45LS4zLTYuOC0uOS0xNy41LTQuMi0yOC4xLTQtMTQuMy0xMC44LTI2LjctMTkuNC0zNC43IDIzLjctMjQuNiAzOC41LTUxLjcgMzguNS03NC45LS4xLTQ0LjctNTUtNTguMi0xMjIuNi0zMC4ybC0xNC4zIDYuMWMtOC43LTguNi0xNy41LTE3LjItMjYuMy0yNS43QzI2Mi41IDMuNCAyNTIuMSAwIDI0MC40IDBtMS41IDE4LjZjMy41IDAgNi45LjQgOS45IDEuMiA2LjMgMS44IDI3LjMgMjYuMSAyNy4zIDI2LjFzLTM5IDIxLjYtNzUuMSA1MS44Yy00OC42IDM3LjUtODUuNCA5Mi0xMDcuNSAxNTEuMS0xNy4yIDMuNC0zMi41IDEzLjItNDEuOCAyNi43LTUuNi00LjctMTYtMTMuNy0xNy44LTE3LjJDMjIgMjMwIDUzLjEgMTc1LjEgNzQuOSAxNDRjNDkuNi03MC42IDEyNS0xMjUuNSAxNjctMTI1LjRNMzEyIDg4LjRjLjkgMCAxLjMgMS4xLjYgMS42LTMuMSAyLjMtNi40IDUuNS04LjggOC44LS4zLjQtLjIuOS4yIDEuMi4xLjEuMy4yLjUuMiAxNC4xLjEgMzMuOSA1IDQ2LjggMTIuMi45LjUuMyAyLjItLjcgMi0xOS41LTQuNS01MS41LTcuOS04NC43LjItMjkuNyA3LjMtNTIuMyAxOC40LTY4LjggMzAuNC0uOS42LTEuOC0uNS0xLjItMS4zIDE5LjEtMjIuMSA0Mi42LTQxLjMgNjMuNy01Mi4xLjctLjQgMS41LjQgMS4xIDEuMS0xLjcgMy4xLTQuOSA5LjUtNS45IDE0LjUtLjEuNy43IDEuMyAxLjMuOSAxMy4xLTguOSAzNS45LTE4LjQgNTUuOS0xOS43bTY0LjUgNjguNGgxLjJjMy41LjEgNi44IDEuMiA5LjcgMy4xIDExLjQgNy42IDEzIDI1LjkgMTMuNiAzOS40LjMgNy43IDEuMyAyNi4yIDEuNiAzMS41LjcgMTIuMiAzLjkgMTMuOSAxMC40IDE2IDMuNiAxLjIgNyAyLjEgMTIgMy41IDE1LjEgNC4yIDI0IDguNSAyOS43IDE0IDMuMyAzLjUgNC45IDcuMSA1LjQgMTAuNiAxLjggMTMtMTAuMSAyOS00MS40IDQzLjUtMzQuMyAxNS45LTc1LjkgMTkuOS0xMDQuNiAxNi43bC0xMC0xLjFjLTIzLTMuMS0zNi4xIDI2LjYtMjIuMyA0NyA4LjkgMTMuMSAzMy4xIDIxLjcgNTcuMyAyMS43IDU1LjYgMCA5OC4yLTIzLjcgMTE0LjEtNDQuMi41LS42LjktMS4yIDEuMy0xLjguOC0xLjIuMS0xLjgtLjktMS4yLTEzIDguOS03MC42IDQ0LjEtMTMyLjMgMzMuNSAwIDAtNy41LTEuMi0xNC4zLTMuOS01LjQtMi4xLTE2LjgtNy4zLTE4LjItMTkgNDkuOCAxNS40IDgxLjEuOCA4MS4xLjguNi0uMyAxLS45LjktMS41LS4xLS44LS44LTEuNC0xLjYtMS4zIDAgMC00MC44IDYtNzkuMy04LjEgNC4yLTEzLjcgMTUuNC04LjcgMzIuMi03LjQgMjYuMiAxLjYgNTIuNS0xLjMgNzcuOC04LjQgMTcuNS01IDQwLjQtMTQuOSA1OC4yLTI4LjkgNiAxMy4yIDguMSAyNy43IDguMSAyNy43czQuNy0uOSA4LjUgMS42YzMuNyAyLjMgNi40IDcgNC41IDE5LjEtMy44IDIyLjctMTMuNCA0MS4xLTI5LjYgNTgtMTAuMSAxMC45LTIyLjIgMTkuOS0zNS41IDI2LjUtNy4zIDMuOC0xNSA3LjEtMjMuMiA5LjgtNjEuMSAxOS45LTEyMy42LTItMTQzLjgtNDkuMS0xLjYtMy42LTMtNy4zLTQtMTEuMS04LjYtMzEtMS4zLTY4LjMgMjEuNS05MS43IDEuNC0xLjUgMi44LTMuMyAyLjgtNS41IDAtMS45LTEuMi0zLjgtMi4yLTUuMi04LTExLjYtMzUuNi0zMS4zLTMwLjEtNjkuNCA0LTI3LjQgMjcuOS00Ni43IDUwLjMtNDUuNWw1LjcuM2M5LjcuNiAxOC4xIDEuOCAyNi4xIDIuMSAxMy4zLjYgMjUuMy0xLjMgMzkuNS0xMy4yIDQuOC00IDguNi03LjUgMTUuMS04LjYuNy4yIDIuMS0uMyA0LjctLjNtLjUgNDYuNWMtLjQgMC0uOSAwLTEuMy4xLTcuMSAxLjItNy40IDEwLTQuOSAyMi4yIDEuNSA2LjggNCAxMi43IDYuOCAxNi4zIDMuNy0uNCA3LjMtLjUgMTAuNiAwIDEuOS00LjQgMi4yLTExLjkuNS0yMC4xLTIuMy0xMS40LTUuNS0xOC42LTExLjctMTguNW0tNzguMSAzM2MtNy44IDAtMTUuNCAyLjQtMjEuNyA3LTMuNCAyLjUtNi42IDYtNi4yIDguMS4yLjcuNyAxLjIgMS45IDEuMyAyLjguMyAxMi42LTQuNiAyMy45LTUuMyA4LS41IDE0LjYgMiAxOS43IDQuMyA1LjEgMi4yIDguMiAzLjcgOS41IDIuNC44LS44LjYtMi4zLS43LTQuNC0yLjUtNC4xLTcuNy04LjMtMTMuMi0xMC42LTQuMS0xLjgtOC43LTIuOC0xMy4yLTIuOG04Ny4xIDE3LjNjLTMuNi0uMS02LjcgNC02LjggOXMyLjggOS4yIDYuNSA5LjJjMy43LjEgNi43LTMuOSA2LjgtOSAwLTUtMi45LTkuMi02LjUtOS4ybS03Ni40IDMuN2MtMS4xIDAtMi4yIDAtMy4zLjItNi42IDEuMS0xMC4zIDMuMi0xMi43IDUuMy0yIDEuNy0zLjIgMy43LTMuMiA1LjEgMCAuOS43IDEuNiAxLjYgMS42IDEuNSAwIDQuOS0xLjMgNC45LTEuMyA2LjgtMi42IDE0LjItMy4zIDIxLjQtMi4yIDMuMy40IDQuOS42IDUuNy0uNi4yLS4zLjUtMS0uMi0yLjEtMS41LTIuNC02LjgtNS45LTE0LjItNm00OC4yIDguNWMtMi43IDAtNSAxLjEtNiAzLjItMS42IDMuMy43IDcuNyA1LjIgOS45czkuNSAxLjMgMTEuMS0xLjljMS42LTMuMy0uNy03LjgtNS4yLTEwcS0yLjQtMS4yLTUuMS0xLjJtLTI0OC4yLjVjMSAwIDIuMSAwIDMuMi4xIDE1LjYuOSAzOC41IDEyLjggNDMuOCA0Ni43IDQuNiAzMC4xLTIuNyA2MC42LTMwLjkgNjUuNS0yLjYuNC01LjMuNi04IC42LTI2LS43LTU0LjItMjQuMS01Ny01MS45LTMuMS0zMC43IDEyLjYtNTQuNCA0MC40LTYwIDIuNS0uNiA1LjQtMSA4LjUtMW0tMS41IDE5LjhjLTYuOC0uMS0xMy40IDIuOC0xOC4xIDcuOC04LjEgOC45LTkuNCAyMS4xLTcuOCAyNS40LjYgMS42IDEuNSAyIDIuMSAyLjEgMS40LjIgMy40LS44IDQuNy00LjMuMS0uNC4zLS43LjQtMS4xLjgtMi44IDEuOS01LjQgMy4zLTcuOSA0LjQtNi44IDEzLjUtOC43IDIwLjMtNC4zIDUuNyAzLjcgNy45IDEwLjcgNS40IDE3LjMtMS4yIDMuNC0zLjMgMTAtMi44IDE1LjQuOSAxMC45IDcuNiAxNS4zIDEzLjcgMTUuNyA1LjguMiA5LjktMy4xIDExLTUuNS42LTEuNC4xLTIuMy0uMi0yLjctLjktMS4xLTIuNC0uOC0zLjgtLjQtMS4xLjMtMi4zLjUtMy40LjUtMi41LjEtNC44LTEuMS02LjMtMy4yLTEuNy0yLjYtMS42LTYuNC4zLTEwLjguMi0uNi41LTEuMi45LTIgMi45LTYuNiA3LjktMTcuNiAyLjMtMjguMS00LjItNy45LTEwLjktMTIuOC0xOS4xLTEzLjl6IiBzdHlsZT0iZmlsbDojMzAzMDMwIi8+PC9zdmc+",
       "nodes": [
@@ -817,6 +959,10 @@
       "description": "Send emails with Mailgun, with text, HTML, attachments, tags, tracking, templates, and scheduled delivery, and start a workflow on a Mailgun event such as delivered, opened, clicked, or failed. Use it for transactional and bulk email.",
       "version": "1.0.0",
       "sdk": "^1.2",
+      "categories": [
+        "email",
+        "developer"
+      ],
       "icon": "Mail01Icon",
       "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbDpzcGFjZT0icHJlc2VydmUiIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cGF0aCBkPSJNMjU2LjUgMTU5LjVjLTUzLjUgMC05NyA0My41LTk3IDk3czQzLjUgOTcgOTcgOTcgOTctNDMuNSA5Ny05Ny00My41LTk3LTk3LTk3bS0xNTEuMSA5N2MwLTgzLjQgNjcuNy0xNTEuMSAxNTEuMS0xNTEuMXMxNTEuMSA2Ny43IDE1MS4xIDE1MS4xYzAgNS44LS41IDExLTEgMTYuMy0xIDE0LjcgOS40IDI1LjcgMjQuMSAyNS43IDI0LjcgMCAyNy4zLTMyIDI3LjMtNDIuNSAwLTExMS43LTkwLjItMjAyLTIwMi0yMDJTNTQgMTQ0LjMgNTQgMjU2czkwLjIgMjAyIDIwMiAyMDJjNTkuMyAwIDExMi4zLTI1LjcgMTQ5LjUtNjYuMWw0MS40IDM0LjZDNDAwLjMgNDc5IDMzMi4xIDUxMiAyNTYgNTEyIDExNC40IDUxMiAwIDM5Ny4xIDAgMjU2IDAgMTE0LjQgMTE0LjkgMCAyNTYgMGMxNDEuNiAwIDI1NiAxMTQuOSAyNTYgMjU2IDAgNTYuNy0yNy4zIDEwMi44LTgxLjMgMTAyLjgtMjQuMSAwLTM4LjMtMTEtNDYuNy0yMy4xLTI2LjggNDMtNzQgNzEuMy0xMjguNSA3MS4zLTgyLjQuNi0xNTAuMS02Ny4xLTE1MC4xLTE1MC41bTE1MS4xLTQ0LjZjMjQuNyAwIDQ0LjYgMTkuOSA0NC42IDQ0LjEgMCAyNC43LTE5LjkgNDQuNi00NC42IDQ0LjZzLTQ0LjYtMTkuOS00NC42LTQ0LjZjLjYtMjQuMSAyMC00NC4xIDQ0LjYtNDQuMSIgc3R5bGU9ImZpbGw6I2MwMjEyNiIvPjwvc3ZnPg==",
       "nodes": [
@@ -842,6 +988,10 @@
       "description": "Call a tool on an MCP server over Streamable HTTP, and use the result in your workflow. Use it to connect to any service that has an MCP server.",
       "version": "1.1.2",
       "sdk": "^1.2",
+      "categories": [
+        "ai",
+        "developer"
+      ],
       "icon": "PlugSocketIcon",
       "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iIzcxNzE3YSIgZmlsbC1ydWxlPSJldmVub2RkIj48cGF0aCBkPSJNMTUuNjg4IDIuMzQzYTIuNTg4IDIuNTg4IDAgMDAtMy42MSAwbC05LjYyNiA5LjQ0YS44NjMuODYzIDAgMDEtMS4yMDMgMCAuODIzLjgyMyAwIDAxMC0xLjE4bDkuNjI2LTkuNDRhNC4zMTMgNC4zMTMgMCAwMTYuMDE2IDAgNC4xMTYgNC4xMTYgMCAwMTEuMjA0IDMuNTQgNC4zIDQuMyAwIDAxMy42MDkgMS4xOGwuMDUuMDVhNC4xMTUgNC4xMTUgMCAwMTAgNS45bC04LjcwNiA4LjUzN2EuMjc0LjI3NCAwIDAwMCAuMzkzbDEuNzg4IDEuNzU0YS44MjMuODIzIDAgMDEwIDEuMTguODYzLjg2MyAwIDAxLTEuMjAzIDBsLTEuNzg4LTEuNzUzYTEuOTIgMS45MiAwIDAxMC0yLjc1NGw4LjcwNi04LjUzOGEyLjQ3IDIuNDcgMCAwMDAtMy41NGwtLjA1LS4wNDlhMi41ODggMi41ODggMCAwMC0zLjYwNy0uMDAzbC03LjE3MiA3LjAzNC0uMDAyLjAwMi0uMDk4LjA5N2EuODYzLjg2MyAwIDAxLTEuMjA0IDAgLjgyMy44MjMgMCAwMTAtMS4xOGw3LjI3My03LjEzM2EyLjQ3IDIuNDcgMCAwMC0uMDAzLTMuNTM3eiIvPjxwYXRoIGQ9Ik0xNC40ODUgNC43MDNhLjgyMy44MjMgMCAwMDAtMS4xOC44NjMuODYzIDAgMDAtMS4yMDQgMGwtNy4xMTkgNi45ODJhNC4xMTUgNC4xMTUgMCAwMDAgNS45IDQuMzE0IDQuMzE0IDAgMDA2LjAxNiAwbDcuMTItNi45ODJhLjgyMy44MjMgMCAwMDAtMS4xOC44NjMuODYzIDAgMDAtMS4yMDQgMGwtNy4xMTkgNi45ODJhMi41ODggMi41ODggMCAwMS0zLjYxIDAgMi40NyAyLjQ3IDAgMDEwLTMuNTRsNy4xMi02Ljk4MnoiLz48L3N2Zz4K",
       "nodes": [
@@ -860,6 +1010,9 @@
       "description": "Add, search, list, update, and delete long-term memories with Mem0, keep persistent AI Agent memory, and give Mem0 tools to an AI Agent. Supports Mem0 Cloud and self-hosted OSS servers.",
       "version": "1.0.0",
       "sdk": "^1.5",
+      "categories": [
+        "ai"
+      ],
       "icon": "BrainIcon",
       "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiBmaWxsPSJub25lIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0iI0NCQjJGRiIgcng9IjEyIi8+PGcgZmlsbD0iIzA5MDkwQiIgY2xpcC1wYXRoPSJ1cmwoI2EpIj48cGF0aCBkPSJNNTAuMDA0IDQxLjU0N2E4LjQ0NiA4LjQ0NiAwIDAgMC04LjQ1IDguNDQ5IDguNDQ2IDguNDQ2IDAgMCAwIDguNDUgOC40NDkgOC40NDcgOC40NDcgMCAwIDAgOC40NDktOC40NSA4LjQ0NiA4LjQ0NiAwIDAgMC04LjQ1LTguNDQ4bS4wNDItMTYuNTMxYTIuNTEzIDIuNTEzIDAgMCAwIDIuNDYzLTIuNTUzQTIuNDg2IDIuNDg2IDAgMCAwIDQ5Ljk1NSAyMGEyLjQ4NiAyLjQ4NiAwIDAgMC0yLjQ2MiAyLjU1MyAyLjQ4NiAyLjQ4NiAwIDAgMCAyLjU1MiAyLjQ2M20tLjA4OSA0OS45NjNhMi40ODYgMi40ODYgMCAwIDAtMi40NjMgMi41NTIgMi40ODYgMi40ODYgMCAwIDAgMi41NTIgMi40NjMgMi41MTMgMi41MTMgMCAwIDAgMi40NjMtMi41NTIgMi40ODYgMi40ODYgMCAwIDAtMi41NTMtMi40NjNNMzIuMzcyIDMyLjNhMi41MTMgMi41MTMgMCAwIDAtLjA2NS0zLjU0NyAyLjQ4NyAyLjQ4NyAwIDAgMC0zLjU0OC4wNjUgMi40ODcgMi40ODcgMCAwIDAgLjA2NSAzLjU0OCAyLjQ4NyAyLjQ4NyAwIDAgMCAzLjU0OC0uMDY1bTM1LjI2MiAzNS4zOTRhMi40ODcgMi40ODcgMCAwIDAgLjA2NSAzLjU0OCAyLjQ4NyAyLjQ4NyAwIDAgMCAzLjU0OC0uMDY1IDIuNTEzIDIuNTEzIDAgMCAwLS4wNjUtMy41NDggMi40ODcgMi40ODcgMCAwIDAtMy41NDguMDY1bS4wNjUtMzUuMzI5Yy45OC45NDQgMi41NzIuOTQ2IDMuNTQ4LS4wNjVhMi40ODcgMi40ODcgMCAwIDAtLjA2NS0zLjU0OCAyLjQ4NyAyLjQ4NyAwIDAgMC0zLjU0OC4wNjUgMi40ODcgMi40ODcgMCAwIDAgLjA2NSAzLjU0OE0zMi4zMDcgNjcuNjNhMi40ODcgMi40ODcgMCAwIDAtMy41NDguMDY1IDIuNDg3IDIuNDg3IDAgMCAwIC4wNjUgMy41NDhjLjk4Ljk0NCAyLjU3Mi45NDYgMy41NDgtLjA2NWEyLjQ4NyAyLjQ4NyAwIDAgMC0uMDY1LTMuNTQ4bTQ1LjA0Ni0yMC4xMzZhMi40ODcgMi40ODcgMCAwIDAtMi4zNjQgMi42NDcgMi41MTQgMi41MTQgMCAwIDAgMi42NDYgMi4zNjQgMi40ODcgMi40ODcgMCAwIDAgMi4zNjQtMi42NDYgMi40ODQgMi40ODQgMCAwIDAtMi42NDYtMi4zNjJ6TTIyLjY1IDUyLjUwMWEyLjQ4NyAyLjQ4NyAwIDAgMCAyLjM2NS0yLjY0NiAyLjQ4NSAyLjQ4NSAwIDAgMC0yLjY0Ni0yLjM2MiAyLjQ4NyAyLjQ4NyAwIDAgMC0yLjM2NSAyLjY0NiAyLjUxNSAyLjUxNSAwIDAgMCAyLjY0NiAyLjM2NHptMjMuNDYzLTE2LjkxNWE0LjM3IDQuMzcgMCAwIDAgNi4wNTMgMS4xNTJjMS4xMjUtLjc2NSAxLjgxOS0yLjAwNSAxLjkwNC0zLjQwMy4wNjItLjkwOC4yNjEtMi4xOTYgMS4yNjgtMi44OSAxLjAzLS42NTUgMi4yOTMtLjMzNSAzLjE1NC0uMDQgMS4zMi40NjcgMi43MzIuMzEzIDMuODc1LS40MjVhNC4zMiA0LjMyIDAgMCAwIDEuODk0LTIuNzQzIDQuMzIgNC4zMiAwIDAgMC0uNTk3LTMuMjhsLS4xNzQtLjI2YTQuMzcgNC4zNyAwIDAgMC02LjA1My0xLjE1MmMtMS4xMjYuNzY0LTEuODIgMi4wMDMtMS45MDQgMy40MDItLjA2My45MDgtLjI2MiAyLjE5Ni0xLjI2OSAyLjg5LTEuMDI5LjY1NS0yLjI5My4zMzUtMy4xNTQuMDQtMS4zMTctLjQ2Ny0yLjczMS0uMzEzLTMuODc0LjQyNWE0LjM2IDQuMzYgMCAwIDAtMS4zIDYuMDIybC4xNzUuMjYyem0tOS42MDIgNDAuNzA5YTQuMzcgNC4zNyAwIDAgMCA2LjA1MyAxLjE1MmMxLjEyNi0uNzY1IDEuODItMi4wMDUgMS45MDQtMy40MDMuMDYzLS45MDguMjYyLTIuMTk3IDEuMjY5LTIuODkgMS4wMjktLjY1NSAyLjI5Mi0uMzM1IDMuMTU0LS4wNCAxLjMyLjQ2NyAyLjczMS4zMTMgMy44NzQtLjQyNWE0LjMyIDQuMzIgMCAwIDAgMS44OTUtMi43NDMgNC4zMiA0LjMyIDAgMCAwLS41OTctMy4yOGwtLjE3NS0uMjZhNC4zNyA0LjM3IDAgMCAwLTYuMDUzLTEuMTUyYy0xLjEyNS43NjQtMS44MTkgMi4wMDMtMS45MDQgMy40MDEtLjA2Mi45MDktLjI2MSAyLjE5Ny0xLjI2OCAyLjg5LTEuMDMuNjU2LTIuMjkzLjMzNi0zLjE1NC4wNDEtMS4zMTgtLjQ2OC0yLjczMi0uMzEzLTMuODc1LjQyNWE0LjM2IDQuMzYgMCAwIDAtMS4zIDYuMDIybC4xNzUuMjYyek01Ny40MiAzNy4wNDhxLS4wOC40MzQtLjA3Ni44NzJhNC4zNyA0LjM3IDAgMCAwIDMuNTQ4IDQuMjE3YzEuMzM4LjI1MiAyLjcwNS0uMTM3IDMuNzUtMS4wNjcuNjg2LS42IDEuNzM1LTEuMzcyIDIuOTM5LTEuMTUgMS4xOS4yNjEgMS44NiAxLjM4IDIuMjYxIDIuMTk5LjYwNCAxLjI2MSAxLjcxNCAyLjE1IDMuMDQ1IDIuNDM0YTQuMzMgNC4zMyAwIDAgMCAzLjI4LS42MDQgNC4zMiA0LjMyIDAgMCAwIDEuODkyLTIuNzQ1bC4wNjItLjMwOXEuMDgyLS40MzUuMDc2LS44NzJhNC4zNyA0LjM3IDAgMCAwLTMuNTQ4LTQuMjE3Yy0xLjMzNy0uMjUzLTIuNzAyLjEzNy0zLjc0OSAxLjA2Ny0uNjg3LjYtMS43MzggMS4zNzEtMi45NCAxLjE1LTEuMTktLjI2Mi0xLjg2LTEuMzgtMi4yNi0yLjItLjYwNS0xLjI2LTEuNzE0LTIuMTQ5LTMuMDQzLTIuNDMzYTQuMzYgNC4zNiAwIDAgMC01LjE3MiAzLjM0OWwtLjA2Mi4zMDl6bS0zNS41MzkgMjIuMDVxLS4wOC40MzUtLjA3Ni44NzNhNC4zNyA0LjM3IDAgMCAwIDMuNTQ4IDQuMjE2YzEuMzM4LjI1MyAyLjcwNC0uMTM2IDMuNzUtMS4wNjcuNjg2LS42IDEuNzM1LTEuMzcgMi45MzgtMS4xNSAxLjE5LjI2MiAxLjg2MiAxLjM4IDIuMjYyIDIuMi42MDQgMS4yNjEgMS43MTQgMi4xNSAzLjA0NSAyLjQzM0E0LjMzIDQuMzMgMCAwIDAgNDAuNjI3IDY2YTQuMzIgNC4zMiAwIDAgMCAxLjg5Mi0yLjc0NGwuMDYzLS4zMXEuMDgxLS40MzMuMDc2LS44NzFhNC4zNyA0LjM3IDAgMCAwLTMuNTQ4LTQuMjE3Yy0xLjMzNy0uMjUzLTIuNzAyLjEzNi0zLjc0OSAxLjA2Ny0uNjg2LjYtMS43MzggMS4zNzEtMi45NCAxLjE1LTEuMTktLjI2Mi0xLjg2LTEuMzgtMi4yNi0yLjItLjYwNS0xLjI2MS0xLjcxNC0yLjE0OS0zLjA0My0yLjQzM2E0LjM2IDQuMzYgMCAwIDAtNS4xNzIgMy4zNDlsLS4wNjIuMzA4em00Mi41MjUtMTMuMDFhNC41IDQuNSAwIDAgMC0uNjcxLjU2MyA0LjM3IDQuMzcgMCAwIDAtLjQ3MiA1LjQ5Yy43NjcgMS4xMjUgMi4wMDkgMS44MTYgMy40MDQgMS44OTcuOTA5LjA2IDIuMTk3LjI2IDIuODkzIDEuMjY0LjY1NyAxLjAyNy4zNCAyLjI5LjA0NSAzLjE1NC0uNDY2IDEuMzItLjMxIDIuNzMxLjQzMSAzLjg3NGE0LjMzIDQuMzMgMCAwIDAgMi43NDUgMS44OSA0LjMzIDQuMzMgMCAwIDAgMy4yOC0uNjAxbC4yNjEtLjE3NXEuMzY1LS4yNS42NzEtLjU2M2E0LjM3IDQuMzcgMCAwIDAgLjQ3Mi01LjQ5Yy0uNzY3LTEuMTIzLTIuMDA2LTEuODE2LTMuNDA0LTEuODk3LS45MDktLjA2LTIuMi0uMjYtMi44OTMtMS4yNjQtLjY1Ny0xLjAyNi0uMzQtMi4yOS0uMDQ0LTMuMTU0LjQ2NS0xLjMyLjMwOC0yLjczMS0uNDMyLTMuODcyYTQuMzYgNC4zNiAwIDAgMC02LjAyNC0xLjI4OGwtLjI2Mi4xNzR6TTIzLjY4NyAzNi41NWE0LjUgNC41IDAgMCAwLS42NzEuNTY0IDQuMzcgNC4zNyAwIDAgMC0uNDcyIDUuNDljLjc2NyAxLjEyNSAyLjAwOSAxLjgxNiAzLjQwNSAxLjg5Ny45MDguMDYgMi4xOTYuMjYgMi44OTIgMS4yNjQuNjU4IDEuMDI2LjM0IDIuMjkuMDQ1IDMuMTU0LS40NjUgMS4zMi0uMzA5IDIuNzMxLjQzMiAzLjg3NGE0LjMyIDQuMzIgMCAwIDAgMi43NDQgMS44OSA0LjMzIDQuMzMgMCAwIDAgMy4yOC0uNjAxbC4yNjEtLjE3NXEuMzY1LS4yNS42NzItLjU2M2E0LjM3IDQuMzcgMCAwIDAgLjQ3Mi01LjQ5Yy0uNzY4LTEuMTIzLTIuMDA3LTEuODE2LTMuNDA1LTEuODk3LS45MDgtLjA2LTIuMi0uMjYtMi44OTItMS4yNjQtLjY1OC0xLjAyNy0uMzQtMi4yOS0uMDQ1LTMuMTU0LjQ2NS0xLjMyLjMwOC0yLjczMS0uNDMyLTMuODcyYTQuMzYgNC4zNiAwIDAgMC02LjAyNC0xLjI4OWwtLjI2Mi4xNzV6bTM5LjI2OCAyMC44NjhhNC40IDQuNCAwIDAgMC0uODczLS4wNzYgNC4zNyA0LjM3IDAgMCAwLTQuMjE3IDMuNTQ4Yy0uMjUyIDEuMzM4LjEzNyAyLjcwNSAxLjA2NyAzLjc1LjYuNjg2IDEuMzcyIDEuNzM1IDEuMTUgMi45MzktLjI2MSAxLjE5LTEuMzggMS44Ni0yLjE5OSAyLjI2MS0xLjI2MS42MDQtMi4xNSAxLjcxNC0yLjQzMyAzLjA0NWE0LjMzIDQuMzMgMCAwIDAgLjYwMyAzLjI4IDQuMzIgNC4zMiAwIDAgMCAyLjc0NSAxLjg5MmwuMzA5LjA2MnEuNDM1LjA4Mi44NzIuMDc2YTQuMzcgNC4zNyAwIDAgMCA0LjIxNy0zLjU0N2MuMjUzLTEuMzM4LS4xMzYtMi43MDMtMS4wNjctMy43NS0uNi0uNjg2LTEuMzcxLTEuNzM4LTEuMTUtMi45NC4yNjItMS4xOSAxLjM4LTEuODYgMi4yLTIuMjYgMS4yNi0uNjA1IDIuMTQ5LTEuNzE0IDIuNDMzLTMuMDQzYTQuMzYgNC4zNiAwIDAgMC0zLjM0OS01LjE3MmwtLjMwOC0uMDYyek00MC45IDIxLjg4YTQuNCA0LjQgMCAwIDAtLjg3Mi0uMDc3IDQuMzcgNC4zNyAwIDAgMC00LjIxNyAzLjU0OGMtLjI1MyAxLjMzOC4xMzYgMi43MDQgMS4wNjcgMy43NS42LjY4NiAxLjM3MSAxLjczNSAxLjE1IDIuOTM5LS4yNjIgMS4xOS0xLjM4IDEuODYtMi4yIDIuMjYxLTEuMjYuNjA0LTIuMTQ5IDEuNzE0LTIuNDMzIDMuMDQ1YTQuMzMgNC4zMyAwIDAgMCAuNjA0IDMuMjggNC4zMiA0LjMyIDAgMCAwIDIuNzQ1IDEuODkybC4zMDguMDYycS40MzUuMDgxLjg3My4wNzZhNC4zNyA0LjM3IDAgMCAwIDQuMjE2LTMuNTQ4Yy4yNTMtMS4zMzctLjEzNi0yLjcwMi0xLjA2Ny0zLjc0OS0uNi0uNjg3LTEuMzctMS43MzgtMS4xNS0yLjk0LjI2Mi0xLjE5IDEuMzgtMS44NiAyLjItMi4yNiAxLjI2MS0uNjA1IDIuMTUtMS43MTQgMi40MzMtMy4wNDNhNC4zNiA0LjM2IDAgMCAwLTMuMzQ4LTUuMTcybC0uMzEtLjA2MnoiLz48L2c+PGRlZnM+PGNsaXBQYXRoIGlkPSJhIj48cGF0aCBmaWxsPSIjZmZmIiBkPSJNMjAgMjBoNjB2NTkuOTk4SDIweiIvPjwvY2xpcFBhdGg+PC9kZWZzPjwvc3ZnPgo=",
       "nodes": [
@@ -885,6 +1038,10 @@
       "description": "Publish reels, photos, carousels, page posts, and threads with the Meta Graph API, check publishing quotas, and start a workflow on Meta webhooks. Use it for Instagram, Facebook Pages, and Threads.",
       "version": "1.0.0",
       "sdk": "^1.2",
+      "categories": [
+        "social",
+        "marketing"
+      ],
       "icon": "Share2Icon",
       "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNTY3IiBoZWlnaHQ9IjEwNDEiIHZlcnNpb249IjEuMiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJhIiB4MT0iMzMyLjYiIHgyPSIxNDExIiB5MT0iNjM3LjciIHkyPSI2OTIuMiIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzAwNjRlMSIvPjxzdG9wIG9mZnNldD0iLjQiIHN0b3AtY29sb3I9IiMwMDY0ZTEiLz48c3RvcCBvZmZzZXQ9Ii44IiBzdG9wLWNvbG9yPSIjMDA3M2VlIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDA4MmZiIi8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9ImIiIHgxPSIyNDUuNCIgeDI9IjI0NS40IiB5MT0iNzU3LjYiIHkyPSIzNTkuNyIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzAwODJmYiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzAwNjRlMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxwYXRoIGQ9Ik0xNjkuNSA2ODYuNWMwIDU5LjkgMTMuMSAxMDUuOCAzMC4zIDEzMy42IDIyLjUgMzYuNCA1NiA1MS44IDkwLjIgNTEuOCA0NC4yIDAgODQuNS0xMC45IDE2Mi4zLTExOC42QzUxNC42IDY2Ny4xIDU4OCA1NDYgNjM3LjQgNDcwbDgzLjctMTI4LjZjNTguMS04OS4zIDEyNS4zLTE4OC42IDIwMi41LTI1NS45Qzk4Ni41IDMwLjUgMTA1NC41IDAgMTEyMi44IDBjMTE0LjggMCAyMjQuMSA2Ni41IDMwNy43IDE5MS40IDkxLjYgMTM2LjcgMTM2IDMwOC44IDEzNiA0ODYuNSAwIDEwNS42LTIwLjggMTgzLjItNTYuMiAyNDQuNi0zNC4yIDU5LjMtMTAwLjggMTE4LjUtMjEzIDExOC41Vjg3MS45Yzk2IDAgMTIwLTg4LjMgMTIwLTE4OS4zIDAtMTQ0LTMzLjYtMzAzLjgtMTA3LjUtNDE4LTUyLjQtODEtMTIwLjQtMTMwLjUtMTk1LjItMTMwLjUtODAuOCAwLTE0NS45IDYxLjEtMjE5LjEgMTY5LjktMzguOSA1Ny44LTc4LjggMTI4LjMtMTIzLjYgMjA3LjhsLTQ5LjQgODcuNWMtOTkuMSAxNzUuOS0xMjQuMiAyMTYtMTczLjggMjgyLjFDNDYxLjkgOTk3LjEgMzg3LjcgMTA0MSAyOTAgMTA0MWMtMTE1LjggMC0xODkuMS01MC4yLTIzNC40LTEyNS44QzE4LjUgODUzLjUuMyA3NzIuNi4zIDY4MC41eiIgc3R5bGU9ImZpbGw6IzAwODFmYiIvPjxwYXRoIGQ9Ik0xMzMuNyAyMDMuM0MyMTEuMyA4My43IDMyMy4yIDAgNDUxLjYgMCA1MjUuOSAwIDU5OS44IDIyIDY3NyA4NS4xYzg0LjQgNjguOSAxNzQuNCAxODIuNSAyODYuNyAzNjkuNmw0MC4yIDY3LjFjOTcuMiAxNjIgMTUyLjUgMjQ1LjMgMTg0LjggMjg0LjYgNDEuNiA1MC41IDcwLjggNjUuNSAxMDguNiA2NS41IDk2IDAgMTIwLTg4LjMgMTIwLTE4OS4zbDE0OS4yLTQuN2MwIDEwNS42LTIwLjggMTgzLjItNTYuMiAyNDQuNi0zNC4yIDU5LjMtMTAwLjggMTE4LjUtMjEzIDExOC41LTY5LjcgMC0xMzEuNS0xNS4yLTE5OS44LTc5LjZDMTA0NSA5MTEuOSA5ODMuNiA4MjQgOTM2LjQgNzQ0LjlMNzk2IDUxMC4xYy03MC41LTExNy44LTEzNS4yLTIwNS42LTE3Mi42LTI0NS40LTQwLjItNDIuOC05Mi05NC41LTE3NC41LTk0LjUtNjYuOSAwLTEyMy42IDQ2LjktMTcxLjEgMTE4Ljd6IiBzdHlsZT0iZmlsbDp1cmwoI2EpIi8+PHBhdGggZD0iTTQ0OC45IDE3MC4yYy02Ni45IDAtMTIzLjYgNDYuOS0xNzEuMSAxMTguNy02Ny4yIDEwMS40LTEwOC4zIDI1Mi41LTEwOC4zIDM5Ny42IDAgNTkuOSAxMy4xIDEwNS44IDMwLjMgMTMzLjZMNTUuNiA5MTUuMkMxOC41IDg1My41LjMgNzcyLjYuMyA2ODAuNWMwLTE2Ny42IDQ2LTM0Mi4zIDEzMy40LTQ3Ny4yQzIxMS4zIDgzLjcgMzIzLjIgMCA0NTEuNiAweiIgc3R5bGU9ImZpbGw6dXJsKCNiKSIvPjwvc3ZnPg==",
       "nodes": [
@@ -910,6 +1067,9 @@
       "description": "Find, insert, update, delete, and aggregate documents in a MongoDB collection. Use it to read and write the data of your app in MongoDB.",
       "version": "1.1.1",
       "sdk": "^1.1",
+      "categories": [
+        "database"
+      ],
       "icon": "Database01Icon",
       "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbDpzcGFjZT0icHJlc2VydmUiIHZpZXdCb3g9IjE0MS4xNCAwIDIyOS43NCA1MTIuMSI+PHBhdGggZD0iTTM2Ni44IDIwMy44Yy0yNy0xMTktODMuMi0xNTAuNy05Ny41LTE3My4xLTUuOS05LjktMTEuMi0yMC4xLTE1LjctMzAuNy0uOCAxMC42LTIuMSAxNy4yLTExLjEgMjUuMi0xOCAxNi4xLTk0LjcgNzguNS0xMDEuMSAyMTMuNy02IDEyNi4xIDkyLjcgMjAzLjggMTA1LjcgMjExLjggMTAgNC45IDIyLjIuMSAyOC4yLTQuNCA0Ny41LTMyLjYgMTEyLjUtMTE5LjYgOTEuNS0yNDIuNSIgc3R5bGU9ImZpbGw6IzEwYWE1MCIvPjxwYXRoIGQ9Ik0yNTcuNyAzODMuN2MtMi41IDMxLjItNC4zIDQ5LjMtMTAuNiA2Ny4yIDAgMCA0LjEgMjkuNyA3IDYxLjJoMTAuM2MyLjUtMjIuMiA2LjItNDQuMiAxMS4yLTY1LjktMTMuMi02LjYtMTcuNC0zNS4yLTE3LjktNjIuNSIgc3R5bGU9ImZpbGw6I2I4YzRjMiIvPjxwYXRoIGQ9Ik0yNzUuNyA0NDYuMWMtMTMuNS02LjItMTcuNC0zNS4zLTE4LTYyLjUgMy4zLTQ0LjggNC4zLTg5LjcgMi45LTEzNC41LS43LTIzLjUuMy0yMTgtNS44LTI0Ni41IDQuMiA5LjYgOSAxOSAxNC41IDI4IDE0LjMgMjIuNCA3MC42IDU0LjEgOTcuNSAxNzMuMSAyMSAxMjIuOC00My42IDIwOS42LTkxLjEgMjQyLjQiIHN0eWxlPSJmaWxsOiMxMjkyNGYiLz48L3N2Zz4=",
       "nodes": [
@@ -930,6 +1090,9 @@
       "description": "Run SQL queries on a MySQL database, or insert, update, select, and delete rows. Use it to read and write the data of your app in MySQL.",
       "version": "1.1.1",
       "sdk": "^1.1",
+      "categories": [
+        "database"
+      ],
       "icon": "Database01Icon",
       "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGhlaWdodD0iODAwIiB3aWR0aD0iMTIwMCIgdmlld0JveD0iLTU4LjQ2OTg1IC01MC4zMjYyNSA1MDYuNzM4NyAzMDEuOTU3NSI+PHBhdGggZD0iTTAgMTgzLjM1NGgxMi44NDJ2LTUwLjcxMWwxOS44OCA0NC4yMDhjMi4zNDYgNS4zNSA1LjU1NyA3LjI0NCAxMS44NTQgNy4yNDQgNi4yOTggMCA5LjM4NS0xLjg5MyAxMS43MzItNy4yNDRsMTkuODgtNDQuMjA4djUwLjcxSDg5LjAzdi01MC42MjdjMC00Ljk0LTEuOTc2LTcuMzI3LTYuMDUtOC41NjEtOS43NTUtMy4wNDYtMTYuMy0uNDEyLTE5LjI2NCA2LjE3NGwtMTkuNTEgNDMuNjMtMTguODkyLTQzLjYzYy0yLjg0LTYuNTg2LTkuNTA4LTkuMjItMTkuMjYzLTYuMTc0QzEuOTc2IDEyNS4zOTkgMCAxMjcuNzg3IDAgMTMyLjcyNXY1MC42Mjl6bTk5LjcwOC00MS4yNzZoMTIuODM4djI3LjkzOGMtLjEyIDEuNTE4LjQ4NyA1LjA4IDcuNTIyIDUuMTkgMy41ODkuMDU3IDI3LjcgMCAyNy45MjUgMHYtMzMuMjY0aDEyLjg2OGMuMDU5IDAtLjAxMyA0NS4zNjQtLjAxMiA0NS41NTcuMDcgMTEuMTg4LTEzLjg4MiAxMy42MTgtMjAuMzEzIDEzLjgwNmgtNDAuNTV2LTguNjRjLjA3MiAwIDQwLjUyLjAwOSA0MC42MjItLjAwMSA4LjI2NS0uODczIDcuMjg5LTQuOTgxIDcuMjg4LTYuMzY0di0zLjM2OEgxMjAuNmMtMTIuNy0uMTE3LTIwLjc4Ni01LjY2LTIwLjg4Ni0xMi4wMzUtLjAxLS41OTEuMjc0LTI4LjU0LS4wMDctMjguODJ6IiBmaWxsPSIjMDA2MThhIi8+PHBhdGggZD0iTTE3MC43NTggMTgzLjM1NGgzNi45MmM0LjMyMiAwIDguNTItLjkwNSAxMS44NTUtMi40NyA1LjU1Ni0yLjU1MSA4LjI3My02LjAwOCA4LjI3My0xMC41Mzd2LTkuMzg0YzAtMy43MDUtMy4wODctNy4xNjMtOS4xMzgtOS40NjctMy4yMTEtMS4yMzYtNy4xNjItMS44OTQtMTAuOTktMS44OTRoLTE1LjU2Yy01LjE4NCAwLTcuNjU0LTEuNTY0LTguMjcxLTUuMDIxLS4xMjQtLjQxMi0uMTI0LS43NDItLjEyNC0xLjE1M3YtNS44NDRjMC0uMzMgMC0uNjYuMTI0LTEuMDcxLjYxNy0yLjYzNCAxLjk3Ni0zLjM3NiA2LjU0NC0zLjc4Ny4zNyAwIC44NjQtLjA4MyAxLjIzNS0uMDgzSDIyOC4zdi04LjU2aC0zNi4wNTdjLTUuMTg2IDAtNy45MDMuMzI5LTEwLjM3MiAxLjA2OS03LjY1NiAyLjM4OC0xMC45OSA2LjE3NS0xMC45OSAxMi43NnY3LjQ5MmMwIDUuNzYzIDYuNTQ1IDEwLjcwMiAxNy41MzQgMTEuODU0IDEuMjM2LjA4MiAyLjQ3LjE2NCAzLjcwNC4xNjRoMTMuMzM2Yy40OTUgMCAuOTg5IDAgMS4zNTkuMDgzIDQuMDc1LjMzIDUuODAzIDEuMDcgNy4wMzkgMi41NTIuNzQuNzQuOTg3IDEuNDgyLjk4NyAyLjMwNXY3LjQ5YzAgLjkwNy0uNjE3IDIuMDYtMS44NTEgMy4wNDctMS4xMTIuOTg4LTIuOTY0IDEuNjQ3LTUuNDM0IDEuODEyLS40OTQgMC0uODY0LjA4Mi0xLjM1OC4wODJoLTM1LjQ0djguNTZ6bTEzNy4xNi0xNC45YzAgOC44MDggNi41NDQgMTMuNzQ4IDE5Ljc1NyAxNC43MzYgMS4yMzQuMDgyIDIuNDcuMTY0IDMuNzA0LjE2NGgzMy40NjR2LTguNTYxaC0zMy43MTFjLTcuNTMyIDAtMTAuMzcyLTEuODk0LTEwLjM3Mi02LjQyMXYtNDQuMjloLTEyLjg0MnY0NC4zNzJ6bS03MS45MTYuNDQ5VjEzOC4zOGMwLTcuNzU0IDUuNDQ1LTEyLjQ1NyAxNi4yMDktMTMuOTQyYTI0LjYzIDI0LjYzIDAgMDEzLjQ2NS0uMjQ3aDI0LjM3NmMxLjIzNyAwIDIuMzUyLjA4MyAzLjU4OS4yNDcgMTAuNzY1IDEuNDg1IDE2LjIwOSA2LjE4OCAxNi4yMDkgMTMuOTQydjMwLjUyMmMwIDYuMjktMi4zMTIgOS42NTgtNy42NDEgMTEuODUybDEyLjY1IDExLjQxOGgtMTQuOTExbC0xMC4yMzQtOS4yMzgtMTAuMzAzLjY1M2gtMTMuNzM1Yy0yLjM1MSAwLTQuODI1LS4zMzEtNy41NDgtMS4wNzMtOC4xNjYtMi4yMjctMTIuMTI2LTYuNTE3LTEyLjEyNi0xMy42MTJ6bTEzLjg2LS43NDJjMCAuNDEzLjEyNC44MjUuMjQ4IDEuMzIuNzQyIDMuNTQ3IDQuMDgzIDUuNTI3IDkuMTU2IDUuNTI3aDExLjY2N2wtMTAuNzE3LTkuNjc1aDE0LjkxbDkuMzQ4IDguNDM4YzEuNzIyLS45MTggMi44NTYtMi4zMjIgMy4yNTItNC4xMjUuMTIzLS40MTIuMTIzLS44MjUuMTIzLTEuMjM3di0yOS4yODVjMC0uMzMgMC0uNzQzLS4xMjMtMS4xNTYtLjc0My0zLjMtNC4wODQtNS4xOTYtOS4wMzMtNS4xOTZoLTE5LjQyN2MtNS42OTEgMC05LjQwMyAyLjQ3NS05LjQwMyA2LjM1MnYyOS4wMzd6IiBmaWxsPSIjZTQ4ZTAwIi8+PHBhdGggZD0iTTM3Ni4xNCAxMDkuODhjLTcuODkzLS4yMTQtMTMuOTIzLjUyLTE5LjA3OCAyLjY5NC0xLjQ2NS42MTgtMy44MDEuNjM0LTQuMDQgMi40Ny44MDUuODQ0LjkzIDIuMTA0IDEuNTcgMy4xNDIgMS4yMyAxLjk5MiAzLjMwOSA0LjY2MSA1LjE2MyA2LjA2MSAyLjAyNiAxLjUzIDQuMTE0IDMuMTY1IDYuMjg2IDQuNDkgMy44NjMgMi4zNTUgOC4xNzYgMy43IDExLjg5NiA2LjA2IDIuMTkyIDEuMzkxIDQuMzcgMy4xNDMgNi41MDkgNC43MTMgMS4wNTcuNzc2IDEuNzY4IDEuOTgzIDMuMTQyIDIuNDd2LS4yMjVjLS43MjItLjkxOS0uOTA4LTIuMTgzLTEuNTcxLTMuMTQzbC0yLjkxOC0yLjkxOGMtMi44NTMtMy43ODctNi40NzUtNy4xMTMtMTAuMzI1LTkuODc2LTMuMDctMi4yMDQtOS45NDItNS4xOC0xMS4yMjMtOC43NTRsLS4yMjUtLjIyNWMyLjE3Ny0uMjQ1IDQuNzI2LTEuMDMzIDYuNzM1LTEuNTcgMy4zNzUtLjkwNiA2LjM5LS42NzIgOS44NzYtMS41NzIgMS41Ny0uNDQ5IDMuMTQyLS44OTkgNC43MTQtMS4zNDd2LS44OThjLTEuNzYyLTEuODA4LTMuMDE4LTQuMi00Ljk0LTUuODM2LTUuMDI1LTQuMjgtMTAuNTExLTguNTU2LTE2LjE2LTEyLjEyMS0zLjEzMy0xLjk3OC03LjAwNS0zLjI2My0xMC4zMjUtNC45MzktMS4xMTctLjU2My0zLjA4LS44NTYtMy44MTctMS43OTYtMS43NDQtMi4yMjMtMi42OTQtNS4wNDItNC4wNC03LjYzMi0yLjgxNy01LjQyNS01LjU4NC0xMS4zNTEtOC4wOC0xNy4wNi0xLjcwMy0zLjg5Mi0yLjgxNS03LjczLTQuOTM4LTExLjIyMy0xMC4xOTItMTYuNzU3LTIxLjE2My0yNi44Ny0zOC4xNTgtMzYuODEyLTMuNjE2LTIuMTE0LTcuOTctMi45NS0xMi41NzEtNC4wNGwtNy40MDctLjQ1Yy0xLjUwNy0uNjMtMy4wNzUtMi40NzMtNC40OS0zLjM2Ny01LjYzLTMuNTU2LTIwLjA3LTExLjI5My0yNC4yNC0xLjEyMi0yLjYzMyA2LjQyIDMuOTM1IDEyLjY4NSA2LjI4NCAxNS45MzggMS42NDkgMi4yODIgMy43NiA0Ljg0IDQuOTM4IDcuNDA3Ljc3NSAxLjY4Ny45MDkgMy4zNzggMS41NzIgNS4xNjMgMS42MzIgNC4zOTcgMy4wNSA5LjE4IDUuMTYyIDEzLjI0MyAxLjA2NyAyLjA1NiAyLjI0MyA0LjIyMiAzLjU5MiA2LjA2LjgyNyAxLjEyOSAyLjI0NCAxLjYyNiAyLjQ2OCAzLjM2OC0xLjM4NiAxLjk0LTEuNDY1IDQuOTUtMi4yNDQgNy40MDctMy41MDggMTEuMDYyLTIuMTg1IDI0LjgxIDIuOTE4IDMyLjk5NyAxLjU2NiAyLjUxMyA1LjI1NCA3LjkwMyAxMC4zMjUgNS44MzYgNC40MzYtMS44MDcgMy40NDUtNy40MDYgNC43MTQtMTIuMzQ1LjI4Ny0xLjEyLjExLTEuOTQ0LjY3My0yLjY5NHYuMjI1bDQuMDQgOC4wOGMyLjk5IDQuODE1IDguMjk4IDkuODQ4IDEyLjc5NSAxMy4yNDQgMi4zMzIgMS43NjEgNC4xNjggNC44MDYgNy4xODMgNS44MzZ2LS4yMjVoLS4yMjVjLS41ODQtLjkxLTEuNDk4LTEuMjg4LTIuMjQ0LTIuMDItMS43NTctMS43MjItMy43MS0zLjg2My01LjE2My01LjgzNi00LjA5LTUuNTUzLTcuNzA1LTExLjYzLTEwLjk5OC0xNy45NTctMS41NzMtMy4wMi0yLjk0LTYuMzU0LTQuMjY2LTkuNDI4LS41MTEtMS4xODUtLjUwNS0yLjk3Ny0xLjU3LTMuNTkyLTEuNDUyIDIuMjUzLTMuNTkxIDQuMDc1LTQuNzE0IDYuNzM1LTEuNzk2IDQuMjUyLTIuMDI4IDkuNDM3LTIuNjkzIDE0LjgxNC0uMzk0LjE0MS0uMjIuMDQ0LS40NS4yMjQtMy4xMjYtLjc1NC00LjIyNS0zLjk3Mi01LjM4Ni02LjczMy0yLjk0LTYuOTgyLTMuNDg1LTE4LjIyNS0uOS0yNi4yNjIuNjctMi4wOCAzLjY5NC04LjYzIDIuNDctMTAuNTUtLjU4NC0xLjkxNy0yLjUxMi0zLjAyNi0zLjU5MS00LjQ5LTEuMzM1LTEuODExLTIuNjY4LTQuMTk1LTMuNTkyLTYuMjg2LTIuNDA1LTUuNDQ0LTMuNTI4LTExLjU1NS02LjA2LTE3LjA1OC0xLjIxLTIuNjMxLTMuMjU3LTUuMjkzLTQuOTM4LTcuNjMyLTEuODYxLTIuNTktMy45NDUtNC41LTUuMzg3LTcuNjMzLS41MTMtMS4xMTMtMS4yMS0yLjg5NS0uNDUtNC4wNC4yNDMtLjc3Mi41ODQtMS4wOTUgMS4zNDgtMS4zNDcgMS4zMDItMS4wMDMgNC45MjguMzM0IDYuMjg0Ljg5OCAzLjYgMS40OTUgNi42MDQgMi45MTkgOS42NTMgNC45MzggMS40NjQuOTcxIDIuOTQ0IDIuODQ4IDQuNzEzIDMuMzY4aDIuMDJjMy4xNi43MjYgNi43LjIyNSA5LjY1MiAxLjEyMiA1LjIxOCAxLjU4NiA5Ljg5NCA0LjA1MiAxNC4xNCA2LjczNCAxMi45MzkgOC4xNjkgMjMuNTE3IDE5Ljc5OCAzMC43NTMgMzMuNjcgMS4xNjQgMi4yMzMgMS42NjggNC4zNjUgMi42OTMgNi43MzQgMi4wNjkgNC43NzggNC42NzUgOS42OTQgNi43MzMgMTQuMzY2IDIuMDU0IDQuNjYgNC4wNTYgOS4zNjUgNi45NTkgMTMuMjQ0IDEuNTI3IDIuMDM5IDcuNDIyIDMuMTMzIDEwLjEgNC4yNjQgMS44NzkuNzk0IDQuOTU2IDEuNjIxIDYuNzM1IDIuNjkzIDMuMzk4IDIuMDUgNi42OSA0LjQ5IDkuODc3IDYuNzM1IDEuNTkzIDEuMTIyIDYuNDg5IDMuNTgzIDYuNzMzIDUuNjExeiIgZmlsbD0iIzAwNjE4YSIvPjxwYXRoIGQ9Ik0yNzUuODA3IDI0LjM1OWMtMS42NDYtLjAzLTIuODEuMTgtNC4wNDEuNDQ4di4yMjVoLjIyNWMuNzg1IDEuNjEzIDIuMTcgMi42NTEgMy4xNDIgNC4wNGE2ODE1LjMgNjgxNS4zIDAgMDAyLjI0NSA0LjcxNGwuMjI0LS4yMjRjMS4zOS0uOTggMi4wMjctMi41NDcgMi4wMi00LjkzOC0uNTU3LS41ODYtLjY0LTEuMzIyLTEuMTIyLTIuMDIxLS42NDItLjkzMi0xLjg4NC0xLjQ2LTIuNjkzLTIuMjQ0eiIgZmlsbD0iIzAwNjE4YSIgZmlsbC1ydWxlPSJldmVub2RkIi8+PHBhdGggZD0iTTM3MC44NyAxNzQuNTQ5YzAgNS42NTQgNC40NjggOS40NjQgOS40NjUgOS40NjRzOS40NjQtMy44MSA5LjQ2NC05LjQ2NGMwLTUuNjUzLTQuNDY3LTkuNDYzLTkuNDY0LTkuNDYzLTQuOTk3IDAtOS40NjQgMy44MS05LjQ2NCA5LjQ2M3ptMTYuODA5IDBjMCA0LjI5LTMuMjggNy40OTYtNy4zNDQgNy40OTYtNC4xMTMgMC03LjM0NC0zLjIwNi03LjM0NC03LjQ5NiAwLTQuMjkgMy4yMy03LjQ5NiA3LjM0NC03LjQ5NiA0LjA2NCAwIDcuMzQ0IDMuMjA2IDcuMzQ0IDcuNDk2em0tNC43OTQgNS40aDIuMTE5bC0zLjEwMy00Ljc0M2MxLjY2NS0uMTc3IDIuOTI2LS45ODUgMi45MjYtMi45NTMgMC0yLjE5Ni0xLjM4Ny0zLjEwNC00LjA2Mi0zLjEwNGgtNC4yMTV2MTAuOGgxLjgxN3YtNC42NjhoMS42OWwyLjgyOCA0LjY2OXptLTQuNTE4LTYuMTgydi0zLjEwNGgyLjA5NGMxLjA4NiAwIDIuMzk4LjIwMiAyLjM5OCAxLjQ2NCAwIDEuNTEzLTEuMTg2IDEuNjQtMi41NSAxLjY0aC0xLjk0MnoiIGZpbGw9IiNlNDhlMDAiIGZpbGwtcnVsZT0iZXZlbm9kZCIvPjwvc3ZnPg==",
       "nodes": [
@@ -950,6 +1113,10 @@
       "description": "Manage files, folders, shares, trashbin items, users, and groups in Nextcloud (self-hosted or managed) via WebDAV and OCS APIs. Start a workflow when files change.",
       "version": "1.0.0",
       "sdk": "^1.7",
+      "categories": [
+        "files",
+        "productivity"
+      ],
       "icon": "CloudServerIcon",
       "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbDpzcGFjZT0icHJlc2VydmUiIHZpZXdCb3g9IjAgMTM5LjMgNTEyLjIgMjMzLjUiPjxwYXRoIGQ9Ik0yNTYgMTM5LjNjLTUzIDAtOTcuOSAzNS44LTExMi4xIDg0LjQtMTIuMi0yNS41LTM4LjItNDMuNC02OC4yLTQzLjRDMzQuMiAxODAuMiAwIDIxNC40IDAgMjU2czM0LjIgNzUuOCA3NS44IDc1LjhjMzAgMCA1NS45LTE3LjkgNjguMi00My40IDE0LjEgNDguNiA1OS4xIDg0LjQgMTEyLjEgODQuNFMzNTQgMzM3IDM2OC4yIDI4OC40YzEyLjIgMjUuNSAzOC4yIDQzLjQgNjguMiA0My40IDQxLjYgMCA3NS44LTM0LjIgNzUuOC03NS44cy0zNC4yLTc1LjgtNzUuOC03NS44Yy0zMCAwLTU1LjkgMTcuOS02OC4yIDQzLjQtMTQuMy00OC41LTU5LjItODQuMy0xMTIuMi04NC4zbTAgNDVjMzkuOSAwIDcxLjcgMzEuOCA3MS43IDcxLjdzLTMxLjggNzEuNy03MS43IDcxLjctNzEuNy0zMS44LTcxLjctNzEuNyAzMS44LTcxLjcgNzEuNy03MS43bS0xODAuMiA0MWMxNy4yIDAgMzAuNyAxMy41IDMwLjcgMzAuN1M5MyAyODYuNyA3NS44IDI4Ni43IDQ1LjEgMjczLjIgNDUuMSAyNTZzMTMuNC0zMC43IDMwLjctMzAuN20zNjAuNCAwYzE3LjIgMCAzMC43IDEzLjUgMzAuNyAzMC43cy0xMy41IDMwLjctMzAuNyAzMC43LTMwLjctMTMuNS0zMC43LTMwLjcgMTMuNS0zMC43IDMwLjctMzAuNyIgc3R5bGU9ImZpbGw6IzM3ODRjOSIvPjwvc3ZnPgo=",
       "nodes": [
@@ -976,6 +1143,9 @@
       "description": "Search a Notion workspace. Read and write pages, databases, and blocks. Use it to keep notes, tasks, and records the same in other tools.",
       "version": "1.1.1",
       "sdk": "^1.2",
+      "categories": [
+        "productivity"
+      ],
       "icon": "File01Icon",
       "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbDpzcGFjZT0icHJlc2VydmUiIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cGF0aCBkPSJNNDEuOCAyMi4xIDMyNS4xIDEuMmMzNC44LTMgNDMuNy0xIDY1LjYgMTQuOWw5MC40IDYzLjdjMTQuOSAxMSAxOS45IDEzLjkgMTkuOSAyNS45djM0OS40YzAgMjEuOS04IDM0LjktMzUuOCAzNi44bC0zMjkgMTkuOWMtMjAuOSAxLTMwLjgtMi00MS44LTE1LjlsLTY2LjYtODYuNkMxNS45IDM5My40IDExIDM4MS40IDExIDM2Ny41VjU2LjljMC0xNy45IDcuOS0zMi44IDMwLjgtMzQuOCIgc3R5bGU9ImZpbGw6I2ZmZiIvPjxwYXRoIGQ9Ik0zMjUuMSAxLjIgNDEuOCAyMi4xQzE4LjkgMjQuMSAxMSAzOSAxMSA1Ni45djMxMC42YzAgMTMuOSA1IDI1LjkgMTYuOSA0MS44bDY2LjYgODYuNmMxMC45IDEzLjkgMjAuOSAxNi45IDQxLjggMTUuOWwzMjktMTkuOWMyNy44LTIgMzUuOC0xNC45IDM1LjgtMzYuOFYxMDUuN2MwLTExLjMtNC41LTE0LjYtMTcuNi0yNC4ybC05Mi43LTY1LjRDMzY4LjguMiAzNTkuOS0xLjggMzI1LjEgMS4yTTE0My43IDEwMGMtMjYuOSAxLjgtMzMgMi4yLTQ4LjItMTAuMkw1Ni43IDU4LjljLTMuOS00LTItOSA4LTEwTDMzNyAyOS4xYzIyLjktMiAzNC44IDYgNDMuNyAxMi45bDQ2LjcgMzMuOGMyIDEgNyA3IDEgN0wxNDcuMiA5OS43em0tMzEuMyAzNTIuMVYxNTUuNWMwLTEzIDQtMTguOSAxNS45LTE5LjlsMzIzLTE4LjljMTEtMSAxNS45IDYgMTUuOSAxOC45djI5NC42YzAgMTMtMiAyMy45LTE5LjkgMjQuOUwxMzguMiA0NzNjLTE3LjkgMS0yNS44LTUtMjUuOC0yMC45bTMwNS4xLTI4MC43YzIgOSAwIDE3LjktOSAxOC45bC0xNC45IDN2MjE5Yy0xMi45IDctMjQuOCAxMC45LTM0LjggMTAuOS0xNS45IDAtMTkuOS01LTMxLjgtMTkuOUwyMjkuNiAyNTB2MTQ4LjNsMzAuOCA3czAgMTcuOS0yNC45IDE3LjlsLTY4LjYgNGMtMi00IDAtMTMuOSA2LjktMTUuOWwxNy45LTVWMjEwLjJsLTI0LjgtMmMtMi05IDMtMjEuOSAxNi45LTIyLjlsNzMuNi01IDEwMS40IDE1NS4zVjE5OC4zbC0yNS44LTNjLTItMTEgNi0xOC45IDE1LjktMTkuOXoiIHN0eWxlPSJmaWxsLXJ1bGU6ZXZlbm9kZDtjbGlwLXJ1bGU6ZXZlbm9kZCIvPjwvc3ZnPg==",
       "nodes": [
@@ -1001,6 +1171,9 @@
       "description": "Work with PDF files: create a file from text, read the text and page count, merge files, pick pages, split a file, and rotate pages. Use it to prepare or read documents in a workflow.",
       "version": "1.1.1",
       "sdk": "^1.1",
+      "categories": [
+        "files"
+      ],
       "icon": "File01Icon",
       "iconUrl": "data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZlcnNpb249IjEuMSIgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48dGl0bGU+UERGIGZpbGUgaWNvbjwvdGl0bGU+PGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0icGRmLWJvZHkiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjNDU0QjU2Ii8+PHN0b3Agb2Zmc2V0PSIuNyIgc3RvcC1jb2xvcj0iIzI0MjkzMiIvPjwvbGluZWFyR3JhZGllbnQ+CjxsaW5lYXJHcmFkaWVudCBpZD0icGRmLWNvbG9yIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI0VENjU3OCIvPjxzdG9wIG9mZnNldD0iLjYiIHN0b3AtY29sb3I9IiNEMDMxNTAiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNBMTFDM0IiLz48L2xpbmVhckdyYWRpZW50Pgo8bGluZWFyR3JhZGllbnQgaWQ9InBkZi1mb2xkIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzhDOTQ5RiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzU4NjE2RCIvPjwvbGluZWFyR3JhZGllbnQ+CjxjbGlwUGF0aCBpZD0icGRmLWNsaXAiPjxwYXRoIGQ9Ik0xMy40NCAwSDkyLjE2TDEyOCAzNS44NFYxMTQuNTZRMTI4IDEyOCAxMTQuNTYgMTI4SDEzLjQ0UTAgMTI4IDAgMTE0LjU2VjEzLjQ0UTAgMCAxMy40NCAwWiIvPjwvY2xpcFBhdGg+PC9kZWZzPgo8ZyBjbGlwLXBhdGg9InVybCgjcGRmLWNsaXApIj48cGF0aCBmaWxsPSJ1cmwoI3BkZi1ib2R5KSIgZD0iTTEzLjQ0IDBIOTIuMTZMMTI4IDM1Ljg0VjExNC41NlExMjggMTI4IDExNC41NiAxMjhIMTMuNDRRMCAxMjggMCAxMTQuNTZWMTMuNDRRMCAwIDEzLjQ0IDBaIi8+CjxwYXRoIGZpbGw9InVybCgjcGRmLWNvbG9yKSIgZD0iTTAgNTYuNTc2TDEyOCA0OC42NFYxMjhIMFoiLz4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utb3BhY2l0eT0iLjE2IiBzdHJva2Utd2lkdGg9IjEuMSIgZD0iTTAgNTYuNTc2TDEyOCA0OC42NCIvPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiMwMDAwMDAiIHN0cm9rZS1vcGFjaXR5PSIuMTYiIHN0cm9rZS13aWR0aD0iMiIgZD0iTTAgMTI3SDEyOCIvPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS1vcGFjaXR5PSIuMiIgc3Ryb2tlLXdpZHRoPSIxLjIiIGQ9Ik0uNiAxMTNWMTMuNDRRLjYgLjYgMTMuNDQgLjZIOTIuMTYiLz4KPHBhdGggZmlsbD0idXJsKCNwZGYtZm9sZCkiIGQ9Ik05Mi4xNiAwTDEyOCAzNS44NEg5Ny4yOFE5Mi4xNiAzNS44NCA5Mi4xNiAzMC43MloiLz4KPHBhdGggZmlsbD0iI0ZGRkZGRiIgZD0iTTIyLjU1NzQzOTk5OTk5OTk5NiAxMDQuNFY2Ni41NTY4MDAwMDAwMDAwMUgzNS40NjU1OTk5OTk5OTk5OTVRMzkuNDU3MjggNjYuNTU2ODAwMDAwMDAwMDEgNDIuNDM4MDggNjguMDYwMTYwMDAwMDAwMDFRNDUuNDE4ODggNjkuNTYzNTIwMDAwMDAwMDEgNDcuMDUxODQgNzIuMjU5MlE0OC42ODQ3OTk5OTk5OTk5OTYgNzQuOTU0ODggNDguNjg0Nzk5OTk5OTk5OTk2IDc4LjU4MzY4UTQ4LjY4NDc5OTk5OTk5OTk5NiA4Mi4xNjA2NCA0Ny4wMjU5MiA4NC44ODIyNFE0NS4zNjcwNCA4Ny42MDM4NCA0Mi40MTIxNiA4OS4xMDcyUTM5LjQ1NzI4IDkwLjYxMDU2IDM1LjQ2NTU5OTk5OTk5OTk5NSA5MC42MTA1NkgzMC4zMzM0Mzk5OTk5OTk5OTZWMTA0LjRaTTMwLjMzMzQzOTk5OTk5OTk5NiA4My42MTIxNkgzNS40NjU1OTk5OTk5OTk5OTVRMzcuOTUzOTIgODMuNjEyMTYgMzkuNDMxMzYgODIuMjM4NDAwMDAwMDAwMDFRNDAuOTA4OCA4MC44NjQ2NDAwMDAwMDAwMSA0MC45MDg4IDc4LjU4MzY4UTQwLjkwODggNzYuMzAyNzIwMDAwMDAwMDEgMzkuNDMxMzYgNzQuOTI4OTZRMzcuOTUzOTIgNzMuNTU1MiAzNS40NjU1OTk5OTk5OTk5OTUgNzMuNTU1MkgzMC4zMzM0Mzk5OTk5OTk5OTZaIi8+PHBhdGggZmlsbD0iI0ZGRkZGRiIgZD0iTTUxLjcxMzkxOTk5OTk5OTk5NSAxMDQuNFY2Ni41NTY4MDAwMDAwMDAwMUg2My45OTk5OTk5OTk5OTk5OVE2Ny45Mzk4Mzk5OTk5OTk5OSA2Ni41NTY4MDAwMDAwMDAwMSA3MC44Njg4IDY4LjA2MDE2MDAwMDAwMDAxUTczLjc5Nzc2IDY5LjU2MzUyMDAwMDAwMDAxIDc1LjQzMDcyIDcyLjI4NTEyUTc3LjA2MzY3OTk5OTk5OTk5IDc1LjAwNjcyIDc3LjA2MzY3OTk5OTk5OTk5IDc4LjY4NzM2MDAwMDAwMDAxVjkyLjIxNzZRNzcuMDYzNjc5OTk5OTk5OTkgOTUuODQ2NCA3NS40MzA3MiA5OC41OTM5MlE3My43OTc3NiAxMDEuMzQxNDQgNzAuODY4OCAxMDIuODcwNzJRNjcuOTM5ODM5OTk5OTk5OTkgMTA0LjQgNjMuOTk5OTk5OTk5OTk5OTkgMTA0LjRaTTU5LjQ4OTkyIDk3LjE0MjQwMDAwMDAwMDAxSDYzLjk5OTk5OTk5OTk5OTk5UTY2LjM4NDYzOTk5OTk5OTk5IDk3LjE0MjQwMDAwMDAwMDAxIDY3LjgzNjE1OTk5OTk5OTk5IDk1Ljc5NDU2UTY5LjI4NzY4IDk0LjQ0NjcyIDY5LjI4NzY4IDkyLjIxNzZWNzguNjg3MzYwMDAwMDAwMDFRNjkuMjg3NjggNzYuNTEwMDggNjcuODM2MTU5OTk5OTk5OTkgNzUuMTYyMjRRNjYuMzg0NjM5OTk5OTk5OTkgNzMuODE0NCA2My45OTk5OTk5OTk5OTk5OSA3My44MTQ0SDU5LjQ4OTkyWiIvPjxwYXRoIGZpbGw9IiNGRkZGRkYiIGQ9Ik04MS4zODg3OTk5OTk5OTk5OSAxMDQuNFY2Ni41NTY4MDAwMDAwMDAwMUgxMDUuNzUzNTk5OTk5OTk5OTlWNzMuODE0NEg4OS4wNjExMTk5OTk5OTk5OVY4Mi4yMTI0OEgxMDQuNDA1NzU5OTk5OTk5OTlWODkuNDcwMDgwMDAwMDAwMDFIODkuMTY0Nzk5OTk5OTk5OTlWMTA0LjRaIi8+PC9nPjwvc3ZnPgo=",
       "nodes": [
@@ -1019,6 +1192,9 @@
       "description": "Query site stats, record events, and manage sites, goals, custom properties, shared links, and guests with Plausible Analytics. Use it for cloud or self-hosted Plausible.",
       "version": "1.0.0",
       "sdk": "^1.2",
+      "categories": [
+        "analytics"
+      ],
       "icon": "ChartLineData01Icon",
       "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbDpzcGFjZT0icHJlc2VydmUiIHZpZXdCb3g9IjYyLjQgMCAzODcuMTggNTEyIj48bGluZWFyR3JhZGllbnQgaWQ9ImEiIHgxPSIxODkuMTEiIHgyPSIyOTYuOTAxIiB5MT0iMzIxLjYwMyIgeTI9IjEzMi45NjgiIGdyYWRpZW50VHJhbnNmb3JtPSJtYXRyaXgoMSAwIDAgLTEgMCA1MTMuOTc2KSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIG9mZnNldD0iMCIgc3R5bGU9InN0b3AtY29sb3I6IzkwOWNmNyIvPjxzdG9wIG9mZnNldD0iMSIgc3R5bGU9InN0b3AtY29sb3I6IzRiMzhkOCIvPjwvbGluZWFyR3JhZGllbnQ+PHBhdGggZD0iTTQ0OC42IDE5Mi45Yy05LjMgODkuMi04Ny4zIDE1NS41LTE3NyAxNTUuNUgyMzd2ODEuN2MwIDQ1LjItMzYuNyA4MS45LTgxLjkgODEuOWgtNjRjLTE1LjggMC0yOC43LTEyLjgtMjguNy0yOC43VjMxNS4ybDQzLTYwLjNjNy44LTEwLjkgMjIuMS0xNSAzNC40LTkuOGwyNC41IDEwLjJjMTIuMyA1LjIgMjYuNiAxLjEgMzQuMy05LjhsNTcuMy04MC40YzcuNy0xMC45IDIyLTE0LjkgMzQuMy05LjdsNDcuMSAxOS44YzEyLjMgNS4yIDI2LjYgMS4xIDM0LjMtOS44bDU1LjEtNzcuM2MxNy40IDMwLjQgMjUuOSA2Ni41IDIxLjkgMTA0LjgiIHN0eWxlPSJmaWxsOnVybCgjYSkiLz48bGluZWFyR3JhZGllbnQgaWQ9ImIiIHgxPSIxMzAuNTkzIiB4Mj0iMjQxLjY3MyIgeTE9IjUyNS41NjciIHkyPSIzMzEuMTc2IiBncmFkaWVudFRyYW5zZm9ybT0ibWF0cml4KDEgMCAwIC0xIDAgNTEzLjk3NikiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBvZmZzZXQ9IjAiIHN0eWxlPSJzdG9wLWNvbG9yOiM5MDljZjciLz48c3RvcCBvZmZzZXQ9IjEiIHN0eWxlPSJzdG9wLWNvbG9yOiM0YjM4ZDgiLz48L2xpbmVhckdyYWRpZW50PjxwYXRoIGQ9Ik05MC42IDI0Ni40YzctOS45IDE3LjItMTcuNCAyOS4xLTE5LjcgOS4zLTEuOCAxOC40LS44IDI2LjkgMi43bDI0LjQgMTAuMmMxLjQuNiAyLjkuOSA0LjQuOSAzLjcgMCA3LjItMS44IDkuNC00LjhsNTYuMy03OC45YzctOS44IDE3LjItMTcuNCAyOS4xLTE5LjcgOS4yLTEuOCAxOC4zLS44IDI2LjcgMi43bDQ3LjEgMTkuOGMxLjQuNiAyLjkuOSA0LjQuOSAzLjcgMCA3LjItMS44IDkuNC00LjhsNTktODIuOEMzODUuMyAyOC43IDMzMy43IDAgMjc1LjMgMEg5MS4xQzc1LjMgMCA2Mi41IDEyLjggNjIuNSAyOC43djI1Ny4xeiIgc3R5bGU9ImZpbGw6dXJsKCNiKSIvPjwvc3ZnPg==",
       "nodes": [
@@ -1039,6 +1215,9 @@
       "description": "Publish and schedule social media posts, upload media, manage social accounts, and read post results and analytics with Post Bridge.",
       "version": "1.0.0",
       "sdk": "^1.5",
+      "categories": [
+        "social"
+      ],
       "icon": "Share08Icon",
       "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgNjAwIiBmaWxsPSJub25lIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iNTYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTcyIDI5NkEyMjggMjI4IDAgMSAxIDMwMCA1MjQiLz48cGF0aCBkPSJNMjk4IDI5OCA4MCA1MTZNNzIgMzkydjEzMmgxMzYiLz48L3N2Zz4K",
       "nodes": [
@@ -1059,6 +1238,9 @@
       "description": "Run SQL queries on a Postgres database, or insert, update, select, and delete rows. Start a workflow when a new row appears or when Postgres sends a notification. Keep AI Agent memory, and store and search vectors with pgvector.",
       "version": "1.3.0",
       "sdk": "^1.5",
+      "categories": [
+        "database"
+      ],
       "icon": "Database01Icon",
       "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbDpzcGFjZT0icHJlc2VydmUiIGlkPSJMYXllcl8xIiB4PSIwIiB5PSIwIiB2ZXJzaW9uPSIxLjEiIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48c3R5bGU+LnN0MntmaWxsOm5vbmU7c3Ryb2tlOiNmZmY7c3Ryb2tlLXdpZHRoOjEyLjQ2NTE7c3Ryb2tlLWxpbmVjYXA6cm91bmQ7c3Ryb2tlLWxpbmVqb2luOnJvdW5kfTwvc3R5bGU+PGcgaWQ9IkxheWVyX3gwMDIwXzMiPjxwYXRoIGQ9Ik0zNzguNSAzNzIuNWMzLjItMjYuOSAyLjMtMzAuOCAyMi4zLTI2LjVsNS4xLjRjMTUuNC43IDM1LjUtMi41IDQ3LjQtOCAyNS41LTExLjggNDAuNi0zMS41IDE1LjUtMjYuNC01Ny4zIDExLjgtNjEuMi03LjYtNjEuMi03LjYgNjAuNS04OS43IDg1LjgtMjAzLjYgNjMuOS0yMzEuNUM0MTEuOS0zIDMwOC44IDMzIDMwNy4xIDMzLjlsLS41LjFjLTExLjMtMi4zLTI0LTMuOC0zOC4yLTQtMjUuOS0uNC00NS42IDYuOC02MC41IDE4LjEgMCAwLTE4My44LTc1LjctMTc1LjIgOTUuMiAxLjggMzYuNCA1Mi4xIDI3NS4yIDExMi4xIDIwMyAyMS45LTI2LjQgNDMuMS00OC43IDQzLjEtNDguNyAxMC41IDcgMjMuMSAxMC42IDM2LjMgOS4zbDEtLjljLS4zIDMuMy0uMiA2LjUuNCAxMC4zLTE1LjUgMTcuMy0xMC45IDIwLjMtNDEuOCAyNi43LTMxLjMgNi40LTEyLjkgMTcuOS0uOSAyMC45IDE0LjUgMy42IDQ4LjIgOC44IDcwLjktMjNsLS45IDMuNmM2LjEgNC45IDUuNyAzNC45IDYuNSA1Ni4zLjkgMjEuNCAyLjMgNDEuNSA2LjcgNTMuM3M5LjUgNDIuMiA1MC4xIDMzLjVjMzQtNy4zIDU5LjktMTcuNyA2Mi4zLTExNS4xIiBzdHlsZT0ic3Ryb2tlOiMwMDA7c3Ryb2tlLXdpZHRoOjM3LjM5NTMiLz48cGF0aCBkPSJNNDY4LjcgMzEyLjFjLTU3LjMgMTEuOC02MS4yLTcuNi02MS4yLTcuNkM0NjggMjE0LjggNDkzLjMgMTAwLjkgNDcxLjQgNzMgNDExLjktMyAzMDguOCAzMyAzMDcuMSAzMy45bC0uNi4xYy0xMS4zLTIuMy0yNC0zLjctMzguMi00LTI1LjktLjQtNDUuNiA2LjgtNjAuNSAxOC4xIDAgMC0xODMuOC03NS43LTE3NS4yIDk1LjIgMS44IDM2LjQgNTIuMSAyNzUuMiAxMTIuMSAyMDMgMjEuOS0yNi40IDQzLjEtNDguNyA0My4xLTQ4LjcgMTAuNSA3IDIzLjEgMTAuNiAzNi4zIDkuM2wxLS45Yy0uMyAzLjMtLjIgNi41LjQgMTAuMy0xNS41IDE3LjMtMTAuOSAyMC4zLTQxLjggMjYuNy0zMS4zIDYuNC0xMi45IDE3LjktLjkgMjAuOSAxNC41IDMuNiA0OC4yIDguOCA3MC45LTIzbC0uOSAzLjZjNi4xIDQuOSAxMC4zIDMxLjYgOS42IDU1LjhzLTEuMiA0MC44IDMuNiA1My44IDkuNSA0Mi4yIDUwLjEgMzMuNWMzMy45LTcuMyA1MS41LTI2LjEgNTQtNTcuNiAxLjctMjIuNCA1LjctMTkgNS45LTM5bDMuMi05LjVjMy42LTMwLjMuNi00MC4xIDIxLjUtMzUuNWw1LjEuNGMxNS40LjcgMzUuNS0yLjUgNDcuNC04IDI1LjUtMTEuNyA0MC41LTMxLjQgMTUuNS0yNi4zIiBzdHlsZT0iZmlsbDojMzM2NzkxIi8+PHBhdGggZD0iTTI1Ni4zIDMyOS41Yy0xLjYgNTYuNC40IDExMy4yIDUuOSAxMjYuOSA1LjUgMTMuOCAxNy4zIDQwLjYgNTggMzEuOSAzMy45LTcuMyA0Ni4zLTIxLjQgNTEuNi01Mi40IDMuOS0yMi45IDExLjYtODYuNCAxMi41LTk5LjRNMjA3LjYgNDYuOVMyMy43LTI4LjMgMzIuMiAxNDIuN2MxLjggMzYuNCA1Mi4xIDI3NS4yIDExMi4xIDIwMyAyMS45LTI2LjQgNDEuOC00Ny4xIDQxLjgtNDcuMU0zMDYuOSAzMy4yYy02LjQgMiAxMDIuMy0zOS43IDE2NC4xIDM5LjIgMjEuOCAyNy45LTMuNSAxNDEuOC02My45IDIzMS41IiBjbGFzcz0ic3QyIi8+PHBhdGggZD0iTTQwNyAzMDMuOXMzLjkgMTkuNCA2MS4yIDcuNmMyNS4xLTUuMiAxMCAxNC41LTE1LjUgMjYuNC0yMC45IDkuNy02Ny43IDEyLjItNjguNS0xLjItMS45LTM0LjcgMjQuOC0yNC4yIDIyLjgtMzIuOC0xLjctNy44LTEzLjYtMTUuNS0yMS41LTM0LjUtNi45LTE2LjctOTQuMy0xNDQuNCAyNC4yLTEyNS41IDQuMy0uOS0zMC45LTExMi43LTE0MS44LTExNC41UzE2MC43IDE2NS44IDE2MC43IDE2NS44IiBzdHlsZT0iZmlsbDpub25lO3N0cm9rZTojZmZmO3N0cm9rZS13aWR0aDoxMi40NjUxO3N0cm9rZS1saW5lY2FwOnJvdW5kO3N0cm9rZS1saW5lam9pbjpiZXZlbCIvPjxwYXRoIGQ9Ik0yMjUuMiAzMTUuN2MtMTUuNSAxNy4zLTEwLjkgMjAuMy00MS44IDI2LjctMzEuMyA2LjQtMTIuOSAxNy45LS45IDIwLjkgMTQuNSAzLjYgNDguMiA4LjggNzAuOS0yMyA2LjktOS43IDAtMjUuMS05LjUtMjkuMS00LjYtMi0xMC44LTQuNC0xOC43IDQuNSIgY2xhc3M9InN0MiIvPjxwYXRoIGQ9Ik0yMjQuMiAzMTUuNGMtMS42LTEwLjIgMy4zLTIyLjIgOC42LTM2LjQgNy45LTIxLjIgMjYuMS00Mi40IDExLjUtMTA5LjctMTAuOC01MC4xLTgzLjYtMTAuNC04My42LTMuNnMzLjMgMzQuNS0xLjIgNjYuN2MtNS45IDQyIDI2LjcgNzcuNiA2NC4zIDczLjkiIGNsYXNzPSJzdDIiLz48cGF0aCBkPSJNMjA2LjkgMTY0LjdjLS4zIDIuMyA0LjMgOC41IDEwLjIgOS4zIDYgLjggMTEuMS00IDExLjQtNi4zcy00LjItNC45LTEwLjItNS43Yy02LS45LTExLjEuMy0xMS40IDIuN3oiIHN0eWxlPSJmaWxsOiNmZmY7c3Ryb2tlOiNmZmY7c3Ryb2tlLXdpZHRoOjQuMTU1Ii8+PHBhdGggZD0iTTM4OC40IDE1OS45Yy4zIDIuMy00LjIgOC41LTEwLjIgOS4zcy0xMS4xLTQtMTEuNC02LjMgNC4zLTQuOSAxMC4yLTUuNyAxMS4xLjQgMTEuNCAyLjd6IiBzdHlsZT0iZmlsbDojZmZmO3N0cm9rZTojZmZmO3N0cm9rZS13aWR0aDoyLjA3NzUiLz48cGF0aCBkPSJNNDA5LjggMTQzLjljMSAxOC4yLTMuOSAzMC42LTQuNSA1MC0uOSAyOC4yIDEzLjQgNjAuNC04LjIgOTIuNyIgY2xhc3M9InN0MiIvPjwvZz48L3N2Zz4K",
       "nodes": [
@@ -1099,6 +1281,10 @@
       "description": "Capture events, identify users, evaluate feature flags, run HogQL queries, and manage persons, cohorts, insights, dashboards, experiments, surveys, and groups with PostHog.",
       "version": "1.0.0",
       "sdk": "^1.2",
+      "categories": [
+        "analytics",
+        "developer"
+      ],
       "icon": "ChartLineData01Icon",
       "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MiAyOCIgd2lkdGg9IjUyIiBoZWlnaHQ9IjI4Ij48cGF0aCBmaWxsPSJ1cmwoI2xvZ28tanVtcC1wNikiIGQ9Ik0xMC43NCA3LjE2IDQuNTQuOEEyLjY2IDIuNjYgMCAwIDAgMCAyLjY2VjcuNWwxMC43NCAxMS4xOHoiLz48cGF0aCBmaWxsPSJ1cmwoI2xvZ28tanVtcC1wNykiIGQ9Ik05LjE5IDI4aDEuNTV2LTkuMzJMMCA3LjV2MTAuNzN6Ii8+PHBhdGggZmlsbD0idXJsKCNsb2dvLWp1bXAtcDgpIiBkPSJNMCAyNS40MUEyLjYgMi42IDAgMCAwIDIuNTggMjhIOS4yTDAgMTguMjN6Ii8+PHBhdGggZmlsbD0idXJsKCNsb2dvLWp1bXAtcDMpIiBkPSJNMTAuNzQgMi42NnY0LjVsMTEuMjIgMTEuNTJWNy42M0wxNS4zLjhhMi42NiAyLjY2IDAgMCAwLTQuNTYgMS44NiIvPjxwYXRoIGZpbGw9InVybCgjbG9nby1qdW1wLXA0KSIgZD0iTTEwLjc0IDI4aDguOTZsLTguOTYtOS4zMnoiLz48cGF0aCBmaWxsPSJ1cmwoI2xvZ28tanVtcC1wNSkiIGQ9Ik0xMC43NCA3LjE2djExLjUyTDE5LjcgMjhoMi4yNnYtOS4zMnoiLz48cGF0aCBmaWxsPSJ1cmwoI2xvZ28tanVtcC1wMCkiIGQ9Ik0yMS45NiAyLjY3djQuOTZsMTEuMyAxMS42aC4wMlY3Ljc1TDI2LjYzLjg1YTIuOCAyLjggMCAwIDAtMi0uODUgMi42NyAyLjY3IDAgMCAwLTIuNjcgMi42NyIvPjxwYXRoIGZpbGw9InVybCgjbG9nby1qdW1wLXAxKSIgZD0iTTIxLjk2IDcuNjN2MTEuMDVMMzEuMDMgMjhoMi4yNXYtOC43NXoiLz48cGF0aCBmaWxsPSJ1cmwoI2xvZ28tanVtcC1wMikiIGQ9Ik0yMS45NiAyOGg5LjA3bC05LjA3LTkuMzJ6Ii8+PHBhdGggZmlsbD0iIzExMSIgZD0iTTUxLjY2IDI1LjIyQTEuOSAxLjkgMCAwIDAgNTAgMjMuMzNsLS4zNC0uMDRjLTEtLjEzLTEuOTQtLjYtMi42NS0xLjMzTDMzLjI4IDcuNzVWMjhINDlhMi42NiAyLjY2IDAgMCAwIDIuNjctMi42N3pNMzkuMiAyMy41NGgtLjA5YTEuNzggMS43OCAwIDEgMSAuMSAwIi8+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJsb2dvLWp1bXAtcDAiIHgxPSIyMS45NiIgeDI9IjMzLjI4IiB5MT0iOS42MiIgeTI9IjkuNjIiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBzdG9wLWNvbG9yPSIjZmZkODQ5Ii8+PHN0b3Agb2Zmc2V0PSIuOTYiIHN0b3AtY29sb3I9IiNmYmFlMDEiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ibG9nby1qdW1wLXAxIiB4MT0iMjEuOTYiIHgyPSIzMy4yOCIgeTE9IjE3LjgxIiB5Mj0iMTcuODEiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBzdG9wLWNvbG9yPSIjZmZiNzAwIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZjlhYTAxIi8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9ImxvZ28tanVtcC1wMiIgeDE9IjIxLjk2IiB4Mj0iMzEuMDMiIHkxPSIyMy4zNCIgeTI9IjIzLjM0IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHN0b3Agc3RvcC1jb2xvcj0iI2ZmOTUwMCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2Y4YWEwMCIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJsb2dvLWp1bXAtcDMiIHgxPSIxMC43NCIgeDI9IjIxLjk2IiB5MT0iOS4zNCIgeTI9IjkuMzQiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBzdG9wLWNvbG9yPSIjZmY2NTFlIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZTQ0MDBhIi8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9ImxvZ28tanVtcC1wNCIgeDE9IjEwLjc0IiB4Mj0iMTkuNyIgeTE9IjIzLjM0IiB5Mj0iMjMuMzQiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBzdG9wLWNvbG9yPSIjYzQyYzAwIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZDYzNjAwIi8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9ImxvZ28tanVtcC1wNSIgeDE9IjEwLjc0IiB4Mj0iMjEuOTYiIHkxPSIxNy41OCIgeTI9IjE3LjU4IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHN0b3Agc3RvcC1jb2xvcj0iI2VmM2MwMCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2Q2MzYwMSIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJsb2dvLWp1bXAtcDYiIHgxPSIwIiB4Mj0iMTAuNzQiIHkxPSI5LjM0IiB5Mj0iOS4zNCIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIHN0b3AtY29sb3I9IiMzZjgwZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwODRmZTAiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ibG9nby1qdW1wLXA3IiB4MT0iMCIgeDI9IjEwLjc0IiB5MT0iMTcuNzUiIHkyPSIxNy43NSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIHN0b3AtY29sb3I9IiMwMjU1ZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwMTQ1ZDIiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ibG9nby1qdW1wLXA4IiB4MT0iMCIgeDI9IjkuMTkiIHkxPSIyMy4xMSIgeTI9IjIzLjExIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHN0b3Agc3RvcC1jb2xvcj0iIzAwNDFjNiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzAwNDVkMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjwvc3ZnPg==",
       "nodes": [
@@ -1119,6 +1305,9 @@
       "description": "Create, schedule, list, and delete social media posts, manage channels, upload media, read analytics, and make AI videos and clips with the Postiz Public API.",
       "version": "1.0.0",
       "sdk": "^1.5",
+      "categories": [
+        "social"
+      ],
       "icon": "Share2Icon",
       "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbDpzcGFjZT0icHJlc2VydmUiIHZpZXdCb3g9IjI2Ljc0IDAuMDIgNDYwLjk0IDUwOS4zNCI+PHBhdGggZD0iTTEwMy40IDgyLjZjLjQgNS42LjggMTIgMS40IDE5LjFMMTI1IDM2Mi40YzIuMyAyOS4xIDMuNCA0My44IDkuOSA1NC40IDUuNyA5LjQgMTQuNCAxNi43IDI0LjUgMjEgMTEuNiA0LjkgMjYuMSAzLjcgNTUuMiAxLjRsMTk5LjgtMTUuNGMxOC45LTEuNSAzMS43LTIuNSA0MS4yLTQuOC0zLjIgNy41LTguMSAxNC4zLTE0LjUgMTkuNS05LjYgOC0yMy45IDExLjQtNTIuNCAxNy45bC0xOTUgNDVjLTI4LjUgNi41LTQyLjggOS45LTU0LjggNi44LTEwLjctMi43LTIwLjMtOC42LTI3LjMtMTcuMS04LTkuNi0xMS40LTIzLjktMTcuOS01Mi40TDM0LjcgMTg0Yy02LjUtMjguNS05LjktNDIuOC02LjgtNTQuOCAyLjctMTAuNyA4LjYtMjAuMyAxNy4xLTI3LjMgOS42LTggMjMuOS0xMS40IDUyLjQtMTcuOXoiIHN0eWxlPSJmaWxsOiM2MTJiZDMiLz48cGF0aCBkPSJNMTEyLjggMTAxLjFjLTEuMS0xNC44LTItMjUuMi0xLjktMzMuNiAwLTguMi45LTEzLjYgMi44LTE4IDMuNi04LjYgOS44LTE1LjggMTcuNy0yMC44IDQuMS0yLjUgOS4yLTQuMiAxNy40LTUuNCA4LjItMS4zIDE4LjgtMi4yIDMzLjUtMy4zTDM4MiA0LjRjMTQuOC0xLjEgMjUuMi0yIDMzLjYtMS45IDguMiAwIDEzLjYuOSAxOCAyLjggOC42IDMuNiAxNS44IDkuOCAyMC44IDE3LjcgMi41IDQuMSA0LjIgOS4yIDUuNCAxNy40czIuMiAxOC44IDMuMyAzMy41bDIwLjIgMjYwLjhjMS4xIDE0LjggMiAyNS4yIDEuOSAzMy42IDAgOC4yLS45IDEzLjYtMi44IDE4LTMuNiA4LjYtOS44IDE1LjgtMTcuNyAyMC44LTQuMSAyLjUtOS4yIDQuMi0xNy40IDUuNC04LjIgMS4zLTE4LjggMi4yLTMzLjUgMy4zbC0xOTkuNyAxNS40Yy0xNC44IDEuMS0yNS4yIDItMzMuNiAxLjktOC4yIDAtMTMuNi0uOS0xOC0yLjgtOC42LTMuNi0xNS44LTkuOC0yMC44LTE3LjctMi41LTQuMS00LjItOS4yLTUuNC0xNy40LTEuMy04LjItMi4yLTE4LjgtMy4zLTMzLjV6IiBzdHlsZT0iZmlsbDpub25lO3N0cm9rZTojMTMxMDE5O3N0cm9rZS13aWR0aDo0LjkzNzMiLz48cGF0aCBkPSJtMTgyLjkgMjcuOSAxOTkuNy0xNS40YzE0LjktMS4yIDI1LTEuOSAzMy0xLjkgNy43IDAgMTEuOS45IDE0LjkgMi4yIDcgMyAxMyA4IDE3IDE0LjYgMS43IDIuOSAzLjIgNi44IDQuNSAxNC41IDEuMyA3LjggMi4xIDE4IDMuMiAzMi45bDIwLjIgMjYwLjhjMS4yIDE0LjkgMS45IDI1IDEuOSAzMyAwIDcuNy0uOSAxMS45LTIuMiAxNC45LTMgNy04IDEzLTE0LjYgMTctMi45IDEuNy02LjggMy4yLTE0LjUgNC41LTcuOCAxLjMtMTggMi4xLTMyLjkgMy4ybC0xOTkuNyAxNS4zYy0xNC44IDEuMi0yNSAxLjktMzMgMS45LTcuNyAwLTExLjktLjktMTQuOS0yLjItNy0zLTEzLTgtMTctMTQuNi0xLjctMi45LTMuMi02LjgtNC41LTE0LjUtMS4zLTcuOC0yLjEtMTgtMy4yLTMyLjlsLTIwLjItMjYwLjhjLTEuMi0xNC44LTEuOS0yNS0xLjktMzMgMC03LjcuOS0xMS45IDIuMi0xNC45IDMtNyA4LTEzIDE0LjYtMTcgMi45LTEuNyA2LjgtMy4yIDE0LjUtNC41IDcuOS0xLjEgMTguMS0xLjkgMzIuOS0zLjEiIHN0eWxlPSJmaWxsOiNmZmYiLz48cGF0aCBkPSJtMjY5LjQgODguMyAxLjkgMjQuOGMzLjUtNC4zIDcuOS03LjkgMTMuNC0xMSA1LjQtMy4zIDEyLjMtNS4yIDIwLjQtNS44IDcuNC0uNiAxNC43LjMgMjEuNCAyLjcgNyAyLjQgMTMuMyA2LjQgMTguOCAxMi41IDUuNyA1LjcgMTAuNiAxMy43IDE0LjUgMjMuOHM2LjMgMjIuNSA3LjUgMzcuMmMuOCAxMC41LjcgMjEuMi0uNSAzMS45LTEgMTAuNy0zLjQgMjAuNC03LjMgMjkuMS00IDguNy05LjcgMTYtMTcuMiAyMS45LTcuMyA1LjYtMTYuNyA4LjktMjguNCA5LjgtOC4zLjctMTUgLjEtMjAtMS44LTUtMi4xLTguOC00LjYtMTEuNS03LjRsNi4yIDgwLTQ2LjUgMTUuNUwyMjEuOCA5MnptMjYuNCAxNDljNS43LS40IDEwLjQtMi43IDE0LjEtNi43IDMuNy00LjMgNi4zLTkuNSA4LTE1LjggMi02LjMgMy4xLTEzLjMgMy40LTIwLjguNS03LjcuNS0xNS4zLS4xLTIyLjktLjktMTIuMS0yLjgtMjEuNi01LjUtMjguNC0yLjUtNi44LTUuMy0xMS45LTguNC0xNC45LTMuMi0zLjMtNi4xLTUuMi05LjEtNS45LTIuNy0uNy00LjktMS02LjMtLjgtNCAuMy03LjcgMi4xLTExLjIgNS4xLTMuNiAzLTUuOSA3LjItNy4zIDEyLjlsNy4xIDkxLjljMS4yIDEuNyAzLjIgMy4zIDUuNiA0LjkgMi41IDEuMiA1LjcgMS43IDkuNyAxLjQiIHN0eWxlPSJmaWxsOiMxMzEwMTkiLz48L3N2Zz4=",
       "nodes": [
@@ -1139,6 +1328,9 @@
       "description": "Work with a Redis database: get, set, and delete keys, use lists and counters, and publish messages. Start a workflow when a message arrives on a channel. Use it for caches, counters, and simple queues.",
       "version": "1.2.0",
       "sdk": "^1.4",
+      "categories": [
+        "database"
+      ],
       "icon": "Database01Icon",
       "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaW5ZTWluIG1lZXQiIHZpZXdCb3g9IjAgMC41OCAyNTYgMjE4LjU5Ij48cGF0aCBmaWxsPSIjOTEyNjI2IiBkPSJNMjQ1Ljk3IDE2OC45NDNjLTEzLjY2MiA3LjEyMS04NC40MzQgMzYuMjItOTkuNTAxIDQ0LjA3NXMtMjMuNDM3IDcuNzgtMzUuMzQgMi4wOWMtMTEuOTAyLTUuNjktODcuMjE2LTM2LjExMi0xMDAuNzgzLTQyLjU5N0MzLjU2NiAxNjkuMjcxIDAgMTY2LjUzNSAwIDE2My45NTF2LTI1Ljg3NnM5OC4wNS0yMS4zNDUgMTEzLjg3OS0yNy4wMjRjMTUuODI4LTUuNjc5IDIxLjMyLTUuODg0IDM0Ljc5LS45NSAxMy40NzIgNC45MzYgOTQuMDE4IDE5LjQ2OCAxMDcuMzMxIDI0LjM0NGwtLjAwNiAyNS41MWMuMDAyIDIuNTU4LTMuMDcgNS4zNjQtMTAuMDI0IDguOTg4Ii8+PHBhdGggZmlsbD0iI0M2MzAyQiIgZD0iTTI0NS45NjUgMTQzLjIyYy0xMy42NjEgNy4xMTgtODQuNDMxIDM2LjIxOC05OS40OTggNDQuMDcyLTE1LjA2NiA3Ljg1Ny0yMy40MzYgNy43OC0zNS4zMzggMi4wOS0xMS45MDMtNS42ODYtODcuMjE0LTM2LjExMy0xMDAuNzgtNDIuNTk0LTEzLjU2Ni02LjQ4NS0xMy44NS0xMC45NDgtLjUyNC0xNi4xNjYgMTMuMzI2LTUuMjIgODguMjI0LTM0LjYwNSAxMDQuMDU1LTQwLjI4NCAxNS44MjgtNS42NzcgMjEuMzE5LTUuODg0IDM0Ljc4OS0uOTQ4IDEzLjQ3MSA0LjkzNCA4My44MTkgMzIuOTM1IDk3LjEzIDM3LjgxIDEzLjMxNiA0Ljg4MSAxMy44MjcgOC45LjE2NiAxNi4wMiIvPjxwYXRoIGZpbGw9IiM5MTI2MjYiIGQ9Ik0yNDUuOTcgMTI3LjA3NGMtMTMuNjYyIDcuMTIyLTg0LjQzNCAzNi4yMi05OS41MDEgNDQuMDc4LTE1LjA2NyA3Ljg1My0yMy40MzcgNy43NzctMzUuMzQgMi4wODctMTEuOTAzLTUuNjg3LTg3LjIxNi0zNi4xMTItMTAwLjc4My00Mi41OTdDMy41NjYgMTI3LjQwMiAwIDEyNC42NyAwIDEyMi4wODVWOTYuMjA2czk4LjA1LTIxLjM0NCAxMTMuODc5LTI3LjAyM2MxNS44MjgtNS42NzkgMjEuMzItNS44ODUgMzQuNzktLjk1QzE2Mi4xNDIgNzMuMTY4IDI0Mi42ODggODcuNjk3IDI1NiA5Mi41NzRsLS4wMDYgMjUuNTEzYy4wMDIgMi41NTctMy4wNyA1LjM2My0xMC4wMjQgOC45ODciLz48cGF0aCBmaWxsPSIjQzYzMDJCIiBkPSJNMjQ1Ljk2NSAxMDEuMzUxYy0xMy42NjEgNy4xMi04NC40MzEgMzYuMjE4LTk5LjQ5OCA0NC4wNzUtMTUuMDY2IDcuODU0LTIzLjQzNiA3Ljc3Ny0zNS4zMzggMi4wODctMTEuOTAzLTUuNjg2LTg3LjIxNC0zNi4xMTItMTAwLjc4LTQyLjU5NC0xMy41NjYtNi40ODMtMTMuODUtMTAuOTQ3LS41MjQtMTYuMTY3QzIzLjE1MSA4My41MzUgOTguMDUgNTQuMTQ4IDExMy44OCA0OC40N2MxNS44MjgtNS42NzggMjEuMzE5LTUuODg0IDM0Ljc4OS0uOTQ5IDEzLjQ3MSA0LjkzNCA4My44MTkgMzIuOTMzIDk3LjEzIDM3LjgxIDEzLjMxNiA0Ljg4IDEzLjgyNyA4LjkuMTY2IDE2LjAyIi8+PHBhdGggZmlsbD0iIzkxMjYyNiIgZD0iTTI0NS45NyA4My42NTNjLTEzLjY2MiA3LjEyLTg0LjQzNCAzNi4yMi05OS41MDEgNDQuMDc4LTE1LjA2NyA3Ljg1NC0yMy40MzcgNy43NzctMzUuMzQgMi4wODctMTEuOTAzLTUuNjg3LTg3LjIxNi0zNi4xMTMtMTAwLjc4My00Mi41OTVDMy41NjYgODMuOTggMCA4MS4yNDcgMCA3OC42NjV2LTI1Ljg4czk4LjA1LTIxLjM0MyAxMTMuODc5LTI3LjAyMWMxNS44MjgtNS42OCAyMS4zMi01Ljg4NCAzNC43OS0uOTVDMTYyLjE0MiAyOS43NDkgMjQyLjY4OCA0NC4yNzggMjU2IDQ5LjE1NWwtLjAwNiAyNS41MTJjLjAwMiAyLjU1NS0zLjA3IDUuMzYxLTEwLjAyNCA4Ljk4NiIvPjxwYXRoIGZpbGw9IiNDNjMwMkIiIGQ9Ik0yNDUuOTY1IDU3LjkzYy0xMy42NjEgNy4xMi04NC40MzEgMzYuMjItOTkuNDk4IDQ0LjA3NC0xNS4wNjYgNy44NTQtMjMuNDM2IDcuNzc3LTM1LjMzOCAyLjA5Qzk5LjIyNyA5OC40MDQgMjMuOTE1IDY3Ljk4IDEwLjM1IDYxLjQ5Ny0zLjIxNyA1NS4wMTUtMy41IDUwLjU1IDkuODI1IDQ1LjMzMSAyMy4xNTEgNDAuMTEzIDk4LjA1IDEwLjczIDExMy44OCA1LjA1YzE1LjgyOC01LjY3OSAyMS4zMTktNS44ODMgMzQuNzg5LS45NDhzODMuODE5IDMyLjkzNCA5Ny4xMyAzNy44MTFjMTMuMzE2IDQuODc2IDEzLjgyNyA4Ljg5Ny4xNjYgMTYuMDE3Ii8+PHBhdGggZmlsbD0iI0ZGRiIgZD0ibTE1OS4yODMgMzIuNzU3LTIyLjAxIDIuMjg1LTQuOTI3IDExLjg1Ni03Ljk1OC0xMy4yMy0yNS40MTUtMi4yODQgMTguOTY0LTYuODM5LTUuNjktMTAuNDk4IDE3Ljc1NSA2Ljk0NCAxNi43MzgtNS40OC00LjUyNCAxMC44NTV6bS0yOC4yNTEgNTcuNTE4TDg5Ljk1NSA3My4yMzhsNTguODYtOS4wMzV6bS01Ni45NS01MC45MjhjMTcuMzc1IDAgMzEuNDYgNS40NiAzMS40NiAxMi4xOTQgMCA2LjczNi0xNC4wODUgMTIuMTk1LTMxLjQ2IDEyLjE5NXMtMzEuNDYtNS40Ni0zMS40Ni0xMi4xOTVjMC02LjczNCAxNC4wODUtMTIuMTk0IDMxLjQ2LTEyLjE5NCIvPjxwYXRoIGZpbGw9IiM2MjFCMUMiIGQ9Im0xODUuMjk1IDM1Ljk5OCAzNC44MzYgMTMuNzY2LTM0LjgwNiAxMy43NTN6Ii8+PHBhdGggZmlsbD0iIzlBMjkyOCIgZD0ibTE0Ni43NTUgNTEuMjQzIDM4LjU0LTE1LjI0NS4wMyAyNy41MTktMy43NzkgMS40Nzh6Ii8+PC9zdmc+",
       "nodes": [
@@ -1169,6 +1361,9 @@
       "description": "Manage buckets and files in Amazon S3 or in an S3-compatible service such as MinIO or Cloudflare R2: upload, download, list, and delete objects, and make signed links. Use it to store and share files.",
       "version": "1.1.1",
       "sdk": "^1.1",
+      "categories": [
+        "files"
+      ],
       "icon": "HardDriveIcon",
       "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbDpzcGFjZT0icHJlc2VydmUiIGlkPSJhbWF6b24tczNfc3ZnX19MYXllcl8xIiB4PSIwIiB5PSIwIiB2ZXJzaW9uPSIxLjEiIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48c3R5bGU+LmFtYXpvbi1zM19zdmdfX3N0MCwuYW1hem9uLXMzX3N2Z19fc3Qxe2ZpbGwtcnVsZTpldmVub2RkO2NsaXAtcnVsZTpldmVub2RkO2ZpbGw6I2UyNTQ0NH0uYW1hem9uLXMzX3N2Z19fc3Qxe2ZpbGw6IzdiMWQxM308L3N0eWxlPjxwYXRoIGQ9Ik00MzAuOSA4OC41djMzNy4xbDM2LjMtMjAuM1YxMDguOHoiIGNsYXNzPSJhbWF6b24tczNfc3ZnX19zdDAiLz48cGF0aCBkPSJNMjUzLjkgMTA4Ljh2MjkuNmguMnYyNDEuOGwtLjIuMXYyNWwxNzcgMjAuM1Y4OC41eiIgY2xhc3M9ImFtYXpvbi1zM19zdmdfX3N0MSIvPjxwYXRoIGQ9Im03My4yIDg4LjctMjguNCAxMi42djMxMS41bDI4LjQgMTIuNnoiIHN0eWxlPSJmaWxsLXJ1bGU6ZXZlbm9kZDtjbGlwLXJ1bGU6ZXZlbm9kZDtmaWxsOiM1ODE1MGQiLz48cGF0aCBkPSJtNzMuMiA4OC4yIDE4MC45IDUwLjN2MjQxLjhMNzMuMiA0MjUuN3oiIGNsYXNzPSJhbWF6b24tczNfc3ZnX19zdDAiLz48cGF0aCBkPSJtMzMwLjIgMzYyLjEtNzYuMSAxOS4xLTc2LjEtMTkuMSA3Ni4yLTE0LjF6bS41LTIwOS42LTc2LjgtMjEuM3YtLjNsLTc2LjIgMjEuNS0uMi4zIDc2LjggMTIuMyA3Ni42LTEyLjN6IiBzdHlsZT0iZmlsbDojNTgxNTBkIi8+PHBhdGggZD0ibTI1My45IDAtNzYuOCA0MC41djExMmw3Ny0yMS43em0uMiAxOTIuNS03Ni43IDguM3YxMTEuOGw3Ni43IDguOHptMCAxODguN0wxNzcuNCAzNjJ2MTA5LjlsNzYuNyA0MC4xeiIgY2xhc3M9ImFtYXpvbi1zM19zdmdfX3N0MSIvPjxwYXRoIGQ9Im0zMzAuOCAzNjEuOS03Ni43IDE5LjJWNTEybDc2LjctNDAuMXptLTc2LjctMTY5LjQgNzYuNyA4LjN2MTExLjhsLTc2LjcgOC44ek0yNTMuOSAwbDc2LjggNDAuNXYxMTJsLTc2LjgtMjEuM3oiIGNsYXNzPSJhbWF6b24tczNfc3ZnX19zdDAiLz48L3N2Zz4=",
       "nodes": [
@@ -1189,6 +1384,9 @@
       "description": "Manage Shopify orders and products, and start a workflow when a store event happens, such as a new order or a product update. Use it for store sync and order automation.",
       "version": "1.1.0",
       "sdk": "^1.7",
+      "categories": [
+        "commerce"
+      ],
       "icon": "ShoppingBag01Icon",
       "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbDpzcGFjZT0icHJlc2VydmUiIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cGF0aCBkPSJNNDI1LjkgOTguN2MtLjMtMi43LTIuNy0zLjktNC41LTQuMnMtMzguMS0uNi0zOC4xLS42LTMwLjYtMjkuNy0zMy42LTMyLjctOC44LTIuMS0xMS4yLTEuNWMwIDAtNS44IDEuOC0xNS40IDQuOC0xLjUtNS4xLTMuOS0xMS41LTcuMy0xNy45LTEwLjktMjAuOS0yNi42LTMxLjgtNDYtMzEuOC0xLjIgMC0yLjcgMC0zLjkuMy0uNi0uNi0xLjItMS4yLTEuOC0yLjEtOC43LTktMTkuMy0xMy4zLTMyLTEzLTI0LjguNi00OS40IDE4LjUtNjkuNiA1MC42LTE0LjIgMjIuNC0yNC44IDUwLjYtMjcuOSA3Mi40LTI4LjUgOC44LTQ4LjQgMTQuOC00OC43IDE1LjEtMTQuMiA0LjUtMTQuOCA0LjgtMTYuNyAxOC41LTEuNSAxMC0zOS4xIDMwMS0zOS4xIDMwMUwzNDUuMyA1MTJsMTM2LjUtMzMuOWMuMSAwLTU1LjYtMzc3LTU1LjktMzc5LjRNMzA3LjIgNjkuM2MtNy4zIDIuMS0xNS40IDQuOC0yNC41IDcuNi0uMy0xMi40LTEuOC0zMC03LjYtNDUuMSAxOSAzLjYgMjguMSAyNC44IDMyLjEgMzcuNW0tNDAuOSAxMi44Yy0xNi43IDUuMS0zNC41IDEwLjYtNTIuNyAxNi4zIDUuMS0xOS40IDE0LjgtMzguOCAyNi42LTUxLjUgNC41LTQuOCAxMC42LTEwIDE3LjktMTMgNyAxNC4zIDguMiAzNC41IDguMiA0OC4ybS0zMy45LTY1LjRjNS44IDAgMTAuNiAxLjIgMTQuOCAzLjktNi43IDMuMy0xMy4zIDguNS0xOS40IDE1LjEtMTUuNyAxNy0yNy45IDQzLTMyLjcgNjguNC0xNS4xIDQuNS0yOS43IDkuMS00My4zIDEzLjMgOS4xLTM5LjkgNDIuNC05OS41IDgwLjYtMTAwLjciIHN0eWxlPSJmaWxsOiM5NWJmNDciLz48cGF0aCBkPSJNNDIxLjMgOTQuNWMtMS44LS4zLTM4LjEtLjYtMzguMS0uNnMtMzAuNi0yOS43LTMzLjYtMzIuN2MtMS4yLTEuMi0yLjctMS44LTQuMi0xLjhWNTEybDEzNi41LTMzLjlzLTU1LjctMzc2LjYtNTYtMzc5LjRjLS43LTIuNy0yLjgtMy45LTQuNi00LjIiIHN0eWxlPSJmaWxsOiM1ZThlM2UiLz48cGF0aCBkPSJNMjY5LjYgMTY0LjcgMjUzLjkgMjI0cy0xNy42LTguMi0zOC44LTYuN2MtMzAuOSAxLjgtMzEuMiAyMS4yLTMwLjkgMjYuMyAxLjggMjYuNiA3MS41IDMyLjQgNzUuNCA5NC41IDMgNDktMjYgODIuNC02Ny44IDg1LjEtNTAuMyAzLTc3LjgtMjYuMy03Ny44LTI2LjNsMTAuNi00NS4xczI3LjkgMjAuOSA1MCAxOS43YzE0LjUtLjkgMTkuNy0xMi43IDE5LjEtMjEuMi0yLjEtMzQuNS01OS0zMi43LTYyLjctODkuMy0zLTQ3LjggMjguNS05Ni4zIDk3LjgtMTAwLjggMjcuMi0yLjQgNDAuOCA0LjUgNDAuOCA0LjUiIHN0eWxlPSJmaWxsOiNmZmYiLz48L3N2Zz4=",
       "nodes": [
@@ -1216,6 +1414,9 @@
       "description": "Read page view stats and events, export raw data points, and list or add websites with Simple Analytics. Use it for privacy friendly web analytics in a workflow.",
       "version": "1.0.0",
       "sdk": "^1.2",
+      "categories": [
+        "analytics"
+      ],
       "icon": "ChartHistogramIcon",
       "iconUrl": "data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjRkY0RjY0IiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+U2ltcGxlIEFuYWx5dGljczwvdGl0bGU+PHBhdGggZD0iTTEuMDE5IDEzLjAxOWgzLjg0OVYyNGgtMy44NXptOC45NDMtNi42OGgzLjg1VjI0aC0zLjg1ek0xOS4xMzIgMGgzLjg1djI0aC0zLjg1eiIvPjwvc3ZnPg==",
       "nodes": [
@@ -1236,6 +1437,9 @@
       "description": "Send and change messages, manage channels, find users, add reactions, and upload files with a Slack bot, and start a workflow on a Slack event, such as a new message or a mention. Use it for team notifications and chat bots.",
       "version": "1.0.1",
       "sdk": "^1.2",
+      "categories": [
+        "communication"
+      ],
       "icon": "BubbleChatIcon",
       "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbDpzcGFjZT0icHJlc2VydmUiIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cGF0aCBkPSJNMTA3LjkgMzIzLjZjMCAyOS43LTI0IDUzLjgtNTMuOCA1My44Uy4zIDM1My40LjMgMzIzLjZjMC0yOS43IDI0LTUzLjggNTMuOC01My44aDUzLjh6bTI2LjkgMGMwLTI5LjcgMjQtNTMuOCA1My44LTUzLjhzNTMuOCAyNCA1My44IDUzLjhWNDU4YzAgMjkuNy0yNCA1My44LTUzLjggNTMuOHMtNTMuOC0yNC01My44LTUzLjh6IiBzdHlsZT0iZmlsbDojZTAxZTVhIi8+PHBhdGggZD0iTTE4OC42IDEwNy43Yy0yOS43IDAtNTMuOC0yNC01My44LTUzLjhTMTU4LjguMSAxODguNi4xczUzLjggMjQgNTMuOCA1My44djUzLjh6bTAgMjcuM2MyOS43IDAgNTMuOCAyNCA1My44IDUzLjhzLTI0IDUzLjgtNTMuOCA1My44SDUzLjhDMjQgMjQyLjYgMCAyMTguNSAwIDE4OC44UzI0IDEzNSA1My44IDEzNXoiIHN0eWxlPSJmaWxsOiMzNmM1ZjAiLz48cGF0aCBkPSJNNDA0LjEgMTg4LjhjMC0yOS43IDI0LTUzLjggNTMuOC01My44czUzLjggMjQgNTMuOCA1My44LTI0IDUzLjgtNTMuOCA1My44aC01My44em0tMjYuOSAwYzAgMjkuNy0yNCA1My44LTUzLjggNTMuOC0yOS43IDAtNTMuOC0yNC01My44LTUzLjhWNTRjMC0yOS43IDI0LTUzLjggNTMuOC01My44czUzLjggMjQgNTMuOCA1My44eiIgc3R5bGU9ImZpbGw6IzJlYjY3ZCIvPjxwYXRoIGQ9Ik0zMjMuNCA0MDQuM2MyOS43IDAgNTMuOCAyNCA1My44IDUzLjggMCAyOS43LTI0IDUzLjgtNTMuOCA1My44LTI5LjcgMC01My44LTI0LTUzLjgtNTMuOHYtNTMuOHptMC0yNi45Yy0yOS43IDAtNTMuOC0yNC01My44LTUzLjhzMjQtNTMuOCA1My44LTUzLjhoMTM0LjhjMjkuNyAwIDUzLjggMjQgNTMuOCA1My44IDAgMjkuNy0yNCA1My44LTUzLjggNTMuOHoiIHN0eWxlPSJmaWxsOiNlY2IyMmUiLz48L3N2Zz4=",
       "nodes": [
@@ -1261,6 +1465,9 @@
       "description": "Read and write spreadsheet files: turn a CSV or XLSX file into rows, turn rows into a CSV or XLSX file, convert between the two formats, and list the sheets of a workbook. Use it to move table data in a workflow.",
       "version": "1.0.1",
       "sdk": "^1.1",
+      "categories": [
+        "files"
+      ],
       "icon": "Xls01Icon",
       "iconUrl": "data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KDTwhLS0gVXBsb2FkZWQgdG86IFNWRyBSZXBvLCB3d3cuc3ZncmVwby5jb20sIEdlbmVyYXRvcjogU1ZHIFJlcG8gTWl4ZXIgVG9vbHMgLS0+Cjxzdmcgd2lkdGg9IjgwMHB4IiBoZWlnaHQ9IjgwMHB4IiB2aWV3Qm94PSItNCAwIDY0IDY0IiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgoNPHBhdGggZD0iTTUuMTA2IDBjLTIuODAyIDAtNS4wNzMgMi4yNzItNS4wNzMgNS4wNzR2NTMuODQxYzAgMi44MDMgMi4yNzEgNS4wNzQgNS4wNzMgNS4wNzRoNDUuNzc0YzIuODAxIDAgNS4wNzQtMi4yNzEgNS4wNzQtNS4wNzR2LTM4LjYwNWwtMTguOTAzLTIwLjMxaC0zMS45NDV6IiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZmlsbD0iIzQ1QjA1OCIvPgoNPHBhdGggZD0iTTIwLjMwNiA0My4xOTdjLjEyNi4xNDQuMTk4LjMyNC4xOTguNTIyIDAgLjM3OC0uMzA2LjcyLS43MDMuNzItLjE4IDAtLjM3OC0uMDcyLS41MDQtLjIzNC0uNzAyLS44NDYtMS44OTEtMS4zODctMy4wMDctMS4zODctMi42MjkgMC00LjYyNyAyLjAxNy00LjYyNyA0Ljg4IDAgMi44NDUgMS45OTkgNC44NzkgNC42MjcgNC44NzkgMS4xMzQgMCAyLjI1LS40ODYgMy4wMDctMS4zNjkuMTI1LS4xNDQuMzI0LS4yMzMuNTA0LS4yMzMuNDE1IDAgLjcwMy4zNTkuNzAzLjczOCAwIC4xOC0uMDcyLjM2LS4xOTguNTA0LS45MzcuOTcyLTIuMjE1IDEuNjkzLTQuMDE1IDEuNjkzLTMuNDU3IDAtNi4xNzYtMi41MjEtNi4xNzYtNi4yMTJzMi43MTktNi4yMTIgNi4xNzYtNi4yMTJjMS44LjAwMSAzLjA5Ni43MjEgNC4wMTUgMS43MTF6bTYuODAyIDEwLjcxNGMtMS43ODIgMC0zLjE4Ny0uNTk0LTQuMjEzLTEuNDk1LS4xNjItLjE0NC0uMjM0LS4zNDItLjIzNC0uNTQgMC0uMzYxLjI3LS43NTcuNzAyLS43NTcuMTQ0IDAgLjMwNi4wMzYuNDMyLjE0NC44MjguNzM5IDEuOTggMS4zMTQgMy4zNjcgMS4zMTQgMi4xNDMgMCAyLjgyNy0xLjE1MiAyLjgyNy0yLjA3MSAwLTMuMDk3LTcuMTEyLTEuMzg2LTcuMTEyLTUuNjcyIDAtMS45OCAxLjc2NC0zLjMzMSA0LjEyMy0zLjMzMSAxLjU0OCAwIDIuODgxLjQ2NyAzLjg1MyAxLjI3OC4xNjIuMTQ0LjI1Mi4zNDIuMjUyLjU0IDAgLjM2LS4zMDYuNzItLjcwMy43Mi0uMTQ0IDAtLjMwNi0uMDU0LS40MzItLjE2Mi0uODgyLS43Mi0xLjk4LTEuMDQ0LTMuMDc5LTEuMDQ0LTEuNDQgMC0yLjQ2Ny43NzQtMi40NjcgMS45MDkgMCAyLjcwMSA3LjExMiAxLjE1MiA3LjExMiA1LjYzNi4wMDEgMS43NDgtMS4xODcgMy41MzEtNC40MjggMy41MzF6bTE2Ljk5NC0xMS4yNTRsLTQuMTU5IDEwLjMzNWMtLjE5OC40ODYtLjY4NS44MS0xLjE4OC44MWgtLjAzNmMtLjUyMiAwLTEuMDA4LS4zMjQtMS4yMDctLjgxbC00LjE0Mi0xMC4zMzVjLS4wMzYtLjA5LS4wNTQtLjE4LS4wNTQtLjI4OCAwLS4zNi4zMjMtLjc5My44MS0uNzkzLjMwNiAwIC41OTQuMTguNzIuNDg2bDMuODg5IDkuOTkyIDMuODg5LTkuOTkyYy4xMDgtLjI4OC4zOTYtLjQ4Ni43Mi0uNDg2LjQ2OCAwIC44MS4zNzguODEuNzkzLjAwMS4wOS0uMDE3LjE5OC0uMDUyLjI4OHoiIGZpbGw9IiNmZmZmZmYiLz4KDTxnIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIj4KDTxwYXRoIGQ9Ik01Ni4wMDEgMjAuMzU3djFoLTEyLjhzLTYuMzEyLTEuMjYtNi4xMjgtNi43MDdjMCAwIC4yMDggNS43MDcgNi4wMDMgNS43MDdoMTIuOTI1eiIgZmlsbD0iIzM0OUM0MiIvPgoNPHBhdGggZD0iTTM3LjA5OC4wMDZ2MTQuNTYxYzAgMS42NTYgMS4xMDQgNS43OTEgNi4xMDQgNS43OTFoMTIuOGwtMTguOTA0LTIwLjM1MnoiIG9wYWNpdHk9Ii41IiBmaWxsPSIjZmZmZmZmIi8+Cg08L2c+Cg08L3N2Zz4=",
       "nodes": [
@@ -1279,6 +1486,10 @@
       "description": "Run commands on a server over SSH, and list, download, upload, rename, and delete files over FTP and SFTP. Use it to manage servers and to move files.",
       "version": "1.1.2",
       "sdk": "^1.1",
+      "categories": [
+        "developer",
+        "files"
+      ],
       "icon": "ComputerTerminal01Icon",
       "nodes": [
         {
@@ -1309,6 +1520,9 @@
       "description": "Manage Strapi entries, single types, media, users, roles, and authentication, and start a workflow on a Strapi webhook event. Use it to read and write the content of a headless CMS.",
       "version": "1.0.0",
       "sdk": "^1.2",
+      "categories": [
+        "cms"
+      ],
       "icon": "Database01Icon",
       "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGZpbGw9Im5vbmUiIHZpZXdCb3g9IjAgMCA2MDAgNjAwIj48cGF0aCBmaWxsPSIjNDk0NUZGIiBkPSJNMCAyMDhDMCAxMDkuOTQ4IDAgNjAuOTIyIDMwLjQ2IDMwLjQ2IDYwLjkyMyAwIDEwOS45NDkgMCAyMDggMGgxODRjOTguMDUyIDAgMTQ3LjA3OCAwIDE3Ny41MzkgMzAuNDZDNjAwIDYwLjkyMyA2MDAgMTA5Ljk0OSA2MDAgMjA4djE4NGMwIDk4LjA1MiAwIDE0Ny4wNzgtMzAuNDYxIDE3Ny41MzlTNDkwLjA1MiA2MDAgMzkyIDYwMEgyMDhjLTk4LjA1MiAwLTE0Ny4wNzggMC0xNzcuNTQtMzAuNDYxQzAgNTM5LjA3OCAwIDQ5MC4wNTIgMCAzOTJ6Ii8+PHBhdGggZmlsbD0iI2ZmZiIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNNDE0IDE4MkgyMTJ2MTAzaDEwM3YxMDNoMTAzVjE4NmE0IDQgMCAwIDAtNC00IiBjbGlwLXJ1bGU9ImV2ZW5vZGQiLz48cGF0aCBmaWxsPSIjZmZmIiBkPSJNMzExIDI4NWg0djRoLTR6Ii8+PHBhdGggZmlsbD0iIzk1OTNGRiIgZD0iTTIxMiAyODVoOTlhNCA0IDAgMCAxIDQgNHY5OWgtOTlhNCA0IDAgMCAxLTQtNHptMTAzIDEwM2gxMDNsLTk5LjU4NiA5OS41ODZjLTEuMjYgMS4yNi0zLjQxNC4zNjctMy40MTQtMS40MTR6TTIxMiAyODVoLTk4LjE3MmMtMS43ODIgMC0yLjY3NC0yLjE1NC0xLjQxNC0zLjQxNEwyMTIgMTgyeiIvPjwvc3ZnPg==",
       "nodes": [
@@ -1335,6 +1549,9 @@
       "description": "Manage customers, payments, invoices, subscriptions, refunds, and coupons with Stripe. Start a workflow when Stripe sends an event. Use it for billing and payment automation.",
       "version": "1.0.2",
       "sdk": "^1.2",
+      "categories": [
+        "commerce"
+      ],
       "icon": "CreditCardIcon",
       "iconUrl": "data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjNjM1QkZGIiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+U3RyaXBlPC90aXRsZT48cGF0aCBkPSJNMTMuOTc2IDkuMTVjLTIuMTcyLS44MDYtMy4zNTYtMS40MjYtMy4zNTYtMi40MDkgMC0uODMxLjY4My0xLjMwNSAxLjkwMS0xLjMwNSAyLjIyNyAwIDQuNTE1Ljg1OCA2LjA5IDEuNjMxbC44OS01LjQ5NEMxOC4yNTIuOTc1IDE1LjY5NyAwIDEyLjE2NSAwIDkuNjY3IDAgNy41ODkuNjU0IDYuMTA0IDEuODcyIDQuNTYgMy4xNDcgMy43NTcgNC45OTIgMy43NTcgNy4yMThjMCA0LjAzOSAyLjQ2NyA1Ljc2IDYuNDc2IDcuMjE5IDIuNTg1LjkyIDMuNDQ1IDEuNTc0IDMuNDQ1IDIuNTgzIDAgLjk4LS44NCAxLjU0NS0yLjM1NCAxLjU0NS0xLjg3NSAwLTQuOTY1LS45MjEtNi45OS0yLjEwOWwtLjkgNS41NTVDNS4xNzUgMjIuOTkgOC4zODUgMjQgMTEuNzE0IDI0YzIuNjQxIDAgNC44NDMtLjYyNCA2LjMyOC0xLjgxMyAxLjY2NC0xLjMwNSAyLjUyNS0zLjIzNiAyLjUyNS01LjczMiAwLTQuMTI4LTIuNTI0LTUuODUxLTYuNTk0LTcuMzA1aC4wMDN6Ii8+PC9zdmc+",
       "nodes": [
@@ -1360,6 +1577,9 @@
       "description": "Add documents, search memories and chunks, fetch user profiles, forget memories, keep persistent AI Agent memory, and give Supermemory tools to an AI Agent.",
       "version": "1.0.0",
       "sdk": "^1.5",
+      "categories": [
+        "ai"
+      ],
       "icon": "BrainIcon",
       "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMCAyNCIgZmlsbD0ibm9uZSI+CiAgPHBhdGggZD0iTTI5LjMzODggOS40Njc2N0gxOC40NDhWMC4wMDE0NjQ4NEgxNC45MjkzVjEwLjI3MjVDMTQuOTI5MyAxMS4zNjM0IDE1LjM2IDEyLjQxMSAxNi4xMjU0IDEzLjE4M0wyNS4wMTggMjIuMTUxTDI3LjUwNiAxOS42NDE5TDIwLjkzOCAxMy4wMTgzSDI5LjM0MDhWOS40Njk3NUwyOS4zMzg4IDkuNDY3NjdaIiBmaWxsPSIjMEIxMDE1Ii8+CiAgPHBhdGggZD0iTTEuODI4MzkgNC4zNjA1Nkw4LjM5NjMzIDEwLjk4NDJILTAuMDA2NDY5NzNWMTQuNTMyOEgxMC44ODQzVjIzLjk5OUgxNC40MDNWMTMuNzI4QzE0LjQwMyAxMi42MzcgMTMuOTcyMyAxMS41ODk0IDEzLjIwNjkgMTAuODE3NUw0LjMxNjM1IDEuODUxNDdMMS44MjgzOSA0LjM2MDU2WiIgZmlsbD0iIzBCMTAxNSIvPgo8L3N2Zz4K",
       "nodes": [
@@ -1385,6 +1605,9 @@
       "description": "Send messages and files with a Telegram bot, and start a workflow when the bot gets a message or other update. Use it to build chat bots and notifications.",
       "version": "1.1.1",
       "sdk": "^1.2",
+      "categories": [
+        "communication"
+      ],
       "icon": "SentIcon",
       "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbDpzcGFjZT0icHJlc2VydmUiIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48bGluZWFyR3JhZGllbnQgaWQ9ImEiIHgxPSIyNTYiIHgyPSIyNTYiIHkxPSIyIiB5Mj0iNTE0IiBncmFkaWVudFRyYW5zZm9ybT0ibWF0cml4KDEgMCAwIC0xIDAgNTE0KSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIG9mZnNldD0iMCIgc3R5bGU9InN0b3AtY29sb3I6IzFkOTNkMiIvPjxzdG9wIG9mZnNldD0iMSIgc3R5bGU9InN0b3AtY29sb3I6IzM4YjBlMyIvPjwvbGluZWFyR3JhZGllbnQ+PGNpcmNsZSBjeD0iMjU2IiBjeT0iMjU2IiByPSIyNTYiIHN0eWxlPSJmaWxsOnVybCgjYSkiLz48cGF0aCBkPSJtMTczLjMgMjc0LjcgMzAuNCA4NC4xczMuOCA3LjkgNy45IDcuOSA2NC41LTYyLjkgNjQuNS02Mi45bDY3LjMtMTI5LjktMTY5IDc5LjF6IiBzdHlsZT0iZmlsbDojYzhkYWVhIi8+PHBhdGggZD0ibTIxMy42IDI5Ni4zLTUuOCA2MnMtMi40IDE5IDE2LjUgMGMxOS0xOSAzNy4yLTMzLjYgMzcuMi0zMy42IiBzdHlsZT0iZmlsbDojYTljNmQ4Ii8+PHBhdGggZD0ibTE3My44IDI3Ny43LTYyLjUtMjAuNHMtNy41LTMtNS4xLTkuOWMuNS0xLjQgMS41LTIuNiA0LjUtNC43QzEyNC42IDIzMy4xIDM2NyAxNDYgMzY3IDE0NnM2LjgtMi4zIDEwLjktLjhjMiAuNiAzLjYgMi4zIDQgNC40LjQgMS44LjYgMy43LjUgNS41IDAgMS42LS4yIDMuMS0uNCA1LjQtMS41IDIzLjgtNDUuNyAyMDEuNi00NS43IDIwMS42cy0yLjYgMTAuNC0xMi4xIDEwLjhjLTQuNy4yLTkuMy0xLjYtMTIuNi00LjktMTguNi0xNi04Mi44LTU5LjItOTctNjguNi0uNi0uNC0xLjEtMS4xLTEuMi0xLjktLjItMSAuOS0yLjIuOS0yLjJzMTExLjgtOTkuNCAxMTQuOC0xMDkuOGMuMi0uOC0uNi0xLjItMS44LS45LTcuNCAyLjctMTM2LjIgODQuMS0xNTAuNCA5My0uOS4yLTIgLjMtMy4xLjEiIHN0eWxlPSJmaWxsOiNmZmYiLz48L3N2Zz4K",
       "nodes": [
@@ -1410,6 +1633,9 @@
       "description": "Send and read SMS, MMS, and WhatsApp messages, make and read phone calls, and look up phone numbers with Twilio, and start a workflow on an incoming message or a status update. Use it for alerts, verification, and customer messages.",
       "version": "1.0.2",
       "sdk": "^1.2",
+      "categories": [
+        "communication"
+      ],
       "icon": "BubbleChatIcon",
       "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2Ij48cGF0aCBmaWxsPSIjRjEyRTQ1IiBkPSJNMTI4IDBjNzAuNjU2IDAgMTI4IDU3LjM0NCAxMjggMTI4cy01Ny4zNDQgMTI4LTEyOCAxMjhTMCAxOTguNjU2IDAgMTI4IDU3LjM0NCAwIDEyOCAwWm0wIDMzLjc5MmMtNTIuMjI0IDAtOTQuMjA4IDQxLjk4NC05NC4yMDggOTQuMjA4czQxLjk4NCA5NC4yMDggOTQuMjA4IDk0LjIwOCA5NC4yMDgtNDEuOTg0IDk0LjIwOC05NC4yMDhTMTgwLjIyNCAzMy43OTIgMTI4IDMzLjc5MlptMzEuNzQ0IDk5LjMyOGMxNC43MDQgMCAyNi42MjQgMTEuOTIgMjYuNjI0IDI2LjYyNHMtMTEuOTIgMjYuNjI0LTI2LjYyNCAyNi42MjQtMjYuNjI0LTExLjkyLTI2LjYyNC0yNi42MjQgMTEuOTItMjYuNjI0IDI2LjYyNC0yNi42MjRabS02My40ODggMGMxNC43MDQgMCAyNi42MjQgMTEuOTIgMjYuNjI0IDI2LjYyNHMtMTEuOTIgMjYuNjI0LTI2LjYyNCAyNi42MjQtMjYuNjI0LTExLjkyLTI2LjYyNC0yNi42MjQgMTEuOTItMjYuNjI0IDI2LjYyNC0yNi42MjRabTYzLjQ4OC02My40ODhjMTQuNzA0IDAgMjYuNjI0IDExLjkyIDI2LjYyNCAyNi42MjRzLTExLjkyIDI2LjYyNC0yNi42MjQgMjYuNjI0LTI2LjYyNC0xMS45Mi0yNi42MjQtMjYuNjI0IDExLjkyLTI2LjYyNCAyNi42MjQtMjYuNjI0Wm0tNjMuNDg4IDBjMTQuNzA0IDAgMjYuNjI0IDExLjkyIDI2LjYyNCAyNi42MjRzLTExLjkyIDI2LjYyNC0yNi42MjQgMjYuNjI0LTI2LjYyNC0xMS45Mi0yNi42MjQtMjYuNjI0UzgxLjU1MiA2OS42MzIgOTYuMjU2IDY5LjYzMloiLz48L3N2Zz4K",
       "nodes": [
@@ -1435,6 +1661,9 @@
       "description": "Read website analytics, manage websites, teams, goals, funnels, links, and pixels, and send events with Umami Cloud or a self-hosted Umami server. Use it to feed analytics into a workflow.",
       "version": "1.0.0",
       "sdk": "^1.2",
+      "categories": [
+        "analytics"
+      ],
       "icon": "ChartLineData01Icon",
       "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbDpzcGFjZT0icHJlc2VydmUiIHZpZXdCb3g9IjAgMCAyMCAyMCI+PGNpcmNsZSBjeD0iMTAiIGN5PSI5LjQiIHI9IjgiIHN0eWxlPSJmaWxsOm5vbmU7c3Ryb2tlOiMwMDA7c3Ryb2tlLXdpZHRoOi45MzQ2O3N0cm9rZS1taXRlcmxpbWl0OjEwIi8+PHBhdGggZD0iTTE5LjMgNy4ySC43Yy0uNCAwLS43LjMtLjcuN3YxLjJjMCA1LjUgNC41IDEwIDEwIDEwIDUuNCAwIDkuOS00LjMgMTAtOS44VjcuOWMwLS40LS4zLS43LS43LS43Ii8+PC9zdmc+",
       "nodes": [
@@ -1455,6 +1684,9 @@
       "description": "Send WhatsApp messages and templates, upload and manage media with the WhatsApp Business Cloud API, wait for a reply, and start a workflow on WhatsApp webhook events.",
       "version": "1.1.0",
       "sdk": "^1.7",
+      "categories": [
+        "communication"
+      ],
       "icon": "WhatsappIcon",
       "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbDpzcGFjZT0icHJlc2VydmUiIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cGF0aCBkPSJtMTQzLjggNDMxLjIgNy43IDQuNWMzMi4yIDE5LjEgNjkuMiAyOS4yIDEwNi44IDI5LjJoLjFjMTE1LjcgMCAyMDkuOC05NC4xIDIwOS45LTIwOS44IDAtNTYuMS0yMS44LTEwOC44LTYxLjQtMTQ4LjQtMzkuMy0zOS41LTkyLjctNjEuNy0xNDguNC02MS41LTExNS44IDAtMjA5LjkgOTQuMS0yMTAgMjA5LjgtLjEgMzkuNSAxMS4xIDc4LjIgMzIuMSAxMTEuN2w1IDcuOUw2NC40IDQ1MnpNMy43IDUxMmwzNS44LTEzMC44QzE3LjUgMzQyLjkgNS44IDI5OS41IDUuOSAyNTUgNS45IDExNS44IDExOS4yIDIuNiAyNTguNCAyLjZjNjcuNSAwIDEzMC45IDI2LjMgMTc4LjYgNzRzNzMuOSAxMTEuMSA3My45IDE3OC42Yy0uMSAxMzkuMi0xMTMuMyAyNTIuNC0yNTIuNSAyNTIuNGgtLjFjLTQyLjMgMC04My44LTEwLjYtMTIwLjctMzAuN3oiIHN0eWxlPSJmaWxsOiNiM2IzYjMiLz48cGF0aCBkPSJNMS4xIDUwOS40IDM3IDM3OC42QzE0LjggMzQwLjIgMy4yIDI5Ni43IDMuMyAyNTIuNCAzLjMgMTEzLjIgMTE2LjYgMCAyNTUuOCAwYzY3LjUgMCAxMzAuOSAyNi4zIDE3OC42IDc0czczLjkgMTExLjEgNzMuOSAxNzguNkM1MDguMiAzOTEuOCAzOTQuOSA1MDUgMjU1LjggNTA1aC0uMWMtNDIuMyAwLTgzLjgtMTAuNi0xMjAuNy0zMC43eiIgc3R5bGU9ImZpbGw6I2ZmZiIvPjxwYXRoIGQ9Ik0yNTUuOCA0Mi42Yy0xMTUuOCAwLTIwOS45IDk0LjEtMjEwIDIwOS44IDAgMzkuNSAxMS4yIDc4LjIgMzIuMiAxMTEuN2w1IDcuOS0yMS4yIDc3LjQgNzkuNC0yMC44IDcuNyA0LjVjMzIuMiAxOS4xIDY5LjIgMjkuMiAxMDYuOCAyOS4zaC4xYzExNS43IDAgMjA5LjgtOTQuMSAyMDkuOS0yMDkuOC4yLTU1LjctMjEuOS0xMDkuMS02MS40LTE0OC40LTM5LjMtMzkuNS05Mi44LTYxLjctMTQ4LjUtNjEuNiIgc3R5bGU9ImZpbGw6bm9uZSIvPjxsaW5lYXJHcmFkaWVudCBpZD0iYSIgeDE9IjI1NC42NjYiIHgyPSIyNTYuNzkzIiB5MT0iNDQ2LjYzNyIgeTI9Ijg3LjkyNiIgZ3JhZGllbnRUcmFuc2Zvcm09Im1hdHJpeCgxIDAgMCAtMSAwIDUxNC40NDgpIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHN0b3Agb2Zmc2V0PSIwIiBzdHlsZT0ic3RvcC1jb2xvcjojNTdkMTYzIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdHlsZT0ic3RvcC1jb2xvcjojMjNiMzNhIi8+PC9saW5lYXJHcmFkaWVudD48cGF0aCBkPSJNMjU1LjggNDIuNmMtMTE1LjggMC0yMDkuOSA5NC4xLTIxMCAyMDkuOCAwIDM5LjUgMTEuMiA3OC4yIDMyLjIgMTExLjdsNSA3LjktMjEuMiA3Ny40IDc5LjQtMjAuOCA3LjcgNC41YzMyLjIgMTkuMSA2OS4yIDI5LjIgMTA2LjggMjkuMmguMWMxMTUuNyAwIDIwOS44LTk0LjEgMjA5LjktMjA5LjguMi01NS43LTIxLjktMTA5LjEtNjEuNC0xNDguNC0zOS4zLTM5LjQtOTIuOC02MS42LTE0OC41LTYxLjUiIHN0eWxlPSJmaWxsOnVybCgjYSkiLz48cGF0aCBkPSJNMTkyLjcgMTQ2LjljLTQuNy0xMC41LTkuNy0xMC43LTE0LjItMTAuOWwtMTIuMS0uMWMtNC4yIDAtMTEgMS42LTE2LjggNy45cy0yMi4xIDIxLjYtMjIuMSA1Mi42IDIyLjYgNjEgMjUuOCA2NS4yIDQzLjYgNjkuOSAxMDcuOCA5NS4yYzUzLjMgMjEgNjQuMSAxNi44IDc1LjcgMTUuOCAxMS42LTEuMSAzNy4zLTE1LjMgNDIuNi0zMHM1LjMtMjcuNCAzLjctMzAtNS44LTQuMi0xMi4xLTcuNC0zNy4zLTE4LjQtNDMuMS0yMC41LTEwLTMuMi0xNC4yIDMuMmMtNC4yIDYuMy0xNi4zIDIwLjUtMjAgMjQuN3MtNy40IDQuNy0xMy43IDEuNmMtNi4zLTMuMi0yNi42LTkuOC01MC43LTMxLjMtMTguOC0xNi43LTMxLjQtMzcuNC0zNS4xLTQzLjdzLS40LTkuNyAyLjgtMTIuOWMyLjgtMi44IDYuMy03LjQgOS41LTExLjFzNC4yLTYuMyA2LjMtMTAuNSAxLjEtNy45LS41LTExLjFjLTEuOC0zLTE0LTM0LjItMTkuNi00Ni43IiBzdHlsZT0iZmlsbC1ydWxlOmV2ZW5vZGQ7Y2xpcC1ydWxlOmV2ZW5vZGQ7ZmlsbDojZmZmIi8+PC9zdmc+",
       "nodes": [
@@ -1481,6 +1713,9 @@
       "description": "Manage WooCommerce customers, orders, and products, and start a workflow when a coupon, customer, order, or product is created, updated, or deleted. Use it for store sync and order automation.",
       "version": "1.1.0",
       "sdk": "^1.7",
+      "categories": [
+        "commerce"
+      ],
       "icon": "ShoppingCart01Icon",
       "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbDpzcGFjZT0icHJlc2VydmUiIHZpZXdCb3g9IjAgMTAzLjYgNTEyIDMwNC43Ij48cGF0aCBkPSJNNDcuNSAxMDMuNmg0MTYuOGMyNi40IDAgNDcuNyAyMS40IDQ3LjcgNDcuN3YxNTkuMWMwIDI2LjQtMjEuNCA0Ny43LTQ3LjcgNDcuN0gzMTQuOGwyMC41IDUwLjItOTAuMi01MC4ySDQ3LjdDMjEuNCAzNTguMSAwIDMzNi44IDAgMzEwLjRWMTUxLjNjLS4yLTI2LjEgMjEuMS00Ny43IDQ3LjUtNDcuNyIgc3R5bGU9ImZpbGwtcnVsZTpldmVub2RkO2NsaXAtcnVsZTpldmVub2RkO2ZpbGw6IzdmNTRiMyIvPjxwYXRoIGQ9Ik0yNS41IDE0Ni45YzIuOS00IDcuMy02LjEgMTMuMi02LjUgMTAuNy0uOCAxNi43IDQuMiAxOC4yIDE1LjEgNi41IDQzLjcgMTMuNiA4MC44IDIxLjEgMTExLjFsNDUuOC04Ny4zYzQuMi04IDkuNC0xMi4xIDE1LjctMTIuNiA5LjItLjYgMTQuOSA1LjIgMTcuMiAxNy42IDUuMiAyNy44IDExLjkgNTEuNSAxOS45IDcxLjYgNS40LTUzLjIgMTQuNy05MS41IDI3LjYtMTE1LjEgMy4xLTUuOSA3LjctOC44IDEzLjgtOS4ycTcuMi0uNiAxMy4yIDQuMmM0IDMuMSA2LjEgNy4xIDYuNSAxMS45LjIgMy44LS40IDYuOS0yLjEgMTAtOC4yIDE1LjEtMTQuOSA0MC40LTIwLjMgNzUuNi01LjIgMzQuMS03LjEgNjAuNy01LjkgNzkuOC40IDUuMi0uNCA5LjgtMi41IDEzLjgtMi41IDQuNi02LjMgNy4xLTExLjEgNy41LTUuNC40LTExLjEtMi4xLTE2LjUtNy43LTE5LjUtMTkuOS0zNS00OS42LTQ2LjMtODkuMi0xMy42IDI2LjgtMjMuNyA0Ni45LTMwLjEgNjAuMy0xMi4zIDIzLjctMjIuOCAzNS44LTMxLjYgMzYuNC01LjcuNC0xMC41LTQuNC0xNC43LTE0LjQtMTAuNS0yNy40LTIyLjEtODAuMy0zNC40LTE1OC44LS42LTUuNS40LTEwLjMgMy4zLTE0LjFtNDUwLjEgMzIuOWMtNy41LTEzLjItMTguNi0yMS4xLTMzLjUtMjQuMy00LS44LTcuNy0xLjMtMTEuMy0xLjMtMjAuMSAwLTM2LjQgMTAuNS00OS4yIDMxLjQtMTAuOSAxNy44LTE2LjMgMzcuNS0xNi4zIDU5IDAgMTYuMSAzLjMgMjkuOSAxMCA0MS40IDcuNSAxMy4yIDE4LjYgMjEuMSAzMy41IDI0LjMgNCAuOCA3LjcgMS4zIDExLjMgMS4zIDIwLjMgMCAzNi42LTEwLjUgNDkuMi0zMS40IDEwLjktMTggMTYuMy0zNy43IDE2LjMtNTkuMiAwLTE2LjMtMy4zLTI5LjktMTAtNDEuMm0tMjYuNCA1OGMtMi45IDEzLjgtOC4yIDI0LjEtMTUuOSAzMS02LjEgNS40LTExLjcgNy43LTE3IDYuNy01LTEtOS4yLTUuNC0xMi4zLTEzLjYtMi41LTYuNS0zLjgtMTMtMy44LTE5IDAtNS4yLjQtMTAuNSAxLjUtMTUuMyAxLjktOC42IDUuNC0xNyAxMS4xLTI0LjkgNi45LTEwLjMgMTQuMi0xNC40IDIxLjgtMTMgNSAxIDkuMiA1LjQgMTIuMyAxMy42IDIuNSA2LjUgMy44IDEzIDMuOCAxOSAwIDUuNC0uNyAxMC43LTEuNSAxNS41bS0xMDQuOS01OGMtNy41LTEzLjItMTguOC0yMS4xLTMzLjUtMjQuMy00LS44LTcuNy0xLjMtMTEuMy0xLjMtMjAuMSAwLTM2LjQgMTAuNS00OS4yIDMxLjQtMTAuOSAxNy44LTE2LjMgMzcuNS0xNi4zIDU5IDAgMTYuMSAzLjMgMjkuOSAxMCA0MS40IDcuNSAxMy4yIDE4LjYgMjEuMSAzMy41IDI0LjMgNCAuOCA3LjcgMS4zIDExLjMgMS4zIDIwLjMgMCAzNi42LTEwLjUgNDkuMi0zMS40IDEwLjktMTggMTYuMy0zNy43IDE2LjMtNTkuMi4xLTE2LjMtMy4zLTI5LjktMTAtNDEuMm0tMjYuMyA1OGMtMi45IDEzLjgtOC4yIDI0LjEtMTUuOSAzMS02LjEgNS40LTExLjcgNy43LTE3IDYuNy01LTEtOS4yLTUuNC0xMi4zLTEzLjYtMi41LTYuNS0zLjgtMTMtMy44LTE5IDAtNS4yLjQtMTAuNSAxLjUtMTUuMyAxLjktOC42IDUuNC0xNyAxMS4xLTI0LjkgNi45LTEwLjMgMTQuMi0xNC40IDIxLjgtMTMgNSAxIDkuMiA1LjQgMTIuMyAxMy42IDIuNSA2LjUgMy44IDEzIDMuOCAxOS0uMSA1LjQtLjUgMTAuNy0xLjUgMTUuNSIgc3R5bGU9ImZpbGw6I2ZmZiIvPjwvc3ZnPg==",
       "nodes": [
@@ -1506,6 +1741,9 @@
       "description": "Manage WordPress posts, pages, users, categories, tags, comments, media, plugins, reusable blocks, menus, themes, and settings through the REST API. Use it to publish and sync site content.",
       "version": "1.0.0",
       "sdk": "^1.2",
+      "categories": [
+        "cms"
+      ],
       "icon": "Globe02Icon",
       "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbDpzcGFjZT0icHJlc2VydmUiIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8c3R5bGU+CiAgICBwYXRoIHsgZmlsbDogIzBhMGEwYTsgfQogICAgQG1lZGlhIChwcmVmZXJzLWNvbG9yLXNjaGVtZTogZGFyaykgewogICAgICBwYXRoIHsgZmlsbDogI2ZhZmFmYTsgfQogICAgfQogIDwvc3R5bGU+CiAgPHBhdGggZD0iTTM2LjQgMjU2YzAgODcuMiA1MC40IDE2Mi40IDEyNCAxOTcuNmwtMTA1LTI4N0M0My4yIDE5My42IDM2IDIyNCAzNiAyNTZ6bTM2Ny44LTExLjFjMC0yNy4yLTkuOC00NS45LTE4LjEtNjAuNi0xMS4xLTE4LjEtMjEuNi0zMy40LTIxLjYtNTEuNSAwLTIwLjIgMTUuMy0zOSAzNi45LTM5IDEgMCAxLjYgMCAzLjIuMi0zOS40LTM1LjYtOTEuOC01OC0xNDguNi01Ny42LTc2LjcgMC0xNDQuMiAzOS40LTE4My41IDk5LjIgNS4yIDAgMTAuNCAwIDE0LjQuMyAyMyAwIDU4LjUtMi44IDU4LjUtMi44IDExLjgtLjcgMTMuNiAxNi44IDEuNiAxOC40IDAgMC0xMS45IDEuNC0yNS4xIDIuMWw4MCAyMzcuOUwyNTAgMjQ3LjRsLTM0LjItOTMuN2MtMTEuOC0uNy0yMy0yLjEtMjMtMi4xLTExLjgtLjctMTAuNC0xOC44IDEuNC0xOC4xIDAgMCAzNiAyLjQgNTcuNiAyLjggMjMgMCA1OC41LTIuOCA1OC41LTIuOCAxMS44LS43IDEzLjYgMTYuOCAxLjYgMTguMSAwIDAtMTEuOSAxLjQtMjUuMSAyLjFsNzkuNCAyMzYuMSAyMS45LTczLjJjOS4xLTMwLjggMTYtNTIuNCAxNi03MS41aC4xem0tMTQ0LjQgMzAuM0wxOTQgNDY2LjdjMTkuNyA1LjYgNDAuOCA4LjggNjIuNCA4LjggMjUuNiAwIDUwLjEtNC40IDcyLjktMTIuNC0uNi0uOS0xLjEtMS45LTEuNi0zem0xODguOS0xMjQuOGMxIDcuMiAxLjYgMTQuNCAxLjYgMjIuNiAwIDIyLjMtNC4yIDQ3LjMtMTYuNyA3OC43bC02Ny4xIDE5My45YzY1LjMtMzguMSAxMDkuMi0xMDguOCAxMDkuMi0xODkuOC0uMS0zOC4yLTEwLjEtNzQuMi0yNi45LTEwNS4xek0yNTYgMEMxMTQuOCAwIDAgMTE0LjggMCAyNTZjMCAxNDAuOCAxMTUuMiAyNTYgMjU2IDI1NnMyNTYtMTE0LjggMjU2LTI1NkM1MTIgMTE1LjIgMzk2LjggMCAyNTYgMG0wIDUwMC4zQzEyMS4zIDUwMC4zIDExLjcgMzkwLjcgMTEuNyAyNTYgMTEuNyAxMjEuNiAxMjEuNiAxMiAyNTYgMTJzMjQ0LjMgMTA5LjYgMjQ0IDI0NC4zYy4zIDEzNC4xLTEwOS42IDI0My43LTI0NCAyNDQiIHN0eWxlPSJmaWxsOiMwMDczYWEiLz4KPC9zdmc+Cg==",
       "nodes": [

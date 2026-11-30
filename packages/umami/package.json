@@ -23,7 +23,10 @@
   "zerodot": {
     "sdk": "^1.2",
     "label": "Umami",
-    "summary": "Website stats, events, sessions, reports, teams, and event sending"
+    "summary": "Website stats, events, sessions, reports, teams, and event sending",
+    "categories": [
+      "analytics"
+    ]
   },
   "scripts": {
     "build": "tsdown",

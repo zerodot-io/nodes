@@ -23,7 +23,10 @@
   "zerodot": {
     "sdk": "^1.2",
     "label": "Strapi",
-    "summary": "Entries, single types, media, users, auth, and webhook events"
+    "summary": "Entries, single types, media, users, auth, and webhook events",
+    "categories": [
+      "cms"
+    ]
   },
   "scripts": {
     "build": "tsdown",

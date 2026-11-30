@@ -23,7 +23,10 @@
   "zerodot": {
     "sdk": "^1.2",
     "label": "Telegram",
-    "summary": "Send messages and react to bot updates"
+    "summary": "Send messages and react to bot updates",
+    "categories": [
+      "communication"
+    ]
   },
   "scripts": {
     "build": "tsdown",

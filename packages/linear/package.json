@@ -23,7 +23,11 @@
   "zerodot": {
     "sdk": "^1.1",
     "label": "Linear",
-    "summary": "Issues, comments, projects, and webhook triggers"
+    "summary": "Issues, comments, projects, and webhook triggers",
+    "categories": [
+      "productivity",
+      "developer"
+    ]
   },
   "scripts": {
     "build": "tsdown",

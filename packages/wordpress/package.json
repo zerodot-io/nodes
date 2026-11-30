@@ -23,7 +23,10 @@
   "zerodot": {
     "sdk": "^1.2",
     "label": "WordPress",
-    "summary": "Posts, pages, users, terms, comments, media, plugins, and settings"
+    "summary": "Posts, pages, users, terms, comments, media, plugins, and settings",
+    "categories": [
+      "cms"
+    ]
   },
   "scripts": {
     "build": "tsdown",
