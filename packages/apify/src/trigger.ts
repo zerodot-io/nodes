@@ -18,8 +18,20 @@ import {
   dataOf,
   segment,
 } from "./api";
-import { AUTHENTICATION_LABELS, AUTHENTICATIONS } from "./config";
+import {
+  ACTOR_SOURCE_LABELS,
+  ACTOR_SOURCES,
+  AUTHENTICATION_LABELS,
+  AUTHENTICATIONS,
+} from "./config";
 import { APIFY_ICON } from "./icon";
+import {
+  ACTOR_URL_PATTERN,
+  listActors,
+  listActorTasks,
+  loadField,
+  TASK_URL_PATTERN,
+} from "./loaders";
 import { rawId } from "./request";
 
 const TIMEOUT_MS = 15_000;
@@ -61,6 +73,15 @@ export const triggerConfig = z.object({
       labels: { actor: "Actor", task: "Task" },
       hints: { actor: "Watch the runs of one Actor", task: "Watch the runs of one saved task" },
     }),
+  actorSource: z
+    .enum(ACTOR_SOURCES)
+    .default("recentlyUsed")
+    .meta({
+      showWhen: { resource: ["actor"] },
+      title: "Actor Source",
+      description: "Choose whether to pick from your recently used Actors or from Apify Store",
+      labels: ACTOR_SOURCE_LABELS,
+    }),
   actorId: z
     .string()
     .optional()
@@ -70,6 +91,12 @@ export const triggerConfig = z.object({
       description:
         'The ID of the Actor, as "username~actor-name" or a plain Actor ID. A URL from Apify Console works too',
       placeholder: "janedoe~my-actor",
+      ...loadField({
+        loadOptions: "actors",
+        dependsOn: ["actorSource"],
+        searchable: true,
+        urlPattern: ACTOR_URL_PATTERN,
+      }),
     }),
   actorTaskId: z
     .string()
@@ -80,6 +107,7 @@ export const triggerConfig = z.object({
       description:
         'The ID of the task to watch, as "username~task-name" or a plain task ID. A URL from Apify Console works too',
       placeholder: "janedoe~my-task",
+      ...loadField({ loadOptions: "actorTasks", searchable: true, urlPattern: TASK_URL_PATTERN }),
     }),
   eventType: z
     .array(z.enum(EVENT_TYPES))
@@ -291,6 +319,7 @@ export default defineNode({
       return null;
     },
   },
+  loadOptions: { actors: listActors, actorTasks: listActorTasks },
   webhookTest: {
     hint: "A test run makes a webhook at Apify for the test address. Run the Actor or the task to send an event",
   },

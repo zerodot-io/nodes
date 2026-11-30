@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import assert from "node:assert/strict";
 import { afterEach, describe, it, mock } from "node:test";
-import type { NodeDefinition } from "@zerodot/node-sdk";
+import { loadOptionsProblems, type NodeDefinition } from "@zerodot/node-sdk";
 import {
   APIFY_API_CREDENTIAL,
   APIFY_OAUTH2_CREDENTIAL,
@@ -1383,5 +1383,210 @@ describe("apify safety", () => {
     );
     assert.match(calls[2]?.url ?? "", /mine$/);
     assert.match(calls[3]?.url ?? "", /mine2$/);
+  });
+});
+
+describe("apify load options", () => {
+  const load = async (
+    node: string,
+    name: string,
+    config: Record<string, unknown> = {},
+    extra: { search?: string; cursor?: string } = {},
+  ) => {
+    const loader = def(node).loadOptions?.[name];
+    assert.ok(loader, `loader ${name}`);
+    return await loader({ config, path: [], credential, signal, ...extra });
+  };
+
+  it("has no problems in the field meta", () => {
+    assert.deepEqual(loadOptionsProblems(def("apify.api")), []);
+    assert.deepEqual(loadOptionsProblems(def("trigger.apify")), []);
+  });
+
+  it("lists recent Actors, newest run first, and filters by the search", async () => {
+    const calls = mockApify([
+      [
+        /\/v2\/acts\?/,
+        {
+          body: {
+            data: {
+              total: 1500,
+              count: 2,
+              items: [
+                {
+                  id: "A1",
+                  name: "web-scraper",
+                  username: "apify",
+                  title: "Web Scraper",
+                  description: "Scrape",
+                },
+                { id: "A2", name: "mine", username: "ada" },
+              ],
+            },
+          },
+        },
+      ],
+    ]);
+    const all = await load("apify.api", "actors");
+    assert.equal(
+      calls[0]?.url,
+      `${API}/v2/acts?limit=1000&sortBy=stats.lastRunStartedAt&desc=true&offset=0`,
+    );
+    assert.deepEqual(all, {
+      options: [
+        { label: "Web Scraper (apify/web-scraper)", value: "A1", description: "Scrape" },
+        { label: "ada/mine", value: "A2", description: "mine" },
+      ],
+      nextCursor: "2",
+    });
+    const found = await load("apify.api", "userActors", {}, { search: "WEB", cursor: "2" });
+    assert.match(calls[1]?.url ?? "", /offset=2$/);
+    assert.deepEqual((found as { options: unknown[] }).options.length, 1);
+  });
+
+  it("lists Actors of Apify Store with a server search and paging", async () => {
+    const calls = mockApify([
+      [
+        /\/v2\/store/,
+        {
+          body: {
+            data: {
+              total: 3,
+              count: 3,
+              items: [{ id: "S1", name: "x", username: "u", title: "X" }],
+            },
+          },
+        },
+      ],
+    ]);
+    const result = await load(
+      "apify.api",
+      "actors",
+      { actorSource: "store" },
+      { search: " scraper " },
+    );
+    assert.equal(calls[0]?.url, `${API}/v2/store?limit=100&search=scraper&offset=0`);
+    assert.deepEqual(result, {
+      options: [{ label: "X (u/x)", value: "S1", description: "x" }],
+      nextCursor: null,
+    });
+  });
+
+  it("uses the same Actor loaders in the trigger", async () => {
+    mockApify([
+      [/\/v2\/acts\?/, { body: { data: { items: [{ id: "A1", name: "n", username: "u" }] } } }],
+    ]);
+    const result = await load("trigger.apify", "actors");
+    assert.deepEqual((result as { options: { value: string }[] }).options[0]?.value, "A1");
+    const calls = mockApify([
+      [/./, { body: { data: { items: [{ id: "T1", name: "task", title: "My Task" }] } } }],
+    ]);
+    const tasks = await load("trigger.apify", "actorTasks");
+    assert.equal(calls[0]?.url, `${API}/v2/actor-tasks?limit=100&offset=0`);
+    assert.deepEqual(tasks, {
+      options: [{ label: "My Task", value: "T1", description: "task" }],
+      nextCursor: null,
+    });
+  });
+
+  it("lists tasks and filters by the search", async () => {
+    mockApify([
+      [
+        /actor-tasks/,
+        {
+          body: {
+            data: {
+              total: 101,
+              count: 2,
+              items: [
+                { id: "T1", name: "alpha" },
+                { id: "T2", name: "beta", title: "Beta" },
+              ],
+            },
+          },
+        },
+      ],
+    ]);
+    const result = (await load("apify.api", "actorTasks", {}, { search: "bet" })) as {
+      options: { label: string }[];
+      nextCursor: string;
+    };
+    assert.deepEqual(
+      result.options.map((option) => option.label),
+      ["Beta"],
+    );
+    assert.equal(result.nextCursor, "2");
+  });
+
+  it("lists runs, newest first", async () => {
+    const calls = mockApify([
+      [
+        /actor-runs/,
+        {
+          body: {
+            data: {
+              items: [
+                { id: "R1", status: "SUCCEEDED", finishedAt: "2025-01-02T03:04:05Z" },
+                { id: "R2", status: "RUNNING" },
+              ],
+            },
+          },
+        },
+      ],
+    ]);
+    const result = (await load("apify.api", "runs")) as {
+      options: { label: string; value: string }[];
+    };
+    assert.equal(calls[0]?.url, `${API}/v2/actor-runs?limit=100&desc=1&offset=0`);
+    assert.match(result.options[0]?.label ?? "", /2025 .* - SUCCEEDED$/);
+    assert.equal(result.options[1]?.label, "RUNNING");
+    assert.deepEqual(
+      result.options.map((option) => option.value),
+      ["R1", "R2"],
+    );
+  });
+
+  it("lists key-value stores", async () => {
+    const calls = mockApify([
+      [
+        /key-value-stores/,
+        { body: { data: { total: 1, count: 1, items: [{ id: "S1", name: "my-store" }] } } },
+      ],
+    ]);
+    const result = await load("apify.api", "keyValueStores");
+    assert.equal(calls[0]?.url, `${API}/v2/key-value-stores?limit=100&offset=0`);
+    assert.deepEqual(result, {
+      options: [{ label: "my-store", value: "S1", description: "my-store" }],
+      nextCursor: null,
+    });
+  });
+
+  it("lists the keys of a store, with the key cursor", async () => {
+    const calls = mockApify([
+      [
+        /keys/,
+        {
+          body: {
+            data: {
+              isTruncated: true,
+              nextExclusiveStartKey: "k2",
+              items: [{ key: "k1" }, { key: "k2" }],
+            },
+          },
+        },
+      ],
+    ]);
+    const first = await load("apify.api", "recordKeys", { storeId: "s1" });
+    assert.equal(calls[0]?.url, `${API}/v2/key-value-stores/s1/keys?limit=100`);
+    assert.deepEqual(first, {
+      options: [
+        { label: "k1", value: "k1" },
+        { label: "k2", value: "k2" },
+      ],
+      nextCursor: "k2",
+    });
+    await load("apify.api", "recordKeys", { storeId: "s1" }, { cursor: "k2" });
+    assert.match(calls[1]?.url ?? "", /exclusiveStartKey=k2$/);
+    assert.deepEqual(await load("apify.api", "recordKeys", {}), []);
   });
 });
