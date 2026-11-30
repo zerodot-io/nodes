@@ -10,6 +10,8 @@ export const DATA_API = "https://analyticsdata.googleapis.com";
 export const REPORTING_API = "https://analyticsreporting.googleapis.com";
 /** The Admin API. The credential check uses it. */
 export const ADMIN_API = "https://analyticsadmin.googleapis.com";
+/** The Management and Metadata APIs v3 of Universal Analytics. */
+export const LEGACY_API = "https://www.googleapis.com";
 
 export type CallOptions = { signal: AbortSignal; timeoutMs: number };
 
@@ -32,7 +34,7 @@ export function analyticsToken(credential: Pick<ResolvedCredential, "type" | "da
 }
 
 export type AnalyticsRequest = {
-  api: "data" | "reporting" | "admin";
+  api: "data" | "reporting" | "admin" | "legacy";
   method: "GET" | "POST";
   /** After the address of the API. Starts with `/`. */
   path: string;
@@ -64,6 +66,7 @@ const BASE: Record<AnalyticsRequest["api"], string> = {
   data: DATA_API,
   reporting: REPORTING_API,
   admin: ADMIN_API,
+  legacy: LEGACY_API,
 };
 
 export function urlOf(request: Pick<AnalyticsRequest, "api" | "path" | "query">): string {
