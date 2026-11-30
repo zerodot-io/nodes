@@ -48,6 +48,7 @@ ZERODOT_NODE_PACKAGES=@zerodot/redis
 - [`plausible`](packages/plausible): stats, events, sites, goals, and guests in Plausible
 - [`post-bridge`](packages/post-bridge): publish and schedule social media posts, upload media, and read results and analytics
 - [`postgres`](packages/postgres): queries, rows, change triggers, AI Agent memory, and a pgvector vector store for Postgres
+- [`posthog`](packages/posthog): events, persons, feature flags, insights, experiments, and surveys in PostHog
 - [`postiz`](packages/postiz): schedule and publish social media posts, channels, media, analytics, and AI videos with Postiz
 - [`redis`](packages/redis): keys, lists, messages, and AI Agent memory in Redis
 - [`s3`](packages/s3): files and buckets in S3 and compatible storage
