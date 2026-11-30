@@ -5,7 +5,13 @@ import type {
   LoadOptionsResult,
   OptionsLoader,
 } from "@zerodot/node-sdk";
-import { type Call, callHubspot, hubspotAccess } from "./api";
+import {
+  type Call,
+  callHubspot,
+  HUBSPOT_DEVELOPER_CREDENTIAL,
+  type HubspotAccess,
+  hubspotAccess,
+} from "./api";
 
 const TIMEOUT_MS = 15_000;
 const PAGE = 100;
@@ -22,12 +28,37 @@ const text = (value: unknown): string | undefined =>
       ? String(value)
       : undefined;
 
+/** The access of the credential. The trigger credential has an OAuth2 token for these calls. */
+function accessOf(ctx: LoadOptionsContext): HubspotAccess {
+  if (ctx.credential?.type === HUBSPOT_DEVELOPER_CREDENTIAL) {
+    const token = text(ctx.credential.data.accessToken);
+    if (!token) throw new Error("Connect the HubSpot developer credential to an account first");
+    return { kind: "bearer", token };
+  }
+  return hubspotAccess(ctx.credential);
+}
+
 /** One call with the credential of the node. */
 const send = (ctx: LoadOptionsContext, call: Call): Promise<unknown> =>
-  callHubspot(hubspotAccess(ctx.credential), call, {
-    signal: ctx.signal,
-    timeoutMs: TIMEOUT_MS,
-  });
+  callHubspot(accessOf(ctx), call, { signal: ctx.signal, timeoutMs: TIMEOUT_MS });
+
+/** The position of the field in the config, such as `["ticketUpdateFields", "stageId"]`. */
+const pathOf = (ctx: LoadOptionsContext): (string | number)[] | undefined =>
+  (ctx as LoadOptionsContext & { path?: (string | number)[] }).path;
+
+/**
+ * The value of a field next to the one that loads (in the same object or list item). Without a
+ * position, the key is read at the top of the config.
+ */
+export function siblingOf(ctx: LoadOptionsContext, key: string): unknown {
+  const path = pathOf(ctx);
+  let node: unknown = ctx.config;
+  for (const step of [...(path ? path.slice(0, -1) : []), key]) {
+    if (typeof node !== "object" || node === null) return undefined;
+    node = (node as Record<string | number, unknown>)[step];
+  }
+  return node;
+}
 
 /** The `after` cursor of the next page, or null. */
 const nextOf = (answer: unknown): string | null =>
@@ -241,8 +272,8 @@ const pipelineOptions =
 
 /** The stages of the ticket pipeline that the config names (on create or on update). */
 const ticketStages: OptionsLoader = async (ctx) => {
-  const pipelineId =
-    text(ctx.config.pipelineId) ?? text(rec(ctx.config.ticketUpdateFields).pipelineId);
+  // On create the pipeline is at the top. On update it is next to the stage.
+  const pipelineId = text(siblingOf(ctx, "pipelineId"));
   if (!pipelineId) return [];
   const options: LoadedOption[] = [];
   for (const pipeline of await pipelines("tickets")(ctx)) {
@@ -255,6 +286,34 @@ const ticketStages: OptionsLoader = async (ctx) => {
   }
   return options;
 };
+
+const CONVERSATION_PROPERTIES: LoadedOption[] = [
+  { label: "Assigned To", value: "assignedTo" },
+  { label: "Is Archived", value: "isArchived" },
+  { label: "Status", value: "status" },
+];
+
+/**
+ * The property names for one row of the events of the trigger. The event name in the same row
+ * says the object. A conversation has three fixed properties.
+ */
+const eventProperties: OptionsLoader = (ctx) => {
+  const name = text(siblingOf(ctx, "name"));
+  const object = name?.split(".")[0];
+  if (object === "conversation") return CONVERSATION_PROPERTIES;
+  const objects: Record<string, PropertyObject> = {
+    contact: "contacts",
+    company: "companies",
+    deal: "deals",
+    ticket: "tickets",
+  };
+  const found = object ? objects[object] : undefined;
+  if (!name?.endsWith(".propertyChange") || !found) return [];
+  return propertyLoader(found)(ctx);
+};
+
+/** The loaders of the HubSpot trigger. */
+export const hubspotTriggerLoaders: Record<string, OptionsLoader> = { eventProperties };
 
 /** The loaders of the HubSpot node. */
 export const hubspotLoaders: Record<string, OptionsLoader> = {

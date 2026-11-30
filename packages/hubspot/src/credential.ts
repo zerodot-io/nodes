@@ -38,6 +38,20 @@ export const HUBSPOT_OAUTH2: OAuth2Config = {
   authentication: "body",
 };
 
+/** The scopes of the trigger credential. They are to read the property names. */
+export const DEVELOPER_SCOPES = [
+  "crm.objects.contacts.read",
+  "crm.schemas.contacts.read",
+  "crm.objects.companies.read",
+  "crm.schemas.companies.read",
+  "crm.objects.deals.read",
+  "crm.schemas.deals.read",
+  "conversations.read",
+  "tickets",
+];
+
+const HUBSPOT_DEVELOPER_OAUTH2: OAuth2Config = { ...HUBSPOT_OAUTH2, scopes: DEVELOPER_SCOPES };
+
 /** Fields that only the server writes, after the user connects the account. */
 const OAUTH2_TOKEN_FIELDS = [
   "accessToken",
@@ -99,11 +113,20 @@ export const hubspotDeveloperCredential: CredentialTypeDefinition = {
     /** The key of the developer account. It sets the webhook settings of the app. */
     apiKey: z.string().min(1).meta({ title: "Developer API Key" }),
     appId: z.string().min(1).meta({ title: "App ID" }),
-    clientId: z.string().min(1).optional().meta({ title: "Client ID" }),
+    clientId: z.string().min(1).meta({ title: "Client ID" }),
     /** HubSpot signs each webhook request with the client secret of the app. */
     clientSecret: z.string().min(1).meta({ title: "Client Secret" }),
+    accessToken: z.string().min(1).optional(),
+    refreshToken: z.string().min(1).optional(),
+    /** ISO 8601 time. */
+    expiresAt: z.iso.datetime().optional(),
+    tokenType: z.string().min(1).optional(),
+    grantedScope: z.string().optional(),
   }),
-  secretFields: ["apiKey", "clientSecret"],
+  secretFields: ["apiKey", "clientSecret", "accessToken", "refreshToken"],
+  serverFields: [...OAUTH2_TOKEN_FIELDS],
+  // The sign-in is only to load the property names of the trigger in the editor.
+  oauth2: HUBSPOT_DEVELOPER_OAUTH2,
   icon: "UserGroupIcon",
   iconUrl: HUBSPOT_ICON,
   async test({ data }) {

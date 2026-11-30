@@ -1203,50 +1203,91 @@ describe("hubspot load options", () => {
   const load = async (
     name: string,
     answers: Answer[],
-    ctx: { config?: Record<string, unknown>; search?: string; cursor?: string } = {},
+    ctx: {
+      config?: Record<string, unknown>;
+      search?: string;
+      cursor?: string;
+      path?: (string | number)[];
+      credential?: Cred;
+      from?: NodeDefinition;
+    } = {},
   ) => {
     const calls = mockFetch(answers);
-    const loader = loaders[name];
+    const loader = (ctx.from?.loadOptions ?? loaders)[name];
     if (!loader) throw new Error(`no loader ${name}`);
     const result = await loader({
       config: ctx.config ?? {},
-      credential,
+      credential: ctx.credential ?? credential,
       search: ctx.search,
       cursor: ctx.cursor,
       signal,
-    });
+      ...(ctx.path ? { path: ctx.path } : {}),
+    } as Parameters<typeof loader>[0]);
     return { calls, page: normalizeLoadedOptions(result) };
   };
 
-  /** All loader names in the schema, also in nested objects and arrays. */
-  const namesIn = (schema: unknown, found: { name: string; dependsOn: string[] }[] = []) => {
+  type Found = { name: string; dependsOn: string[]; siblings: string[] };
+  /** All loaders in the schema, also in nested objects and arrays, with the keys next to them. */
+  const namesIn = (schema: unknown, found: Found[] = [], siblings: string[] = []) => {
     if (typeof schema !== "object" || schema === null) return found;
     const item = schema as Record<string, unknown>;
     if (typeof item.loadOptions === "string") {
       found.push({
         name: item.loadOptions,
         dependsOn: Array.isArray(item.dependsOn) ? item.dependsOn.map(String) : [],
+        siblings,
       });
     }
-    for (const value of Object.values(item)) namesIn(value, found);
+    for (const [key, value] of Object.entries(item)) {
+      if (key === "properties" && typeof value === "object" && value !== null) {
+        const keys = Object.keys(value);
+        for (const child of Object.values(value)) namesIn(child, found, keys);
+      } else {
+        namesIn(value, found, siblings);
+      }
+    }
     return found;
   };
 
-  it("has no problems in the field meta, also in nested fields", () => {
-    assert.deepEqual(loadOptionsProblems(node), []);
-    assert.deepEqual(loadOptionsProblems(def("trigger.hubspot")), []);
-    const schema = z.toJSONSchema(node.config, { io: "input", unrepresentable: "any" });
+  /** A path in `dependsOn` must point at a field: a top key, a dotted path, or a sibling. */
+  const checkDepends = (definition: NodeDefinition, entries: Found[]) => {
+    const schema = z.toJSONSchema(definition.config, { io: "input", unrepresentable: "any" });
     const topLevel = Object.keys(schema.properties ?? {});
-    const used = new Set<string>();
-    for (const { name, dependsOn } of namesIn(schema)) {
-      used.add(name);
-      assert.ok(name in loaders, `loader ${name} exists`);
-      for (const key of dependsOn) assert.ok(topLevel.includes(key), `${name} depends on ${key}`);
+    for (const { name, dependsOn, siblings } of entries) {
+      assert.ok(name in (definition.loadOptions ?? {}), `loader ${name} exists`);
+      for (const key of dependsOn) {
+        if (key.startsWith(".")) assert.ok(siblings.includes(key.slice(1)), `${name}: ${key}`);
+        else assert.ok(topLevel.includes(key.split(".")[0] ?? ""), `${name}: ${key}`);
+      }
     }
+  };
+
+  it("has no problems in the field meta, also in nested fields", () => {
+    // The SDK checks only top-level keys. A sibling path (".name") is checked by the walk below.
+    const checked = (definition: NodeDefinition) =>
+      loadOptionsProblems(definition).filter((problem) => !/depends on "\./.test(problem));
+    assert.deepEqual(checked(node), []);
+    assert.deepEqual(checked(def("trigger.hubspot")), []);
+    const schema = z.toJSONSchema(node.config, { io: "input", unrepresentable: "any" });
+    const entries = namesIn(schema);
+    checkDepends(node, entries);
+    const used = new Set(entries.map((entry) => entry.name));
     // Each loader has a field.
     assert.deepEqual(
       Object.keys(loaders).filter((name) => !used.has(name)),
       [],
+    );
+    // The stage of a ticket reads the pipeline next to it, on create and on update.
+    const stages = entries.filter((entry) => entry.name === "ticketStages");
+    assert.equal(stages.length, 2);
+    for (const entry of stages) assert.deepEqual(entry.dependsOn, [".pipelineId"]);
+    // The trigger reads the event name in the same row.
+    const trigger = def("trigger.hubspot");
+    const rows = namesIn(z.toJSONSchema(trigger.config, { io: "input", unrepresentable: "any" }));
+    checkDepends(trigger, rows);
+    assert.deepEqual(
+      rows.map((row) => [row.name, row.dependsOn]),
+      [["eventProperties", [".name"]]],
     );
   });
 
@@ -1507,11 +1548,15 @@ describe("hubspot load options", () => {
         { id: "p2", label: "B", stages: [{ id: "b1", label: "Closed" }] },
       ],
     };
-    const create = await load("ticketStages", [{ body }], { config: { pipelineId: "p2" } });
+    const create = await load("ticketStages", [{ body }], {
+      config: { pipelineId: "p2", ticketUpdateFields: { pipelineId: "p1" } },
+      path: ["stageId"],
+    });
     assert.deepEqual(create.page.options, [{ label: "Closed", value: "b1" }]);
     mock.restoreAll();
     const update = await load("ticketStages", [{ body }], {
-      config: { ticketUpdateFields: { pipelineId: "p1" } },
+      config: { pipelineId: "p2", ticketUpdateFields: { pipelineId: "p1" } },
+      path: ["ticketUpdateFields", "stageId"],
     });
     assert.deepEqual(update.page.options, [{ label: "Open", value: "a1" }]);
     mock.restoreAll();
@@ -1543,5 +1588,86 @@ describe("hubspot ID lists", () => {
       { to: "company", ids: [1, 2] },
       { to: "contact", ids: [3, 4] },
     ]);
+  });
+});
+
+describe("hubspot trigger load options", () => {
+  const trigger = def("trigger.hubspot");
+  const developerWithToken: Cred = {
+    type: "hubspot.developerApi",
+    data: { ...developer.data, accessToken: "oauth-token" },
+  };
+  const rows = {
+    events: [
+      { name: "contact.creation" },
+      { name: "deal.propertyChange" },
+      { name: "conversation.propertyChange" },
+    ],
+  };
+
+  const loadRow = async (
+    row: number,
+    answers: Answer[],
+    credentialOf: Cred = developerWithToken,
+  ) => {
+    const calls = mockFetch(answers);
+    const loader = trigger.loadOptions?.eventProperties;
+    if (!loader) throw new Error("no loader");
+    const result = await loader({
+      config: rows,
+      credential: credentialOf,
+      signal,
+      path: ["events", row, "property"],
+    } as Parameters<typeof loader>[0]);
+    return { calls, page: normalizeLoadedOptions(result) };
+  };
+
+  it("loads the properties of the object of the same row, with the OAuth2 token", async () => {
+    const { calls, page } = await loadRow(1, [
+      { body: { results: [{ name: "amount", label: "Amount" }] } },
+    ]);
+    assert.equal(urlOf(calls[0]).pathname, "/crm/v3/properties/deals");
+    assert.equal(
+      (calls[0]?.init.headers as Record<string, string> | undefined)?.authorization,
+      "Bearer oauth-token",
+    );
+    assert.deepEqual(page.options, [{ label: "Amount", value: "amount" }]);
+  });
+
+  it("gives the three fixed properties for a conversation", async () => {
+    const { calls, page } = await loadRow(2, []);
+    assert.equal(calls.length, 0);
+    assert.deepEqual(
+      page.options.map((option) => option.value),
+      ["assignedTo", "isArchived", "status"],
+    );
+  });
+
+  it("gives nothing for an event with no property, and needs a connected credential", async () => {
+    const none = await loadRow(0, []);
+    assert.deepEqual(none.page.options, []);
+    assert.equal(none.calls.length, 0);
+    mock.restoreAll();
+    mockFetch([]);
+    const loader = trigger.loadOptions?.eventProperties;
+    if (!loader) throw new Error("no loader");
+    await assert.rejects(
+      Promise.resolve(
+        loader({
+          config: rows,
+          credential: developer,
+          signal,
+          path: ["events", 1, "property"],
+        } as Parameters<typeof loader>[0]),
+      ),
+      /Connect the HubSpot developer credential/,
+    );
+  });
+
+  it("has an OAuth2 sign-in on the developer credential", () => {
+    const dev = credentialTypes.find((entry) => entry.type === "hubspot.developerApi");
+    const oauth = typeof dev?.oauth2 === "object" ? dev.oauth2 : null;
+    assert.ok(oauth && "scopes" in oauth && oauth.scopes.includes("conversations.read"));
+    assert.ok(dev?.serverFields?.includes("accessToken"));
   });
 });

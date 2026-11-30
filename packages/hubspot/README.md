@@ -24,7 +24,7 @@ Set **Authentication** to **Service Key** or **OAuth2**.
 Notes:
 
 - Lists have **Return All** (at most 5000 items) and **Limit**. The node reads the pages for you.
-- The editor loads choices from HubSpot: owners, companies, contacts, deals, tickets, engagements, static contact lists, pipelines and stages, property names, and the values of properties such as lifecycle stage and lead status. You can still type an ID or an internal name, or use an expression. The trigger has no loaded property names, so type the property name.
+- The editor loads choices from HubSpot: owners, companies, contacts, deals, tickets, engagements, static contact lists, pipelines and stages, property names, and the values of properties such as lifecycle stage and lead status. You can still type an ID or an internal name, or use an expression. The trigger loads the property names for each event row. For that, connect the developer credential with OAuth2 (client ID and client secret). You can also type the name.
 - **Custom Properties** take the internal name of the property as the name.
 - **Dates** are ISO 8601 text, such as `2025-01-31T10:00:00Z`. The node changes them to the form that HubSpot wants.
 - **Contact > Create or Update** can link a company with **Associated Company ID**. When **Simplify Output** is off, the node gets the full profile of the contact and adds `isNew`.
@@ -54,7 +54,7 @@ The output is a list of events. HubSpot gives `objectId`. The trigger renames it
 
 - **HubSpot service key** (`hubspot.appToken`): `appToken`, the token of a service key (private app) of your account. The **Test** button reads one contact (`GET /crm/v3/objects/contacts?limit=1`). The **Test** button reads one contact (`GET /crm/v3/objects/contacts?limit=1`).
 - **HubSpot OAuth2** (`hubspot.oauth2`): `clientId` and `clientSecret` of your public app. The scopes are `crm.lists.write`, `crm.objects.contacts.read/write`, `crm.objects.companies.read/write`, `crm.objects.deals.read/write`, `crm.objects.owners.read`, `crm.schemas.contacts/companies/deals.read`, `forms`, and `tickets`.
-- **HubSpot developer API** (`hubspot.developerApi`): `apiKey` (developer API key), `appId`, `clientSecret`, and `clientId`. Only the trigger uses it.
+- **HubSpot developer API** (`hubspot.developerApi`): `apiKey` (developer API key), `appId`, `clientSecret`, and `clientId`. Only the trigger uses it. Sign in with OAuth2 to load property names in the editor.
 
 The legacy HubSpot API key is not supported. HubSpot ended it.
 

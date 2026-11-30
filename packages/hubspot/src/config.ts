@@ -124,7 +124,7 @@ const TICKET_CREATE_LOADERS: Record<string, Loader> = {
 const TICKET_UPDATE_LOADERS: Record<string, Loader> = {
   ...TICKET_CREATE_LOADERS,
   pipelineId: load("ticketPipelines"),
-  stageId: load("ticketStages", ["ticketUpdateFields"]),
+  stageId: load("ticketStages", [".pipelineId"]),
 };
 
 /** The zod type of one field of an object. */
@@ -804,7 +804,7 @@ export const hubspotConfig = z
       .optional()
       .meta({
         showWhen: { resource: ["ticket"], operation: ["create"] },
-        ...load("ticketStages", ["pipelineId"]),
+        ...load("ticketStages", [".pipelineId"]),
         title: "Stage ID",
         description: "The ID of the stage in the pipeline of the ticket",
       }),
