@@ -69,11 +69,11 @@ const customerAddress = z
 
 const customerUpdateFields = z
   .object({
-    billing: customerAddress.meta({ title: "Billing Address" }),
+    billing: customerAddress.meta({ title: "Billing Address", ui: "collection" }),
     first_name: z.string(),
     last_name: z.string(),
     meta_data: z.array(metaPair).meta({ title: "Metadata" }),
-    shipping: customerAddress.meta({ title: "Shipping Address" }),
+    shipping: customerAddress.meta({ title: "Shipping Address", ui: "collection" }),
   })
   .partial();
 
@@ -451,13 +451,13 @@ export const woocommerceConfig = z.object({
     }),
   customerAdditionalFields: customerCreateFields
     .default({})
-    .meta({ ...on(["customer"], ["create"]), title: "Additional Fields" }),
+    .meta({ ...on(["customer"], ["create"]), title: "Additional Fields", ui: "collection" }),
   customerUpdateFields: customerUpdateFields
     .default({})
-    .meta({ ...on(["customer"], ["update"]), title: "Update Fields" }),
+    .meta({ ...on(["customer"], ["update"]), title: "Update Fields", ui: "collection" }),
   customerFilters: customerFilters
     .default({})
-    .meta({ ...on(["customer"], ["getAll"]), title: "Filters" }),
+    .meta({ ...on(["customer"], ["getAll"]), title: "Filters", ui: "collection" }),
   // product
   name: z
     .string()
@@ -473,10 +473,10 @@ export const woocommerceConfig = z.object({
     }),
   productAdditionalFields: productCreateFields
     .default({})
-    .meta({ ...on(["product"], ["create"]), title: "Additional Fields" }),
+    .meta({ ...on(["product"], ["create"]), title: "Additional Fields", ui: "collection" }),
   productUpdateFields: productUpdateFields
     .default({})
-    .meta({ ...on(["product"], ["update"]), title: "Update Fields" }),
+    .meta({ ...on(["product"], ["update"]), title: "Update Fields", ui: "collection" }),
   dimensions: dimensions.optional().meta({ ...productWrite, description: "Product dimensions" }),
   images: z
     .array(image)
@@ -484,7 +484,7 @@ export const woocommerceConfig = z.object({
     .meta({ ...productWrite, description: "Product images" }),
   productOptions: productOptions
     .default({})
-    .meta({ ...on(["product"], ["getAll"]), title: "Options" }),
+    .meta({ ...on(["product"], ["getAll"]), title: "Options", ui: "collection" }),
   // order
   orderId: z
     .string()
@@ -496,10 +496,10 @@ export const woocommerceConfig = z.object({
     }),
   orderAdditionalFields: orderCreateFields
     .default({})
-    .meta({ ...on(["order"], ["create"]), title: "Additional Fields" }),
+    .meta({ ...on(["order"], ["create"]), title: "Additional Fields", ui: "collection" }),
   orderUpdateFields: orderUpdateFields
     .default({})
-    .meta({ ...on(["order"], ["update"]), title: "Update Fields" }),
+    .meta({ ...on(["order"], ["update"]), title: "Update Fields", ui: "collection" }),
   billing: billingAddress.optional().meta({ ...orderWrite, description: "Billing address" }),
   shipping: shippingAddress.optional().meta({ ...orderWrite, description: "Shipping address" }),
   couponLines: z
@@ -526,7 +526,9 @@ export const woocommerceConfig = z.object({
     title: "Metadata",
     description: "Meta data",
   }),
-  orderOptions: orderOptions.default({}).meta({ ...on(["order"], ["getAll"]), title: "Options" }),
+  orderOptions: orderOptions
+    .default({})
+    .meta({ ...on(["order"], ["getAll"]), title: "Options", ui: "collection" }),
   // lists
   returnAll: z
     .boolean()

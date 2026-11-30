@@ -1043,29 +1043,10 @@ describe("woocommerce load options", () => {
     assert.deepEqual(query.call.query, { category: "12", tag: "3" });
   });
 
-  it("has the loader meta on the nested fields, and no top-level duplicates", () => {
+  it("has no top-level duplicates of the nested loader fields", () => {
     const schema = z.toJSONSchema(woocommerceConfig, { io: "input", unrepresentable: "any" });
     const props = schema.properties as Record<string, Record<string, unknown>>;
     for (const key of ["categories", "tags", "category", "tag"]) assert.equal(key in props, false);
-    const loaders = new Set(Object.keys(def("woocommerce.api").loadOptions ?? {}));
-    const nested: Record<string, string> = {};
-    const walk = (node: unknown, path: string[]) => {
-      if (typeof node !== "object" || node === null) return;
-      const meta = node as { loadOptions?: unknown; properties?: Record<string, unknown> };
-      if (typeof meta.loadOptions === "string") {
-        assert.ok(loaders.has(meta.loadOptions), path.join("."));
-        nested[path.join(".")] = meta.loadOptions;
-      }
-      for (const [key, child] of Object.entries(meta.properties ?? {})) walk(child, [...path, key]);
-    };
-    walk(schema, []);
-    assert.deepEqual(nested, {
-      "productAdditionalFields.categories": "categories",
-      "productAdditionalFields.tags": "tags",
-      "productUpdateFields.categories": "categories",
-      "productUpdateFields.tags": "tags",
-      "productOptions.category": "categories",
-      "productOptions.tag": "tags",
-    });
+    assert.deepEqual(loadOptionsProblems(def("woocommerce.api")), []);
   });
 });
