@@ -32,7 +32,9 @@ function categoriesOf(json) {
   const list = json.zerodot.categories ?? [];
   for (const id of list)
     if (!categoryIds.has(id))
-      throw new Error(`${json.name}: unknown category "${id}". Use one of: ${[...categoryIds].join(", ")}`);
+      throw new Error(
+        `${json.name}: unknown category "${id}". Use one of: ${[...categoryIds].join(", ")}`,
+      );
   return list;
 }
 
