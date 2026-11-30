@@ -9,6 +9,7 @@ import {
 import { z } from "zod";
 import { callHubspot, developerAccess, HUBSPOT_DEVELOPER_CREDENTIAL, HubspotError } from "./api";
 import { HUBSPOT_ICON } from "./icon";
+import { hubspotTriggerLoaders } from "./load";
 
 const TIMEOUT_MS = 15_000;
 
@@ -88,11 +89,16 @@ const eventItem = z.object({
         "ticket.propertyChange": "A property that you name changes for a ticket",
       },
     }),
-  property: z.string().optional().meta({
-    title: "Property Name",
-    description:
-      "The internal name of the property. Needed for the events that end with Property Changed. For a conversation use assignedTo, isArchived, or status",
-  }),
+  property: z
+    .string()
+    .optional()
+    .meta({
+      loadOptions: "eventProperties",
+      dependsOn: [".name"],
+      title: "Property Name",
+      description:
+        "The internal name of the property. Needed for the events that end with Property Changed. For a conversation use assignedTo, isArchived, or status",
+    }),
 });
 
 export const triggerConfig = z.object({
@@ -109,7 +115,8 @@ export const triggerConfig = z.object({
       }),
     })
     .partial()
-    .default({}),
+    .default({})
+    .meta({ ui: "collection" }),
 });
 
 export type HubspotTriggerConfig = z.output<typeof triggerConfig>;
@@ -264,6 +271,7 @@ export default defineNode({
   icon: "UserGroupIcon",
   iconUrl: HUBSPOT_ICON,
   config: triggerConfig,
+  loadOptions: hubspotTriggerLoaders,
   defaultConfig: { events: [{ name: "contact.creation" }], additionalFields: {} },
   // The credential sets the webhook of the app at HubSpot, and checks the signature.
   credentialTypes: [HUBSPOT_DEVELOPER_CREDENTIAL],

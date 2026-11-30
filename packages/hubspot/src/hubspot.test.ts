@@ -1,7 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import assert from "node:assert/strict";
 import { afterEach, describe, it, mock } from "node:test";
-import type { NodeDefinition } from "@zerodot/node-sdk";
+import {
+  loadOptionsProblems,
+  type NodeDefinition,
+  normalizeLoadedOptions,
+} from "@zerodot/node-sdk";
+import { z } from "zod";
 import { callHubspot, callHubspotList, developerAccess, HubspotError, hubspotAccess } from "./api";
 import { hubspotConfig } from "./config";
 import { OAUTH2_SCOPES } from "./credential";
@@ -1188,5 +1193,478 @@ describe("hubspot review fixes", () => {
       run({ resource: "contact", operation: "upsert", email: "bad" }),
       /did not upsert the contact: Invalid email/,
     );
+  });
+});
+
+describe("hubspot load options", () => {
+  const node = def("hubspot.api");
+  const loaders = node.loadOptions ?? {};
+
+  const load = async (
+    name: string,
+    answers: Answer[],
+    ctx: {
+      config?: Record<string, unknown>;
+      search?: string;
+      cursor?: string;
+      path?: (string | number)[];
+      credential?: Cred;
+      from?: NodeDefinition;
+    } = {},
+  ) => {
+    const calls = mockFetch(answers);
+    const loader = (ctx.from?.loadOptions ?? loaders)[name];
+    if (!loader) throw new Error(`no loader ${name}`);
+    const result = await loader({
+      config: ctx.config ?? {},
+      credential: ctx.credential ?? credential,
+      search: ctx.search,
+      cursor: ctx.cursor,
+      signal,
+      path: ctx.path ?? [],
+    } as Parameters<typeof loader>[0]);
+    return { calls, page: normalizeLoadedOptions(result) };
+  };
+
+  type Found = { name: string; dependsOn: string[]; siblings: string[] };
+  /** All loaders in the schema, also in nested objects and arrays, with the keys next to them. */
+  const namesIn = (schema: unknown, found: Found[] = [], siblings: string[] = []) => {
+    if (typeof schema !== "object" || schema === null) return found;
+    const item = schema as Record<string, unknown>;
+    if (typeof item.loadOptions === "string") {
+      found.push({
+        name: item.loadOptions,
+        dependsOn: Array.isArray(item.dependsOn) ? item.dependsOn.map(String) : [],
+        siblings,
+      });
+    }
+    for (const [key, value] of Object.entries(item)) {
+      if (key === "properties" && typeof value === "object" && value !== null) {
+        const keys = Object.keys(value);
+        for (const child of Object.values(value)) namesIn(child, found, keys);
+      } else {
+        namesIn(value, found, siblings);
+      }
+    }
+    return found;
+  };
+
+  /** A path in `dependsOn` must point at a field: a top key, a dotted path, or a sibling. */
+  const checkDepends = (definition: NodeDefinition, entries: Found[]) => {
+    const schema = z.toJSONSchema(definition.config, { io: "input", unrepresentable: "any" });
+    const topLevel = Object.keys(schema.properties ?? {});
+    for (const { name, dependsOn, siblings } of entries) {
+      assert.ok(name in (definition.loadOptions ?? {}), `loader ${name} exists`);
+      for (const key of dependsOn) {
+        if (key.startsWith(".")) assert.ok(siblings.includes(key.slice(1)), `${name}: ${key}`);
+        else assert.ok(topLevel.includes(key.split(".")[0] ?? ""), `${name}: ${key}`);
+      }
+    }
+  };
+
+  it("has no problems in the field meta, also in nested fields", () => {
+    assert.deepEqual(loadOptionsProblems(node), []);
+    assert.deepEqual(loadOptionsProblems(def("trigger.hubspot")), []);
+    const schema = z.toJSONSchema(node.config, { io: "input", unrepresentable: "any" });
+    const entries = namesIn(schema);
+    checkDepends(node, entries);
+    const used = new Set(entries.map((entry) => entry.name));
+    // Each loader has a field.
+    assert.deepEqual(
+      Object.keys(loaders).filter((name) => !used.has(name)),
+      [],
+    );
+    // The stage of a ticket reads the pipeline next to it, on create and on update.
+    const stages = entries.filter((entry) => entry.name === "ticketStages");
+    assert.equal(stages.length, 2);
+    for (const entry of stages) assert.deepEqual(entry.dependsOn, [".pipelineId"]);
+    // The trigger reads the event name in the same row.
+    const trigger = def("trigger.hubspot");
+    const rows = namesIn(z.toJSONSchema(trigger.config, { io: "input", unrepresentable: "any" }));
+    checkDepends(trigger, rows);
+    assert.deepEqual(
+      rows.map((row) => [row.name, row.dependsOn]),
+      [["eventProperties", [".name"]]],
+    );
+  });
+
+  it("loads the owners with the email as label", async () => {
+    const { calls, page } = await load(
+      "owners",
+      [
+        {
+          body: {
+            results: [{ id: "41", email: "a@b.co" }, { id: "42" }],
+            paging: { next: { after: "9" } },
+          },
+        },
+      ],
+      { cursor: "5" },
+    );
+    assert.equal(urlOf(calls[0]).pathname, "/crm/v3/owners");
+    assert.equal(urlOf(calls[0]).searchParams.get("after"), "5");
+    assert.equal(urlOf(calls[0]).searchParams.get("limit"), "100");
+    assert.deepEqual(page.options, [
+      { label: "a@b.co", value: "41" },
+      { label: "42", value: "42" },
+    ]);
+    assert.equal(page.nextCursor, "9");
+  });
+
+  it("loads companies, and searches them on the server", async () => {
+    const first = await load("companies", [
+      {
+        body: {
+          results: [
+            { id: "1", properties: { name: "Acme" } },
+            { id: "2", properties: {} },
+          ],
+        },
+      },
+    ]);
+    assert.equal(urlOf(first.calls[0]).pathname, "/crm/v3/objects/companies");
+    assert.equal(urlOf(first.calls[0]).searchParams.get("properties"), "name");
+    assert.deepEqual(first.page.options, [
+      { label: "Acme", value: "1" },
+      { label: "2", value: "2" },
+    ]);
+    assert.equal(first.page.nextCursor, null);
+    mock.restoreAll();
+    const found = await load(
+      "companies",
+      [
+        {
+          body: {
+            results: [{ id: "3", properties: { name: "Acme 2" } }],
+            paging: { next: { after: "7" } },
+          },
+        },
+      ],
+      { search: "acme", cursor: "6" },
+    );
+    assert.equal(found.calls[0]?.init.method, "POST");
+    assert.equal(urlOf(found.calls[0]).pathname, "/crm/v3/objects/companies/search");
+    assert.deepEqual(bodyOf(found.calls[0]), {
+      query: "acme",
+      properties: ["name"],
+      limit: 100,
+      after: "6",
+    });
+    assert.equal(found.page.nextCursor, "7");
+  });
+
+  it("loads contacts with a name, an email, or the ID as label", async () => {
+    const { calls, page } = await load("contacts", [
+      {
+        body: {
+          results: [
+            { id: "1", properties: { firstname: "Ada", lastname: "Lovelace" } },
+            { id: "2", properties: { email: "b@c.de" } },
+            { id: "3", properties: {} },
+          ],
+        },
+      },
+    ]);
+    assert.equal(urlOf(calls[0]).pathname, "/crm/v3/objects/contacts");
+    assert.equal(urlOf(calls[0]).searchParams.get("properties"), "firstname,lastname,email");
+    assert.deepEqual(
+      page.options.map((option) => option.label),
+      ["Ada Lovelace", "b@c.de", "3"],
+    );
+    assert.equal(page.options[0]?.description, "Contact ID: 1");
+  });
+
+  it("loads deals and tickets", async () => {
+    const deals = await load("deals", [
+      { body: { results: [{ id: "4", properties: { dealname: "Big" } }] } },
+    ]);
+    assert.equal(urlOf(deals.calls[0]).pathname, "/crm/v3/objects/deals");
+    assert.deepEqual(deals.page.options, [{ label: "Big", value: "4" }]);
+    mock.restoreAll();
+    const tickets = await load("tickets", [
+      { body: { results: [{ id: "5", properties: { subject: "Help" } }] } },
+    ]);
+    assert.equal(urlOf(tickets.calls[0]).pathname, "/crm/v3/objects/tickets");
+    assert.deepEqual(tickets.page.options, [{ label: "5", value: "5", description: "Help" }]);
+  });
+
+  it("loads the engagements of the type in the config", async () => {
+    const { calls, page } = await load(
+      "engagements",
+      [{ body: { results: [{ id: "8" }], paging: { next: { after: "x" } } } }],
+      { config: { type: "meeting" } },
+    );
+    assert.equal(urlOf(calls[0]).pathname, "/crm/v3/objects/meetings");
+    assert.deepEqual(page.options, [{ label: "meeting: 8", value: "8" }]);
+    assert.equal(page.nextCursor, "x");
+    mock.restoreAll();
+    const none = await load("engagements", [], { config: {} });
+    assert.deepEqual(none.page.options, []);
+    assert.equal(none.calls.length, 0);
+  });
+
+  it("loads the static contact lists", async () => {
+    const { calls, page } = await load(
+      "contactLists",
+      [{ body: { lists: [{ listId: "12", name: "News" }], hasMore: true, offset: 100 } }],
+      { search: "ne", cursor: "100" },
+    );
+    assert.equal(calls[0]?.init.method, "POST");
+    assert.equal(urlOf(calls[0]).pathname, "/crm/v3/lists/search");
+    assert.deepEqual(bodyOf(calls[0]), {
+      query: "ne",
+      processingTypes: ["MANUAL"],
+      objectTypeId: "0-1",
+      count: 100,
+      offset: 100,
+    });
+    assert.deepEqual(page.options, [{ label: "News", value: 12 }]);
+    assert.equal(page.nextCursor, "100");
+  });
+
+  it("loads property names sorted by label", async () => {
+    const table: [string, string][] = [
+      ["contactProperties", "contacts"],
+      ["companyProperties", "companies"],
+      ["dealProperties", "deals"],
+      ["ticketProperties", "tickets"],
+    ];
+    for (const [name, object] of table) {
+      mock.restoreAll();
+      const { calls, page } = await load(
+        name,
+        [
+          {
+            body: {
+              results: [
+                { name: "zip", label: "Zip" },
+                { name: "city", label: "City" },
+              ],
+              paging: { next: { after: "2" } },
+            },
+          },
+        ],
+        { cursor: "1" },
+      );
+      assert.equal(urlOf(calls[0]).pathname, `/crm/v3/properties/${object}`);
+      assert.equal(urlOf(calls[0]).searchParams.get("after"), "1");
+      assert.deepEqual(page.options, [
+        { label: "City", value: "city" },
+        { label: "Zip", value: "zip" },
+      ]);
+      assert.equal(page.nextCursor, "2");
+    }
+  });
+
+  it("loads the properties for a search by resource", async () => {
+    const deal = await load("searchProperties", [{ body: { results: [] } }], {
+      config: { resource: "deal" },
+    });
+    assert.equal(urlOf(deal.calls[0]).pathname, "/crm/v3/properties/deals");
+    mock.restoreAll();
+    const contact = await load("searchProperties", [{ body: { results: [] } }], {
+      config: { resource: "contact" },
+    });
+    assert.equal(urlOf(contact.calls[0]).pathname, "/crm/v3/properties/contacts");
+  });
+
+  it("loads the options of one property", async () => {
+    const table: [string, string, string][] = [
+      ["contactLeadStatuses", "contacts", "hs_lead_status"],
+      ["contactLegalBasis", "contacts", "hs_legal_basis"],
+      ["contactLifecycleStages", "contacts", "lifecyclestage"],
+      ["contactOriginalSources", "contacts", "hs_analytics_source"],
+      ["contactLanguages", "contacts", "hs_language"],
+      ["contactStatuses", "contacts", "hs_content_membership_status"],
+      ["contactEmployees", "contacts", "numemployees"],
+      ["companyIndustries", "companies", "industry"],
+      ["companyLeadStatuses", "companies", "hs_lead_status"],
+      ["companyLifecycleStages", "companies", "lifecyclestage"],
+      ["companyTypes", "companies", "type"],
+      ["companyTargetAccounts", "companies", "hs_target_account"],
+      ["companySourceTypes", "companies", "hs_analytics_source"],
+      ["companyWebTechnologies", "companies", "web_technologies"],
+      ["dealTypes", "deals", "dealtype"],
+      ["ticketCategories", "tickets", "hs_ticket_category"],
+      ["ticketPriorities", "tickets", "hs_ticket_priority"],
+      ["ticketResolutions", "tickets", "hs_resolution"],
+      ["ticketSources", "tickets", "source_type"],
+    ];
+    for (const [name, object, property] of table) {
+      mock.restoreAll();
+      const { calls, page } = await load(name, [
+        {
+          body: {
+            options: [
+              { label: "One", value: "1" },
+              { label: "Two", value: "2" },
+            ],
+          },
+        },
+      ]);
+      assert.equal(urlOf(calls[0]).pathname, `/crm/v3/properties/${object}/${property}`, name);
+      assert.deepEqual(page.options, [
+        { label: "One", value: "1" },
+        { label: "Two", value: "2" },
+      ]);
+    }
+  });
+
+  it("loads the deal stages with the pipeline in the label, and the pipelines", async () => {
+    const body = {
+      results: [
+        {
+          id: "default",
+          label: "Sales",
+          stages: [
+            { id: "s1", label: "New" },
+            { id: "s2", label: "Won" },
+          ],
+        },
+      ],
+    };
+    const stages = await load("dealStages", [{ body }]);
+    assert.equal(urlOf(stages.calls[0]).pathname, "/crm/v3/pipelines/deals");
+    assert.deepEqual(stages.page.options, [
+      { label: "Sales > New", value: "s1" },
+      { label: "Sales > Won", value: "s2" },
+    ]);
+    mock.restoreAll();
+    const deals = await load("dealPipelines", [{ body }]);
+    assert.deepEqual(deals.page.options, [{ label: "Sales", value: "default" }]);
+    mock.restoreAll();
+    const tickets = await load("ticketPipelines", [{ body }]);
+    assert.equal(urlOf(tickets.calls[0]).pathname, "/crm/v3/pipelines/tickets");
+    assert.deepEqual(tickets.page.options, [{ label: "Sales", value: "default" }]);
+  });
+
+  it("loads the ticket stages of the pipeline in the config", async () => {
+    const body = {
+      results: [
+        { id: "p1", label: "A", stages: [{ id: "a1", label: "Open" }] },
+        { id: "p2", label: "B", stages: [{ id: "b1", label: "Closed" }] },
+      ],
+    };
+    const create = await load("ticketStages", [{ body }], {
+      config: { pipelineId: "p2", ticketUpdateFields: { pipelineId: "p1" } },
+      path: ["stageId"],
+    });
+    assert.deepEqual(create.page.options, [{ label: "Closed", value: "b1" }]);
+    mock.restoreAll();
+    const update = await load("ticketStages", [{ body }], {
+      config: { pipelineId: "p2", ticketUpdateFields: { pipelineId: "p1" } },
+      path: ["ticketUpdateFields", "stageId"],
+    });
+    assert.deepEqual(update.page.options, [{ label: "Open", value: "a1" }]);
+    mock.restoreAll();
+    const none = await load("ticketStages", [{ body }], { config: {} });
+    assert.deepEqual(none.page.options, []);
+    assert.equal(none.calls.length, 0);
+  });
+
+  it("fails with the HubSpot message when the call fails", async () => {
+    mockFetch([{ status: 403, body: { message: "missing scope" } }]);
+    const loader = loaders.owners;
+    if (!loader) throw new Error("no loader");
+    await assert.rejects(
+      Promise.resolve(loader({ config: {}, credential, signal, path: [] })),
+      /missing scope/,
+    );
+  });
+});
+
+describe("hubspot ID lists", () => {
+  it("takes a list, and still takes a text with commas", () => {
+    const fromList = build({
+      resource: "deal",
+      operation: "create",
+      stage: "x",
+      dealFields: { associatedCompany: ["1", "2"], associatedVids: "3, 4" },
+    });
+    assert.deepEqual(fromList.links, [
+      { to: "company", ids: [1, 2] },
+      { to: "contact", ids: [3, 4] },
+    ]);
+  });
+});
+
+describe("hubspot trigger load options", () => {
+  const trigger = def("trigger.hubspot");
+  const developerWithToken: Cred = {
+    type: "hubspot.developerApi",
+    data: { ...developer.data, accessToken: "oauth-token" },
+  };
+  const rows = {
+    events: [
+      { name: "contact.creation" },
+      { name: "deal.propertyChange" },
+      { name: "conversation.propertyChange" },
+    ],
+  };
+
+  const loadRow = async (
+    row: number,
+    answers: Answer[],
+    credentialOf: Cred = developerWithToken,
+  ) => {
+    const calls = mockFetch(answers);
+    const loader = trigger.loadOptions?.eventProperties;
+    if (!loader) throw new Error("no loader");
+    const result = await loader({
+      config: rows,
+      credential: credentialOf,
+      signal,
+      path: ["events", row, "property"],
+    } as Parameters<typeof loader>[0]);
+    return { calls, page: normalizeLoadedOptions(result) };
+  };
+
+  it("loads the properties of the object of the same row, with the OAuth2 token", async () => {
+    const { calls, page } = await loadRow(1, [
+      { body: { results: [{ name: "amount", label: "Amount" }] } },
+    ]);
+    assert.equal(urlOf(calls[0]).pathname, "/crm/v3/properties/deals");
+    assert.equal(
+      (calls[0]?.init.headers as Record<string, string> | undefined)?.authorization,
+      "Bearer oauth-token",
+    );
+    assert.deepEqual(page.options, [{ label: "Amount", value: "amount" }]);
+  });
+
+  it("gives the three fixed properties for a conversation", async () => {
+    const { calls, page } = await loadRow(2, []);
+    assert.equal(calls.length, 0);
+    assert.deepEqual(
+      page.options.map((option) => option.value),
+      ["assignedTo", "isArchived", "status"],
+    );
+  });
+
+  it("gives nothing for an event with no property, and needs a connected credential", async () => {
+    const none = await loadRow(0, []);
+    assert.deepEqual(none.page.options, []);
+    assert.equal(none.calls.length, 0);
+    mock.restoreAll();
+    mockFetch([]);
+    const loader = trigger.loadOptions?.eventProperties;
+    if (!loader) throw new Error("no loader");
+    await assert.rejects(
+      Promise.resolve(
+        loader({
+          config: rows,
+          credential: developer,
+          signal,
+          path: ["events", 1, "property"],
+        } as Parameters<typeof loader>[0]),
+      ),
+      /Connect the HubSpot developer credential/,
+    );
+  });
+
+  it("has an OAuth2 sign-in on the developer credential", () => {
+    const dev = credentialTypes.find((entry) => entry.type === "hubspot.developerApi");
+    const oauth = typeof dev?.oauth2 === "object" ? dev.oauth2 : null;
+    assert.ok(oauth && "scopes" in oauth && oauth.scopes.includes("conversations.read"));
+    assert.ok(dev?.serverFields?.includes("accessToken"));
   });
 });
