@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import assert from "node:assert/strict";
 import { afterEach, describe, it, mock } from "node:test";
-import type { NodeDefinition, OAuth2Config } from "@zerodot/node-sdk";
+import { loadOptionsProblems, type NodeDefinition, type OAuth2Config } from "@zerodot/node-sdk";
 import {
   API_VERSION,
   callShopify,
@@ -747,5 +747,70 @@ describe("trigger.shopify", () => {
       signal,
     });
     assert.equal(calls[1]?.url, `${BASE}/webhooks/5.json`);
+  });
+});
+
+describe("load options", () => {
+  const loadLocations = async (credential: Cred | null = tokenCredential) => {
+    const loader = def("shopify.api").loadOptions?.locations;
+    if (!loader) throw new Error("no locations loader");
+    const result = await loader({ config: {}, credential, signal });
+    return Array.isArray(result) ? result : result.options;
+  };
+
+  it("has no problems", () => {
+    for (const node of nodes) assert.deepEqual(loadOptionsProblems(node), []);
+  });
+
+  it("loads the locations with their names", async () => {
+    const calls = mockFetch([
+      {
+        body: {
+          locations: [
+            { id: 1, name: "Shop" },
+            { id: 2, name: "Depot" },
+          ],
+        },
+      },
+    ]);
+    const options = await loadLocations();
+    assert.deepEqual(options, [
+      { label: "Shop", value: "1" },
+      { label: "Depot", value: "2" },
+    ]);
+    const url = new URL(calls[0]?.url ?? "");
+    assert.equal(url.pathname, `/admin/api/${API_VERSION}/locations.json`);
+    assert.equal(url.searchParams.get("fields"), "id,name");
+    assert.equal(url.searchParams.get("limit"), "250");
+  });
+
+  it("follows the pages", async () => {
+    const calls = mockFetch([
+      {
+        body: { locations: [{ id: 1, name: "A" }] },
+        headers: { link: `<${BASE}/locations.json?page_info=n2>; rel="next"` },
+      },
+      { body: { locations: [{ id: 2, name: "B" }] } },
+    ]);
+    const options = await loadLocations();
+    assert.equal(options.length, 2);
+    assert.equal(new URL(calls[1]?.url ?? "").searchParams.get("page_info"), "n2");
+  });
+
+  it("sends the location in the order body", () => {
+    const create = build({
+      resource: "order",
+      operation: "create",
+      lineItems: [{ variantId: "1" }],
+      locationId: "77",
+      orderAdditionalFields: { locationId: "5" },
+    });
+    assert.equal((create.call.body as { order: { location_id: number } }).order.location_id, 77);
+    const update = build({ resource: "order", operation: "update", orderId: "1", locationId: "9" });
+    assert.deepEqual(update.call.body, { order: { location_id: 9 } });
+  });
+
+  it("needs a Shopify credential", async () => {
+    await assert.rejects(loadLocations(null), /Shopify credential/);
   });
 });

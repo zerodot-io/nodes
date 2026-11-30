@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-import { defineNode } from "@zerodot/node-sdk";
+import { defineNode, LOAD_OPTIONS_MAX } from "@zerodot/node-sdk";
 import {
   callShopify,
   callShopifyList,
@@ -53,6 +53,21 @@ export default defineNode({
     [SHOPIFY_ACCESS_TOKEN_CREDENTIAL]: { showWhen: { authentication: ["accessToken"] } },
     [SHOPIFY_API_KEY_CREDENTIAL]: { showWhen: { authentication: ["apiKey"] } },
     [SHOPIFY_OAUTH2_CREDENTIAL]: { showWhen: { authentication: ["oAuth2"] } },
+  },
+  loadOptions: {
+    // The locations of the shop. The label is the name. The value is the ID.
+    locations: async ({ credential, signal }) => {
+      const items = await callShopifyList(
+        shopifyAccess(credential),
+        { method: "GET", path: "/locations.json", query: { fields: "id,name" } },
+        "locations",
+        LOAD_OPTIONS_MAX,
+        { signal, timeoutMs: 15_000 },
+      );
+      return (items as { id?: number | string; name?: string }[])
+        .filter((item) => item.id !== undefined)
+        .map((item) => ({ label: item.name ?? String(item.id), value: String(item.id) }));
+    },
   },
   ports: { in: ["in"], out: ["out"] },
   subtitle: (config) =>

@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
+import type { LoadOptionsField } from "@zerodot/node-sdk";
 import { z } from "zod";
 
 // Resource and operation names follow the Shopify Admin REST API.
@@ -247,6 +248,15 @@ export const shopifyConfig = z
         title: "Line Items",
         description: "The items of the order. The order needs at least one",
       }),
+    locationId: z
+      .string()
+      .optional()
+      .meta({
+        ...on("order", "create", "update"),
+        title: "Location",
+        description: "The location where the order was processed",
+        ...({ loadOptions: "locations" } satisfies LoadOptionsField),
+      }),
     orderAdditionalFields: z
       .object({
         billingAddressUi: address("Billing Address"),
@@ -278,7 +288,8 @@ export const shopifyConfig = z
         }),
         locationId: z.string().meta({
           title: "Location ID",
-          description: "The ID of the location where the order was processed",
+          description:
+            "The ID of the location where the order was processed. The Location field above wins when both are set",
         }),
         note: z.string().meta({ description: "A note of the shop owner for the order" }),
         sendFulfillmentReceipt: z
@@ -389,7 +400,8 @@ export const shopifyConfig = z
         email: z.string().meta({ description: "The email address of the customer" }),
         locationId: z.string().meta({
           title: "Location ID",
-          description: "The ID of the location where the order was processed",
+          description:
+            "The ID of the location where the order was processed. The Location field above wins when both are set",
         }),
         note: z.string().meta({ description: "A note of the shop owner for the order" }),
         shippingAddressUi: address("Shipping Address"),

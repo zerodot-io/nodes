@@ -55,6 +55,10 @@ const snaked = (
 
 type Fields = Record<string, unknown>;
 
+/** The Location field wins over the older `locationId` inside the field group. */
+const withLocation = (fields: Fields, locationId: string | undefined): Fields =>
+  locationId?.trim() ? { ...fields, locationId } : fields;
+
 /** The order fields that create and update share. */
 function orderBody(fields: Fields): Record<string, unknown> {
   return {
@@ -95,7 +99,7 @@ export function buildRequest(c: ShopifyConfig): ShopifyRequest {
   const op = `${c.resource}.${c.operation}`;
   switch (op) {
     case "order.create": {
-      const fields = c.orderAdditionalFields as Fields;
+      const fields = withLocation(c.orderAdditionalFields as Fields, c.locationId);
       if (c.lineItems.length === 0) throw new Error("Shopify order.create needs a line item");
       const discounts = ((fields.discountCodesUi as Fields[] | undefined) ?? []).map((item) =>
         clean({ ...item, type: snakeValue(item.type) }),
@@ -172,7 +176,9 @@ export function buildRequest(c: ShopifyConfig): ShopifyRequest {
         call: {
           method: "PUT",
           path: `/orders/${id(c.orderId, "orderId", op)}.json`,
-          body: { order: clean(orderBody(c.orderUpdateFields as Fields)) },
+          body: {
+            order: clean(orderBody(withLocation(c.orderUpdateFields as Fields, c.locationId))),
+          },
         },
         resultKey: "order",
       };
