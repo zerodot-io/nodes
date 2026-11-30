@@ -62,6 +62,7 @@ ZERODOT_NODE_PACKAGES=@zerodot/redis
 - [`supermemory`](packages/supermemory): long-term memory, profiles, and AI Agent memory/tools for Supermemory
 - [`telegram`](packages/telegram): send messages and react to bot updates
 - [`twilio`](packages/twilio): SMS, WhatsApp, calls, lookups, and message events
+- [`umami`](packages/umami): website stats, events, sessions, reports, teams, and event sending (Cloud or self-hosted)
 - [`whatsapp`](packages/whatsapp): send messages and templates, manage media, and WhatsApp events
 - [`woocommerce`](packages/woocommerce): customers, orders, products, and store events
 - [`wordpress`](packages/wordpress): posts, pages, users, terms, comments, media, plugins, and settings
