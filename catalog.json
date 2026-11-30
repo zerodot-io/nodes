@@ -944,6 +944,32 @@
       ]
     },
     {
+      "name": "@zerodot/nextcloud",
+      "label": "Nextcloud",
+      "summary": "Files, folders, shares, trashbin, users, and groups in Nextcloud",
+      "description": "Manage files, folders, shares, trashbin items, users, and groups in Nextcloud (self-hosted or managed) via WebDAV and OCS APIs. Start a workflow when files change.",
+      "version": "1.0.0",
+      "sdk": "^1.7",
+      "icon": "CloudServerIcon",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbDpzcGFjZT0icHJlc2VydmUiIHZpZXdCb3g9IjAgMTM5LjMgNTEyLjIgMjMzLjUiPjxwYXRoIGQ9Ik0yNTYgMTM5LjNjLTUzIDAtOTcuOSAzNS44LTExMi4xIDg0LjQtMTIuMi0yNS41LTM4LjItNDMuNC02OC4yLTQzLjRDMzQuMiAxODAuMiAwIDIxNC40IDAgMjU2czM0LjIgNzUuOCA3NS44IDc1LjhjMzAgMCA1NS45LTE3LjkgNjguMi00My40IDE0LjEgNDguNiA1OS4xIDg0LjQgMTEyLjEgODQuNFMzNTQgMzM3IDM2OC4yIDI4OC40YzEyLjIgMjUuNSAzOC4yIDQzLjQgNjguMiA0My40IDQxLjYgMCA3NS44LTM0LjIgNzUuOC03NS44cy0zNC4yLTc1LjgtNzUuOC03NS44Yy0zMCAwLTU1LjkgMTcuOS02OC4yIDQzLjQtMTQuMy00OC41LTU5LjItODQuMy0xMTIuMi04NC4zbTAgNDVjMzkuOSAwIDcxLjcgMzEuOCA3MS43IDcxLjdzLTMxLjggNzEuNy03MS43IDcxLjctNzEuNy0zMS44LTcxLjctNzEuNyAzMS44LTcxLjcgNzEuNy03MS43bS0xODAuMiA0MWMxNy4yIDAgMzAuNyAxMy41IDMwLjcgMzAuN1M5MyAyODYuNyA3NS44IDI4Ni43IDQ1LjEgMjczLjIgNDUuMSAyNTZzMTMuNC0zMC43IDMwLjctMzAuN20zNjAuNCAwYzE3LjIgMCAzMC43IDEzLjUgMzAuNyAzMC43cy0xMy41IDMwLjctMzAuNyAzMC43LTMwLjctMTMuNS0zMC43LTMwLjcgMTMuNS0zMC43IDMwLjctMzAuNyIgc3R5bGU9ImZpbGw6IzM3ODRjOSIvPjwvc3ZnPgo=",
+      "nodes": [
+        {
+          "type": "trigger.nextcloud",
+          "label": "On Nextcloud file change",
+          "description": "Poll a Nextcloud folder and start a workflow when a file or folder is created or changed"
+        },
+        {
+          "type": "nextcloud.api",
+          "label": "Nextcloud",
+          "description": "Manage files, folders, shares, trashbin items, users, and groups in Nextcloud (self-hosted or managed)"
+        }
+      ],
+      "credentialTypes": [
+        "nextcloud.api",
+        "nextcloud.oauth2"
+      ]
+    },
+    {
       "name": "@zerodot/notion",
       "label": "Notion",
       "summary": "Search, pages, databases, and blocks",
