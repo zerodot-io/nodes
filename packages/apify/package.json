@@ -1,6 +1,6 @@
 {
   "name": "@zerodot/apify",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Run Apify Actors and tasks, get runs, dataset items, and key-value store records, fetch web pages, and start a workflow when a run of an Actor or task ends. Use it for web scraping and data extraction.",
   "license": "AGPL-3.0-only",
   "repository": {
@@ -21,7 +21,7 @@
     "apify.svg"
   ],
   "zerodot": {
-    "sdk": "^1.2",
+    "sdk": "^1.7",
     "label": "Apify",
     "summary": "Actors, tasks, runs, datasets, records, and run events"
   },
@@ -36,12 +36,12 @@
   },
   "dependencies": {},
   "peerDependencies": {
-    "@zerodot/node-sdk": "^1.2.0",
+    "@zerodot/node-sdk": "^1.7.0",
     "zod": "^4.0.0"
   },
   "devDependencies": {
     "@types/node": "26.6.5",
-    "@zerodot/node-sdk": "^1.2.1",
+    "@zerodot/node-sdk": "^1.7.0",
     "tsdown": "0.23.2",
     "tsx": "4.23.15",
     "typescript": "7.0.2",

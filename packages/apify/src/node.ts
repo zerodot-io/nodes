@@ -22,6 +22,14 @@ import {
 } from "./api";
 import { apifyConfig } from "./config";
 import { APIFY_ICON } from "./icon";
+import {
+  listActors,
+  listActorTasks,
+  listKeyValueStores,
+  listRecordKeys,
+  listRuns,
+  listUserActors,
+} from "./loaders";
 import { buildRequest, type Plan } from "./request";
 
 const CHARGED = "The request may still have been charged.";
@@ -338,6 +346,14 @@ export default defineNode({
     memory: "1024",
     offset: 0,
     limit: 50,
+  },
+  loadOptions: {
+    actors: listActors,
+    userActors: listUserActors,
+    actorTasks: listActorTasks,
+    runs: listRuns,
+    keyValueStores: listKeyValueStores,
+    recordKeys: listRecordKeys,
   },
   credentialTypes: [APIFY_API_CREDENTIAL, APIFY_OAUTH2_CREDENTIAL],
   // The Authentication field says which credential type the user picks.

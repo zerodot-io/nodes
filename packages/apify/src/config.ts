@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import { z } from "zod";
+import { ACTOR_URL_PATTERN, loadField, RUN_URL_PATTERN, TASK_URL_PATTERN } from "./loaders";
 
 // Resource and operation names follow the Apify API.
 
@@ -18,6 +19,12 @@ export const OPERATIONS_OF = {
 } as const satisfies Record<Resource, readonly string[]>;
 
 const ALL_OPERATIONS = [...new Set(Object.values(OPERATIONS_OF).flat())] as [string, ...string[]];
+
+export const ACTOR_SOURCES = ["recentlyUsed", "store"] as const;
+export const ACTOR_SOURCE_LABELS = {
+  recentlyUsed: "Recently Used Actors",
+  store: "Apify Store Actors",
+};
 
 export const RUN_STATUSES = [
   "ABORTED",
@@ -145,6 +152,17 @@ export const apifyConfig = z
       }),
 
     // actors
+    actorSource: z
+      .enum(ACTOR_SOURCES)
+      .default("recentlyUsed")
+      .meta({
+        showWhen: [
+          { resource: ["actor"], operation: ["run", "runAndGetDataset", "sendServerActorRequest"] },
+        ],
+        title: "Actor Source",
+        description: "Choose whether to pick from your recently used Actors or from Apify Store",
+        labels: ACTOR_SOURCE_LABELS,
+      }),
     actorId: z
       .string()
       .optional()
@@ -156,6 +174,12 @@ export const apifyConfig = z
         description:
           'The ID of the Actor, as "username~actor-name" (for example "apify~web-scraper") or a plain Actor ID. A URL from Apify Console works too. Find Actors at https://apify.com/store',
         placeholder: "janedoe~my-actor",
+        ...loadField({
+          loadOptions: "actors",
+          dependsOn: ["actorSource"],
+          searchable: true,
+          urlPattern: ACTOR_URL_PATTERN,
+        }),
       }),
     userActorId: z
       .string()
@@ -169,6 +193,11 @@ export const apifyConfig = z
         description:
           'The ID of the Actor, as "username~actor-name" or a plain Actor ID. A URL from Apify Console works too',
         placeholder: "janedoe~my-actor",
+        ...loadField({
+          loadOptions: "userActors",
+          searchable: true,
+          urlPattern: ACTOR_URL_PATTERN,
+        }),
       }),
     actorTaskId: z
       .string()
@@ -179,6 +208,7 @@ export const apifyConfig = z
         description:
           'The ID of the task, as "username~task-name" or a plain task ID. A URL from Apify Console works too. Manage tasks at https://console.apify.com',
         placeholder: "janedoe~my-task",
+        ...loadField({ loadOptions: "actorTasks", searchable: true, urlPattern: TASK_URL_PATTERN }),
       }),
     useCustomBody: z
       .boolean()
@@ -337,6 +367,7 @@ export const apifyConfig = z
         showWhen: { resource: ["actorRun"], operation: ["get"] },
         title: "Run ID",
         description: "The ID of the run. A URL from Apify Console works too",
+        ...loadField({ loadOptions: "runs", urlPattern: RUN_URL_PATTERN }),
       }),
     abortRunId: z
       .string()
@@ -395,6 +426,7 @@ export const apifyConfig = z
         showWhen: { resource: ["keyValueStore"], operation: ["getRecord"] },
         title: "Key-Value Store ID",
         description: "The ID of the key-value store",
+        ...loadField({ loadOptions: "keyValueStores" }),
       }),
     recordKey: z
       .string()
@@ -404,6 +436,7 @@ export const apifyConfig = z
         title: "Key-Value Store Record Key",
         description: "The key of the record",
         placeholder: "RECORD_KEY",
+        ...loadField({ loadOptions: "recordKeys", dependsOn: ["storeId"] }),
       }),
 
     // paging
