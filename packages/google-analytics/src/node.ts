@@ -14,6 +14,7 @@ import {
   USER_ACTIVITY_MAX_LIMIT,
 } from "./config";
 import { ANALYTICS_ICON } from "./icon";
+import { ga4Dimensions, ga4Metrics, properties, uaDimensions, uaMetrics, views } from "./loaders";
 import {
   batchGetRequest,
   ga4Body,
@@ -138,6 +139,8 @@ export default defineNode({
   icon: "Analytics01Icon",
   iconUrl: ANALYTICS_ICON,
   config: analyticsConfig,
+  // The lists of the dropdowns. A user can still type an ID or a name.
+  loadOptions: { properties, views, ga4Metrics, ga4Dimensions, uaMetrics, uaDimensions },
   defaultConfig: {
     resource: "report",
     operation: "get",

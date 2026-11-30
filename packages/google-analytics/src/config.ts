@@ -1,5 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-only
+import type { LoadOptionsField } from "@zerodot/node-sdk";
 import { z } from "zod";
+
+/** The ID in the URL of a GA4 property or a view in Google Analytics. */
+export const PROPERTY_URL_PATTERN = "analytics\\.google\\.com/analytics.*/p([0-9]+)";
+export const VIEW_URL_PATTERN = "analytics\\.google\\.com/analytics.*p([0-9]+)";
 
 // The shape follows the Google Analytics Data API v1beta (Google Analytics 4) and the
 // Reporting API v4 (Universal Analytics). Lists use the "fixed collection" shape: a list inside an object.
@@ -128,17 +133,28 @@ const filterGroup = z
     labels: { andGroup: "And Group", orGroup: "Or Group" },
   });
 
-const nameField = z.string().optional().meta({
-  title: "Name",
-  description: 'The API name. Used when the list name is "other"',
-});
+/** A name field that loads its options. The user can still type any name. */
+const loadedName = (loadOptions: string, dependsOn: string[]) =>
+  z
+    .string()
+    .optional()
+    .meta({
+      title: "Name",
+      description: 'The API name. Used when the list name is "other"',
+      ...({ loadOptions, dependsOn } satisfies LoadOptionsField),
+    });
+
+const ga4MetricName = loadedName("ga4Metrics", ["propertyId"]);
+const ga4DimensionName = loadedName("ga4Dimensions", ["propertyId"]);
+const uaMetricName = loadedName("uaMetrics", ["viewId"]);
+const uaDimensionName = loadedName("uaDimensions", ["viewId"]);
 
 // ---------------------------------------------------------------------------------------------
 // Google Analytics 4 lists
 
 const ga4MetricItem = z.object({
   listName: ga4Metric,
-  name: nameField.meta({
+  name: ga4MetricName.meta({
     description: 'The API name of the metric. For "Custom metric", any name for the column',
   }),
   expression: z.string().optional().meta({
@@ -153,11 +169,11 @@ const ga4MetricItem = z.object({
   }),
 });
 
-const ga4DimensionItem = z.object({ listName: ga4Dimension, name: nameField });
+const ga4DimensionItem = z.object({ listName: ga4Dimension, name: ga4DimensionName });
 
 const stringFilter = z.object({
   listName: ga4Dimension,
-  name: nameField,
+  name: ga4DimensionName,
   value: z.string().default(""),
   caseSensitive: z.boolean().default(true),
   matchType: z
@@ -178,7 +194,7 @@ const stringFilter = z.object({
 
 const inListFilter = z.object({
   listName: ga4Dimension,
-  name: nameField,
+  name: ga4DimensionName,
   values: z
     .string()
     .default("")
@@ -188,7 +204,7 @@ const inListFilter = z.object({
 
 const dimensionNumericFilter = z.object({
   listName: ga4Dimension,
-  name: nameField,
+  name: ga4DimensionName,
   valueType,
   value: z.string().default(""),
   operation: numericOperation,
@@ -196,7 +212,7 @@ const dimensionNumericFilter = z.object({
 
 const metricNumericFilter = z.object({
   listName: ga4Metric,
-  name: nameField,
+  name: ga4MetricName,
   valueType,
   value: z.string().default(""),
   operation: numericOperation,
@@ -204,7 +220,7 @@ const metricNumericFilter = z.object({
 
 const betweenFilter = z.object({
   listName: ga4Metric,
-  name: nameField,
+  name: ga4MetricName,
   valueType,
   fromValue: z.string().default(""),
   toValue: z.string().default(""),
@@ -244,7 +260,16 @@ const orderBy = z.object({
     .array(
       z.object({
         desc: z.boolean().default(false).meta({ title: "Descending" }),
-        metricName: z.string().default("").meta({ title: "Metric Name" }),
+        metricName: z
+          .string()
+          .default("")
+          .meta({
+            title: "Metric Name",
+            ...({
+              loadOptions: "ga4Metrics",
+              dependsOn: ["propertyId"],
+            } satisfies LoadOptionsField),
+          }),
       }),
     )
     .default([]),
@@ -252,7 +277,16 @@ const orderBy = z.object({
     .array(
       z.object({
         desc: z.boolean().default(false).meta({ title: "Descending" }),
-        dimensionName: z.string().default("").meta({ title: "Dimension Name" }),
+        dimensionName: z
+          .string()
+          .default("")
+          .meta({
+            title: "Dimension Name",
+            ...({
+              loadOptions: "ga4Dimensions",
+              dependsOn: ["propertyId"],
+            } satisfies LoadOptionsField),
+          }),
         orderType: z
           .enum([
             "ALPHANUMERIC",
@@ -310,7 +344,7 @@ const uaMetricItem = z.object({
     .enum(valuesOf(UA_METRICS))
     .default("ga:users")
     .meta({ title: "Metric", labels: labelsOf(UA_METRICS) }),
-  name: nameField.meta({
+  name: uaMetricName.meta({
     description: 'The name of the metric. For "Custom metric", any name for the column',
   }),
   expression: z.string().optional().meta({
@@ -338,11 +372,11 @@ const uaDimension = z
   .default("ga:date")
   .meta({ title: "Dimension", labels: labelsOf(UA_DIMENSIONS) });
 
-const uaDimensionItem = z.object({ listName: uaDimension, name: nameField });
+const uaDimensionItem = z.object({ listName: uaDimension, name: uaDimensionName });
 
 const uaDimensionFilter = z.object({
   listName: uaDimension,
-  name: nameField,
+  name: uaDimensionName,
   operator: z
     .enum([
       "BEGINS_WITH",
@@ -449,12 +483,19 @@ export const analyticsConfig = z
           "Google Analytics 4 is the latest version. Universal Analytics is an older version that is not fully functional after the end of June 2023",
         labels: { ga4: "Google Analytics 4", universal: "Universal Analytics" },
       }),
-    propertyId: z.string().optional().meta({
-      showWhen: GA4,
-      title: "Property",
-      description:
-        "The ID of the property, for example 123456, or the URL of the property in Google Analytics",
-    }),
+    propertyId: z
+      .string()
+      .optional()
+      .meta({
+        showWhen: GA4,
+        title: "Property",
+        description:
+          "The ID of the property, for example 123456, or the URL of the property in Google Analytics",
+        ...({
+          loadOptions: "properties",
+          urlPattern: PROPERTY_URL_PATTERN,
+        } satisfies LoadOptionsField),
+      }),
     viewId: z
       .string()
       .optional()
@@ -463,6 +504,7 @@ export const analyticsConfig = z
         title: "View",
         description:
           "The ID of the view, for example 123456. For a report, the URL of the view in Google Analytics also works",
+        ...({ loadOptions: "views", urlPattern: VIEW_URL_PATTERN } satisfies LoadOptionsField),
       }),
     userId: z
       .string()
@@ -561,7 +603,7 @@ export const analyticsConfig = z
         returnPropertyQuota: false,
         metricAggregations: [],
       })
-      .meta({ showWhen: GA4, title: "Additional Fields" }),
+      .meta({ showWhen: GA4, title: "Additional Fields", ui: "collection" }),
     additionalFieldsUA: uaAdditionalFields
       .default({
         hideTotals: false,
@@ -569,7 +611,7 @@ export const analyticsConfig = z
         includeEmptyRows: false,
         useResourceQuotas: false,
       })
-      .meta({ showWhen: UNIVERSAL, title: "Additional Fields" }),
+      .meta({ showWhen: UNIVERSAL, title: "Additional Fields", ui: "collection" }),
     activityTypes: z
       .array(z.enum(ACTIVITY_TYPES))
       .default([])
