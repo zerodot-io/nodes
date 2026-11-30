@@ -1,7 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import assert from "node:assert/strict";
 import { afterEach, describe, it, mock } from "node:test";
-import type { NodeDefinition } from "@zerodot/node-sdk";
+import {
+  loadOptionsProblems,
+  type NodeDefinition,
+  normalizeLoadedOptions,
+} from "@zerodot/node-sdk";
+import { z } from "zod";
 import { callHubspot, callHubspotList, developerAccess, HubspotError, hubspotAccess } from "./api";
 import { hubspotConfig } from "./config";
 import { OAUTH2_SCOPES } from "./credential";
@@ -1188,5 +1193,355 @@ describe("hubspot review fixes", () => {
       run({ resource: "contact", operation: "upsert", email: "bad" }),
       /did not upsert the contact: Invalid email/,
     );
+  });
+});
+
+describe("hubspot load options", () => {
+  const node = def("hubspot.api");
+  const loaders = node.loadOptions ?? {};
+
+  const load = async (
+    name: string,
+    answers: Answer[],
+    ctx: { config?: Record<string, unknown>; search?: string; cursor?: string } = {},
+  ) => {
+    const calls = mockFetch(answers);
+    const loader = loaders[name];
+    if (!loader) throw new Error(`no loader ${name}`);
+    const result = await loader({
+      config: ctx.config ?? {},
+      credential,
+      search: ctx.search,
+      cursor: ctx.cursor,
+      signal,
+    });
+    return { calls, page: normalizeLoadedOptions(result) };
+  };
+
+  /** All loader names in the schema, also in nested objects and arrays. */
+  const namesIn = (schema: unknown, found: { name: string; dependsOn: string[] }[] = []) => {
+    if (typeof schema !== "object" || schema === null) return found;
+    const item = schema as Record<string, unknown>;
+    if (typeof item.loadOptions === "string") {
+      found.push({
+        name: item.loadOptions,
+        dependsOn: Array.isArray(item.dependsOn) ? item.dependsOn.map(String) : [],
+      });
+    }
+    for (const value of Object.values(item)) namesIn(value, found);
+    return found;
+  };
+
+  it("has no problems in the field meta, also in nested fields", () => {
+    assert.deepEqual(loadOptionsProblems(node), []);
+    assert.deepEqual(loadOptionsProblems(def("trigger.hubspot")), []);
+    const schema = z.toJSONSchema(node.config, { io: "input", unrepresentable: "any" });
+    const topLevel = Object.keys(schema.properties ?? {});
+    const used = new Set<string>();
+    for (const { name, dependsOn } of namesIn(schema)) {
+      used.add(name);
+      assert.ok(name in loaders, `loader ${name} exists`);
+      for (const key of dependsOn) assert.ok(topLevel.includes(key), `${name} depends on ${key}`);
+    }
+    // Each loader has a field.
+    assert.deepEqual(
+      Object.keys(loaders).filter((name) => !used.has(name)),
+      [],
+    );
+  });
+
+  it("loads the owners with the email as label", async () => {
+    const { calls, page } = await load(
+      "owners",
+      [
+        {
+          body: {
+            results: [{ id: "41", email: "a@b.co" }, { id: "42" }],
+            paging: { next: { after: "9" } },
+          },
+        },
+      ],
+      { cursor: "5" },
+    );
+    assert.equal(urlOf(calls[0]).pathname, "/crm/v3/owners");
+    assert.equal(urlOf(calls[0]).searchParams.get("after"), "5");
+    assert.equal(urlOf(calls[0]).searchParams.get("limit"), "100");
+    assert.deepEqual(page.options, [
+      { label: "a@b.co", value: "41" },
+      { label: "42", value: "42" },
+    ]);
+    assert.equal(page.nextCursor, "9");
+  });
+
+  it("loads companies, and searches them on the server", async () => {
+    const first = await load("companies", [
+      {
+        body: {
+          results: [
+            { id: "1", properties: { name: "Acme" } },
+            { id: "2", properties: {} },
+          ],
+        },
+      },
+    ]);
+    assert.equal(urlOf(first.calls[0]).pathname, "/crm/v3/objects/companies");
+    assert.equal(urlOf(first.calls[0]).searchParams.get("properties"), "name");
+    assert.deepEqual(first.page.options, [
+      { label: "Acme", value: "1" },
+      { label: "2", value: "2" },
+    ]);
+    assert.equal(first.page.nextCursor, null);
+    mock.restoreAll();
+    const found = await load(
+      "companies",
+      [
+        {
+          body: {
+            results: [{ id: "3", properties: { name: "Acme 2" } }],
+            paging: { next: { after: "7" } },
+          },
+        },
+      ],
+      { search: "acme", cursor: "6" },
+    );
+    assert.equal(found.calls[0]?.init.method, "POST");
+    assert.equal(urlOf(found.calls[0]).pathname, "/crm/v3/objects/companies/search");
+    assert.deepEqual(bodyOf(found.calls[0]), {
+      query: "acme",
+      properties: ["name"],
+      limit: 100,
+      after: "6",
+    });
+    assert.equal(found.page.nextCursor, "7");
+  });
+
+  it("loads contacts with a name, an email, or the ID as label", async () => {
+    const { calls, page } = await load("contacts", [
+      {
+        body: {
+          results: [
+            { id: "1", properties: { firstname: "Ada", lastname: "Lovelace" } },
+            { id: "2", properties: { email: "b@c.de" } },
+            { id: "3", properties: {} },
+          ],
+        },
+      },
+    ]);
+    assert.equal(urlOf(calls[0]).pathname, "/crm/v3/objects/contacts");
+    assert.equal(urlOf(calls[0]).searchParams.get("properties"), "firstname,lastname,email");
+    assert.deepEqual(
+      page.options.map((option) => option.label),
+      ["Ada Lovelace", "b@c.de", "3"],
+    );
+    assert.equal(page.options[0]?.description, "Contact ID: 1");
+  });
+
+  it("loads deals and tickets", async () => {
+    const deals = await load("deals", [
+      { body: { results: [{ id: "4", properties: { dealname: "Big" } }] } },
+    ]);
+    assert.equal(urlOf(deals.calls[0]).pathname, "/crm/v3/objects/deals");
+    assert.deepEqual(deals.page.options, [{ label: "Big", value: "4" }]);
+    mock.restoreAll();
+    const tickets = await load("tickets", [
+      { body: { results: [{ id: "5", properties: { subject: "Help" } }] } },
+    ]);
+    assert.equal(urlOf(tickets.calls[0]).pathname, "/crm/v3/objects/tickets");
+    assert.deepEqual(tickets.page.options, [{ label: "5", value: "5", description: "Help" }]);
+  });
+
+  it("loads the engagements of the type in the config", async () => {
+    const { calls, page } = await load(
+      "engagements",
+      [{ body: { results: [{ id: "8" }], paging: { next: { after: "x" } } } }],
+      { config: { type: "meeting" } },
+    );
+    assert.equal(urlOf(calls[0]).pathname, "/crm/v3/objects/meetings");
+    assert.deepEqual(page.options, [{ label: "meeting: 8", value: "8" }]);
+    assert.equal(page.nextCursor, "x");
+    mock.restoreAll();
+    const none = await load("engagements", [], { config: {} });
+    assert.deepEqual(none.page.options, []);
+    assert.equal(none.calls.length, 0);
+  });
+
+  it("loads the static contact lists", async () => {
+    const { calls, page } = await load(
+      "contactLists",
+      [{ body: { lists: [{ listId: "12", name: "News" }], hasMore: true, offset: 100 } }],
+      { search: "ne", cursor: "100" },
+    );
+    assert.equal(calls[0]?.init.method, "POST");
+    assert.equal(urlOf(calls[0]).pathname, "/crm/v3/lists/search");
+    assert.deepEqual(bodyOf(calls[0]), {
+      query: "ne",
+      processingTypes: ["MANUAL"],
+      objectTypeId: "0-1",
+      count: 100,
+      offset: 100,
+    });
+    assert.deepEqual(page.options, [{ label: "News", value: 12 }]);
+    assert.equal(page.nextCursor, "100");
+  });
+
+  it("loads property names sorted by label", async () => {
+    const table: [string, string][] = [
+      ["contactProperties", "contacts"],
+      ["companyProperties", "companies"],
+      ["dealProperties", "deals"],
+      ["ticketProperties", "tickets"],
+    ];
+    for (const [name, object] of table) {
+      mock.restoreAll();
+      const { calls, page } = await load(
+        name,
+        [
+          {
+            body: {
+              results: [
+                { name: "zip", label: "Zip" },
+                { name: "city", label: "City" },
+              ],
+              paging: { next: { after: "2" } },
+            },
+          },
+        ],
+        { cursor: "1" },
+      );
+      assert.equal(urlOf(calls[0]).pathname, `/crm/v3/properties/${object}`);
+      assert.equal(urlOf(calls[0]).searchParams.get("after"), "1");
+      assert.deepEqual(page.options, [
+        { label: "City", value: "city" },
+        { label: "Zip", value: "zip" },
+      ]);
+      assert.equal(page.nextCursor, "2");
+    }
+  });
+
+  it("loads the properties for a search by resource", async () => {
+    const deal = await load("searchProperties", [{ body: { results: [] } }], {
+      config: { resource: "deal" },
+    });
+    assert.equal(urlOf(deal.calls[0]).pathname, "/crm/v3/properties/deals");
+    mock.restoreAll();
+    const contact = await load("searchProperties", [{ body: { results: [] } }], {
+      config: { resource: "contact" },
+    });
+    assert.equal(urlOf(contact.calls[0]).pathname, "/crm/v3/properties/contacts");
+  });
+
+  it("loads the options of one property", async () => {
+    const table: [string, string, string][] = [
+      ["contactLeadStatuses", "contacts", "hs_lead_status"],
+      ["contactLegalBasis", "contacts", "hs_legal_basis"],
+      ["contactLifecycleStages", "contacts", "lifecyclestage"],
+      ["contactOriginalSources", "contacts", "hs_analytics_source"],
+      ["contactLanguages", "contacts", "hs_language"],
+      ["contactStatuses", "contacts", "hs_content_membership_status"],
+      ["contactEmployees", "contacts", "numemployees"],
+      ["companyIndustries", "companies", "industry"],
+      ["companyLeadStatuses", "companies", "hs_lead_status"],
+      ["companyLifecycleStages", "companies", "lifecyclestage"],
+      ["companyTypes", "companies", "type"],
+      ["companyTargetAccounts", "companies", "hs_target_account"],
+      ["companySourceTypes", "companies", "hs_analytics_source"],
+      ["companyWebTechnologies", "companies", "web_technologies"],
+      ["dealTypes", "deals", "dealtype"],
+      ["ticketCategories", "tickets", "hs_ticket_category"],
+      ["ticketPriorities", "tickets", "hs_ticket_priority"],
+      ["ticketResolutions", "tickets", "hs_resolution"],
+      ["ticketSources", "tickets", "source_type"],
+    ];
+    for (const [name, object, property] of table) {
+      mock.restoreAll();
+      const { calls, page } = await load(name, [
+        {
+          body: {
+            options: [
+              { label: "One", value: "1" },
+              { label: "Two", value: "2" },
+            ],
+          },
+        },
+      ]);
+      assert.equal(urlOf(calls[0]).pathname, `/crm/v3/properties/${object}/${property}`, name);
+      assert.deepEqual(page.options, [
+        { label: "One", value: "1" },
+        { label: "Two", value: "2" },
+      ]);
+    }
+  });
+
+  it("loads the deal stages with the pipeline in the label, and the pipelines", async () => {
+    const body = {
+      results: [
+        {
+          id: "default",
+          label: "Sales",
+          stages: [
+            { id: "s1", label: "New" },
+            { id: "s2", label: "Won" },
+          ],
+        },
+      ],
+    };
+    const stages = await load("dealStages", [{ body }]);
+    assert.equal(urlOf(stages.calls[0]).pathname, "/crm/v3/pipelines/deals");
+    assert.deepEqual(stages.page.options, [
+      { label: "Sales > New", value: "s1" },
+      { label: "Sales > Won", value: "s2" },
+    ]);
+    mock.restoreAll();
+    const deals = await load("dealPipelines", [{ body }]);
+    assert.deepEqual(deals.page.options, [{ label: "Sales", value: "default" }]);
+    mock.restoreAll();
+    const tickets = await load("ticketPipelines", [{ body }]);
+    assert.equal(urlOf(tickets.calls[0]).pathname, "/crm/v3/pipelines/tickets");
+    assert.deepEqual(tickets.page.options, [{ label: "Sales", value: "default" }]);
+  });
+
+  it("loads the ticket stages of the pipeline in the config", async () => {
+    const body = {
+      results: [
+        { id: "p1", label: "A", stages: [{ id: "a1", label: "Open" }] },
+        { id: "p2", label: "B", stages: [{ id: "b1", label: "Closed" }] },
+      ],
+    };
+    const create = await load("ticketStages", [{ body }], { config: { pipelineId: "p2" } });
+    assert.deepEqual(create.page.options, [{ label: "Closed", value: "b1" }]);
+    mock.restoreAll();
+    const update = await load("ticketStages", [{ body }], {
+      config: { ticketUpdateFields: { pipelineId: "p1" } },
+    });
+    assert.deepEqual(update.page.options, [{ label: "Open", value: "a1" }]);
+    mock.restoreAll();
+    const none = await load("ticketStages", [{ body }], { config: {} });
+    assert.deepEqual(none.page.options, []);
+    assert.equal(none.calls.length, 0);
+  });
+
+  it("fails with the HubSpot message when the call fails", async () => {
+    mockFetch([{ status: 403, body: { message: "missing scope" } }]);
+    const loader = loaders.owners;
+    if (!loader) throw new Error("no loader");
+    await assert.rejects(
+      Promise.resolve(loader({ config: {}, credential, signal })),
+      /missing scope/,
+    );
+  });
+});
+
+describe("hubspot ID lists", () => {
+  it("takes a list, and still takes a text with commas", () => {
+    const fromList = build({
+      resource: "deal",
+      operation: "create",
+      stage: "x",
+      dealFields: { associatedCompany: ["1", "2"], associatedVids: "3, 4" },
+    });
+    assert.deepEqual(fromList.links, [
+      { to: "company", ids: [1, 2] },
+      { to: "contact", ids: [3, 4] },
+    ]);
   });
 });

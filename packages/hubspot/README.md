@@ -24,7 +24,7 @@ Set **Authentication** to **Service Key** or **OAuth2**.
 Notes:
 
 - Lists have **Return All** (at most 5000 items) and **Limit**. The node reads the pages for you.
-- HubSpot has many dynamic lists (owners, pipelines, stages, property names). This node has no dynamic lists, so these fields are text. Enter the ID or the internal name, for example `hubspot_owner_id` values, pipeline IDs, and stage IDs. List fields such as **Properties** take many entries.
+- The editor loads choices from HubSpot: owners, companies, contacts, deals, tickets, engagements, static contact lists, pipelines and stages, property names, and the values of properties such as lifecycle stage and lead status. You can still type an ID or an internal name, or use an expression. The trigger has no loaded property names, so type the property name.
 - **Custom Properties** take the internal name of the property as the name.
 - **Dates** are ISO 8601 text, such as `2025-01-31T10:00:00Z`. The node changes them to the form that HubSpot wants.
 - **Contact > Create or Update** can link a company with **Associated Company ID**. When **Simplify Output** is off, the node gets the full profile of the contact and adds `isNew`.

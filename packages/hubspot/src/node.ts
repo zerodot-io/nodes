@@ -10,6 +10,7 @@ import {
 } from "./api";
 import { hubspotConfig } from "./config";
 import { HUBSPOT_ICON } from "./icon";
+import { hubspotLoaders } from "./load";
 import { buildRequest, contactLookupCall, contactReadCall, linkCalls } from "./request";
 
 const asRecord = (value: unknown): Record<string, unknown> =>
@@ -75,6 +76,7 @@ export default defineNode({
   icon: "UserGroupIcon",
   iconUrl: HUBSPOT_ICON,
   config: hubspotConfig,
+  loadOptions: hubspotLoaders,
   defaultConfig: {
     authentication: "appToken",
     resource: "contact",

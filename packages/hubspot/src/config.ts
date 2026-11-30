@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
+import type { LoadOptionsField } from "@zerodot/node-sdk";
 import { z } from "zod";
 import {
   COMPANY_CREATE_FIELDS,
@@ -69,10 +70,68 @@ const on = (operations: Operations) => ({
 
 const ISO_HINT = "A date and time as ISO 8601, such as 2025-01-31T10:00:00Z";
 
+/** The meta of a field with options from HubSpot. */
+type Loader = LoadOptionsField;
+const load = (
+  name: string,
+  dependsOn?: string[],
+  searchable?: boolean,
+  urlPattern?: string,
+): Loader => ({
+  loadOptions: name,
+  ...(dependsOn ? { dependsOn } : {}),
+  ...(searchable ? { searchable } : {}),
+  ...(urlPattern ? { urlPattern } : {}),
+});
+
+const CONTACT_LOADERS: Record<string, Loader> = {
+  contactOwner: load("owners"),
+  leadStatus: load("contactLeadStatuses"),
+  processingContactData: load("contactLegalBasis"),
+  lifeCycleStage: load("contactLifecycleStages"),
+  numberOfEmployees: load("contactEmployees"),
+  originalSource: load("contactOriginalSources"),
+  prefferedLanguage: load("contactLanguages"),
+  status: load("contactStatuses"),
+};
+const COMPANY_LOADERS: Record<string, Loader> = {
+  companyOwner: load("owners"),
+  industry: load("companyIndustries"),
+  leadStatus: load("companyLeadStatuses"),
+  lifecycleStatus: load("companyLifecycleStages"),
+  originalSourceType: load("companySourceTypes"),
+  targetAccount: load("companyTargetAccounts"),
+  type: load("companyTypes"),
+  webTechnologies: load("companyWebTechnologies"),
+};
+const DEAL_CREATE_LOADERS: Record<string, Loader> = {
+  dealOwner: load("owners"),
+  dealType: load("dealTypes"),
+  pipeline: load("dealPipelines"),
+};
+const DEAL_UPDATE_LOADERS: Record<string, Loader> = {
+  dealOwner: load("owners"),
+  dealType: load("dealTypes"),
+  stage: load("dealStages"),
+};
+const TICKET_CREATE_LOADERS: Record<string, Loader> = {
+  category: load("ticketCategories"),
+  priority: load("ticketPriorities"),
+  resolution: load("ticketResolutions"),
+  source: load("ticketSources"),
+  ticketOwnerId: load("owners"),
+};
+const TICKET_UPDATE_LOADERS: Record<string, Loader> = {
+  ...TICKET_CREATE_LOADERS,
+  pipelineId: load("ticketPipelines"),
+  stageId: load("ticketStages", ["ticketUpdateFields"]),
+};
+
 /** The zod type of one field of an object. */
-function fieldSchema(spec: FieldSpec): z.ZodType {
+function fieldSchema(spec: FieldSpec, loader?: Loader): z.ZodType {
   let schema: z.ZodType;
   const meta: Record<string, unknown> = { title: spec.title };
+  if (loader) Object.assign(meta, loader);
   if (spec.description) meta.description = spec.description;
   switch (spec.kind) {
     case "number":
@@ -101,10 +160,14 @@ function fieldSchema(spec: FieldSpec): z.ZodType {
 }
 
 /** An object with one optional key for each field. */
-const collectionOf = (specs: readonly FieldSpec[], extra: Record<string, z.ZodType> = {}) =>
+const collectionOf = (
+  specs: readonly FieldSpec[],
+  extra: Record<string, z.ZodType> = {},
+  loaders: Record<string, Loader> = {},
+) =>
   z
     .object({
-      ...Object.fromEntries(specs.map((spec) => [spec.key, fieldSchema(spec)])),
+      ...Object.fromEntries(specs.map((spec) => [spec.key, fieldSchema(spec, loaders[spec.key])])),
       ...extra,
     })
     .partial();
@@ -115,8 +178,8 @@ const customProperties = z.record(z.string(), z.unknown()).meta({
   description: "The name is the internal name of the property. The value is the new value",
 });
 
-const propertyList = (title: string, description: string) =>
-  z.array(z.string()).meta({ title, description });
+const propertyList = (title: string, description: string, loadOptions: string) =>
+  z.array(z.string()).meta({ title, description, ...load(loadOptions) });
 
 const propertyMode = z.enum(PROPERTY_MODES).meta({
   title: "Include",
@@ -129,6 +192,7 @@ const sinceField = z.string().meta({ title: "Since", description: ISO_HINT });
 
 const filterItem = z.object({
   propertyName: z.string().meta({
+    ...load("searchProperties", ["resource"]),
     title: "Property Name",
     description: "The internal name of the property, such as email",
   }),
@@ -177,18 +241,34 @@ const searchOptions = z
     properties: propertyList(
       "Field Names",
       "The properties to include in the results, such as firstname",
-    ),
+      "searchProperties",
+    ).meta({ dependsOn: ["resource"] }),
     query: z.string().meta({
       description: "A text search against all property values of the object type",
     }),
     sortBy: z.string().meta({
+      ...load("searchProperties", ["resource"]),
       title: "Sort By",
       description: "The internal name of the property to sort by. The default is createdate",
     }),
   })
   .partial();
 
-const idList = (title: string, description: string) => z.string().meta({ title, description });
+/** A list of IDs. A text with commas between (the old shape) still works. */
+const idList = (title: string, description: string, loadOptions: string) =>
+  z
+    .preprocess(
+      (value) =>
+        typeof value === "string"
+          ? value
+              .split(",")
+              .map((item) => item.trim())
+              .filter(Boolean)
+          : value,
+      z.array(z.string()),
+    )
+    .optional()
+    .meta({ title, description, ...load(loadOptions, undefined, true) });
 
 const taskMetadata = z
   .object({
@@ -354,17 +434,23 @@ export const hubspotConfig = z
         ],
         description: "The email address of the contact",
       }),
-    contactFields: collectionOf(CONTACT_FIELDS, {
-      associatedCompanyId: z.string().meta({
-        title: "Associated Company ID",
-        description: "The ID of a company to link to the contact",
-      }),
-      properties: propertyList(
-        "Contact Properties to Include",
-        "The properties to include in the result. Used when Simplify Output is off",
-      ),
-      customProperties,
-    })
+    contactFields: collectionOf(
+      CONTACT_FIELDS,
+      {
+        associatedCompanyId: z.string().meta({
+          title: "Associated Company",
+          description: "The company to link to the contact",
+          ...load("companies", undefined, true),
+        }),
+        properties: propertyList(
+          "Contact Properties to Include",
+          "The properties to include in the result. Used when Simplify Output is off",
+          "contactProperties",
+        ),
+        customProperties,
+      },
+      CONTACT_LOADERS,
+    )
       .default({})
       .meta({ ...on({ contact: ["upsert"] }), title: "Contact Properties" }),
     upsertOptions: z
@@ -383,6 +469,12 @@ export const hubspotConfig = z
       .optional()
       .meta({
         ...on({ contact: ["delete", "get"] }),
+        ...load(
+          "contacts",
+          undefined,
+          true,
+          "hubspot\\.com/contacts/\\d+/(?:record|objects)/0-1/(\\d+)",
+        ),
         title: "Contact ID",
         description: "The ID of the contact. This is not the email, but a number such as 1485",
       }),
@@ -400,6 +492,7 @@ export const hubspotConfig = z
         properties: propertyList(
           "Contact Properties to Include",
           "The properties to include in the results. By default the results have only the contact ID",
+          "contactProperties",
         ),
         propertyMode,
       })
@@ -447,6 +540,7 @@ export const hubspotConfig = z
       .optional()
       .meta({
         ...on({ contactList: ["add", "remove"] }),
+        ...load("contactLists", undefined, true),
         title: "List ID",
         description:
           "The ID of the list, as HubSpot shows it (the ILS list ID). HubSpot allows only static lists",
@@ -457,7 +551,7 @@ export const hubspotConfig = z
       .string()
       .optional()
       .meta({ showWhen: { resource: ["company"], operation: ["create"] } }),
-    companyFields: collectionOf(COMPANY_CREATE_FIELDS, { customProperties })
+    companyFields: collectionOf(COMPANY_CREATE_FIELDS, { customProperties }, COMPANY_LOADERS)
       .default({})
       .meta({ ...on({ company: ["create"] }), title: "Company Properties" }),
     companyId: z
@@ -465,9 +559,15 @@ export const hubspotConfig = z
       .optional()
       .meta({
         ...on({ company: ["delete", "get", "update"] }),
+        ...load(
+          "companies",
+          undefined,
+          true,
+          "hubspot\\.com/contacts/\\d+/(?:record|objects)/0-2/(\\d+)",
+        ),
         title: "Company ID",
       }),
-    companyUpdateFields: collectionOf(COMPANY_UPDATE_FIELDS, { customProperties })
+    companyUpdateFields: collectionOf(COMPANY_UPDATE_FIELDS, { customProperties }, COMPANY_LOADERS)
       .default({})
       .meta({ ...on({ company: ["update"] }), title: "Update Fields" }),
     companyGetOptions: z
@@ -489,6 +589,7 @@ export const hubspotConfig = z
         properties: propertyList(
           "Companies Properties to Include",
           "The properties to include in the results",
+          "companyProperties",
         ),
         propertyMode,
       })
@@ -503,6 +604,7 @@ export const hubspotConfig = z
         properties: propertyList(
           "Companies Properties to Include",
           "The properties to include in the results",
+          "companyProperties",
         ),
         propertyMode,
       })
@@ -521,6 +623,7 @@ export const hubspotConfig = z
         properties: propertyList(
           "Company Properties to Include",
           "The properties to include in the results",
+          "companyProperties",
         ),
       })
       .partial()
@@ -533,28 +636,44 @@ export const hubspotConfig = z
       .optional()
       .meta({
         showWhen: { resource: ["deal"], operation: ["create"] },
+        ...load("dealStages"),
         title: "Deal Stage",
         description:
           "The ID of the deal stage. The deal needs a stage. See the CRM Pipelines API for stages",
       }),
-    dealFields: collectionOf(DEAL_CREATE_FIELDS, {
-      associatedCompany: idList(
-        "Associated Company IDs",
-        "IDs of companies to link to the deal, with commas between",
-      ),
-      associatedVids: idList(
-        "Associated Contact IDs",
-        "IDs of contacts to link to the deal, with commas between",
-      ),
-      customProperties,
-    })
+    dealFields: collectionOf(
+      DEAL_CREATE_FIELDS,
+      {
+        associatedCompany: idList(
+          "Associated Company IDs",
+          "IDs of companies to link to the deal, with commas between",
+          "companies",
+        ),
+        associatedVids: idList(
+          "Associated Contact IDs",
+          "IDs of contacts to link to the deal, with commas between",
+          "contacts",
+        ),
+        customProperties,
+      },
+      DEAL_CREATE_LOADERS,
+    )
       .default({})
       .meta({ ...on({ deal: ["create"] }), title: "Deal Properties" }),
     dealId: z
       .string()
       .optional()
-      .meta({ ...on({ deal: ["delete", "get", "update"] }), title: "Deal ID" }),
-    dealUpdateFields: collectionOf(DEAL_UPDATE_FIELDS, { customProperties })
+      .meta({
+        ...on({ deal: ["delete", "get", "update"] }),
+        ...load(
+          "deals",
+          undefined,
+          true,
+          "hubspot\\.com/contacts/\\d+/(?:record|objects)/0-3/(\\d+)",
+        ),
+        title: "Deal ID",
+      }),
+    dealUpdateFields: collectionOf(DEAL_UPDATE_FIELDS, { customProperties }, DEAL_UPDATE_LOADERS)
       .default({})
       .meta({ ...on({ deal: ["update"] }), title: "Update Fields" }),
     dealGetOptions: z
@@ -567,6 +686,7 @@ export const hubspotConfig = z
         properties: propertyList(
           "Deal Properties to Include",
           "The properties to include in the results. By default the results have only the deal ID",
+          "dealProperties",
         ),
         propertyMode,
       })
@@ -583,10 +703,12 @@ export const hubspotConfig = z
         properties: propertyList(
           "Deal Properties to Include",
           "The properties to include in the results. By default the results have only the deal ID",
+          "dealProperties",
         ),
         propertiesWithHistory: propertyList(
           "Deal Properties with History to Include",
           "Works as Properties, but the results have the history of each property",
+          "dealProperties",
         ),
       })
       .partial()
@@ -661,7 +783,11 @@ export const hubspotConfig = z
     engagementId: z
       .string()
       .optional()
-      .meta({ ...on({ engagement: ["delete", "get"] }), title: "Engagement ID" }),
+      .meta({
+        ...on({ engagement: ["delete", "get"] }),
+        ...load("engagements", ["type"]),
+        title: "Engagement ID",
+      }),
 
     // TICKET
     pipelineId: z
@@ -669,6 +795,7 @@ export const hubspotConfig = z
       .optional()
       .meta({
         showWhen: { resource: ["ticket"], operation: ["create"] },
+        ...load("ticketPipelines"),
         title: "Pipeline ID",
         description: "The ID of the pipeline of the ticket",
       }),
@@ -677,6 +804,7 @@ export const hubspotConfig = z
       .optional()
       .meta({
         showWhen: { resource: ["ticket"], operation: ["create"] },
+        ...load("ticketStages", ["pipelineId"]),
         title: "Stage ID",
         description: "The ID of the stage in the pipeline of the ticket",
       }),
@@ -686,32 +814,53 @@ export const hubspotConfig = z
       .meta({
         showWhen: { resource: ["ticket"], operation: ["create"] },
       }),
-    ticketFields: collectionOf(TICKET_CREATE_FIELDS, {
-      associatedCompanyIds: idList(
-        "Company IDs",
-        "IDs of companies to link to the ticket, with commas between",
-      ),
-      associatedContactIds: idList(
-        "Contact IDs",
-        "IDs of contacts to link to the ticket, with commas between",
-      ),
-    })
+    ticketFields: collectionOf(
+      TICKET_CREATE_FIELDS,
+      {
+        associatedCompanyIds: idList(
+          "Company IDs",
+          "IDs of companies to link to the ticket, with commas between",
+          "companies",
+        ),
+        associatedContactIds: idList(
+          "Contact IDs",
+          "IDs of contacts to link to the ticket, with commas between",
+          "contacts",
+        ),
+      },
+      TICKET_CREATE_LOADERS,
+    )
       .default({})
       .meta({ ...on({ ticket: ["create"] }), title: "Ticket Properties" }),
     ticketId: z
       .string()
       .optional()
-      .meta({ ...on({ ticket: ["delete", "get", "update"] }), title: "Ticket ID" }),
-    ticketUpdateFields: collectionOf(TICKET_UPDATE_FIELDS, {
-      associatedCompanyIds: idList(
-        "Company IDs",
-        "IDs of companies to link to the ticket, with commas between",
-      ),
-      associatedContactIds: idList(
-        "Contact IDs",
-        "IDs of contacts to link to the ticket, with commas between",
-      ),
-    })
+      .meta({
+        ...on({ ticket: ["delete", "get", "update"] }),
+        ...load(
+          "tickets",
+          undefined,
+          true,
+          "hubspot\\.com/contacts/\\d+/(?:record|objects)/0-5/(\\d+)",
+        ),
+        title: "Ticket ID",
+      }),
+    ticketUpdateFields: collectionOf(
+      TICKET_UPDATE_FIELDS,
+      {
+        associatedCompanyIds: idList(
+          "Company IDs",
+          "IDs of companies to link to the ticket, with commas between",
+          "companies",
+        ),
+        associatedContactIds: idList(
+          "Contact IDs",
+          "IDs of contacts to link to the ticket, with commas between",
+          "contacts",
+        ),
+      },
+      TICKET_UPDATE_LOADERS,
+    )
       .default({})
       .meta({ ...on({ ticket: ["update"] }), title: "Update Fields" }),
     ticketGetOptions: z
@@ -720,10 +869,12 @@ export const hubspotConfig = z
         properties: propertyList(
           "Ticket Properties to Include",
           "The properties to include in the results",
+          "ticketProperties",
         ),
         propertiesWithHistory: propertyList(
           "Properties With History",
           "Works as Properties, but the results have the history of each property",
+          "ticketProperties",
         ),
       })
       .partial()
@@ -734,10 +885,12 @@ export const hubspotConfig = z
         properties: propertyList(
           "Ticket Properties to Include",
           "The properties to include in the results",
+          "ticketProperties",
         ),
         propertiesWithHistory: propertyList(
           "Properties With History",
           "Works as Properties, but the results have the history of each property",
+          "ticketProperties",
         ),
       })
       .partial()
