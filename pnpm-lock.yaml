@@ -374,8 +374,8 @@ importers:
         specifier: 26.6.5
         version: 26.6.5
       '@zerodot/node-sdk':
-        specifier: file:/private/tmp/claude-501/-Users-mcnaveen-Developer-zerodot-nodes/80eac5e6-abd8-421d-846d-bef4f4d471d0/scratchpad/zerodot-node-sdk-1.7.0.tgz
-        version: file:../../../../../../../private/tmp/claude-501/-Users-mcnaveen-Developer-zerodot-nodes/80eac5e6-abd8-421d-846d-bef4f4d471d0/scratchpad/zerodot-node-sdk-1.7.0.tgz(zod@4.6.7)
+        specifier: ^1.7.0
+        version: 1.7.0(zod@4.6.7)
       tsdown:
         specifier: 0.23.2
         version: 0.23.2(tsx@4.23.15)(typescript@7.0.2)
@@ -2396,9 +2396,8 @@ packages:
     peerDependencies:
       zod: ^4.0.0
 
-  '@zerodot/node-sdk@file:../../../../../../../private/tmp/claude-501/-Users-mcnaveen-Developer-zerodot-nodes/80eac5e6-abd8-421d-846d-bef4f4d471d0/scratchpad/zerodot-node-sdk-1.7.0.tgz':
-    resolution: {integrity: sha512-Xl+BOjuebPw4k7TUVUMd4dVPQIpg6sYSMN1AmGiUYTEEGnZlZMKKhHlwQFJPfcEIClysq273NLBqnz6ubfn9UQ==, tarball: file:../../../../../../../private/tmp/claude-501/-Users-mcnaveen-Developer-zerodot-nodes/80eac5e6-abd8-421d-846d-bef4f4d471d0/scratchpad/zerodot-node-sdk-1.7.0.tgz}
-    version: 1.7.0
+  '@zerodot/node-sdk@1.7.0':
+    resolution: {integrity: sha512-Xl+BOjuebPw4k7TUVUMd4dVPQIpg6sYSMN1AmGiUYTEEGnZlZMKKhHlwQFJPfcEIClysq273NLBqnz6ubfn9UQ==}
     peerDependencies:
       zod: ^4.0.0
 
@@ -4027,7 +4026,7 @@ snapshots:
     dependencies:
       zod: 4.6.7
 
-  '@zerodot/node-sdk@file:../../../../../../../private/tmp/claude-501/-Users-mcnaveen-Developer-zerodot-nodes/80eac5e6-abd8-421d-846d-bef4f4d471d0/scratchpad/zerodot-node-sdk-1.7.0.tgz(zod@4.6.7)':
+  '@zerodot/node-sdk@1.7.0(zod@4.6.7)':
     dependencies:
       zod: 4.6.7
 
