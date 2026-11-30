@@ -51,6 +51,7 @@ ZERODOT_NODE_PACKAGES=@zerodot/redis
 - [`redis`](packages/redis): keys, lists, messages, and AI Agent memory in Redis
 - [`s3`](packages/s3): files and buckets in S3 and compatible storage
 - [`shopify`](packages/shopify): orders, products, and store webhook events
+- [`simple-analytics`](packages/simple-analytics): stats, events, raw data export, and websites in Simple Analytics
 - [`slack`](packages/slack): messages, channels, files, and Slack events
 - [`spreadsheet`](packages/spreadsheet): read and write CSV and XLSX files
 - [`ssh`](packages/ssh): remote commands and file transfer over SSH, FTP, and SFTP
