@@ -172,7 +172,9 @@ export function buildRequest(c: ShopifyConfig): ShopifyRequest {
         call: {
           method: "PUT",
           path: `/orders/${id(c.orderId, "orderId", op)}.json`,
-          body: { order: clean(orderBody(c.orderUpdateFields as Fields)) },
+          body: {
+            order: clean(orderBody(c.orderUpdateFields as Fields)),
+          },
         },
         resultKey: "order",
       };

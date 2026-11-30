@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
+import type { LoadOptionsField } from "@zerodot/node-sdk";
 import { z } from "zod";
 
 // Resource and operation names follow the Shopify Admin REST API.
@@ -71,10 +72,14 @@ const address = (title: string) =>
     .meta({ title });
 
 const lineItem = z.object({
-  productId: z.string().optional().meta({
-    title: "Product ID",
-    description: "The ID of the product that the line item belongs to",
-  }),
+  productId: z
+    .string()
+    .optional()
+    .meta({
+      title: "Product",
+      description: "The product that the line item belongs to",
+      ...({ loadOptions: "products" } satisfies LoadOptionsField),
+    }),
   variantId: z.string().optional().meta({
     title: "Variant ID",
     description: "The ID of the product variant",
@@ -277,8 +282,9 @@ export const shopifyConfig = z
           },
         }),
         locationId: z.string().meta({
-          title: "Location ID",
-          description: "The ID of the location where the order was processed",
+          title: "Location",
+          description: "The location where the order was processed",
+          ...({ loadOptions: "locations" } satisfies LoadOptionsField),
         }),
         note: z.string().meta({ description: "A note of the shop owner for the order" }),
         sendFulfillmentReceipt: z
@@ -296,7 +302,7 @@ export const shopifyConfig = z
       })
       .partial()
       .default({})
-      .meta({ ...on("order", "create"), title: "Additional Fields" }),
+      .meta({ ...on("order", "create"), title: "Additional Fields", ui: "collection" }),
     orderGetOptions: z
       .object({
         fields: z.string().meta({
@@ -306,7 +312,7 @@ export const shopifyConfig = z
       })
       .partial()
       .default({})
-      .meta({ ...on("order", "get"), title: "Options" }),
+      .meta({ ...on("order", "get"), title: "Options", ui: "collection" }),
     orderGetAllOptions: z
       .object({
         attributionAppId: z.string().meta({
@@ -383,13 +389,14 @@ export const shopifyConfig = z
       })
       .partial()
       .default({})
-      .meta({ ...on("order", "getAll"), title: "Options" }),
+      .meta({ ...on("order", "getAll"), title: "Options", ui: "collection" }),
     orderUpdateFields: z
       .object({
         email: z.string().meta({ description: "The email address of the customer" }),
         locationId: z.string().meta({
-          title: "Location ID",
-          description: "The ID of the location where the order was processed",
+          title: "Location",
+          description: "The location where the order was processed",
+          ...({ loadOptions: "locations" } satisfies LoadOptionsField),
         }),
         note: z.string().meta({ description: "A note of the shop owner for the order" }),
         shippingAddressUi: address("Shipping Address"),
@@ -398,7 +405,7 @@ export const shopifyConfig = z
       })
       .partial()
       .default({})
-      .meta({ ...on("order", "update"), title: "Update Fields" }),
+      .meta({ ...on("order", "update"), title: "Update Fields", ui: "collection" }),
 
     // product
     productId: z
@@ -413,7 +420,7 @@ export const shopifyConfig = z
       .object(productFields)
       .partial()
       .default({})
-      .meta({ ...on("product", "create"), title: "Additional Fields" }),
+      .meta({ ...on("product", "create"), title: "Additional Fields", ui: "collection" }),
     productUpdateFields: z
       .object({
         ...productFields,
@@ -421,7 +428,7 @@ export const shopifyConfig = z
       })
       .partial()
       .default({})
-      .meta({ ...on("product", "update"), title: "Update Fields" }),
+      .meta({ ...on("product", "update"), title: "Update Fields", ui: "collection" }),
     productGetFields: z
       .object({
         fields: z.string().meta({
@@ -431,7 +438,7 @@ export const shopifyConfig = z
       })
       .partial()
       .default({})
-      .meta({ ...on("product", "get"), title: "Additional Fields" }),
+      .meta({ ...on("product", "get"), title: "Additional Fields", ui: "collection" }),
     productGetAllFields: z
       .object({
         collection_id: z
@@ -477,7 +484,7 @@ export const shopifyConfig = z
       })
       .partial()
       .default({})
-      .meta({ ...on("product", "getAll"), title: "Additional Fields" }),
+      .meta({ ...on("product", "getAll"), title: "Additional Fields", ui: "collection" }),
 
     returnAll: z
       .boolean()
