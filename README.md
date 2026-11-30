@@ -45,6 +45,7 @@ ZERODOT_NODE_PACKAGES=@zerodot/redis
 - [`mysql`](packages/mysql): queries and rows in MySQL
 - [`notion`](packages/notion): pages, databases, blocks, and search
 - [`pdf`](packages/pdf): create, read, merge, split, and rotate PDF files
+- [`plausible`](packages/plausible): stats, events, sites, goals, and guests in Plausible
 - [`post-bridge`](packages/post-bridge): publish and schedule social media posts, upload media, and read results and analytics
 - [`postgres`](packages/postgres): queries, rows, change triggers, AI Agent memory, and a pgvector vector store for Postgres
 - [`postiz`](packages/postiz): schedule and publish social media posts, channels, media, analytics, and AI videos with Postiz
