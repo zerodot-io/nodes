@@ -1,6 +1,6 @@
 {
   "name": "@zerodot/mailcheap",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Write, schedule, and send newsletters, manage contacts, segments, authors, automations, images, and sender domains, and read campaign reports with MailCheap. Use it to run a newsletter from a workflow.",
   "license": "AGPL-3.0-only",
   "repository": {

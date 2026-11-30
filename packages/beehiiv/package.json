@@ -1,6 +1,6 @@
 {
   "name": "@zerodot/beehiiv",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Manage beehiiv subscriptions, posts, segments, custom fields, automations, and tiers, and start a workflow on a subscription or post event. Use it to grow and sync a newsletter audience.",
   "license": "AGPL-3.0-only",
   "repository": {
