@@ -1221,7 +1221,7 @@ describe("hubspot load options", () => {
       search: ctx.search,
       cursor: ctx.cursor,
       signal,
-      ...(ctx.path ? { path: ctx.path } : {}),
+      path: ctx.path ?? [],
     } as Parameters<typeof loader>[0]);
     return { calls, page: normalizeLoadedOptions(result) };
   };
@@ -1263,11 +1263,8 @@ describe("hubspot load options", () => {
   };
 
   it("has no problems in the field meta, also in nested fields", () => {
-    // The SDK checks only top-level keys. A sibling path (".name") is checked by the walk below.
-    const checked = (definition: NodeDefinition) =>
-      loadOptionsProblems(definition).filter((problem) => !/depends on "\./.test(problem));
-    assert.deepEqual(checked(node), []);
-    assert.deepEqual(checked(def("trigger.hubspot")), []);
+    assert.deepEqual(loadOptionsProblems(node), []);
+    assert.deepEqual(loadOptionsProblems(def("trigger.hubspot")), []);
     const schema = z.toJSONSchema(node.config, { io: "input", unrepresentable: "any" });
     const entries = namesIn(schema);
     checkDepends(node, entries);
@@ -1570,7 +1567,7 @@ describe("hubspot load options", () => {
     const loader = loaders.owners;
     if (!loader) throw new Error("no loader");
     await assert.rejects(
-      Promise.resolve(loader({ config: {}, credential, signal })),
+      Promise.resolve(loader({ config: {}, credential, signal, path: [] })),
       /missing scope/,
     );
   });

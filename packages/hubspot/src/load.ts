@@ -1,9 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-import type {
-  LoadedOption,
-  LoadOptionsContext,
-  LoadOptionsResult,
-  OptionsLoader,
+import {
+  configValue,
+  dependsOnPath,
+  type LoadedOption,
+  type LoadOptionsContext,
+  type LoadOptionsResult,
+  type OptionsLoader,
 } from "@zerodot/node-sdk";
 import {
   type Call,
@@ -42,22 +44,12 @@ function accessOf(ctx: LoadOptionsContext): HubspotAccess {
 const send = (ctx: LoadOptionsContext, call: Call): Promise<unknown> =>
   callHubspot(accessOf(ctx), call, { signal: ctx.signal, timeoutMs: TIMEOUT_MS });
 
-/** The position of the field in the config, such as `["ticketUpdateFields", "stageId"]`. */
-const pathOf = (ctx: LoadOptionsContext): (string | number)[] | undefined =>
-  (ctx as LoadOptionsContext & { path?: (string | number)[] }).path;
-
 /**
- * The value of a field next to the one that loads (in the same object or list item). Without a
- * position, the key is read at the top of the config.
+ * The value of a field next to the one that loads (in the same object or list item). On create
+ * the field is at the top of the config, and its sibling too.
  */
 export function siblingOf(ctx: LoadOptionsContext, key: string): unknown {
-  const path = pathOf(ctx);
-  let node: unknown = ctx.config;
-  for (const step of [...(path ? path.slice(0, -1) : []), key]) {
-    if (typeof node !== "object" || node === null) return undefined;
-    node = (node as Record<string | number, unknown>)[step];
-  }
-  return node;
+  return configValue(ctx.config, dependsOnPath(`.${key}`, ctx.path));
 }
 
 /** The `after` cursor of the next page, or null. */

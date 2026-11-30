@@ -438,6 +438,7 @@ export const hubspotConfig = z
       CONTACT_FIELDS,
       {
         associatedCompanyId: z.string().meta({
+          ui: "collection",
           title: "Associated Company",
           description: "The company to link to the contact",
           ...load("companies", undefined, true),
@@ -456,6 +457,7 @@ export const hubspotConfig = z
     upsertOptions: z
       .object({
         resolveData: z.boolean().meta({
+          ui: "collection",
           title: "Simplify Output",
           description:
             "On: the result is the answer of the update. Off: the node gets the full profile of the contact",
@@ -481,6 +483,7 @@ export const hubspotConfig = z
     contactOptions: z
       .object({
         formSubmissionMode: z.enum(["all", "none", "newest", "oldest"]).meta({
+          ui: "collection",
           title: "Form Submission Mode",
           description: "Which form submissions to get",
           labels: { all: "All", none: "None", newest: "Newest", oldest: "Oldest" },
@@ -511,9 +514,11 @@ export const hubspotConfig = z
         description:
           "Groups combine with OR. HubSpot allows 3 groups at most. The filters of one group combine with AND",
       }),
-    searchOptions: searchOptions
-      .default({})
-      .meta({ ...on({ contact: ["search"], deal: ["search"] }), title: "Options" }),
+    searchOptions: searchOptions.default({}).meta({
+      ui: "collection",
+      ...on({ contact: ["search"], deal: ["search"] }),
+      title: "Options",
+    }),
 
     // CONTACT LIST
     by: z
@@ -553,7 +558,7 @@ export const hubspotConfig = z
       .meta({ showWhen: { resource: ["company"], operation: ["create"] } }),
     companyFields: collectionOf(COMPANY_CREATE_FIELDS, { customProperties }, COMPANY_LOADERS)
       .default({})
-      .meta({ ...on({ company: ["create"] }), title: "Company Properties" }),
+      .meta({ ui: "collection", ...on({ company: ["create"] }), title: "Company Properties" }),
     companyId: z
       .string()
       .optional()
@@ -569,10 +574,11 @@ export const hubspotConfig = z
       }),
     companyUpdateFields: collectionOf(COMPANY_UPDATE_FIELDS, { customProperties }, COMPANY_LOADERS)
       .default({})
-      .meta({ ...on({ company: ["update"] }), title: "Update Fields" }),
+      .meta({ ui: "collection", ...on({ company: ["update"] }), title: "Update Fields" }),
     companyGetOptions: z
       .object({
         includeMergeAudits: z.boolean().meta({
+          ui: "collection",
           title: "Include Merge Audits",
           description: "Get the merge history if the company merged with another company record",
         }),
@@ -583,6 +589,7 @@ export const hubspotConfig = z
     companyListOptions: z
       .object({
         includeMergeAudits: z.boolean().meta({
+          ui: "collection",
           title: "Include Merge Audits",
           description: "Get the merge history if a company merged with another company record",
         }),
@@ -599,6 +606,7 @@ export const hubspotConfig = z
     companyRecentOptions: z
       .object({
         since: sinceField.meta({
+          ui: "collection",
           description: `Only companies created or updated after this time. ${ISO_HINT}`,
         }),
         properties: propertyList(
@@ -628,7 +636,7 @@ export const hubspotConfig = z
       })
       .partial()
       .default({})
-      .meta({ ...on({ company: ["searchByDomain"] }), title: "Options" }),
+      .meta({ ui: "collection", ...on({ company: ["searchByDomain"] }), title: "Options" }),
 
     // DEAL
     stage: z
@@ -659,7 +667,7 @@ export const hubspotConfig = z
       DEAL_CREATE_LOADERS,
     )
       .default({})
-      .meta({ ...on({ deal: ["create"] }), title: "Deal Properties" }),
+      .meta({ ui: "collection", ...on({ deal: ["create"] }), title: "Deal Properties" }),
     dealId: z
       .string()
       .optional()
@@ -675,10 +683,11 @@ export const hubspotConfig = z
       }),
     dealUpdateFields: collectionOf(DEAL_UPDATE_FIELDS, { customProperties }, DEAL_UPDATE_LOADERS)
       .default({})
-      .meta({ ...on({ deal: ["update"] }), title: "Update Fields" }),
+      .meta({ ui: "collection", ...on({ deal: ["update"] }), title: "Update Fields" }),
     dealGetOptions: z
       .object({
         includePropertyVersions: z.boolean().meta({
+          ui: "collection",
           title: "Include Property Versions",
           description:
             "By default you get only the latest version of a property. On: you get all old versions too",
@@ -696,6 +705,7 @@ export const hubspotConfig = z
     dealListOptions: z
       .object({
         includeAssociations: z.boolean().meta({
+          ui: "collection",
           title: "Include Associations",
           description:
             "Include the IDs of the associated contacts and companies in the results. This also adds the num_associated_contacts property",
@@ -717,6 +727,7 @@ export const hubspotConfig = z
     dealRecentOptions: z
       .object({
         since: sinceField.meta({
+          ui: "collection",
           description: `Only deals created after this time. ${ISO_HINT}`,
         }),
         includePropertyVersions: z.boolean().meta({
@@ -747,18 +758,22 @@ export const hubspotConfig = z
         description: `The due date of the task. ${ISO_HINT}`,
       }),
     taskMetadata: taskMetadata.default({}).meta({
+      ui: "collection",
       showWhen: { resource: ["engagement"], operation: ["create"], type: ["task"] },
       title: "Metadata",
     }),
     emailMetadata: emailMetadata.default({}).meta({
+      ui: "collection",
       showWhen: { resource: ["engagement"], operation: ["create"], type: ["email"] },
       title: "Metadata",
     }),
     meetingMetadata: meetingMetadata.default({}).meta({
+      ui: "collection",
       showWhen: { resource: ["engagement"], operation: ["create"], type: ["meeting"] },
       title: "Metadata",
     }),
     callMetadata: callMetadata.default({}).meta({
+      ui: "collection",
       showWhen: { resource: ["engagement"], operation: ["create"], type: ["call"] },
       title: "Metadata",
     }),
@@ -766,7 +781,7 @@ export const hubspotConfig = z
       .object({
         companyIds: z
           .string()
-          .meta({ title: "Company IDs", description: "IDs with commas between" }),
+          .meta({ ui: "collection", title: "Company IDs", description: "IDs with commas between" }),
         contactIds: z
           .string()
           .meta({ title: "Contact IDs", description: "IDs with commas between" }),
@@ -831,7 +846,7 @@ export const hubspotConfig = z
       TICKET_CREATE_LOADERS,
     )
       .default({})
-      .meta({ ...on({ ticket: ["create"] }), title: "Ticket Properties" }),
+      .meta({ ui: "collection", ...on({ ticket: ["create"] }), title: "Ticket Properties" }),
     ticketId: z
       .string()
       .optional()
@@ -862,10 +877,10 @@ export const hubspotConfig = z
       TICKET_UPDATE_LOADERS,
     )
       .default({})
-      .meta({ ...on({ ticket: ["update"] }), title: "Update Fields" }),
+      .meta({ ui: "collection", ...on({ ticket: ["update"] }), title: "Update Fields" }),
     ticketGetOptions: z
       .object({
-        includeDeleted: z.boolean().meta({ title: "Include Deleted" }),
+        includeDeleted: z.boolean().meta({ ui: "collection", title: "Include Deleted" }),
         properties: propertyList(
           "Ticket Properties to Include",
           "The properties to include in the results",
@@ -895,7 +910,7 @@ export const hubspotConfig = z
       })
       .partial()
       .default({})
-      .meta({ ...on({ ticket: ["getAll"] }), title: "Options" }),
+      .meta({ ui: "collection", ...on({ ticket: ["getAll"] }), title: "Options" }),
 
     returnAll: z.boolean().default(false).meta(isList),
     limit: z

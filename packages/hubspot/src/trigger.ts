@@ -115,7 +115,8 @@ export const triggerConfig = z.object({
       }),
     })
     .partial()
-    .default({}),
+    .default({})
+    .meta({ ui: "collection" }),
 });
 
 export type HubspotTriggerConfig = z.output<typeof triggerConfig>;
