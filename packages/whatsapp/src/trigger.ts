@@ -69,7 +69,8 @@ export const triggerConfig = z.object({
         }),
     })
     .partial()
-    .optional(),
+    .optional()
+    .meta({ ui: "collection" }),
 });
 
 export type WhatsAppTriggerConfig = z.output<typeof triggerConfig>;

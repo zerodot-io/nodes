@@ -9,6 +9,7 @@ import {
 } from "./api";
 import { whatsappConfig } from "./config";
 import { WHATSAPP_ICON } from "./icon";
+import { getPhoneNumbers, getTemplates } from "./loaders";
 import { buildMediaUpload, buildRequest, type UploadedMedia } from "./request";
 import { buildSendAndWait, waitDeadline, waitFormOf } from "./wait";
 
@@ -59,6 +60,7 @@ export default defineNode({
     typeof config.operation === "string"
       ? `${String(config.resource ?? "message")}: ${config.operation}`
       : undefined,
+  loadOptions: { getPhoneNumbers, getTemplates },
   waitForm: waitFormOf,
   async run({ config: c, input, credential, signal, resumeUrl }) {
     const access: WhatsAppAccess = whatsappAccess(credential);
