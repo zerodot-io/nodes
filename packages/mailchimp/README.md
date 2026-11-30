@@ -1,5 +1,7 @@
 # @zerodot/mailchimp
 
+<img src="https://raw.githubusercontent.com/zerodot-io/nodes/main/packages/mailchimp/mailchimp.svg" alt="Mailchimp logo" width="48" height="48">
+
 Manage Mailchimp audience members, tags, groups, and campaigns, and start a workflow when someone subscribes, unsubscribes, changes a profile, or a campaign is sent. Use it for newsletters and list sync.
 
 ## Install

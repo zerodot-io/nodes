@@ -1783,7 +1783,7 @@ export const spec: ApiSpec = {
     {
       key: "load_rank_absolute",
       type: "boolean",
-      title: "Return Rankings Distribution by Rank_absolute?",
+      title: "Return Rankings Distribution by Absolute Rank?",
       default: true,
       ops: ["get-ranked-keywords"],
     },

@@ -1,5 +1,7 @@
 # @zerodot/google-analytics
 
+<img src="https://raw.githubusercontent.com/zerodot-io/nodes/main/packages/google-analytics/google-analytics.svg" alt="Google Analytics logo" width="48" height="48">
+
 Get reports and user activity from Google Analytics. Connect with Google sign-in.
 
 ## Install

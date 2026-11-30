@@ -215,6 +215,7 @@ export const whatsappConfig = z
         title: "Sender Phone Number (or ID)",
         description:
           "ID of the phone number of the business account. The messages come from it, and the files go to it",
+        requiredWhenShown: true,
       }),
     recipientPhoneNumber: z
       .string()
@@ -224,6 +225,7 @@ export const whatsappConfig = z
         title: "Recipient's Phone Number",
         description:
           "Phone number of the recipient of the message. Include the country code. The characters + - ( ) are removed",
+        requiredWhenShown: true,
       }),
     messageType: z
       .enum(MESSAGE_TYPES)
@@ -252,13 +254,13 @@ export const whatsappConfig = z
       .min(-180)
       .max(180)
       .optional()
-      .meta(on({ operation: ["send"], messageType: ["location"] })),
+      .meta({ ...on({ operation: ["send"], messageType: ["location"] }), requiredWhenShown: true }),
     latitude: z
       .number()
       .min(-90)
       .max(90)
       .optional()
-      .meta(on({ operation: ["send"], messageType: ["location"] })),
+      .meta({ ...on({ operation: ["send"], messageType: ["location"] }), requiredWhenShown: true }),
     // text
     textBody: z
       .string()
@@ -267,6 +269,7 @@ export const whatsappConfig = z
         ...on({ operation: ["send"], messageType: ["text"] }),
         ui: "textarea",
         description: "The body of the message (at most 4096 characters)",
+        requiredWhenShown: true,
       }),
     // media
     mediaPath: z
@@ -293,6 +296,7 @@ export const whatsappConfig = z
         ...on({ operation: ["send"], messageType: media, mediaPath: ["useMediaLink"] }),
         title: "Link",
         description: "Link of the file to send",
+        requiredWhenShown: true,
       }),
     mediaId: z
       .string()
@@ -301,6 +305,7 @@ export const whatsappConfig = z
         ...on({ operation: ["send"], messageType: media, mediaPath: ["useMediaId"] }),
         title: "ID",
         description: "ID of the file to send",
+        requiredWhenShown: true,
       }),
     mediaGetId: z
       .string()
@@ -309,6 +314,7 @@ export const whatsappConfig = z
         ...on({ operation: ["mediaUrlGet"] }),
         title: "Media ID",
         description: "The ID of the media",
+        requiredWhenShown: true,
       }),
     mediaDeleteId: z
       .string()
@@ -317,6 +323,7 @@ export const whatsappConfig = z
         ...on({ operation: ["mediaDelete"] }),
         title: "Media ID",
         description: "The ID of the media",
+        requiredWhenShown: true,
       }),
     mediaPropertyName: z
       .string()
@@ -334,6 +341,7 @@ export const whatsappConfig = z
       .optional()
       .meta({
         ...on({ operation: ["send"], messageType: ["document"], mediaPath: ["useMediaId"] }),
+        requiredWhenShown: true,
         title: "Filename",
         description: "The name of the file. It is needed when you use a file ID",
       }),
@@ -346,6 +354,7 @@ export const whatsappConfig = z
         loadOptions: "getTemplates",
         description:
           "Pick a template, or type one in the format name|language, for example hello_world|en_US",
+        requiredWhenShown: true,
       }),
     components: z
       .object({ component: z.array(templateComponent) })
@@ -360,6 +369,7 @@ export const whatsappConfig = z
         ...on({ operation: ["sendAndWait"] }),
         ui: "textarea",
         description: "The message to send. The links to answer come after it",
+        requiredWhenShown: true,
       }),
     responseType: z
       .enum(["approval", "freeText", "customForm"])

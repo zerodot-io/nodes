@@ -216,6 +216,21 @@ export const hootsuiteConfig = z
         },
         title: "Organization ID",
         description: "The ID of the organization",
+        requiredWhen: [
+          { resource: ["me"], operation: ["getAdAccounts"] },
+          { resource: ["organization"] },
+          {
+            resource: ["team"],
+            operation: [
+              "getAll",
+              "create",
+              "addMember",
+              "getMembers",
+              "getMemberPermissions",
+              "getSocialProfiles",
+            ],
+          },
+        ],
       }),
     teamId: z
       .string()
@@ -232,6 +247,7 @@ export const hootsuiteConfig = z
           ],
         },
         title: "Team ID",
+        requiredWhenShown: true,
       }),
     memberId: z
       .string()
@@ -253,6 +269,7 @@ export const hootsuiteConfig = z
           ],
         },
         title: "Member ID",
+        requiredWhenShown: true,
       }),
     socialProfileId: z
       .string()
@@ -263,6 +280,7 @@ export const hootsuiteConfig = z
           operation: ["get", "getTeams", "getMemberSocialProfilePermissions"],
         },
         title: "Social Profile ID",
+        requiredWhenShown: true,
       }),
     messageId: z
       .string()
@@ -270,19 +288,28 @@ export const hootsuiteConfig = z
       .meta({
         ...on("message", "get", "delete", "approve", "reject", "getHistory"),
         title: "Message ID",
+        requiredWhenShown: true,
       }),
     commentId: z
       .string()
       .optional()
-      .meta({ ...on("comment", "get", "approve", "reject"), title: "Comment ID" }),
+      .meta({
+        ...on("comment", "get", "approve", "reject"),
+        title: "Comment ID",
+        requiredWhenShown: true,
+      }),
     mediaId: z
       .string()
       .optional()
-      .meta({ ...on("media", "get"), title: "Media ID" }),
+      .meta({ ...on("media", "get"), title: "Media ID", requiredWhenShown: true }),
     groupId: z
       .string()
       .optional()
-      .meta({ ...on("scimGroup", "get", "replace", "update"), title: "Group ID" }),
+      .meta({
+        ...on("scimGroup", "get", "replace", "update"),
+        title: "Group ID",
+        requiredWhenShown: true,
+      }),
 
     // message: schedule
     text: z
@@ -297,6 +324,7 @@ export const hootsuiteConfig = z
         title: "Social Profile IDs",
         description:
           "Social profile IDs with commas between. To schedule: needed. To list: empty means all",
+        requiredWhen: { operation: ["schedule"] },
       }),
     scheduledSendTime: z
       .string()
@@ -409,6 +437,7 @@ export const hootsuiteConfig = z
       .meta({
         ...on("message", "getAll"),
         description: "Start of the time range, in ISO 8601 format",
+        requiredWhenShown: true,
       }),
     endTime: z
       .string()
@@ -416,6 +445,7 @@ export const hootsuiteConfig = z
       .meta({
         ...on("message", "getAll"),
         description: "End of the time range, in ISO 8601 format. At most 4 weeks after the start",
+        requiredWhenShown: true,
       }),
     state: z
       .enum(["", "PENDING_APPROVAL", "REJECTED", "SENT", "SCHEDULED", "SEND_FAILED_PERMANENTLY"])
@@ -454,6 +484,7 @@ export const hootsuiteConfig = z
         },
         title: "Sequence Number",
         description: "The sequence number of the review step. Get it from the review history",
+        requiredWhenShown: true,
       }),
     reviewerType: z
       .enum(REVIEWER_TYPES)
@@ -469,6 +500,7 @@ export const hootsuiteConfig = z
       .meta({
         showWhen: { resource: ["message", "comment"], operation: ["reject"] },
         description: "The reason for the rejection",
+        requiredWhenShown: true,
       }),
 
     // media
@@ -480,6 +512,7 @@ export const hootsuiteConfig = z
         title: "MIME Type",
         description:
           "For Create Upload URL: needed, for example video/mp4. For Upload: empty means the type of the binary data",
+        requiredWhen: { operation: ["createUploadUrl"] },
       }),
     sizeBytes: z
       .number()
@@ -490,6 +523,7 @@ export const hootsuiteConfig = z
         ...on("media", "createUploadUrl"),
         title: "Size in Bytes",
         description: "The size of the file. It must match the file that you upload",
+        requiredWhenShown: true,
       }),
     waitUntilReady: z
       .boolean()
@@ -529,15 +563,20 @@ export const hootsuiteConfig = z
         ...on("member", "create"),
         title: "Organization IDs",
         description: "Organization IDs with commas between",
+        requiredWhenShown: true,
       }),
     email: z
       .string()
       .optional()
-      .meta({ ...on("member", "create"), placeholder: "name@example.com" }),
+      .meta({
+        ...on("member", "create"),
+        placeholder: "name@example.com",
+        requiredWhenShown: true,
+      }),
     fullName: z
       .string()
       .optional()
-      .meta({ ...on("member", "create"), title: "Full Name" }),
+      .meta({ ...on("member", "create"), title: "Full Name", requiredWhenShown: true }),
     companyName: z
       .string()
       .optional()
@@ -562,7 +601,12 @@ export const hootsuiteConfig = z
     teamName: z
       .string()
       .optional()
-      .meta({ ...on("team", "create"), title: "Team Name", description: "2 to 200 characters" }),
+      .meta({
+        ...on("team", "create"),
+        title: "Team Name",
+        description: "2 to 200 characters",
+        requiredWhenShown: true,
+      }),
 
     // SCIM
     userName: z
@@ -572,6 +616,7 @@ export const hootsuiteConfig = z
         ...on("scimUser", "create", "replace"),
         title: "User Name",
         description: "The unique user name. Usually the email address",
+        requiredWhenShown: true,
       }),
     displayName: z
       .string()
@@ -579,6 +624,7 @@ export const hootsuiteConfig = z
       .meta({
         showWhen: { resource: ["scimUser", "scimGroup"], operation: ["create", "replace"] },
         title: "Display Name",
+        requiredWhenShown: true,
       }),
     givenName: z
       .string()
@@ -629,6 +675,7 @@ export const hootsuiteConfig = z
         title: "Operations",
         description:
           'JSON array of SCIM patch operations, for example [{"op":"replace","path":"active","value":false}]',
+        requiredWhenShown: true,
       }),
     scimFilter: z
       .string()

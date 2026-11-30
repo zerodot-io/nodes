@@ -1,6 +1,6 @@
 {
   "name": "@zerodot/umami",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Read website analytics, manage websites, teams, goals, funnels, links, and pixels, and send events with Umami Cloud or a self-hosted Umami server. Use it to feed analytics into a workflow.",
   "license": "AGPL-3.0-only",
   "repository": {
@@ -9,7 +9,8 @@
     "directory": "packages/umami"
   },
   "keywords": [
-    "zerodot-node-package"
+    "zerodot-node-package",
+    "analytics"
   ],
   "type": "module",
   "main": "./dist/index.cjs",

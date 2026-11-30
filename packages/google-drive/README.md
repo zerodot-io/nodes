@@ -1,5 +1,7 @@
 # @zerodot/google-drive
 
+<img src="https://raw.githubusercontent.com/zerodot-io/nodes/main/packages/google-drive/google-drive.svg" alt="Google Drive logo" width="48" height="48">
+
 Find, upload, download, copy, move, delete, and share files and folders in Google Drive. Start a workflow when a file is new or changed. Connect with Google sign-in or a service account.
 
 ## Install

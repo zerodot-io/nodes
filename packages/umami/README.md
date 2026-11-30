@@ -1,5 +1,7 @@
 # @zerodot/umami
 
+<img src="https://raw.githubusercontent.com/zerodot-io/nodes/main/packages/umami/umami.svg" alt="Umami logo" width="48" height="48">
+
 Read website analytics, manage websites, teams, goals, funnels, links, and pixels, and send events with Umami Cloud or a self-hosted Umami server. Use it to feed analytics into a workflow.
 
 ## Install

@@ -11,6 +11,7 @@
     "check-types": "pnpm -r run check-types",
     "test": "pnpm -r run test",
     "lint": "biome check .",
+    "check-labels": "node scripts/check-labels.mjs",
     "catalog": "node scripts/build-catalog.mjs"
   },
   "devDependencies": {

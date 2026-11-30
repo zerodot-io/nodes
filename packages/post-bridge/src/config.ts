@@ -132,6 +132,7 @@ export const postBridgeConfig = z
         },
         description:
           "The ID of the item. For analytics, this is the ID of the post result. For a social account, this is a number",
+        requiredWhenShown: true,
       }),
 
     // Create and update a post
@@ -143,6 +144,7 @@ export const postBridgeConfig = z
         ui: "textarea",
         description:
           "The text of the post. A caption is needed, unless the post is a draft. Links are removed for X (Twitter)",
+        requiredWhen: { operation: ["create"], isDraft: [false] },
       }),
     socialAccounts: z
       .string()
@@ -152,6 +154,7 @@ export const postBridgeConfig = z
         title: "Social Account IDs",
         description:
           "IDs with commas between, for example 12,34. Use Get Many on Social Account to find them",
+        requiredWhen: { operation: ["create"] },
       }),
     media: z
       .string()
@@ -209,6 +212,7 @@ export const postBridgeConfig = z
         title: "Date and Time",
         placeholder: "2026-12-31T23:59:00Z",
         description: "A date and time in ISO 8601 format",
+        requiredWhenShown: true,
       }),
     scheduledAtUpdate: z
       .string()
@@ -293,6 +297,7 @@ export const postBridgeConfig = z
         title: "File Name",
         description:
           "The name of the file, with the extension. For Upload, empty means the name in the binary data",
+        requiredWhen: { operation: ["createUploadUrl"] },
       }),
     mimeType: z
       .enum(UPLOAD_MIME_TYPES)
@@ -308,6 +313,7 @@ export const postBridgeConfig = z
           "application/pdf": "PDF document",
         },
         description: "For Upload, empty means the type in the binary data",
+        requiredWhen: { operation: ["createUploadUrl"] },
       }),
     sizeBytes: z
       .number()
@@ -318,6 +324,7 @@ export const postBridgeConfig = z
         ...on("media", "createUploadUrl"),
         title: "Size (Bytes)",
         description: "The size of the file in bytes",
+        requiredWhenShown: true,
       }),
 
     // Connect link
@@ -339,6 +346,7 @@ export const postBridgeConfig = z
         placeholder: "https://app.example.com/social/callback",
         description:
           "Where the person goes after the platform consent screen. Use HTTPS (HTTP for localhost)",
+        requiredWhenShown: true,
       }),
     expiresIn: z
       .number()

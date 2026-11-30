@@ -1,6 +1,6 @@
 {
   "name": "@zerodot/telegram",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "description": "Send messages and files with a Telegram bot, and start a workflow when the bot gets a message or other update. Use it to build chat bots and notifications.",
   "license": "AGPL-3.0-only",
   "repository": {
@@ -9,7 +9,8 @@
     "directory": "packages/telegram"
   },
   "keywords": [
-    "zerodot-node-package"
+    "zerodot-node-package",
+    "communication"
   ],
   "type": "module",
   "main": "./dist/index.cjs",

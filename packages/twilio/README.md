@@ -1,5 +1,7 @@
 # @zerodot/twilio
 
+<img src="https://raw.githubusercontent.com/zerodot-io/nodes/main/packages/twilio/twilio.svg" alt="Twilio logo" width="48" height="48">
+
 Send and read SMS, MMS, and WhatsApp messages, make and read phone calls, and look up phone numbers with Twilio, and start a workflow on an incoming message or a status update. Use it for alerts, verification, and customer messages.
 
 ## Install

@@ -1,6 +1,6 @@
 {
   "name": "@zerodot/postiz",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Create, schedule, list, and delete social media posts, manage channels, upload media, read analytics, and make AI videos and clips with the Postiz Public API.",
   "license": "AGPL-3.0-only",
   "repository": {
@@ -9,7 +9,8 @@
     "directory": "packages/postiz"
   },
   "keywords": [
-    "zerodot-node-package"
+    "zerodot-node-package",
+    "social"
   ],
   "type": "module",
   "main": "./dist/index.cjs",

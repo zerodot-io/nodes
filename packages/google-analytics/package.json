@@ -1,6 +1,6 @@
 {
   "name": "@zerodot/google-analytics",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Get reports and user activity from Google Analytics. Connect with Google sign-in.",
   "license": "AGPL-3.0-only",
   "repository": {
@@ -9,7 +9,8 @@
     "directory": "packages/google-analytics"
   },
   "keywords": [
-    "zerodot-node-package"
+    "zerodot-node-package",
+    "analytics"
   ],
   "type": "module",
   "main": "./dist/index.cjs",

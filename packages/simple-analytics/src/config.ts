@@ -73,6 +73,7 @@ export const simpleAnalyticsConfig = z
         title: "Hostname",
         placeholder: "example.com",
         description: "The domain of the website",
+        requiredWhenShown: true,
       }),
 
     // stats

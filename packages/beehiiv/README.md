@@ -1,5 +1,7 @@
 # @zerodot/beehiiv
 
+<img src="https://raw.githubusercontent.com/zerodot-io/nodes/main/packages/beehiiv/beehiiv.svg" alt="beehiiv logo" width="48" height="48">
+
 Manage beehiiv subscriptions, posts, segments, custom fields, automations, and tiers, and start a workflow on a subscription or post event. Use it to grow and sync a newsletter audience.
 
 ## Install

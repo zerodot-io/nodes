@@ -211,6 +211,15 @@ export const bufferConfig = z
           operation: [...new Set(ORGANIZATION_OPERATIONS.flatMap((entry) => entry.operations))],
         },
         description: "Use Organization Get Many to find the ID",
+        requiredWhen: [
+          { resource: ["organization"], operation: ["getConfiguration"] },
+          { resource: ["channel", "asset"], operation: ["getAll"] },
+          { resource: ["post"], operation: ["getAll", "getAggregatedMetrics"] },
+          { resource: ["idea"], operation: ["create", "getAll", "getGroups"] },
+          { resource: ["tag", "template"], operation: ["create", "getAll"] },
+          { resource: ["contentItem"], operation: ["create", "createDraft", "getAll"] },
+          { resource: ["snippet"] },
+        ],
       }),
     channelId: z
       .string()
@@ -233,6 +242,11 @@ export const bufferConfig = z
         },
         description:
           "The channel. For Team Member it is optional: the members that can read Notes of the channel. Empty means the organization",
+        requiredWhen: [
+          { resource: ["channel"], operation: ["get", "shortenLink"] },
+          { resource: ["post"], operation: ["create"] },
+          { resource: ["pinterestBoard", "instagramAudio"] },
+        ],
       }),
     channelIds: z
       .string()
@@ -241,6 +255,7 @@ export const bufferConfig = z
         title: "Channel IDs",
         ...on(["channel", "post"], "getDailyPostingLimits", "getAll", "getAggregatedMetrics"),
         description: "IDs with commas between. For posts, empty means all channels",
+        requiredWhen: { operation: ["getDailyPostingLimits"] },
       }),
     postId: z
       .string()
@@ -262,6 +277,13 @@ export const bufferConfig = z
           ],
         },
         description: "For a Note, set the Post ID or the Content Item ID",
+        requiredWhen: [
+          {
+            resource: ["post"],
+            operation: ["get", "update", "delete", "publishNow", "moveInQueue"],
+          },
+          { resource: ["contentItem"], operation: ["addPost", "removePost"] },
+        ],
       }),
     contentItemId: z
       .string()
@@ -282,23 +304,39 @@ export const bufferConfig = z
             "getAll",
           ],
         },
+        requiredWhen: {
+          resource: ["contentItem"],
+          operation: [
+            "get",
+            "update",
+            "updateDraft",
+            "promoteDraft",
+            "delete",
+            "addPost",
+            "removePost",
+          ],
+        },
       }),
     noteId: z
       .string()
       .optional()
-      .meta({ ...on("note", "update", "delete"), title: "Note ID" }),
+      .meta({ ...on("note", "update", "delete"), title: "Note ID", requiredWhenShown: true }),
     tagId: z
       .string()
       .optional()
-      .meta({ ...on("tag", "get", "update", "delete"), title: "Tag ID" }),
+      .meta({ ...on("tag", "get", "update", "delete"), title: "Tag ID", requiredWhenShown: true }),
     snippetId: z
       .string()
       .optional()
-      .meta({ ...on("snippet", "update", "delete"), title: "Snippet ID" }),
+      .meta({ ...on("snippet", "update", "delete"), title: "Snippet ID", requiredWhenShown: true }),
     templateId: z
       .string()
       .optional()
-      .meta({ ...on("template", "get", "update", "delete"), title: "Template ID" }),
+      .meta({
+        ...on("template", "get", "update", "delete"),
+        title: "Template ID",
+        requiredWhenShown: true,
+      }),
     ideaId: z
       .string()
       .optional()
@@ -342,6 +380,7 @@ export const bufferConfig = z
         ...on("asset", "getAll"),
         title: "Asset IDs",
         description: "IDs with commas between. From 1 to 100 IDs",
+        requiredWhenShown: true,
       }),
 
     // content
@@ -355,6 +394,7 @@ export const bufferConfig = z
           operation: ["create", "update", "createDraft", "updateDraft"],
         },
         description: "The text. For a snippet, the hashtags",
+        requiredWhen: { resource: ["note", "snippet"] },
       }),
     title: z
       .string()
@@ -364,6 +404,7 @@ export const bufferConfig = z
           resource: ["contentItem", "idea", "template"],
           operation: ["create", "update", "createDraft"],
         },
+        requiredWhen: { resource: ["template"], operation: ["create"] },
       }),
     name: z
       .string()
@@ -373,6 +414,7 @@ export const bufferConfig = z
           resource: ["tag", "snippet", "pinterestBoard"],
           operation: ["create", "update"],
         },
+        requiredWhenShown: true,
       }),
     color: z
       .string()
@@ -381,11 +423,15 @@ export const bufferConfig = z
         ...on("tag", "create", "update"),
         placeholder: "#F523F1",
         description: "A hex triplet: # and six hex digits",
+        requiredWhenShown: true,
       }),
     description: z
       .string()
       .optional()
-      .meta({ ...on(["pinterestBoard", "template"], "create", "update") }),
+      .meta({
+        ...on(["pinterestBoard", "template"], "create", "update"),
+        requiredWhen: { resource: ["template"], operation: ["create"] },
+      }),
     emoji: z
       .string()
       .optional()
@@ -397,6 +443,7 @@ export const bufferConfig = z
         ...on("template", "create", "update"),
         ui: "textarea",
         description: "The template text. It can have {{placeholders}}",
+        requiredWhen: { operation: ["create"] },
       }),
     visibility: z
       .enum(["private", "internal"])
@@ -413,7 +460,7 @@ export const bufferConfig = z
     url: z
       .string()
       .optional()
-      .meta({ ...on("channel", "shortenLink"), title: "URL" }),
+      .meta({ ...on("channel", "shortenLink"), title: "URL", requiredWhenShown: true }),
     services: z
       .string()
       .optional()
@@ -473,6 +520,7 @@ export const bufferConfig = z
           '[{"channelId":"…","text":"…","schedulingType":"automatic","mode":"addToQueue"}]',
         description:
           "A JSON array of posts, one for each channel. Each entry is a Buffer CreatePostInput",
+        requiredWhenShown: true,
       }),
     aiAssisted: z
       .boolean()
@@ -608,6 +656,7 @@ export const bufferConfig = z
         placeholder: "2026-01-01T00:00:00Z",
         description:
           "Posts created or due after this date. For metrics, the start of the range, not more than 2 years ago",
+        requiredWhen: { operation: ["getAggregatedMetrics"] },
       }),
     endDate: z
       .string()
@@ -618,6 +667,7 @@ export const bufferConfig = z
         placeholder: "2026-01-31T00:00:00Z",
         description:
           "Posts created or due before this date. For metrics, the end of the range. The range is 365 days at most",
+        requiredWhen: { operation: ["getAggregatedMetrics"] },
       }),
     sortField: z
       .enum(["dueAt", "createdAt"])
@@ -710,7 +760,7 @@ export const bufferConfig = z
     audioId: z
       .string()
       .optional()
-      .meta({ ...on("instagramAudio", "get"), title: "Audio ID" }),
+      .meta({ ...on("instagramAudio", "get"), title: "Audio ID", requiredWhenShown: true }),
     audioType: z
       .enum(["music", "originalSound"])
       .default("music")
@@ -722,7 +772,11 @@ export const bufferConfig = z
     query: z
       .string()
       .optional()
-      .meta({ ...on("instagramAudio", "search", "searchCatalog"), title: "Search Text" }),
+      .meta({
+        ...on("instagramAudio", "search", "searchCatalog"),
+        title: "Search Text",
+        requiredWhenShown: true,
+      }),
     returnAll: z
       .boolean()
       .default(false)

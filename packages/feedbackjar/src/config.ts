@@ -111,6 +111,10 @@ export const feedbackjarConfig = z
           operation: [...POST_ID_OPERATIONS, "getAll", "create"],
         },
         description: "For a merge, this is the duplicate post that goes away",
+        requiredWhen: [
+          { resource: ["post"], operation: ["get", "update", "updateStatus", "setTags", "merge"] },
+          { resource: ["comment", "vote"] },
+        ],
       }),
     targetId: z
       .string()
@@ -119,6 +123,7 @@ export const feedbackjarConfig = z
         ...on("post", "merge"),
         title: "Target Post ID",
         description: "The post to merge into. The votes move to this post",
+        requiredWhenShown: true,
       }),
     boardId: z
       .string()
@@ -127,17 +132,19 @@ export const feedbackjarConfig = z
         title: "Board ID",
         showWhen: { resource: ["board", "post"], operation: ["get", "create", "getAll", "update"] },
         description: "Create: the board for the post. List: only posts of this board",
+        requiredWhen: [{ resource: ["board"] }, { operation: ["create"] }],
       }),
     title: z
       .string()
       .optional()
-      .meta(on("post", "create", "update")),
+      .meta({ ...on("post", "create", "update"), requiredWhen: { operation: ["create"] } }),
     content: z
       .string()
       .optional()
       .meta({
         showWhen: { resource: ["post", "comment"], operation: ["create", "update"] },
         ui: "textarea",
+        requiredWhen: { operation: ["create"] },
       }),
     postType: z
       .enum(POST_TYPES)
@@ -163,7 +170,11 @@ export const feedbackjarConfig = z
     status: z
       .enum(STATUSES)
       .optional()
-      .meta({ ...on("post", "update", "updateStatus"), labels: statusLabels }),
+      .meta({
+        ...on("post", "update", "updateStatus"),
+        labels: statusLabels,
+        requiredWhen: { operation: ["updateStatus"] },
+      }),
     filterStatus: z
       .enum(FILTER_STATUSES)
       .optional()
@@ -192,7 +203,7 @@ export const feedbackjarConfig = z
     query: z
       .string()
       .optional()
-      .meta({ ...on("post", "search"), title: "Search Text" }),
+      .meta({ ...on("post", "search"), title: "Search Text", requiredWhenShown: true }),
     tagIds: z
       .string()
       .optional()
@@ -229,6 +240,7 @@ export const feedbackjarConfig = z
       .meta({
         ...on("vote", "create"),
         description: "The email of the person that the vote is for",
+        requiredWhenShown: true,
       }),
     name: z
       .string()

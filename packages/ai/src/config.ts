@@ -418,6 +418,7 @@ export const aiConfig = z
         title: "Custom Model ID",
         description:
           "A model id, such as one from the List operation. For Azure: the name of the deployment",
+        requiredWhenShown: true,
       }),
     // text
     systemPrompt: z
@@ -439,6 +440,7 @@ export const aiConfig = z
         ui: "textarea",
         description:
           "The message to the model, or the description of the image. Needed when there is no image",
+        requiredWhen: { resource: ["image"] },
       }),
     imageUrls: z
       .string()
@@ -555,6 +557,7 @@ export const aiConfig = z
         ui: "code",
         description:
           "A JSON Schema as JSON. For OpenAI, set additionalProperties to false on each object",
+        requiredWhenShown: true,
       }),
     effort: z
       .enum(EFFORTS)
@@ -598,6 +601,7 @@ export const aiConfig = z
         })),
         title: "Tool Name",
         description: "The name of the tool that the model must call",
+        requiredWhenShown: true,
       }),
     disableParallelToolUse: z
       .boolean()
@@ -646,6 +650,7 @@ export const aiConfig = z
         ),
         ui: "textarea",
         description: "The text to use",
+        requiredWhen: { resource: ["embedding", "audio"] },
       }),
     dimensions: z
       .number()
@@ -879,6 +884,7 @@ export const aiConfig = z
         ),
         title: "File ID",
         description: "OpenAI: file-… Anthropic: file_… Gemini: the part after files/",
+        requiredWhenShown: true,
       }),
     // conversations
     conversationId: z
@@ -893,6 +899,7 @@ export const aiConfig = z
         ),
         title: "Conversation ID",
         description: "An ID that starts with conv_",
+        requiredWhenShown: true,
       }),
     itemId: z
       .string()
@@ -901,6 +908,7 @@ export const aiConfig = z
         ...show(rules(["openai"], { conversationItem: ["get", "delete"] })),
         title: "Item ID",
         description: "The ID of an item of the conversation",
+        requiredWhenShown: true,
       }),
     metadata: z
       .string()
@@ -910,6 +918,7 @@ export const aiConfig = z
         ui: "textarea",
         description:
           'A JSON object, for example {"topic":"demo"}. At most 16 keys. Values are text. Required to update',
+        requiredWhen: { operation: ["update"] },
       }),
     conversationItems: z
       .string()
@@ -919,6 +928,7 @@ export const aiConfig = z
         ui: "textarea",
         description:
           'A JSON array of items, for example [{"type":"message","role":"user","content":"Hello"}]. At most 20 items. Required to add',
+        requiredWhen: { resource: ["conversationItem"] },
       }),
     itemLimit: z
       .number()

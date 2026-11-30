@@ -1,5 +1,7 @@
 # @zerodot/wordpress
 
+<img src="https://raw.githubusercontent.com/zerodot-io/nodes/main/packages/wordpress/wordpress.svg" alt="WordPress logo" width="48" height="48">
+
 Manage WordPress posts, pages, users, categories, tags, comments, media, plugins, reusable blocks, and settings through the REST API. Use it to publish and sync site content.
 
 ## Install

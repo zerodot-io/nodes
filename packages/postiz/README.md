@@ -1,5 +1,7 @@
 # @zerodot/postiz
 
+<img src="https://raw.githubusercontent.com/zerodot-io/nodes/main/packages/postiz/postiz.svg" alt="Postiz logo" width="48" height="48">
+
 Create, schedule, list, and delete social media posts with the [Postiz](https://postiz.com) Public API. Manage channels, upload media, read analytics, and make AI videos and clips.
 
 ## Install

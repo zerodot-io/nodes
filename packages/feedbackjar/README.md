@@ -1,5 +1,7 @@
 # @zerodot/feedbackjar
 
+<img src="https://raw.githubusercontent.com/zerodot-io/nodes/main/packages/feedbackjar/feedbackjar.svg" alt="FeedbackJar logo" width="48" height="48">
+
 Manage feedback posts, comments, votes, boards, and tags in FeedbackJar, and start a workflow when a post or comment changes. Use it to move user feedback into your other tools.
 
 ## Install

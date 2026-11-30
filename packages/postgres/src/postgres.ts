@@ -320,6 +320,7 @@ const config = z.object({
       title: "Table",
       description: "The table you want to work on",
       hideWhen: { operation: ["executeQuery"] },
+      requiredWhenShown: true,
     }),
   query: z
     .string()
@@ -331,6 +332,7 @@ const config = z.object({
       description:
         "The SQL query to execute. You can use expressions and $1, $2, $3, etc to refer to the 'Query Parameters' set in options below.",
       showWhen: { operation: ["executeQuery"] },
+      requiredWhenShown: true,
     }),
   deleteCommand: z
     .enum(["truncate", "delete", "drop"])

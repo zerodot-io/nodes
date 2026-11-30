@@ -1,5 +1,7 @@
 # @zerodot/ai
 
+<img src="https://raw.githubusercontent.com/zerodot-io/nodes/main/packages/ai/ai.svg" alt="AI logo" width="48" height="48">
+
 Generate text, embeddings, images, and audio with OpenAI, Anthropic, Google Gemini, Mistral, Groq, xAI, DeepSeek, OpenRouter, Ollama, Azure OpenAI, Amazon Bedrock, Google Vertex AI, or any OpenAI-compatible service, in one node. Use it to add AI steps to a workflow.
 
 ## Install

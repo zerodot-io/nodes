@@ -59,6 +59,7 @@ const customModel = z
   .optional()
   .meta({
     showWhen: { model: [CUSTOM_MODEL] },
+    requiredWhenShown: true,
     title: "Custom Model ID",
     description: "A model id. The model must support tool calls",
   });

@@ -1,5 +1,7 @@
 # @zerodot/woocommerce
 
+<img src="https://raw.githubusercontent.com/zerodot-io/nodes/main/packages/woocommerce/woocommerce.svg" alt="WooCommerce logo" width="48" height="48">
+
 Manage WooCommerce customers, orders, and products, and start a workflow when a coupon, customer, order, or product is created, updated, or deleted. Use it for store sync and order automation.
 
 ## Install

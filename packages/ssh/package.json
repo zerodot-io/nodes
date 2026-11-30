@@ -1,6 +1,6 @@
 {
   "name": "@zerodot/ssh",
-  "version": "1.1.2",
+  "version": "1.2.0",
   "description": "Run commands on a server over SSH, and list, download, upload, rename, and delete files over FTP and SFTP. Use it to manage servers and to move files.",
   "license": "AGPL-3.0-only",
   "repository": {
@@ -9,7 +9,9 @@
     "directory": "packages/ssh"
   },
   "keywords": [
-    "zerodot-node-package"
+    "zerodot-node-package",
+    "developer",
+    "files"
   ],
   "type": "module",
   "main": "./dist/index.cjs",

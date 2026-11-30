@@ -1,6 +1,6 @@
 {
   "name": "@zerodot/buffer",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Create, schedule, edit, and delete posts, manage ideas, tags, notes, and content items, and read channels and metrics in Buffer.",
   "license": "AGPL-3.0-only",
   "repository": {
@@ -9,7 +9,9 @@
     "directory": "packages/buffer"
   },
   "keywords": [
-    "zerodot-node-package"
+    "zerodot-node-package",
+    "social",
+    "marketing"
   ],
   "type": "module",
   "main": "./dist/index.cjs",

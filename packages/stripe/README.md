@@ -1,5 +1,7 @@
 # @zerodot/stripe
 
+<img src="https://raw.githubusercontent.com/zerodot-io/nodes/main/packages/stripe/stripe.svg" alt="Stripe logo" width="48" height="48">
+
 Manage customers, payments, invoices, subscriptions, refunds, and coupons with Stripe. Start a workflow when Stripe sends an event. Use it for billing and payment automation.
 
 ## Install

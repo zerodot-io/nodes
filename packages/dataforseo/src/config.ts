@@ -128,6 +128,26 @@ function fieldType(
   }
 }
 
+/**
+ * The operations that need a field, as `checkRequired` in `request.ts` does: only a field that
+ * the operation always sends (kind `raw`) stops a run when it is empty.
+ */
+function requiredRules(spec: ApiSpec, field: FieldSpec): Record<string, unknown> {
+  const { req } = field;
+  if (!req) return {};
+  const operation = spec.operations
+    .filter((op) => {
+      if (!field.ops?.includes(op.value) || (req !== true && !req.includes(op.value))) return false;
+      if (field.key === "url" && (op.custom === "pageAudit" || op.custom === "parsePage")) {
+        return true;
+      }
+      const body = op.mode === "crawl" ? [...op.body, ...(spec.crawl?.body ?? [])] : op.body;
+      return body.some(([, kind, from]) => kind === "raw" && from === field.key);
+    })
+    .map((op) => op.value);
+  return operation.length > 0 ? { requiredWhen: { operation } } : {};
+}
+
 /** The show rules of a field. A field for all operations has only its extra rules. */
 function showRules(field: FieldSpec, allOps: number): Record<string, unknown> {
   const when: Record<string, unknown[]> = { ...(field.when ?? {}) };
@@ -191,7 +211,10 @@ export function buildConfig(spec: ApiSpec): NodeConfigSchema {
     .meta({ title: "Operation", ...optionMeta(operationOptions) });
 
   for (const field of spec.fields) {
-    shape[field.key] = fieldType(field, false, showRules(field, spec.operations.length));
+    shape[field.key] = fieldType(field, false, {
+      ...showRules(field, spec.operations.length),
+      ...requiredRules(spec, field),
+    });
   }
   shape.timeoutMs = z
     .number()

@@ -394,6 +394,7 @@ export const wordpressConfig = z
         title: "ID",
         placeholder: "123",
         description: "The ID of the item. For a user, use me for the user of the credential",
+        requiredWhenShown: true,
       }),
     slugKey: z
       .string()
@@ -406,6 +407,7 @@ export const wordpressConfig = z
         placeholder: "category",
         description:
           "The name of the taxonomy, post type, post status, or menu location, such as category",
+        requiredWhenShown: true,
       }),
     pluginId: z
       .string()
@@ -416,6 +418,7 @@ export const wordpressConfig = z
         placeholder: "akismet/akismet",
         description:
           "The plugin file without .php. For a plugin in a folder: folder/file, such as akismet/akismet",
+        requiredWhenShown: true,
       }),
     pluginSlug: z
       .string()
@@ -425,6 +428,7 @@ export const wordpressConfig = z
         title: "Plugin Slug",
         placeholder: "akismet",
         description: "The slug of the plugin in the WordPress.org directory",
+        requiredWhenShown: true,
       }),
     pluginStatus: z
       .enum(PLUGIN_STATUSES)
@@ -474,19 +478,25 @@ export const wordpressConfig = z
         title: "Parent ID",
         placeholder: "123",
         description: "The ID of the post, page, or block that has the revisions or autosaves",
+        requiredWhenShown: true,
       }),
 
     // user
     username: z
       .string()
       .optional()
-      .meta({ ...on({ user: ["create"] }), description: "The login name of the new user" }),
+      .meta({
+        ...on({ user: ["create"] }),
+        description: "The login name of the new user",
+        requiredWhenShown: true,
+      }),
     email: z
       .string()
       .optional()
       .meta({
         ...on({ user: ["create", "update"] }),
         description: "The email address of the user. Create needs it",
+        requiredWhen: { operation: ["create"] },
       }),
     password: z
       .string()
@@ -494,6 +504,7 @@ export const wordpressConfig = z
       .meta({
         ...on({ user: ["create", "update"] }),
         description: "The password of the user. Create needs it",
+        requiredWhen: { operation: ["create"] },
       }),
     userFields: z
       .object({
@@ -533,6 +544,7 @@ export const wordpressConfig = z
           menu: ["create", "update"],
         }),
         description: "The name of the term or menu. Create needs it",
+        requiredWhen: { operation: ["create"] },
       }),
     termFields: z
       .object({
@@ -1081,6 +1093,7 @@ export const wordpressConfig = z
         title: "User ID",
         placeholder: "me",
         description: "The ID of the user, or me for the user of the credential",
+        requiredWhenShown: true,
       }),
     uuid: z
       .string()
@@ -1089,6 +1102,7 @@ export const wordpressConfig = z
         ...on({ applicationPassword: ["get", "update", "delete"] }),
         title: "UUID",
         description: "The UUID of the application password",
+        requiredWhenShown: true,
       }),
     applicationPasswordFields: z
       .object({
@@ -1112,6 +1126,7 @@ export const wordpressConfig = z
         ...on({ theme: ["get"] }),
         placeholder: "twentytwentyfive",
         description: "The folder name of the theme (the stylesheet)",
+        requiredWhenShown: true,
       }),
     themeStatus: z
       .string()

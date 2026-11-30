@@ -62,6 +62,7 @@ const config = z.object({
       title: "New Path",
       description: "The new path of the file or folder",
       showWhen: { operation: ["rename"] },
+      requiredWhenShown: true,
     }),
   property: z
     .string()

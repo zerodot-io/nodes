@@ -304,6 +304,9 @@ export const contentfulConfig = z
         ),
         title: "Entry ID",
         description: "The ID of the entry. For Create it is optional: Contentful makes an ID",
+        requiredWhen: {
+          operation: ["get", "update", "delete", "publish", "unpublish", "archive", "unarchive"],
+        },
       }),
     contentTypeId: z
       .string()
@@ -319,6 +322,13 @@ export const contentfulConfig = z
         title: "Content Type ID",
         description:
           "The ID of the content type. For Content Type, Create it is optional: Contentful makes an ID",
+        requiredWhen: [
+          { resource: ["entry"] },
+          {
+            resource: ["contentType"],
+            operation: ["get", "update", "delete", "activate", "deactivate"],
+          },
+        ],
       }),
     fieldsJson: z
       .string()
@@ -330,6 +340,7 @@ export const contentfulConfig = z
         placeholder: '{"title": {"en-US": "Hello"}}',
         description:
           "A JSON object. Each key is a field ID. Each value is an object with a locale code as key, such as en-US",
+        requiredWhen: { operation: ["update"] },
       }),
     tagIds: z
       .string()
@@ -405,6 +416,18 @@ export const contentfulConfig = z
         ),
         title: "Asset ID",
         description: "The ID of the asset. For Create it is optional: Contentful makes an ID",
+        requiredWhen: {
+          operation: [
+            "get",
+            "update",
+            "delete",
+            "process",
+            "publish",
+            "unpublish",
+            "archive",
+            "unarchive",
+          ],
+        },
       }),
     locale: z
       .string()
@@ -527,6 +550,7 @@ export const contentfulConfig = z
           webhook: ["create", "update"],
         }),
         description: "The name of the item",
+        requiredWhenShown: true,
       }),
     description: z
       .string()
@@ -551,6 +575,7 @@ export const contentfulConfig = z
         title: "Fields",
         placeholder: '[{"id": "title", "name": "Title", "type": "Symbol"}]',
         description: "A JSON list of field definitions. See the content type of the API",
+        requiredWhen: { operation: ["update"] },
       }),
     listFilters: z
       .object({
@@ -590,6 +615,7 @@ export const contentfulConfig = z
         title: "Locale ID",
         description:
           "The ID of the locale. It is not the locale code. Use Locale, Get Many to find it",
+        requiredWhenShown: true,
       }),
     code: z
       .string()
@@ -598,6 +624,7 @@ export const contentfulConfig = z
         ...on(CMA, { locale: ["create", "update"] }),
         placeholder: "de-DE",
         description: "The locale code",
+        requiredWhenShown: true,
       }),
     localeFields: z
       .object({
@@ -631,6 +658,7 @@ export const contentfulConfig = z
         ),
         title: "Tag ID",
         description: "The ID of the tag. For Create it is the ID of the new tag",
+        requiredWhenShown: true,
       }),
     tagVisibility: z
       .enum(["public", "private"])
@@ -654,6 +682,7 @@ export const contentfulConfig = z
         ...on(CMA, { webhook: ["get", "update", "delete"] }),
         title: "Webhook ID",
         description: "The ID of the webhook definition",
+        requiredWhenShown: true,
       }),
     webhookUrl: z
       .string()
@@ -663,6 +692,7 @@ export const contentfulConfig = z
         title: "Webhook URL",
         placeholder: "https://…",
         description: "The address that Contentful calls",
+        requiredWhenShown: true,
       }),
     topics: z
       .string()
@@ -672,6 +702,7 @@ export const contentfulConfig = z
         placeholder: "Entry.publish, Asset.*",
         description:
           "Topics with commas between. A topic is Type.action. Use * for all types or all actions",
+        requiredWhenShown: true,
       }),
     webhookFields: z
       .object({
@@ -732,6 +763,7 @@ export const contentfulConfig = z
         ...on(READ, { sync: ["next"] }),
         title: "Sync Token",
         description: "The syncToken that an earlier sync gave",
+        requiredWhenShown: true,
       }),
 
     // lists

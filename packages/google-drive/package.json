@@ -1,6 +1,6 @@
 {
   "name": "@zerodot/google-drive",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Find, upload, download, copy, move, delete, and share files and folders in Google Drive. Start a workflow when a file is new or changed. Connect with Google sign-in or a service account.",
   "license": "AGPL-3.0-only",
   "repository": {
@@ -9,7 +9,9 @@
     "directory": "packages/google-drive"
   },
   "keywords": [
-    "zerodot-node-package"
+    "zerodot-node-package",
+    "files",
+    "productivity"
   ],
   "type": "module",
   "main": "./dist/index.cjs",

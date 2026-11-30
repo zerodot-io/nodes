@@ -115,6 +115,7 @@ export const discordConfig = z
           operation: ["list", "create", "get", "addRole", "removeRole", "kick"],
         },
         description: "Right-click the server in Discord and pick Copy Server ID",
+        requiredWhen: [{ resource: ["member", "guild"] }, { operation: ["list", "create"] }],
       }),
     channelId: z
       .string()
@@ -125,19 +126,32 @@ export const discordConfig = z
           resource: ["message", "channel"],
           operation: ["send", "edit", "delete", "get", "list", "react"],
         },
+        requiredWhen: [{ resource: ["message"] }, { operation: ["get", "delete"] }],
       }),
     messageId: z
       .string()
       .optional()
-      .meta({ title: "Message ID", ...on("message", "edit", "delete", "get", "react") }),
+      .meta({
+        title: "Message ID",
+        ...on("message", "edit", "delete", "get", "react"),
+        requiredWhenShown: true,
+      }),
     userId: z
       .string()
       .optional()
-      .meta({ title: "User ID", ...on("member", "get", "addRole", "removeRole", "kick") }),
+      .meta({
+        title: "User ID",
+        ...on("member", "get", "addRole", "removeRole", "kick"),
+        requiredWhenShown: true,
+      }),
     roleId: z
       .string()
       .optional()
-      .meta({ title: "Role ID", ...on("member", "addRole", "removeRole") }),
+      .meta({
+        title: "Role ID",
+        ...on("member", "addRole", "removeRole"),
+        requiredWhenShown: true,
+      }),
     // webhook with a bot credential: an interaction follow-up, or another webhook
     webhookId: z
       .string()
@@ -146,6 +160,7 @@ export const discordConfig = z
         title: "Webhook ID",
         showWhen: { authentication: ["botToken"], resource: ["webhook"] },
         description: "For a reply to an interaction: the application ID from the trigger",
+        requiredWhenShown: true,
       }),
     webhookToken: z
       .string()
@@ -154,6 +169,7 @@ export const discordConfig = z
         title: "Webhook Token",
         showWhen: { authentication: ["botToken"], resource: ["webhook"] },
         description: "For a reply to an interaction: the interaction token from the trigger",
+        requiredWhenShown: true,
       }),
     // message content
     content: z
@@ -215,6 +231,7 @@ export const discordConfig = z
       .meta({
         ...on("message", "react"),
         description: "A Unicode emoji, or a custom emoji as name:id",
+        requiredWhenShown: true,
       }),
     // webhook execute
     username: z
@@ -257,7 +274,7 @@ export const discordConfig = z
     channelName: z
       .string()
       .optional()
-      .meta({ title: "Name", ...on("channel", "create") }),
+      .meta({ title: "Name", ...on("channel", "create"), requiredWhenShown: true }),
     channelType: z
       .enum(Object.keys(CHANNEL_TYPES) as [keyof typeof CHANNEL_TYPES])
       .default("text")

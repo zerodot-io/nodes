@@ -1,5 +1,7 @@
 # @zerodot/ai-agent
 
+<img src="https://raw.githubusercontent.com/zerodot-io/nodes/main/packages/ai-agent/ai-agent.svg" alt="AI Agent logo" width="48" height="48">
+
 An AI agent with ports for a chat model, memory, and tools. Chat models of OpenAI, Anthropic, Google Gemini, Mistral, Groq, xAI, DeepSeek, OpenRouter, Ollama, Azure OpenAI, Amazon Bedrock, Google Vertex AI, or any OpenAI-compatible endpoint. Memory in zerodot or in a data table. Other workflows, MCP servers, JavaScript, and vector stores as tools. Embedding models, text splitters, a data loader, and a reranker for vector stores. Needs zerodot with node SDK 1.5.
 
 ## Install

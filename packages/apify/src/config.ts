@@ -180,6 +180,7 @@ export const apifyConfig = z
           searchable: true,
           urlPattern: ACTOR_URL_PATTERN,
         }),
+        requiredWhenShown: true,
       }),
     userActorId: z
       .string()
@@ -198,6 +199,7 @@ export const apifyConfig = z
           searchable: true,
           urlPattern: ACTOR_URL_PATTERN,
         }),
+        requiredWhenShown: true,
       }),
     actorTaskId: z
       .string()
@@ -209,6 +211,7 @@ export const apifyConfig = z
           'The ID of the task, as "username~task-name" or a plain task ID. A URL from Apify Console works too. Manage tasks at https://console.apify.com',
         placeholder: "janedoe~my-task",
         ...loadField({ loadOptions: "actorTasks", searchable: true, urlPattern: TASK_URL_PATTERN }),
+        requiredWhenShown: true,
       }),
     useCustomBody: z
       .boolean()
@@ -320,6 +323,7 @@ export const apifyConfig = z
         title: "URL",
         description: "The URL to fetch. It must start with http:// or https://",
         placeholder: "https://docs.apify.com/academy/web-scraping-for-beginners",
+        requiredWhenShown: true,
       }),
     formats: z
       .array(z.enum(WEB_FETCH_FORMATS))
@@ -368,6 +372,7 @@ export const apifyConfig = z
         title: "Run ID",
         description: "The ID of the run. A URL from Apify Console works too",
         ...loadField({ loadOptions: "runs", urlPattern: RUN_URL_PATTERN }),
+        requiredWhenShown: true,
       }),
     abortRunId: z
       .string()
@@ -376,6 +381,7 @@ export const apifyConfig = z
         showWhen: { resource: ["actorRun"], operation: ["abort"] },
         title: "Run ID",
         description: "The ID of the run to abort",
+        requiredWhenShown: true,
       }),
     gracefully: z
       .boolean()
@@ -403,6 +409,7 @@ export const apifyConfig = z
         showWhen: { resource: ["dataset"], operation: ["getItems"] },
         title: "Dataset ID",
         description: "The ID of the dataset, or username~dataset-name",
+        requiredWhenShown: true,
       }),
     options: z
       .object({
@@ -431,6 +438,7 @@ export const apifyConfig = z
         title: "Key-Value Store ID",
         description: "The ID of the key-value store",
         ...loadField({ loadOptions: "keyValueStores" }),
+        requiredWhenShown: true,
       }),
     recordKey: z
       .string()
@@ -441,6 +449,7 @@ export const apifyConfig = z
         description: "The key of the record",
         placeholder: "RECORD_KEY",
         ...loadField({ loadOptions: "recordKeys", dependsOn: ["storeId"] }),
+        requiredWhenShown: true,
       }),
 
     // paging

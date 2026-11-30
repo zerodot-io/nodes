@@ -184,6 +184,7 @@ const config = z.object({
       title: "Key",
       description: "The key to work on",
       showWhen: { operation: ["get", "set", "delete", "incr"] },
+      requiredWhenShown: true,
     }),
   propertyName: z
     .string()
@@ -265,6 +266,7 @@ const config = z.object({
       title: "List",
       description: "The name of the list",
       showWhen: { operation: ["push", "pop", "llen"] },
+      requiredWhenShown: true,
     }),
   messageData: z
     .string()
@@ -289,6 +291,7 @@ const config = z.object({
       title: "Channel",
       description: "The channel to send the message to",
       showWhen: { operation: ["publish"] },
+      requiredWhenShown: true,
     }),
   dotNotation: z
     .boolean()

@@ -3381,7 +3381,7 @@ export const spec: ApiSpec = {
     {
       key: "window",
       type: "options",
-      title: "Time Window for Google_finance_quote Graph",
+      title: "Time Window for Google Finance Quote Graph",
       default: "1D",
       options: [
         { value: "1D", label: "1 - 1D" },

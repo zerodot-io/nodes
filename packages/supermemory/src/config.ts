@@ -77,6 +77,7 @@ export const supermemoryConfig = z.object({
       ui: "textarea",
       title: "Content",
       description: "Text, conversation transcript, or URL to ingest",
+      requiredWhenShown: true,
     }),
   customId: z
     .string()
@@ -101,6 +102,7 @@ export const supermemoryConfig = z.object({
       showWhen: { operation: ["search", "deleteSemantic"] },
       title: "Query",
       description: "Natural language query to search or match memories to forget",
+      requiredWhenShown: true,
     }),
   searchMode: z
     .enum(SEARCH_MODES)
@@ -139,6 +141,7 @@ export const supermemoryConfig = z.object({
       title: "Memory IDs",
       placeholder: "mem_1, mem_2",
       description: "Comma-separated IDs or JSON array of memory IDs to soft-delete",
+      requiredWhenShown: true,
     }),
   dryRun: z
     .boolean()

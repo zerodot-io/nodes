@@ -1,5 +1,7 @@
 # @zerodot/telegram
 
+<img src="https://raw.githubusercontent.com/zerodot-io/nodes/main/packages/telegram/telegram.svg" alt="Telegram logo" width="48" height="48">
+
 Send messages and files with a Telegram bot, and start a workflow when the bot gets a message or other update. Use it to build chat bots and notifications.
 
 ## Install

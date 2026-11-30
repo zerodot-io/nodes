@@ -1,5 +1,7 @@
 # @zerodot/posthog
 
+<img src="https://raw.githubusercontent.com/zerodot-io/nodes/main/packages/posthog/posthog.svg" alt="PostHog logo" width="48" height="48">
+
 Capture events, identify users, evaluate feature flags, run HogQL queries, and manage persons, cohorts, insights, dashboards, experiments, surveys, and groups with PostHog.
 
 ## Install

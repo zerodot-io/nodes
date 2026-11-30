@@ -1,5 +1,7 @@
 # @zerodot/post-bridge
 
+<img src="https://raw.githubusercontent.com/zerodot-io/nodes/main/packages/post-bridge/post-bridge.svg" alt="Post Bridge logo" width="48" height="48">
+
 Publish and schedule social media posts with [Post Bridge](https://www.post-bridge.com). Upload media, manage social accounts, and read post results and analytics. The node uses the Post Bridge REST API (`https://api.post-bridge.com/v1`).
 
 ## Install

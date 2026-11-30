@@ -1,5 +1,7 @@
 # @zerodot/mcp
 
+<img src="https://raw.githubusercontent.com/zerodot-io/nodes/main/packages/mcp/mcp.svg" alt="MCP Call Tool logo" width="48" height="48">
+
 Call a tool on an MCP server over Streamable HTTP, and use the result in your workflow. Use it to connect to any service that has an MCP server.
 
 ## Install

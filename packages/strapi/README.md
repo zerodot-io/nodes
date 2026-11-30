@@ -1,5 +1,7 @@
 # @zerodot/strapi
 
+<img src="https://raw.githubusercontent.com/zerodot-io/nodes/main/packages/strapi/strapi.svg" alt="Strapi logo" width="48" height="48">
+
 Manage Strapi entries, single types, media, users, roles, and authentication, and start a workflow on a Strapi webhook event. Use it to read and write the content of a headless CMS.
 
 ## Install

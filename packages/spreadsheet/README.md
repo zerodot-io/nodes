@@ -1,5 +1,7 @@
 # @zerodot/spreadsheet
 
+<img src="https://raw.githubusercontent.com/zerodot-io/nodes/main/packages/spreadsheet/spreadsheet.svg" alt="Spreadsheet File logo" width="48" height="48">
+
 Read and write spreadsheet files: turn a CSV or XLSX file into rows, turn rows into a CSV or XLSX file, convert between the two formats, and list the sheets of a workbook. Use it to move table data in a workflow.
 
 ## Install

@@ -1,6 +1,6 @@
 {
   "name": "@zerodot/posthog",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Capture events, identify users, evaluate feature flags, run HogQL queries, and manage persons, cohorts, insights, dashboards, experiments, surveys, and groups with PostHog.",
   "license": "AGPL-3.0-only",
   "repository": {
@@ -9,7 +9,9 @@
     "directory": "packages/posthog"
   },
   "keywords": [
-    "zerodot-node-package"
+    "zerodot-node-package",
+    "analytics",
+    "developer"
   ],
   "type": "module",
   "main": "./dist/index.cjs",

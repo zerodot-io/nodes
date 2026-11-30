@@ -120,6 +120,7 @@ const listed = SPECS.map((spec) =>
         .optional()
         .meta({
           showWhen: { model: [CUSTOM_MODEL] },
+          requiredWhenShown: true,
           title: "Custom Model ID",
           description: "An embedding model id",
         }),

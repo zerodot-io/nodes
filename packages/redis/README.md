@@ -1,5 +1,7 @@
 # @zerodot/redis
 
+<img src="https://raw.githubusercontent.com/zerodot-io/nodes/main/packages/redis/redis.svg" alt="Redis logo" width="48" height="48">
+
 Work with a Redis database: get, set, and delete keys, use lists and counters, and publish messages. Start a workflow when a message arrives on a channel. Use it for caches, counters, and simple queues.
 
 ## Install

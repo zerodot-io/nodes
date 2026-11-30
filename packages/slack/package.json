@@ -1,6 +1,6 @@
 {
   "name": "@zerodot/slack",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Send and change messages, manage channels, find users, add reactions, and upload files with a Slack bot, and start a workflow on a Slack event, such as a new message or a mention. Use it for team notifications and chat bots.",
   "license": "AGPL-3.0-only",
   "repository": {
@@ -9,7 +9,8 @@
     "directory": "packages/slack"
   },
   "keywords": [
-    "zerodot-node-package"
+    "zerodot-node-package",
+    "communication"
   ],
   "type": "module",
   "main": "./dist/index.cjs",

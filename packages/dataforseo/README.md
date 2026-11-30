@@ -1,5 +1,7 @@
 # @zerodot/dataforseo
 
+<img src="https://raw.githubusercontent.com/zerodot-io/nodes/main/packages/dataforseo/dataforseo.svg" alt="DataForSEO logo" width="48" height="48">
+
 Use the DataForSEO API for SERP results, keyword data, backlinks, on-page audits, domain analytics, business data, app data, merchant data, content analysis, content generation, and AI optimization. Use it for SEO research and reports.
 
 ## Install

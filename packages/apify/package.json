@@ -1,6 +1,6 @@
 {
   "name": "@zerodot/apify",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Run Apify Actors and tasks, get runs, dataset items, and key-value store records, fetch web pages, and start a workflow when a run of an Actor or task ends. Use it for web scraping and data extraction.",
   "license": "AGPL-3.0-only",
   "repository": {
@@ -9,7 +9,8 @@
     "directory": "packages/apify"
   },
   "keywords": [
-    "zerodot-node-package"
+    "zerodot-node-package",
+    "developer"
   ],
   "type": "module",
   "main": "./dist/index.cjs",

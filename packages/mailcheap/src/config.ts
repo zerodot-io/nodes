@@ -208,6 +208,7 @@ export const mailcheapConfig = z
       .meta({
         ...on({ newsletter: ["get"] }),
         title: "Newsletter ID or Slug",
+        requiredWhenShown: true,
       }),
 
     // IDs
@@ -233,6 +234,7 @@ export const mailcheapConfig = z
           ],
         }),
         title: "Campaign ID",
+        requiredWhenShown: true,
       }),
     contactId: z
       .string()
@@ -244,15 +246,24 @@ export const mailcheapConfig = z
         }),
         title: "Contact ID or Email",
         description: "The ID of the contact, or the email address",
+        requiredWhenShown: true,
       }),
     segmentId: z
       .string()
       .optional()
-      .meta({ ...on({ segment: ["get", "update", "delete"] }), title: "Segment ID" }),
+      .meta({
+        ...on({ segment: ["get", "update", "delete"] }),
+        title: "Segment ID",
+        requiredWhenShown: true,
+      }),
     authorId: z
       .string()
       .optional()
-      .meta({ ...on({ author: ["update", "delete"] }), title: "Author ID" }),
+      .meta({
+        ...on({ author: ["update", "delete"] }),
+        title: "Author ID",
+        requiredWhenShown: true,
+      }),
     automationId: z
       .string()
       .optional()
@@ -261,11 +272,16 @@ export const mailcheapConfig = z
           automation: ["get", "turnOn", "turnOff", "addContact", "removeContact"],
         }),
         title: "Automation ID",
+        requiredWhenShown: true,
       }),
     domainId: z
       .string()
       .optional()
-      .meta({ ...on({ domain: ["check", "remove"] }), title: "Domain ID" }),
+      .meta({
+        ...on({ domain: ["check", "remove"] }),
+        title: "Domain ID",
+        requiredWhenShown: true,
+      }),
 
     // campaign
     subject: z
@@ -363,6 +379,7 @@ export const mailcheapConfig = z
         title: "Send At",
         description:
           "An ISO 8601 date and time, at least one minute ahead, such as 2026-10-20T09:00. Without an offset, the Time Zone option sets the clock. Otherwise it is UTC",
+        requiredWhenShown: true,
       }),
     additional: z
       .number()
@@ -407,6 +424,7 @@ export const mailcheapConfig = z
       .meta({
         ...on({ contact: ["create"] }),
         description: "The email address of the subscriber",
+        requiredWhenShown: true,
       }),
     contacts: z
       .string()
@@ -415,6 +433,7 @@ export const mailcheapConfig = z
         ...on({ contact: ["addTags", "removeTags"] }),
         title: "Contacts",
         description: "Contact IDs or email addresses with commas between. At most 1000",
+        requiredWhenShown: true,
       }),
     tags: z
       .string()
@@ -422,6 +441,7 @@ export const mailcheapConfig = z
       .meta({
         ...on({ contact: ["addTags", "removeTags"] }),
         description: "Tags with commas between. At most 10. MailCheap makes them lowercase",
+        requiredWhenShown: true,
       }),
     status: z
       .enum(SET_STATUSES)
@@ -476,6 +496,7 @@ export const mailcheapConfig = z
       .meta({
         ...on({ segment: ["create", "update"], author: ["create", "update"] }),
         description: "At most 60 characters",
+        requiredWhen: { operation: ["create"] },
       }),
     match: z
       .enum(["all", "any"])
@@ -492,6 +513,7 @@ export const mailcheapConfig = z
         ui: "code",
         description:
           'A JSON array, at most 10 conditions, such as [{"field":"tags","op":"has","value":"vip"}]. Each has "field", "op", and "value". Ops: within, not_within, never, at_least, less_than, before, since, is, is_not, contains, ends_with, has, has_not, is_set, not_set',
+        requiredWhen: { operation: ["create", "count"] },
       }),
     authorFields: z
       .object({
@@ -516,6 +538,7 @@ export const mailcheapConfig = z
       .meta({
         ...on({ domain: ["add"] }),
         description: "A domain, such as example.com. An email address or a link works too",
+        requiredWhenShown: true,
       }),
 
     // image
@@ -546,6 +569,7 @@ export const mailcheapConfig = z
         showWhen: { resource: ["image"], operation: ["upload"], imageSource: ["url"] },
         title: "Image URL",
         description: "An https:// address. PNG, JPEG, GIF, or WebP",
+        requiredWhenShown: true,
       }),
     fileName: z
       .string()

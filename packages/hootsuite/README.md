@@ -1,5 +1,7 @@
 # @zerodot/hootsuite
 
+<img src="https://raw.githubusercontent.com/zerodot-io/nodes/main/packages/hootsuite/hootsuite.svg" alt="Hootsuite logo" width="48" height="48">
+
 Schedule and manage social media posts, upload media, and read profiles, teams, and members in Hootsuite. Use it to automate your social publishing.
 
 ## Install

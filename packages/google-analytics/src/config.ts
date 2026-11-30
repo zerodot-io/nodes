@@ -495,6 +495,7 @@ export const analyticsConfig = z
           loadOptions: "properties",
           urlPattern: PROPERTY_URL_PATTERN,
         } satisfies LoadOptionsField),
+        requiredWhenShown: true,
       }),
     viewId: z
       .string()
@@ -505,11 +506,14 @@ export const analyticsConfig = z
         description:
           "The ID of the view, for example 123456. For a report, the URL of the view in Google Analytics also works",
         ...({ loadOptions: "views", urlPattern: VIEW_URL_PATTERN } satisfies LoadOptionsField),
+        requiredWhenShown: true,
       }),
-    userId: z
-      .string()
-      .optional()
-      .meta({ showWhen: USER_ACTIVITY, title: "User ID", description: "ID of a user" }),
+    userId: z.string().optional().meta({
+      showWhen: USER_ACTIVITY,
+      title: "User ID",
+      description: "ID of a user",
+      requiredWhenShown: true,
+    }),
     dateRange: z
       .enum(DATE_RANGES)
       .default("last7days")
@@ -533,6 +537,7 @@ export const analyticsConfig = z
         showWhen: report({ dateRange: ["custom"] }),
         title: "Start",
         description: "A date in ISO 8601 format, for example 2026-01-31",
+        requiredWhenShown: true,
       }),
     endDate: z
       .string()
@@ -541,6 +546,7 @@ export const analyticsConfig = z
         showWhen: report({ dateRange: ["custom"] }),
         title: "End",
         description: "A date in ISO 8601 format, for example 2026-02-28",
+        requiredWhenShown: true,
       }),
     metricsGA4: z
       .object({ metricValues: z.array(ga4MetricItem).default([]) })

@@ -307,6 +307,7 @@ export const ghostConfig = z
         ],
         title: "ID",
         description: "The ID of the item",
+        requiredWhenShown: true,
       }),
     slug: z
       .string()
@@ -318,13 +319,18 @@ export const ghostConfig = z
           identifyBy: ["slug"],
         })),
         description: "The slug of the item",
+        requiredWhenShown: true,
       }),
 
     // post and page
     title: z
       .string()
       .optional()
-      .meta({ ...isContentItem, description: "The title. Create needs it" }),
+      .meta({
+        ...isContentItem,
+        description: "The title. Create needs it",
+        requiredWhen: { operation: ["create"] },
+      }),
     content: z
       .string()
       .optional()
@@ -417,6 +423,7 @@ export const ghostConfig = z
           webhook: ["create", "update"],
         }),
         description: "The name. Create needs it for a tag, a tier, a newsletter, and an offer",
+        requiredWhen: { operation: ["create"] },
       }),
     email: z
       .string()
@@ -425,6 +432,7 @@ export const ghostConfig = z
         ...on({ member: ["create", "update"] }),
         placeholder: "ada@example.com",
         description: "The email address. Create needs it",
+        requiredWhen: { operation: ["create"] },
       }),
 
     // tag
@@ -555,6 +563,7 @@ export const ghostConfig = z
         showWhen: { resource: ["image"], operation: ["upload"], imageSource: ["url"] },
         title: "Image URL",
         description: "The address of the image to download",
+        requiredWhenShown: true,
       }),
     fileName: z
       .string()
@@ -581,7 +590,12 @@ export const ghostConfig = z
     webhookEvent: z
       .enum(EVENTS.values)
       .optional()
-      .meta({ ...on({ webhook: ["create", "update"] }), title: "Event", ...EVENTS.meta }),
+      .meta({
+        ...on({ webhook: ["create", "update"] }),
+        title: "Event",
+        ...EVENTS.meta,
+        requiredWhen: { operation: ["create"] },
+      }),
     targetUrl: z
       .string()
       .optional()
@@ -590,6 +604,7 @@ export const ghostConfig = z
         title: "Target URL",
         placeholder: "https://example.com/hook",
         description: "Ghost sends the event to this address. Create needs it",
+        requiredWhen: { operation: ["create"] },
       }),
     webhookFields: z
       .object({
