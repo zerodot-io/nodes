@@ -987,6 +987,26 @@
       "credentialTypes": []
     },
     {
+      "name": "@zerodot/plausible",
+      "label": "Plausible",
+      "summary": "Stats, events, sites, goals, and guests",
+      "description": "Query site stats, record events, and manage sites, goals, custom properties, shared links, and guests with Plausible Analytics. Use it for cloud or self-hosted Plausible.",
+      "version": "1.0.0",
+      "sdk": "^1.2",
+      "icon": "ChartLineData01Icon",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbDpzcGFjZT0icHJlc2VydmUiIHZpZXdCb3g9IjYyLjQgMCAzODcuMTggNTEyIj48bGluZWFyR3JhZGllbnQgaWQ9ImEiIHgxPSIxODkuMTEiIHgyPSIyOTYuOTAxIiB5MT0iMzIxLjYwMyIgeTI9IjEzMi45NjgiIGdyYWRpZW50VHJhbnNmb3JtPSJtYXRyaXgoMSAwIDAgLTEgMCA1MTMuOTc2KSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIG9mZnNldD0iMCIgc3R5bGU9InN0b3AtY29sb3I6IzkwOWNmNyIvPjxzdG9wIG9mZnNldD0iMSIgc3R5bGU9InN0b3AtY29sb3I6IzRiMzhkOCIvPjwvbGluZWFyR3JhZGllbnQ+PHBhdGggZD0iTTQ0OC42IDE5Mi45Yy05LjMgODkuMi04Ny4zIDE1NS41LTE3NyAxNTUuNUgyMzd2ODEuN2MwIDQ1LjItMzYuNyA4MS45LTgxLjkgODEuOWgtNjRjLTE1LjggMC0yOC43LTEyLjgtMjguNy0yOC43VjMxNS4ybDQzLTYwLjNjNy44LTEwLjkgMjIuMS0xNSAzNC40LTkuOGwyNC41IDEwLjJjMTIuMyA1LjIgMjYuNiAxLjEgMzQuMy05LjhsNTcuMy04MC40YzcuNy0xMC45IDIyLTE0LjkgMzQuMy05LjdsNDcuMSAxOS44YzEyLjMgNS4yIDI2LjYgMS4xIDM0LjMtOS44bDU1LjEtNzcuM2MxNy40IDMwLjQgMjUuOSA2Ni41IDIxLjkgMTA0LjgiIHN0eWxlPSJmaWxsOnVybCgjYSkiLz48bGluZWFyR3JhZGllbnQgaWQ9ImIiIHgxPSIxMzAuNTkzIiB4Mj0iMjQxLjY3MyIgeTE9IjUyNS41NjciIHkyPSIzMzEuMTc2IiBncmFkaWVudFRyYW5zZm9ybT0ibWF0cml4KDEgMCAwIC0xIDAgNTEzLjk3NikiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBvZmZzZXQ9IjAiIHN0eWxlPSJzdG9wLWNvbG9yOiM5MDljZjciLz48c3RvcCBvZmZzZXQ9IjEiIHN0eWxlPSJzdG9wLWNvbG9yOiM0YjM4ZDgiLz48L2xpbmVhckdyYWRpZW50PjxwYXRoIGQ9Ik05MC42IDI0Ni40YzctOS45IDE3LjItMTcuNCAyOS4xLTE5LjcgOS4zLTEuOCAxOC40LS44IDI2LjkgMi43bDI0LjQgMTAuMmMxLjQuNiAyLjkuOSA0LjQuOSAzLjcgMCA3LjItMS44IDkuNC00LjhsNTYuMy03OC45YzctOS44IDE3LjItMTcuNCAyOS4xLTE5LjcgOS4yLTEuOCAxOC4zLS44IDI2LjcgMi43bDQ3LjEgMTkuOGMxLjQuNiAyLjkuOSA0LjQuOSAzLjcgMCA3LjItMS44IDkuNC00LjhsNTktODIuOEMzODUuMyAyOC43IDMzMy43IDAgMjc1LjMgMEg5MS4xQzc1LjMgMCA2Mi41IDEyLjggNjIuNSAyOC43djI1Ny4xeiIgc3R5bGU9ImZpbGw6dXJsKCNiKSIvPjwvc3ZnPg==",
+      "nodes": [
+        {
+          "type": "plausible.api",
+          "label": "Plausible",
+          "description": "Query stats, record events, and manage sites, goals, and guests with Plausible Analytics"
+        }
+      ],
+      "credentialTypes": [
+        "plausible.apiKey"
+      ]
+    },
+    {
       "name": "@zerodot/post-bridge",
       "label": "Post Bridge",
       "summary": "Publish and schedule social media posts with Post Bridge",
@@ -1044,6 +1064,26 @@
       ],
       "credentialTypes": [
         "postgres"
+      ]
+    },
+    {
+      "name": "@zerodot/posthog",
+      "label": "PostHog",
+      "summary": "Events, persons, feature flags, insights, experiments, and surveys",
+      "description": "Capture events, identify users, evaluate feature flags, run HogQL queries, and manage persons, cohorts, insights, dashboards, experiments, surveys, and groups with PostHog.",
+      "version": "1.0.0",
+      "sdk": "^1.2",
+      "icon": "ChartLineData01Icon",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MiAyOCIgd2lkdGg9IjUyIiBoZWlnaHQ9IjI4Ij48cGF0aCBmaWxsPSJ1cmwoI2xvZ28tanVtcC1wNikiIGQ9Ik0xMC43NCA3LjE2IDQuNTQuOEEyLjY2IDIuNjYgMCAwIDAgMCAyLjY2VjcuNWwxMC43NCAxMS4xOHoiLz48cGF0aCBmaWxsPSJ1cmwoI2xvZ28tanVtcC1wNykiIGQ9Ik05LjE5IDI4aDEuNTV2LTkuMzJMMCA3LjV2MTAuNzN6Ii8+PHBhdGggZmlsbD0idXJsKCNsb2dvLWp1bXAtcDgpIiBkPSJNMCAyNS40MUEyLjYgMi42IDAgMCAwIDIuNTggMjhIOS4yTDAgMTguMjN6Ii8+PHBhdGggZmlsbD0idXJsKCNsb2dvLWp1bXAtcDMpIiBkPSJNMTAuNzQgMi42NnY0LjVsMTEuMjIgMTEuNTJWNy42M0wxNS4zLjhhMi42NiAyLjY2IDAgMCAwLTQuNTYgMS44NiIvPjxwYXRoIGZpbGw9InVybCgjbG9nby1qdW1wLXA0KSIgZD0iTTEwLjc0IDI4aDguOTZsLTguOTYtOS4zMnoiLz48cGF0aCBmaWxsPSJ1cmwoI2xvZ28tanVtcC1wNSkiIGQ9Ik0xMC43NCA3LjE2djExLjUyTDE5LjcgMjhoMi4yNnYtOS4zMnoiLz48cGF0aCBmaWxsPSJ1cmwoI2xvZ28tanVtcC1wMCkiIGQ9Ik0yMS45NiAyLjY3djQuOTZsMTEuMyAxMS42aC4wMlY3Ljc1TDI2LjYzLjg1YTIuOCAyLjggMCAwIDAtMi0uODUgMi42NyAyLjY3IDAgMCAwLTIuNjcgMi42NyIvPjxwYXRoIGZpbGw9InVybCgjbG9nby1qdW1wLXAxKSIgZD0iTTIxLjk2IDcuNjN2MTEuMDVMMzEuMDMgMjhoMi4yNXYtOC43NXoiLz48cGF0aCBmaWxsPSJ1cmwoI2xvZ28tanVtcC1wMikiIGQ9Ik0yMS45NiAyOGg5LjA3bC05LjA3LTkuMzJ6Ii8+PHBhdGggZmlsbD0iIzExMSIgZD0iTTUxLjY2IDI1LjIyQTEuOSAxLjkgMCAwIDAgNTAgMjMuMzNsLS4zNC0uMDRjLTEtLjEzLTEuOTQtLjYtMi42NS0xLjMzTDMzLjI4IDcuNzVWMjhINDlhMi42NiAyLjY2IDAgMCAwIDIuNjctMi42N3pNMzkuMiAyMy41NGgtLjA5YTEuNzggMS43OCAwIDEgMSAuMSAwIi8+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJsb2dvLWp1bXAtcDAiIHgxPSIyMS45NiIgeDI9IjMzLjI4IiB5MT0iOS42MiIgeTI9IjkuNjIiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBzdG9wLWNvbG9yPSIjZmZkODQ5Ii8+PHN0b3Agb2Zmc2V0PSIuOTYiIHN0b3AtY29sb3I9IiNmYmFlMDEiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ibG9nby1qdW1wLXAxIiB4MT0iMjEuOTYiIHgyPSIzMy4yOCIgeTE9IjE3LjgxIiB5Mj0iMTcuODEiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBzdG9wLWNvbG9yPSIjZmZiNzAwIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZjlhYTAxIi8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9ImxvZ28tanVtcC1wMiIgeDE9IjIxLjk2IiB4Mj0iMzEuMDMiIHkxPSIyMy4zNCIgeTI9IjIzLjM0IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHN0b3Agc3RvcC1jb2xvcj0iI2ZmOTUwMCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2Y4YWEwMCIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJsb2dvLWp1bXAtcDMiIHgxPSIxMC43NCIgeDI9IjIxLjk2IiB5MT0iOS4zNCIgeTI9IjkuMzQiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBzdG9wLWNvbG9yPSIjZmY2NTFlIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZTQ0MDBhIi8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9ImxvZ28tanVtcC1wNCIgeDE9IjEwLjc0IiB4Mj0iMTkuNyIgeTE9IjIzLjM0IiB5Mj0iMjMuMzQiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBzdG9wLWNvbG9yPSIjYzQyYzAwIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZDYzNjAwIi8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9ImxvZ28tanVtcC1wNSIgeDE9IjEwLjc0IiB4Mj0iMjEuOTYiIHkxPSIxNy41OCIgeTI9IjE3LjU4IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHN0b3Agc3RvcC1jb2xvcj0iI2VmM2MwMCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2Q2MzYwMSIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJsb2dvLWp1bXAtcDYiIHgxPSIwIiB4Mj0iMTAuNzQiIHkxPSI5LjM0IiB5Mj0iOS4zNCIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIHN0b3AtY29sb3I9IiMzZjgwZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwODRmZTAiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ibG9nby1qdW1wLXA3IiB4MT0iMCIgeDI9IjEwLjc0IiB5MT0iMTcuNzUiIHkyPSIxNy43NSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIHN0b3AtY29sb3I9IiMwMjU1ZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwMTQ1ZDIiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ibG9nby1qdW1wLXA4IiB4MT0iMCIgeDI9IjkuMTkiIHkxPSIyMy4xMSIgeTI9IjIzLjExIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHN0b3Agc3RvcC1jb2xvcj0iIzAwNDFjNiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzAwNDVkMCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjwvc3ZnPg==",
+      "nodes": [
+        {
+          "type": "posthog.api",
+          "label": "PostHog",
+          "description": "Capture events, evaluate feature flags, run HogQL queries, and manage persons, cohorts, insights, and experiments with PostHog"
+        }
+      ],
+      "credentialTypes": [
+        "posthog.apiKey"
       ]
     },
     {
@@ -1141,6 +1181,26 @@
         "shopify.accessToken",
         "shopify.apiKey",
         "shopify.oauth2"
+      ]
+    },
+    {
+      "name": "@zerodot/simple-analytics",
+      "label": "Simple Analytics",
+      "summary": "Stats, events, raw data export, and websites",
+      "description": "Read page view stats and events, export raw data points, and list or add websites with Simple Analytics. Use it for privacy friendly web analytics in a workflow.",
+      "version": "1.0.0",
+      "sdk": "^1.2",
+      "icon": "ChartHistogramIcon",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjRkY0RjY0IiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+U2ltcGxlIEFuYWx5dGljczwvdGl0bGU+PHBhdGggZD0iTTEuMDE5IDEzLjAxOWgzLjg0OVYyNGgtMy44NXptOC45NDMtNi42OGgzLjg1VjI0aC0zLjg1ek0xOS4xMzIgMGgzLjg1djI0aC0zLjg1eiIvPjwvc3ZnPg==",
+      "nodes": [
+        {
+          "type": "simpleAnalytics.api",
+          "label": "Simple Analytics",
+          "description": "Read stats and events, export raw data points, and manage websites"
+        }
+      ],
+      "credentialTypes": [
+        "simpleAnalytics.apiKey"
       ]
     },
     {
@@ -1340,6 +1400,26 @@
       ],
       "credentialTypes": [
         "twilio.account"
+      ]
+    },
+    {
+      "name": "@zerodot/umami",
+      "label": "Umami",
+      "summary": "Website stats, events, sessions, reports, teams, and event sending",
+      "description": "Read website analytics, manage websites, teams, goals, funnels, links, and pixels, and send events with Umami Cloud or a self-hosted Umami server. Use it to feed analytics into a workflow.",
+      "version": "1.0.0",
+      "sdk": "^1.2",
+      "icon": "ChartLineData01Icon",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbDpzcGFjZT0icHJlc2VydmUiIHZpZXdCb3g9IjAgMCAyMCAyMCI+PGNpcmNsZSBjeD0iMTAiIGN5PSI5LjQiIHI9IjgiIHN0eWxlPSJmaWxsOm5vbmU7c3Ryb2tlOiMwMDA7c3Ryb2tlLXdpZHRoOi45MzQ2O3N0cm9rZS1taXRlcmxpbWl0OjEwIi8+PHBhdGggZD0iTTE5LjMgNy4ySC43Yy0uNCAwLS43LjMtLjcuN3YxLjJjMCA1LjUgNC41IDEwIDEwIDEwIDUuNCAwIDkuOS00LjMgMTAtOS44VjcuOWMwLS40LS4zLS43LS43LS43Ii8+PC9zdmc+",
+      "nodes": [
+        {
+          "type": "umami.api",
+          "label": "Umami",
+          "description": "Read website analytics, manage websites, teams, and reports, and send events with Umami"
+        }
+      ],
+      "credentialTypes": [
+        "umami.account"
       ]
     },
     {
