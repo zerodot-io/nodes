@@ -1,5 +1,7 @@
 # @zerodot/simple-analytics
 
+<img src="https://raw.githubusercontent.com/zerodot-io/nodes/main/packages/simple-analytics/simple-analytics.svg" alt="Simple Analytics logo" width="48" height="48">
+
 Read page view stats and events, export raw data points, and list or add websites with Simple Analytics. Use it for privacy friendly web analytics in a workflow.
 
 ## Install

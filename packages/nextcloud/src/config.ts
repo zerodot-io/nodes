@@ -233,6 +233,22 @@ export const nextcloudConfig = z
         placeholder: "/Documents/report.pdf",
         description:
           "Path in Nextcloud, such as /Documents/report.pdf. For List or Search, leave empty for the root folder",
+        requiredWhen: [
+          {
+            resource: ["file"],
+            operation: [
+              "get",
+              "download",
+              "createFromText",
+              "copy",
+              "move",
+              "delete",
+              "setFavorite",
+            ],
+          },
+          { resource: ["folder"], operation: ["create", "get", "copy", "move", "delete"] },
+          { resource: ["share"], operation: ["create"] },
+        ],
       }),
     destinationPath: z
       .string()
@@ -242,6 +258,7 @@ export const nextcloudConfig = z
         title: "Destination Path",
         placeholder: "/Archive/report.pdf",
         description: "Target path for the copied or moved file or folder",
+        requiredWhenShown: true,
       }),
     overwrite: z
       .boolean()
@@ -368,6 +385,7 @@ export const nextcloudConfig = z
         title: "Share ID",
         description: "Numeric ID of the share",
         ...loads("getShares", false),
+        requiredWhenShown: true,
       }),
     shareType: z
       .enum(SHARE_TYPES)
@@ -393,6 +411,7 @@ export const nextcloudConfig = z
         hideWhen: { shareType: ["3"] },
         title: "Share With",
         description: "User name, group ID, email address, federated ID, circle ID, or room token",
+        requiredWhenShown: true,
       }),
     permissions: z
       .number()
@@ -473,6 +492,7 @@ export const nextcloudConfig = z
         title: "Trash Item",
         description: "Trashbin item name (from Trashbin List, e.g. report.pdf.d1700000000)",
         ...loads("getTrashItems", false),
+        requiredWhenShown: true,
       }),
 
     // User & Group fields
@@ -484,6 +504,7 @@ export const nextcloudConfig = z
         title: "User ID",
         description: "Nextcloud user ID",
         ...loads("getUsers"),
+        requiredWhenShown: true,
       }),
     userPassword: z
       .string()
@@ -551,6 +572,7 @@ export const nextcloudConfig = z
         ...show(rule("user", "update")),
         title: "Value",
         description: "New value for the selected field",
+        requiredWhenShown: true,
       }),
     groupId: z
       .string()
@@ -560,6 +582,7 @@ export const nextcloudConfig = z
         title: "Group ID",
         description: "Name or ID of the group",
         ...loads("getGroups"),
+        requiredWhenShown: true,
       }),
 
     timeoutMs: z.number().int().min(1000).max(300_000).default(30_000).meta({

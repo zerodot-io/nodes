@@ -433,6 +433,7 @@ export const hubspotConfig = z
           { resource: ["contactList"], operation: ["add"], by: ["email"] },
         ],
         description: "The email address of the contact",
+        requiredWhenShown: true,
       }),
     contactFields: collectionOf(
       CONTACT_FIELDS,
@@ -479,6 +480,7 @@ export const hubspotConfig = z
         ),
         title: "Contact ID",
         description: "The ID of the contact. This is not the email, but a number such as 1485",
+        requiredWhenShown: true,
       }),
     contactOptions: z
       .object({
@@ -539,6 +541,7 @@ export const hubspotConfig = z
         ],
         title: "Contact ID",
         description: "The ID of the contact to add or to remove",
+        requiredWhenShown: true,
       }),
     listId: z
       .number()
@@ -549,13 +552,17 @@ export const hubspotConfig = z
         title: "List ID",
         description:
           "The ID of the list, as HubSpot shows it (the ILS list ID). HubSpot allows only static lists",
+        requiredWhenShown: true,
       }),
 
     // COMPANY
     name: z
       .string()
       .optional()
-      .meta({ showWhen: { resource: ["company"], operation: ["create"] } }),
+      .meta({
+        showWhen: { resource: ["company"], operation: ["create"] },
+        requiredWhenShown: true,
+      }),
     companyFields: collectionOf(COMPANY_CREATE_FIELDS, { customProperties }, COMPANY_LOADERS)
       .default({})
       .meta({ ui: "collection", ...on({ company: ["create"] }), title: "Company Properties" }),
@@ -571,6 +578,7 @@ export const hubspotConfig = z
           "hubspot\\.com/contacts/\\d+/(?:record|objects)/0-2/(\\d+)",
         ),
         title: "Company ID",
+        requiredWhenShown: true,
       }),
     companyUpdateFields: collectionOf(COMPANY_UPDATE_FIELDS, { customProperties }, COMPANY_LOADERS)
       .default({})
@@ -625,6 +633,7 @@ export const hubspotConfig = z
       .meta({
         showWhen: { resource: ["company"], operation: ["searchByDomain"] },
         description: "The website domain of the company, such as example.com",
+        requiredWhenShown: true,
       }),
     domainOptions: z
       .object({
@@ -648,6 +657,7 @@ export const hubspotConfig = z
         title: "Deal Stage",
         description:
           "The ID of the deal stage. The deal needs a stage. See the CRM Pipelines API for stages",
+        requiredWhenShown: true,
       }),
     dealFields: collectionOf(
       DEAL_CREATE_FIELDS,
@@ -680,6 +690,7 @@ export const hubspotConfig = z
           "hubspot\\.com/contacts/\\d+/(?:record|objects)/0-3/(\\d+)",
         ),
         title: "Deal ID",
+        requiredWhenShown: true,
       }),
     dealUpdateFields: collectionOf(DEAL_UPDATE_FIELDS, { customProperties }, DEAL_UPDATE_LOADERS)
       .default({})
@@ -749,6 +760,7 @@ export const hubspotConfig = z
         description:
           "The type of the engagement. The CRM API keeps each type in its own object, so every operation needs it",
         labels: { call: "Call", email: "Email", meeting: "Meeting", task: "Task" },
+        requiredWhenShown: true,
       }),
     dueDate: z
       .string()
@@ -802,6 +814,7 @@ export const hubspotConfig = z
         ...on({ engagement: ["delete", "get"] }),
         ...load("engagements", ["type"]),
         title: "Engagement ID",
+        requiredWhenShown: true,
       }),
 
     // TICKET
@@ -813,6 +826,7 @@ export const hubspotConfig = z
         ...load("ticketPipelines"),
         title: "Pipeline ID",
         description: "The ID of the pipeline of the ticket",
+        requiredWhenShown: true,
       }),
     stageId: z
       .string()
@@ -822,12 +836,14 @@ export const hubspotConfig = z
         ...load("ticketStages", [".pipelineId"]),
         title: "Stage ID",
         description: "The ID of the stage in the pipeline of the ticket",
+        requiredWhenShown: true,
       }),
     ticketName: z
       .string()
       .optional()
       .meta({
         showWhen: { resource: ["ticket"], operation: ["create"] },
+        requiredWhenShown: true,
       }),
     ticketFields: collectionOf(
       TICKET_CREATE_FIELDS,
@@ -859,6 +875,7 @@ export const hubspotConfig = z
           "hubspot\\.com/contacts/\\d+/(?:record|objects)/0-5/(\\d+)",
         ),
         title: "Ticket ID",
+        requiredWhenShown: true,
       }),
     ticketUpdateFields: collectionOf(
       TICKET_UPDATE_FIELDS,

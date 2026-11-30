@@ -1,6 +1,6 @@
 {
   "name": "@zerodot/mailgun",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Send emails with Mailgun, with text, HTML, attachments, tags, tracking, templates, and scheduled delivery, and start a workflow on a Mailgun event such as delivered, opened, clicked, or failed. Use it for transactional and bulk email.",
   "license": "AGPL-3.0-only",
   "repository": {
@@ -9,7 +9,9 @@
     "directory": "packages/mailgun"
   },
   "keywords": [
-    "zerodot-node-package"
+    "zerodot-node-package",
+    "email",
+    "developer"
   ],
   "type": "module",
   "main": "./dist/index.cjs",

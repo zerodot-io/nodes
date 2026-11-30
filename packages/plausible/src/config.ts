@@ -161,6 +161,7 @@ export const plausibleConfig = z
         }),
         title: "Site ID",
         description: "The domain of the site, as you added it to Plausible",
+        requiredWhenShown: true,
       }),
 
     // stats v2
@@ -192,6 +193,7 @@ export const plausibleConfig = z
         showWhen: { resource: ["stats"], operation: ["query"], dateRange: ["custom"] },
         title: "From",
         description: "ISO 8601 date or date-time, such as 2024-01-01",
+        requiredWhenShown: true,
       }),
     dateRangeTo: z
       .string()
@@ -200,6 +202,7 @@ export const plausibleConfig = z
         showWhen: { resource: ["stats"], operation: ["query"], dateRange: ["custom"] },
         title: "To",
         description: "ISO 8601 date or date-time, such as 2024-07-01",
+        requiredWhenShown: true,
       }),
     metrics: z
       .array(z.enum(METRICS))
@@ -330,6 +333,7 @@ export const plausibleConfig = z
         ],
         description:
           "Breakdown: the property to group by, such as visit:source. Custom property: its name",
+        requiredWhenShown: true,
       }),
     page: z
       .number()
@@ -348,6 +352,7 @@ export const plausibleConfig = z
       .meta({
         ...on({ event: ["send"], site: ["create", "update"] }),
         description: "The domain of the site in Plausible",
+        requiredWhen: [{ resource: ["event"] }, { operation: ["create"] }],
       }),
     eventName: z
       .string()
@@ -359,6 +364,7 @@ export const plausibleConfig = z
         ],
         title: "Event Name",
         description: "For an event: pageview, or the name of a custom event",
+        requiredWhenShown: true,
       }),
     url: z
       .string()
@@ -367,6 +373,7 @@ export const plausibleConfig = z
         ...on({ event: ["send"] }),
         title: "URL",
         description: "The URL of the page, such as https://example.com/pricing",
+        requiredWhenShown: true,
       }),
     referrer: z
       .string()
@@ -410,6 +417,7 @@ export const plausibleConfig = z
         ...on({ event: ["send"] }),
         title: "User-Agent",
         description: "The User-Agent header. Plausible needs it to count unique visitors",
+        requiredWhenShown: true,
       }),
     forwardedFor: z
       .string()
@@ -472,6 +480,7 @@ export const plausibleConfig = z
       .meta({
         ...on({ sharedLink: ["findOrCreate"] }),
         description: "The name of the shared link",
+        requiredWhenShown: true,
       }),
 
     // goal
@@ -490,6 +499,7 @@ export const plausibleConfig = z
         showWhen: { resource: ["goal"], operation: ["findOrCreate"], goalType: ["page"] },
         title: "Page Path",
         description: "A path, such as /register. It can have wildcards",
+        requiredWhenShown: true,
       }),
     displayName: z
       .string()
@@ -512,13 +522,14 @@ export const plausibleConfig = z
       .meta({
         ...on({ goal: ["delete"] }),
         title: "Goal ID",
+        requiredWhenShown: true,
       }),
 
     // guest
     email: z
       .string()
       .optional()
-      .meta({ ...on({ guest: ["invite", "delete"] }) }),
+      .meta({ ...on({ guest: ["invite", "delete"] }), requiredWhenShown: true }),
     role: z
       .enum(GUEST_ROLES)
       .default("viewer")

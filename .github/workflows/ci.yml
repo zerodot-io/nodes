@@ -18,6 +18,7 @@ jobs:
       - run: pnpm run check-types
       - run: pnpm run test
       - run: pnpm run build
+      - run: pnpm run check-labels
       # catalog.json depends on what is on npm, so CI only checks that the script runs.
       # The catalog workflow writes the file.
       - run: pnpm run catalog

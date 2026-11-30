@@ -226,15 +226,19 @@ export const posthogConfig = z
         title: "ID",
         description:
           "The ID of the item. For an insight it is the number ID. For a query it is the query ID. For a session recording it is the recording ID",
+        requiredWhenShown: true,
       }),
 
     // event
-    event: text("Event", 'The name of the event, such as "button_clicked"'),
+    event: text("Event", 'The name of the event, such as "button_clicked"').meta({
+      requiredWhen: { resource: ["event"], operation: ["capture"] },
+    }),
     distinct_id: text("Distinct ID", "The ID of the user, in your app").meta({
       ...on({
         event: ["capture", "identify", "alias", "groupIdentify"],
         featureFlag: ["evaluate"],
       }),
+      requiredWhenShown: true,
     }),
     properties: z
       .string()
@@ -247,6 +251,7 @@ export const posthogConfig = z
         title: "Properties",
         ui: "code",
         description: "A JSON object",
+        requiredWhen: { resource: ["person"] },
       }),
     timestamp: text("Timestamp", "An ISO 8601 date and time. Empty: the time of the call").meta(
       on({ event: ["capture"] }),
@@ -263,10 +268,12 @@ export const posthogConfig = z
         ui: "code",
         description:
           'A JSON array of events. Each event has "event", "distinct_id", and optional "properties" and "timestamp"',
+        requiredWhenShown: true,
       }),
-    alias: text("Alias", "The new distinct ID that points to the person").meta(
-      on({ event: ["alias"] }),
-    ),
+    alias: text("Alias", "The new distinct ID that points to the person").meta({
+      ...on({ event: ["alias"] }),
+      requiredWhenShown: true,
+    }),
     set: z
       .string()
       .optional()
@@ -289,9 +296,10 @@ export const posthogConfig = z
       "$anon_distinct_id",
       "The anonymous ID to merge into the distinct ID",
     ).meta(on({ event: ["identify"] })),
-    group_type: text("Group Type", 'The type of the group, such as "company"').meta(
-      on({ event: ["groupIdentify"] }),
-    ),
+    group_type: text("Group Type", 'The type of the group, such as "company"').meta({
+      ...on({ event: ["groupIdentify"] }),
+      requiredWhenShown: true,
+    }),
     group_set: z
       .string()
       .optional()
@@ -331,6 +339,7 @@ export const posthogConfig = z
         { resource: ["featureFlag"], operation: [...WRITE] },
         { resource: ["person", "group"], operation: ["updateProperty", "deleteProperty"] },
       ],
+      requiredWhen: { resource: ["person", "group"] },
     }),
     value: z
       .string()
@@ -339,6 +348,7 @@ export const posthogConfig = z
         ...on({ person: ["updateProperty"], group: ["updateProperty"] }),
         title: "Value",
         description: "A JSON value, such as 5 or true. Other text is a text value",
+        requiredWhenShown: true,
       }),
 
     // person
@@ -368,8 +378,14 @@ export const posthogConfig = z
     ),
 
     // cohort
-    person_ids: text("Person UUIDs", "Comma separated").meta(on({ cohort: ["addPersons"] })),
-    person_id: text("Person UUID").meta(on({ cohort: ["removePerson"] })),
+    person_ids: text("Person UUIDs", "Comma separated").meta({
+      ...on({ cohort: ["addPersons"] }),
+      requiredWhenShown: true,
+    }),
+    person_id: text("Person UUID").meta({
+      ...on({ cohort: ["removePerson"] }),
+      requiredWhenShown: true,
+    }),
 
     // create and update
     name: text("Name").meta({
@@ -514,9 +530,10 @@ export const posthogConfig = z
       .optional()
       .meta({ ...on({ experiment: ["end", "shipVariant"] }), title: "Conclusion" }),
     conclusion_comment: text("Conclusion Comment").meta(on({ experiment: ["end", "shipVariant"] })),
-    variant_key: text("Variant Key", "The variant that everyone gets").meta(
-      on({ experiment: ["shipVariant"] }),
-    ),
+    variant_key: text("Variant Key", "The variant that everyone gets").meta({
+      ...on({ experiment: ["shipVariant"] }),
+      requiredWhenShown: true,
+    }),
     release_to_everyone: z
       .boolean()
       .optional()
@@ -539,10 +556,12 @@ export const posthogConfig = z
         }),
         title: "Group Type Index",
         description: "The index of the group type, from 0 to 4. Get Types shows the indexes",
+        requiredWhenShown: true,
       }),
-    group_key: text("Group Key", "The key of the group, such as a company ID").meta(
-      on({ group: ["create", "find", "updateProperty", "deleteProperty", "getRelated"] }),
-    ),
+    group_key: text("Group Key", "The key of the group, such as a company ID").meta({
+      ...on({ group: ["create", "find", "updateProperty", "deleteProperty", "getRelated"] }),
+      requiredWhenShown: true,
+    }),
     group_properties: z
       .string()
       .optional()

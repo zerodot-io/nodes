@@ -1,6 +1,6 @@
 {
   "name": "@zerodot/hubspot",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Manage HubSpot contacts, companies, deals, tickets, engagements, and contact lists, and start a workflow when a HubSpot app webhook event happens. Use it for CRM sync and sales automation.",
   "license": "AGPL-3.0-only",
   "repository": {
@@ -9,7 +9,9 @@
     "directory": "packages/hubspot"
   },
   "keywords": [
-    "zerodot-node-package"
+    "zerodot-node-package",
+    "crm",
+    "marketing"
   ],
   "type": "module",
   "main": "./dist/index.cjs",

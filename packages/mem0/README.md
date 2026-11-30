@@ -1,5 +1,7 @@
 # @zerodot/mem0
 
+<img src="https://raw.githubusercontent.com/zerodot-io/nodes/main/packages/mem0/mem0.svg" alt="Mem0 logo" width="48" height="48">
+
 Add, search, list, update, and delete long-term memories with [Mem0](https://mem0.ai), keep persistent AI Agent memory, and expose Mem0 search/save tools to an AI Agent. Supports both Mem0 Cloud and self-hosted OSS servers.
 
 ## Install

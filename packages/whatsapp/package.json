@@ -1,6 +1,6 @@
 {
   "name": "@zerodot/whatsapp",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Send WhatsApp messages and templates, upload and manage media with the WhatsApp Business Cloud API, wait for a reply, and start a workflow on WhatsApp webhook events.",
   "license": "AGPL-3.0-only",
   "repository": {
@@ -9,7 +9,8 @@
     "directory": "packages/whatsapp"
   },
   "keywords": [
-    "zerodot-node-package"
+    "zerodot-node-package",
+    "communication"
   ],
   "type": "module",
   "main": "./dist/index.cjs",

@@ -1,5 +1,7 @@
 # @zerodot/contentful
 
+<img src="https://raw.githubusercontent.com/zerodot-io/nodes/main/packages/contentful/contentful.svg" alt="Contentful logo" width="48" height="48">
+
 Read and manage Contentful entries, assets, content types, locales, tags, environments, and webhooks with the Delivery, Preview, and Management APIs, and start a workflow on a content event.
 
 ## Install

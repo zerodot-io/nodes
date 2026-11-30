@@ -1,5 +1,7 @@
 # @zerodot/slack
 
+<img src="https://raw.githubusercontent.com/zerodot-io/nodes/main/packages/slack/slack.svg" alt="Slack logo" width="48" height="48">
+
 Send and change messages, manage channels, find users, add reactions, and upload files with a Slack bot, and start a workflow on a Slack event, such as a new message or a mention. Use it for team notifications and chat bots.
 
 ## Install

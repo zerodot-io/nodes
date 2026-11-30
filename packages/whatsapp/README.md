@@ -1,5 +1,7 @@
 # WhatsApp
 
+<img src="https://raw.githubusercontent.com/zerodot-io/nodes/main/packages/whatsapp/whatsapp.svg" alt="WhatsApp logo" width="48" height="48">
+
 Send WhatsApp messages with the **WhatsApp Business Cloud API** of Meta. Upload and manage media. Wait for an answer from a person. Start a workflow on WhatsApp webhook events.
 
 The node speaks to the Graph API (`graph.facebook.com`). The version is a field of the node. The default is `v23.0`.

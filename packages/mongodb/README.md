@@ -1,5 +1,7 @@
 # @zerodot/mongodb
 
+<img src="https://raw.githubusercontent.com/zerodot-io/nodes/main/packages/mongodb/mongodb.svg" alt="MongoDB logo" width="48" height="48">
+
 Find, insert, update, delete, and aggregate documents in a MongoDB collection. Use it to read and write the data of your app in MongoDB.
 
 ## Install

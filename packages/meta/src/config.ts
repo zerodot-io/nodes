@@ -95,6 +95,7 @@ export const metaConfig = z
         title: "Instagram Account ID",
         description:
           "ID of the Instagram Business or Creator account. Get it from /me/accounts, or leave empty for getQuota and getAccount to use /me",
+        requiredWhen: { operation: ["publish", "createContainer", "publishContainer", "getQuota"] },
       }),
     pageId: z
       .string()
@@ -103,6 +104,7 @@ export const metaConfig = z
         ...on({ facebook: ["publish", "getPage"] }),
         title: "Page ID",
         description: "ID of the Facebook Page. Get it from /me/accounts",
+        requiredWhenShown: true,
       }),
     threadsUserId: z
       .string()
@@ -112,6 +114,7 @@ export const metaConfig = z
         title: "Threads User ID",
         description:
           "ID of the Threads user. Get it from Get Profile. Get Profile itself works without it",
+        requiredWhenShown: true,
       }),
     // media types
     instagramMediaType: z
@@ -173,6 +176,7 @@ export const metaConfig = z
           { resource: ["facebook"], operation: ["publish"], facebookMediaType: ["photo", "video"] },
           { resource: ["threads"], operation: ["publish"], threadsMediaType: ["image", "video"] },
         ],
+        requiredWhenShown: true,
       }),
     coverUrl: z
       .string()
@@ -195,6 +199,7 @@ export const metaConfig = z
         title: "Media URLs",
         description:
           "Public HTTPS addresses of the items, with commas between. At most 10 for Instagram, 20 for Threads",
+        requiredWhenShown: true,
       }),
     caption: z
       .string()
@@ -223,6 +228,10 @@ export const metaConfig = z
         ],
         ui: "textarea",
         description: "The text of the post. At most 500 characters for Threads",
+        requiredWhen: [
+          { resource: ["threads"], threadsMediaType: ["text"] },
+          { resource: ["facebook"], facebookMediaType: ["text"] },
+        ],
       }),
     // containers
     containerId: z
@@ -232,6 +241,7 @@ export const metaConfig = z
         ...on({ instagram: ["checkContainer"], threads: ["checkContainer"] }),
         title: "Container ID",
         description: "The ID that Create Container gave",
+        requiredWhenShown: true,
       }),
     creationId: z
       .string()
@@ -240,6 +250,7 @@ export const metaConfig = z
         ...on({ instagram: ["publishContainer"], threads: ["publishContainer"] }),
         title: "Container ID",
         description: "The ID that Create Container gave, after Check Container said FINISHED",
+        requiredWhenShown: true,
       }),
     // waiting for the media to be ready
     pollIntervalMs: z

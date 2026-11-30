@@ -1,5 +1,7 @@
 # @zerodot/supermemory
 
+<img src="https://raw.githubusercontent.com/zerodot-io/nodes/main/packages/supermemory/supermemory.svg" alt="Supermemory logo" width="48" height="48">
+
 Add documents and conversations, search memories and chunks, fetch user profiles, forget memories, keep persistent AI Agent memory, and expose Supermemory tools to an AI Agent via the [Supermemory](https://supermemory.ai) REST API (`/ns/{namespace}/...`).
 
 ## Install

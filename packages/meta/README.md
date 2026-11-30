@@ -1,5 +1,7 @@
 # Meta
 
+<img src="https://raw.githubusercontent.com/zerodot-io/nodes/main/packages/meta/meta.svg" alt="Meta logo" width="48" height="48">
+
 Publish to **Instagram**, **Facebook Pages**, and **Threads** with one node, and start a workflow on a Meta webhook.
 
 The node speaks to the Graph API (`graph.facebook.com`) and the Threads API (`graph.threads.net`). One credential works for all three platforms: a long-lived access token of a Meta app.

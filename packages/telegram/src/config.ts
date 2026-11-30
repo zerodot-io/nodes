@@ -123,6 +123,15 @@ export const additionalFields = z
   .catchall(z.unknown());
 
 const forOperations = (...operations: Operation[]) => ({ showWhen: { operation: operations } });
+/** The field is necessary at run time when it shows. */
+const requiredFor = (...operations: Operation[]) => ({
+  ...forOperations(...operations),
+  requiredWhenShown: true,
+});
+/** An edit of an inline message uses `inlineMessageId`, not a chat and a message. */
+const NOT_FOR_INLINE = {
+  hideWhen: { operation: ["editMessageText"], messageType: ["inlineMessage"] },
+};
 const SEND_FILE: Operation[] = [
   "sendPhoto",
   "sendVideo",
@@ -213,24 +222,6 @@ export const telegramConfig = z
         },
       }),
     chatId: id.optional().meta({
-      ...forOperations(
-        "sendMessage",
-        "editMessageText",
-        "deleteMessage",
-        "pinChatMessage",
-        "unpinChatMessage",
-        ...SEND_FILE,
-        "sendLocation",
-        "sendMediaGroup",
-        "sendChatAction",
-        "sendAndWait",
-        "get",
-        "administrators",
-        "member",
-        "leave",
-        "setTitle",
-        "setDescription",
-      ),
       showWhen: {
         resource: ["message", "chat"],
         operation: [
@@ -252,13 +243,14 @@ export const telegramConfig = z
           "setDescription",
         ],
       },
+      ...NOT_FOR_INLINE,
+      requiredWhenShown: true,
       description: "Unique identifier of the target chat, or @channelusername",
     }),
-    messageId: id
-      .optional()
-      .meta(
-        forOperations("editMessageText", "deleteMessage", "pinChatMessage", "unpinChatMessage"),
-      ),
+    messageId: id.optional().meta({
+      ...requiredFor("editMessageText", "deleteMessage", "pinChatMessage", "unpinChatMessage"),
+      ...NOT_FOR_INLINE,
+    }),
     messageType: z
       .enum(["message", "inlineMessage"])
       .optional()
@@ -270,22 +262,28 @@ export const telegramConfig = z
           inlineMessage: "A message that was sent through inline mode",
         },
       }),
-    inlineMessageId: z.string().optional().meta(forOperations("editMessageText")),
-    userId: id.optional().meta(forOperations("member")),
-    title: z.string().optional().meta(forOperations("setTitle")),
-    description: z.string().optional().meta(forOperations("setDescription")),
-    queryId: z.string().optional().meta(forOperations("answerQuery", "answerInlineQuery")),
+    inlineMessageId: z
+      .string()
+      .optional()
+      .meta({
+        showWhen: { operation: ["editMessageText"], messageType: ["inlineMessage"] },
+        requiredWhenShown: true,
+      }),
+    userId: id.optional().meta(requiredFor("member")),
+    title: z.string().optional().meta(requiredFor("setTitle")),
+    description: z.string().optional().meta(requiredFor("setDescription")),
+    queryId: z.string().optional().meta(requiredFor("answerQuery", "answerInlineQuery")),
     results: z
       .string()
       .optional()
       .meta({
-        ...forOperations("answerInlineQuery"),
+        ...requiredFor("answerInlineQuery"),
         description: "A JSON array of results for the inline query",
       }),
     fileId: z
       .string()
       .optional()
-      .meta({ showWhen: { resource: ["file"], operation: ["get"] } }),
+      .meta({ showWhen: { resource: ["file"], operation: ["get"] }, requiredWhenShown: true }),
     download: z
       .boolean()
       .default(false)
@@ -311,7 +309,7 @@ export const telegramConfig = z
       .string()
       .optional()
       .meta({
-        ...forOperations("sendAndWait"),
+        ...requiredFor("sendAndWait"),
         description: "The message to send, with the buttons",
       }),
     responseType: z
@@ -365,19 +363,20 @@ export const telegramConfig = z
     text: z
       .string()
       .optional()
-      .meta({ ...forOperations("sendMessage", "editMessageText"), ui: "textarea" }),
+      .meta({ ...requiredFor("sendMessage", "editMessageText"), ui: "textarea" }),
     file: z
       .string()
       .optional()
       .meta({
-        ...forOperations(...SEND_FILE),
+        ...requiredFor(...SEND_FILE),
+        hideWhen: { binaryData: [true] },
         description: "A public URL, or the file_id of a file that Telegram has",
       }),
     action: z
       .enum(CHAT_ACTIONS)
       .optional()
       .meta({
-        ...forOperations("sendChatAction"),
+        ...requiredFor("sendChatAction"),
         labels: {
           typing: "Typing a Message",
           find_location: "Selecting a Location",
@@ -403,12 +402,12 @@ export const telegramConfig = z
           upload_video_note: "Show that the bot sends a round video",
         },
       }),
-    latitude: z.number().optional().meta(forOperations("sendLocation")),
-    longitude: z.number().optional().meta(forOperations("sendLocation")),
+    latitude: z.number().optional().meta(requiredFor("sendLocation")),
+    longitude: z.number().optional().meta(requiredFor("sendLocation")),
     media: z
       .object({ media: z.array(mediaItem) })
       .optional()
-      .meta(forOperations("sendMediaGroup")),
+      .meta(requiredFor("sendMediaGroup")),
     replyMarkup: z
       .enum(["none", "inlineKeyboard", "replyKeyboard", "replyKeyboardRemove", "forceReply"])
       .default("none")

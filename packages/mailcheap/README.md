@@ -1,5 +1,7 @@
 # @zerodot/mailcheap
 
+<img src="https://raw.githubusercontent.com/zerodot-io/nodes/main/packages/mailcheap/mailcheap.svg" alt="MailCheap logo" width="48" height="48">
+
 Write, schedule, and send newsletters, manage contacts, segments, authors, automations, images, and sender domains, and read campaign reports with MailCheap. Use it to run a newsletter from a workflow.
 
 ## Install

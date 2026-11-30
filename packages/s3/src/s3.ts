@@ -244,6 +244,7 @@ const config = z.object({
       title: "Bucket Name",
       description: "The bucket to work on",
       hideWhen: { operation: ["listBuckets"] },
+      requiredWhenShown: true,
     }),
   key: z
     .string()
@@ -253,6 +254,7 @@ const config = z.object({
       placeholder: "e.g. folder/file.txt",
       description: "The name of the object, with its folders",
       showWhen: { operation: ["getObject", "putObject", "deleteObject", "presignUrl"] },
+      requiredWhenShown: true,
     }),
   returnAll: z
     .boolean()

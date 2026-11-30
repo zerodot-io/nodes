@@ -120,6 +120,7 @@ export const mem0Config = z.object({
       title: "Text",
       description:
         "The text to store as a user message (for Add) or the new memory text (for Update)",
+      requiredWhen: { operation: ["add"], inputMode: ["text"] },
     }),
   messages: z
     .string()
@@ -138,6 +139,7 @@ export const mem0Config = z.object({
       showWhen: { operation: ["search"] },
       title: "Query",
       description: "Natural language query to search stored memories",
+      requiredWhenShown: true,
     }),
   memoryId: z
     .string()
@@ -146,6 +148,7 @@ export const mem0Config = z.object({
       ...HAS_MEMORY_ID,
       title: "Memory ID",
       description: "The unique ID of the memory",
+      requiredWhenShown: true,
     }),
   limit: z
     .number()

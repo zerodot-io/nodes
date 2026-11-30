@@ -1,6 +1,6 @@
 {
   "name": "@zerodot/feedbackjar",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Manage feedback posts, comments, votes, boards, and tags in FeedbackJar, and start a workflow when a post or comment changes. Use it to move user feedback into your other tools.",
   "license": "AGPL-3.0-only",
   "repository": {
@@ -9,7 +9,8 @@
     "directory": "packages/feedbackjar"
   },
   "keywords": [
-    "zerodot-node-package"
+    "zerodot-node-package",
+    "productivity"
   ],
   "type": "module",
   "main": "./dist/index.cjs",

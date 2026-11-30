@@ -1,6 +1,6 @@
 {
   "name": "@zerodot/stripe",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "description": "Manage customers, payments, invoices, subscriptions, refunds, and coupons with Stripe. Start a workflow when Stripe sends an event. Use it for billing and payment automation.",
   "license": "AGPL-3.0-only",
   "repository": {
@@ -9,7 +9,8 @@
     "directory": "packages/stripe"
   },
   "keywords": [
-    "zerodot-node-package"
+    "zerodot-node-package",
+    "commerce"
   ],
   "type": "module",
   "main": "./dist/index.cjs",

@@ -174,6 +174,7 @@ export const beehiivConfig = z
         placeholder: "pub_…",
         description:
           "The ID of the publication. It starts with pub_. Use Publication, Get Many to find it",
+        requiredWhenShown: true,
       }),
 
     // subscription
@@ -198,6 +199,7 @@ export const beehiivConfig = z
         title: "Subscription ID",
         placeholder: "sub_…",
         description: "The ID of the subscription. It starts with sub_",
+        requiredWhen: { resource: ["subscription"] },
       }),
     email: z
       .string()
@@ -210,6 +212,7 @@ export const beehiivConfig = z
         ],
         description:
           "The email address of the subscriber. For Add Subscriber, set this or Subscription ID",
+        requiredWhen: { resource: ["subscription"] },
       }),
     tags: z
       .string()
@@ -217,6 +220,7 @@ export const beehiivConfig = z
       .meta({
         ...on({ subscription: ["addTag", "removeTag"] }),
         description: "Tag names with commas between",
+        requiredWhenShown: true,
       }),
     expandSubscription: z
       .array(z.enum(SUBSCRIPTION_EXPAND))
@@ -385,11 +389,16 @@ export const beehiivConfig = z
         title: "Post ID",
         placeholder: "post_…",
         description: "The ID of the post. It starts with post_",
+        requiredWhenShown: true,
       }),
     title: z
       .string()
       .optional()
-      .meta({ ...on({ post: ["create"] }), description: "The title of the post" }),
+      .meta({
+        ...on({ post: ["create"] }),
+        description: "The title of the post",
+        requiredWhenShown: true,
+      }),
     subtitle: z
       .string()
       .optional()
@@ -401,6 +410,7 @@ export const beehiivConfig = z
         ...on({ post: ["create"] }),
         ui: "code",
         description: "The content as HTML. Use inline styles. beehiiv removes style and link tags",
+        requiredWhenShown: true,
       }),
     postFields: z
       .object({
@@ -562,6 +572,7 @@ export const beehiivConfig = z
         title: "Segment ID",
         placeholder: "seg_…",
         description: "The ID of the segment. It starts with seg_",
+        requiredWhenShown: true,
       }),
     includeStats: z
       .boolean()
@@ -612,6 +623,7 @@ export const beehiivConfig = z
         ...on({ customField: ["update", "delete"] }),
         title: "Custom Field ID",
         description: "The ID of the custom field",
+        requiredWhenShown: true,
       }),
     display: z
       .string()
@@ -619,6 +631,7 @@ export const beehiivConfig = z
       .meta({
         ...on({ customField: ["create", "update"] }),
         description: "The name of the custom field",
+        requiredWhenShown: true,
       }),
     kind: z
       .enum(FIELD_KINDS)
@@ -654,6 +667,7 @@ export const beehiivConfig = z
         title: "Automation ID",
         placeholder: "aut_…",
         description: "The ID of the automation. It starts with aut_",
+        requiredWhenShown: true,
       }),
     doubleOptOverride: z
       .enum(DOUBLE_OPT)

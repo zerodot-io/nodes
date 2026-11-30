@@ -1,5 +1,7 @@
 # @zerodot/discord
 
+<img src="https://raw.githubusercontent.com/zerodot-io/nodes/main/packages/discord/discord.svg" alt="Discord logo" width="48" height="48">
+
 Send, edit, and react to messages, manage channels, members, and roles with a Discord bot, post with a webhook, and start a workflow on a slash command or a button click. Use it to build Discord bots, alerts, and moderation flows.
 
 ## Install

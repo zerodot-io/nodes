@@ -1,5 +1,7 @@
 # @zerodot/nextcloud
 
+<img src="https://raw.githubusercontent.com/zerodot-io/nodes/main/packages/nextcloud/nextcloud.svg" alt="Nextcloud logo" width="48" height="48">
+
 Manage files, folders, shares, trashbin items, users, and groups in Nextcloud (self-hosted or managed) via WebDAV and OCS APIs, and start workflows when files change.
 
 ## Install

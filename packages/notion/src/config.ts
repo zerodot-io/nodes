@@ -144,6 +144,7 @@ export const notionConfig = z
         ...on({ page: ["get", "update", "archive", "getMarkdown", "updateMarkdown"] }),
         title: "Page ID",
         description: "The ID of the page, with or without hyphens",
+        requiredWhenShown: true,
       }),
     parentPageId: z
       .string()
@@ -152,11 +153,16 @@ export const notionConfig = z
         ...on({ page: ["create"] }),
         title: "Parent Page ID",
         description: "The page that holds the new page. Share it with the integration",
+        requiredWhenShown: true,
       }),
     title: z
       .string()
       .optional()
-      .meta({ ...on({ page: ["create"] }), description: "The title of the new page" }),
+      .meta({
+        ...on({ page: ["create"] }),
+        description: "The title of the new page",
+        requiredWhenShown: true,
+      }),
     properties: z
       .string()
       .optional()
@@ -165,6 +171,7 @@ export const notionConfig = z
         ui: "code",
         description:
           'The properties as a JSON object. For example {"Name":{"title":[{"text":{"content":"Task"}}]}}',
+        requiredWhenShown: true,
       }),
     markdownCommand: z
       .enum(MARKDOWN_COMMANDS)
@@ -186,6 +193,7 @@ export const notionConfig = z
         ui: "textarea",
         description:
           "The new content of the page, as Markdown. Use it with Replace All. Empty text clears the page, only if Allow Deleting Content is on",
+        requiredWhen: { markdownCommand: ["replace"], allowDeletingContent: [false] },
       }),
     oldStr: z
       .string()
@@ -194,6 +202,7 @@ export const notionConfig = z
         ...on({ page: ["updateMarkdown"] }),
         title: "Text to Find",
         description: "The Markdown text to replace. Use it with Find and Replace",
+        requiredWhen: { markdownCommand: ["edit"] },
       }),
     newStr: z
       .string()
@@ -281,6 +290,7 @@ export const notionConfig = z
         ...on({ database: ["get"] }),
         title: "Database ID",
         description: "The result shows the data sources of the database, each with an ID",
+        requiredWhenShown: true,
       }),
     dataSourceId: z
       .string()
@@ -289,6 +299,7 @@ export const notionConfig = z
         ...on({ database: ["getDataSource", "query", "createRow"] }),
         title: "Data Source ID",
         description: "The data source of a database. Use Get on the database to see the IDs",
+        requiredWhenShown: true,
       }),
     filter: z
       .string()
@@ -341,6 +352,7 @@ export const notionConfig = z
         ...on({ block: ["get", "getChildren", "append", "delete"] }),
         title: "Block ID",
         description: "The ID of a block. For Get Children and Append, you can use a page ID",
+        requiredWhenShown: true,
       }),
     afterBlockId: z
       .string()
@@ -374,7 +386,12 @@ export const notionConfig = z
     userId: z
       .string()
       .optional()
-      .meta({ ...on({ user: ["get"] }), title: "User ID", description: "The ID of the user" }),
+      .meta({
+        ...on({ user: ["get"] }),
+        title: "User ID",
+        description: "The ID of the user",
+        requiredWhenShown: true,
+      }),
     // lists
     returnAll: z.boolean().default(false).meta(isList),
     limit: z

@@ -1,5 +1,7 @@
 # @zerodot/notion
 
+<img src="https://raw.githubusercontent.com/zerodot-io/nodes/main/packages/notion/notion.svg" alt="Notion logo" width="48" height="48">
+
 Search a Notion workspace. Read and write pages, databases, and blocks. Use it to keep notes, tasks, and records the same in other tools.
 
 ## Install

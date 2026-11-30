@@ -154,6 +154,7 @@ export const cohereRerankerNode = defineSupplyNode({
       .optional()
       .meta({
         showWhen: { model: [CUSTOM_MODEL] },
+        requiredWhenShown: true,
         title: "Custom Model ID",
         description: "A Cohere rerank model id",
       }),

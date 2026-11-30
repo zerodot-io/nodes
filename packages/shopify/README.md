@@ -1,5 +1,7 @@
 # @zerodot/shopify
 
+<img src="https://raw.githubusercontent.com/zerodot-io/nodes/main/packages/shopify/shopify.svg" alt="Shopify logo" width="48" height="48">
+
 Manage Shopify orders and products, and start a workflow when a store event happens, such as a new order or a product update. Use it for store sync and order automation.
 
 ## Install

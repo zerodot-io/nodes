@@ -161,6 +161,7 @@ export const stripeConfig = z
           checkoutSession: ["get"],
         }),
         description: "The ID of the object, such as cus_123 or pi_123",
+        requiredWhenShown: true,
       }),
     idempotencyKey: z
       .string()
@@ -176,6 +177,7 @@ export const stripeConfig = z
       .meta({
         ...on({ customer: ["create", "update"], product: ["create"], coupon: ["create"] }),
         description: "The name of the customer, the product, or the coupon",
+        requiredWhen: { resource: ["product"] },
       }),
     email: z
       .string()
@@ -232,6 +234,7 @@ export const stripeConfig = z
         }),
         description:
           "The amount in the smallest unit of the currency. For USD, 1000 is $10.00. For a coupon, use it or Percent Off",
+        requiredWhen: [{ resource: ["paymentIntent", "price"] }],
       }),
     currency: z
       .string()
@@ -239,6 +242,7 @@ export const stripeConfig = z
       .meta({
         ...on({ paymentIntent: ["create"], price: ["create"], coupon: ["create"] }),
         description: "Three letters, such as usd",
+        requiredWhen: { resource: ["paymentIntent", "price"] },
       }),
     customer: z
       .string()
@@ -251,6 +255,7 @@ export const stripeConfig = z
           checkoutSession: ["create"],
         }),
         description: "The customer ID, such as cus_123",
+        requiredWhen: { resource: ["invoice", "subscription"] },
       }),
     paymentMethod: z
       .string()
@@ -262,6 +267,7 @@ export const stripeConfig = z
           subscription: ["create", "update"],
         }),
         description: "The payment method ID, such as pm_123",
+        requiredWhen: { resource: ["paymentIntent"], operation: ["create"], confirmNow: [true] },
       }),
     confirmNow: z
       .boolean()
@@ -354,6 +360,7 @@ export const stripeConfig = z
           collectionMethod: ["send_invoice"],
         },
         description: "The number of days before the due date",
+        requiredWhenShown: true,
       }),
     autoAdvance: z
       .boolean()
@@ -371,6 +378,7 @@ export const stripeConfig = z
         title: "Prices",
         description:
           "Price IDs with commas between. Add a quantity after a colon, such as price_1:2,price_2",
+        requiredWhenShown: true,
       }),
     trialDays: z
       .number()
@@ -404,6 +412,7 @@ export const stripeConfig = z
         ...on({ checkoutSession: ["create"] }),
         title: "Success URL",
         description: "The customer goes here after a payment",
+        requiredWhenShown: true,
       }),
     cancelUrl: z
       .url()
@@ -420,6 +429,7 @@ export const stripeConfig = z
       .meta({
         ...on({ price: ["create"] }),
         description: "The product ID, such as prod_123",
+        requiredWhenShown: true,
       }),
     interval: z
       .enum(INTERVALS)
@@ -468,6 +478,7 @@ export const stripeConfig = z
         showWhen: { resource: ["coupon"], operation: ["create"], duration: ["repeating"] },
         title: "Months",
         description: "The number of months that the discount applies",
+        requiredWhenShown: true,
       }),
     // lists
     filters: z

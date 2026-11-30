@@ -1,5 +1,7 @@
 # @zerodot/plausible
 
+<img src="https://raw.githubusercontent.com/zerodot-io/nodes/main/packages/plausible/plausible.svg" alt="Plausible logo" width="48" height="48">
+
 Query site stats, record events, and manage sites, goals, custom properties, shared links, and guests with Plausible Analytics. Use it for cloud or self-hosted Plausible.
 
 ## Install

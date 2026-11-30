@@ -102,15 +102,18 @@ export const githubConfig = z
       .int()
       .min(1)
       .optional()
-      .meta(on("issue", "createComment", "edit", "get", "lock")),
+      .meta({ ...on("issue", "createComment", "edit", "get", "lock"), requiredWhenShown: true }),
     title: z
       .string()
       .optional()
-      .meta(on("issue", "create", "edit")),
+      .meta({ ...on("issue", "create", "edit"), requiredWhen: { operation: ["create"] } }),
     body: z
       .string()
       .optional()
-      .meta(on("issue", "create", "createComment", "edit")),
+      .meta({
+        ...on("issue", "create", "createComment", "edit"),
+        requiredWhen: { operation: ["createComment"] },
+      }),
     labels: z
       .string()
       .optional()
@@ -167,6 +170,7 @@ export const githubConfig = z
       .meta({
         showWhen: { resource: ["file"], operation: ["get", "list", "create", "edit", "delete"] },
         description: "Path in the repository. Empty for the top folder of a list",
+        requiredWhen: { operation: ["get", "create", "edit", "delete"] },
       }),
     fileContent: z
       .string()
@@ -175,7 +179,7 @@ export const githubConfig = z
     commitMessage: z
       .string()
       .optional()
-      .meta(on("file", "create", "edit", "delete")),
+      .meta({ ...on("file", "create", "edit", "delete"), requiredWhenShown: true }),
     branch: z
       .string()
       .optional()
@@ -194,7 +198,7 @@ export const githubConfig = z
     tagName: z
       .string()
       .optional()
-      .meta(on("release", "create", "update")),
+      .meta({ ...on("release", "create", "update"), requiredWhen: { operation: ["create"] } }),
     releaseName: z
       .string()
       .optional()
@@ -220,7 +224,7 @@ export const githubConfig = z
       .int()
       .min(1)
       .optional()
-      .meta(on("release", "get", "update", "delete")),
+      .meta({ ...on("release", "get", "update", "delete"), requiredWhenShown: true }),
     // workflows
     workflowId: z
       .string()
@@ -228,11 +232,16 @@ export const githubConfig = z
       .meta({
         ...on("workflow", "dispatch"),
         description: "The ID or the file name, for example ci.yml",
+        requiredWhenShown: true,
       }),
     ref: z
       .string()
       .optional()
-      .meta({ ...on("workflow", "dispatch"), description: "The branch or tag to run on" }),
+      .meta({
+        ...on("workflow", "dispatch"),
+        description: "The branch or tag to run on",
+        requiredWhenShown: true,
+      }),
     workflowInputs: z
       .string()
       .optional()

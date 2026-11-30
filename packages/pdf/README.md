@@ -1,5 +1,7 @@
 # @zerodot/pdf
 
+<img src="https://raw.githubusercontent.com/zerodot-io/nodes/main/packages/pdf/pdf.svg" alt="PDF logo" width="48" height="48">
+
 Work with PDF files: create a file from text, read the text and page count, merge files, pick pages, split a file, and rotate pages. Use it to prepare or read documents in a workflow.
 
 ## Install

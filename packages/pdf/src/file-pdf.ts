@@ -178,6 +178,7 @@ const config = z.object({
       title: "New Password",
       description: "People must type this password to open the new file",
       showWhen: { operation: ["protect"] },
+      requiredWhenShown: true,
     }),
   text: z
     .string()
@@ -185,6 +186,7 @@ const config = z.object({
     .meta({
       title: "Text",
       showWhen: { operation: ["watermark"] },
+      requiredWhenShown: true,
     }),
   fontSize: z
     .number()

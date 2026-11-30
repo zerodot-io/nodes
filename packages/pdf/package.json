@@ -1,6 +1,6 @@
 {
   "name": "@zerodot/pdf",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "description": "Work with PDF files: create a file from text, read the text and page count, merge files, pick pages, split a file, and rotate pages. Use it to prepare or read documents in a workflow.",
   "license": "AGPL-3.0-only",
   "repository": {
@@ -9,7 +9,8 @@
     "directory": "packages/pdf"
   },
   "keywords": [
-    "zerodot-node-package"
+    "zerodot-node-package",
+    "files"
   ],
   "type": "module",
   "main": "./dist/index.cjs",

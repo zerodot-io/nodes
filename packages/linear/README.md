@@ -1,5 +1,7 @@
 # @zerodot/linear
 
+<img src="https://raw.githubusercontent.com/zerodot-io/nodes/main/packages/linear/linear.svg" alt="Linear logo" width="48" height="48">
+
 Work with issues, comments, projects, teams, and cycles in Linear, and start a workflow on an event, such as a new issue or comment. Use it to automate your product work.
 
 ## Install

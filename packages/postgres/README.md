@@ -1,5 +1,7 @@
 # @zerodot/postgres
 
+<img src="https://raw.githubusercontent.com/zerodot-io/nodes/main/packages/postgres/postgresql.svg" alt="Postgres logo" width="48" height="48">
+
 Run SQL queries on a Postgres database, or insert, update, select, and delete rows. Start a workflow when a new row appears or when Postgres sends a notification. Use it to read and write your app data.
 
 ## Install

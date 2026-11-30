@@ -1,5 +1,7 @@
 # @zerodot/mailgun
 
+<img src="https://raw.githubusercontent.com/zerodot-io/nodes/main/packages/mailgun/mailgun.svg" alt="Mailgun logo" width="48" height="48">
+
 Send emails with Mailgun, with text, HTML, attachments, tags, tracking, templates, and scheduled delivery, and start a workflow on a Mailgun event such as delivered, opened, clicked, or failed. Use it for transactional and bulk email.
 
 ## Install

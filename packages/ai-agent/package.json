@@ -1,6 +1,6 @@
 {
   "name": "@zerodot/ai-agent",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "An AI agent with ports for a chat model, memory, and tools. Chat models of OpenAI, Anthropic, Google Gemini, Mistral, Groq, xAI, DeepSeek, OpenRouter, Ollama, Azure OpenAI, Amazon Bedrock, Google Vertex AI, or any OpenAI-compatible endpoint, memory in zerodot or in a data table, and other workflows, MCP servers, and vector stores as tools. Embedding models, text splitters, a data loader, and a Cohere reranker for vector stores.",
   "license": "AGPL-3.0-only",
   "repository": {
@@ -9,7 +9,8 @@
     "directory": "packages/ai-agent"
   },
   "keywords": [
-    "zerodot-node-package"
+    "zerodot-node-package",
+    "ai"
   ],
   "type": "module",
   "main": "./dist/index.cjs",

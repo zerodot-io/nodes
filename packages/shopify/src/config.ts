@@ -243,7 +243,11 @@ export const shopifyConfig = z
     orderId: z
       .string()
       .optional()
-      .meta({ ...on("order", "delete", "get", "update"), title: "Order ID" }),
+      .meta({
+        ...on("order", "delete", "get", "update"),
+        title: "Order ID",
+        requiredWhenShown: true,
+      }),
     lineItems: z
       .array(lineItem)
       .default([])
@@ -411,11 +415,19 @@ export const shopifyConfig = z
     productId: z
       .string()
       .optional()
-      .meta({ ...on("product", "delete", "get", "update"), title: "Product ID" }),
+      .meta({
+        ...on("product", "delete", "get", "update"),
+        title: "Product ID",
+        requiredWhenShown: true,
+      }),
     title: z
       .string()
       .optional()
-      .meta({ ...on("product", "create"), description: "The name of the product" }),
+      .meta({
+        ...on("product", "create"),
+        description: "The name of the product",
+        requiredWhenShown: true,
+      }),
     productAdditionalFields: z
       .object(productFields)
       .partial()

@@ -385,16 +385,32 @@ export function fieldsOf(endpoint: Endpoint): string[] {
 
 type Group = { resource: string[]; operation: string[] };
 
-/** Show a field for the operations that use it. */
-const showFor = (key: string): { showWhen: Group[] } => {
-  const showWhen: Group[] = [];
-  for (const resource of RESOURCES) {
+/** The fields that must have a value: the path, the raw body, and each entry with `!`. */
+function requiredFieldsOf(endpoint: Endpoint): string[] {
+  return [
+    ...pathKeysOf(endpoint.path),
+    ...[...(endpoint.query ?? []), ...(endpoint.body ?? [])]
+      .map(entryOf)
+      .filter((entry) => entry.required)
+      .map((entry) => entry.key),
+    ...(endpoint.raw ? [endpoint.raw] : []),
+  ];
+}
+
+/** The operations of each resource whose endpoint passes a test. */
+const groupsOf = (test: (endpoint: Endpoint) => boolean): Group[] =>
+  RESOURCES.flatMap((resource) => {
     const operation = Object.entries(ENDPOINTS[resource])
-      .filter(([, endpoint]) => fieldsOf(endpoint).includes(key))
+      .filter(([, endpoint]) => test(endpoint))
       .map(([name]) => name);
-    if (operation.length > 0) showWhen.push({ resource: [resource], operation });
-  }
-  return { showWhen };
+    return operation.length > 0 ? [{ resource: [resource], operation }] : [];
+  });
+
+/** Show a field for the operations that use it, and mark the operations that need it. */
+const showFor = (key: string): { showWhen: Group[]; requiredWhen?: Group[] } => {
+  const showWhen = groupsOf((endpoint) => fieldsOf(endpoint).includes(key));
+  const requiredWhen = groupsOf((endpoint) => requiredFieldsOf(endpoint).includes(key));
+  return { showWhen, ...(requiredWhen.length > 0 ? { requiredWhen } : {}) };
 };
 
 /** Show a field for the operations that match a test. */

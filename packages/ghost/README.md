@@ -1,5 +1,7 @@
 # @zerodot/ghost
 
+<img src="https://raw.githubusercontent.com/zerodot-io/nodes/main/packages/ghost/ghost.svg" alt="Ghost logo" width="48" height="48">
+
 Manage Ghost posts, pages, tags, tiers, newsletters, offers, members, images, and webhooks with the Admin API, read published content with the Content API, and start a workflow on a Ghost webhook event.
 
 ## Install

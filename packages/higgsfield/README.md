@@ -1,5 +1,7 @@
 # @zerodot/higgsfield
 
+<img src="https://raw.githubusercontent.com/zerodot-io/nodes/main/packages/higgsfield/higgsfield.svg" alt="Higgsfield logo" width="48" height="48">
+
 Make images and videos with the Higgsfield API: run any Higgsfield model, wait for the result or check it later, and cancel or delete a request. Use it for AI video, ads, and image steps in a workflow.
 
 ## Install

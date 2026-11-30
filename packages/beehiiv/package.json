@@ -1,6 +1,6 @@
 {
   "name": "@zerodot/beehiiv",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Manage beehiiv subscriptions, posts, segments, custom fields, automations, and tiers, and start a workflow on a subscription or post event. Use it to grow and sync a newsletter audience.",
   "license": "AGPL-3.0-only",
   "repository": {
@@ -9,7 +9,9 @@
     "directory": "packages/beehiiv"
   },
   "keywords": [
-    "zerodot-node-package"
+    "zerodot-node-package",
+    "email",
+    "marketing"
   ],
   "type": "module",
   "main": "./dist/index.cjs",

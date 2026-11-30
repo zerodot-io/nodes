@@ -1,5 +1,7 @@
 # @zerodot/s3
 
+<img src="https://raw.githubusercontent.com/zerodot-io/nodes/main/packages/s3/amazon-s3.svg" alt="S3 logo" width="48" height="48">
+
 Manage buckets and files in Amazon S3 or in an S3-compatible service such as MinIO or Cloudflare R2: upload, download, list, and delete objects, and make signed links. Use it to store and share files.
 
 ## Install

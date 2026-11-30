@@ -1,5 +1,7 @@
 # @zerodot/apify
 
+<img src="https://raw.githubusercontent.com/zerodot-io/nodes/main/packages/apify/apify.svg" alt="Apify logo" width="48" height="48">
+
 Run Apify Actors and tasks, get runs, dataset items, and key-value store records, fetch web pages, and start a workflow when a run of an Actor or task ends. Use it for web scraping and data extraction.
 
 ## Install

@@ -112,6 +112,7 @@ export const driveConfig = z
         ...show(...ON_FILE_ID),
         title: "File or Folder",
         description: "The URL, or the ID",
+        requiredWhenShown: true,
       }),
     parentId: z
       .string()
@@ -124,6 +125,7 @@ export const driveConfig = z
         title: "Folder",
         description:
           "The URL or the ID of the folder, or root for My Drive. Empty: the root for a new file, any folder for a search. A move needs a folder",
+        requiredWhen: { operation: ["move"] },
       }),
     query: z
       .string()
@@ -175,6 +177,7 @@ export const driveConfig = z
         title: "Name",
         description:
           "Upload: empty means the name of the binary data. Copy and update: empty means no change",
+        requiredWhen: [{ resource: ["folder"] }, { operation: ["createFromText"] }],
       }),
     description: z
       .string()
@@ -192,7 +195,12 @@ export const driveConfig = z
     content: z
       .string()
       .optional()
-      .meta({ ...show(rule("file", "createFromText")), title: "Text", ui: "textarea" }),
+      .meta({
+        ...show(rule("file", "createFromText")),
+        title: "Text",
+        ui: "textarea",
+        requiredWhenShown: true,
+      }),
     contentType: z
       .string()
       .optional()
@@ -255,6 +263,7 @@ export const driveConfig = z
           { resource: ["folder"], operation: ["share"], shareType: ["user", "group"] },
         ],
         title: "Email Address",
+        requiredWhenShown: true,
       }),
     domain: z
       .string()
@@ -265,6 +274,7 @@ export const driveConfig = z
           { resource: ["folder"], operation: ["share"], shareType: ["domain"] },
         ],
         title: "Domain",
+        requiredWhenShown: true,
       }),
     sendNotification: z
       .boolean()
@@ -305,6 +315,7 @@ export const driveConfig = z
         ...show(rule("permission", "delete")),
         title: "Permission ID",
         description: "Get the ID from the Permission list operation",
+        requiredWhenShown: true,
       }),
     timeoutMs: z.number().int().min(1).max(300_000).default(30_000),
   })

@@ -116,6 +116,7 @@ export const strapiConfig = z
         placeholder: "articles",
         description:
           "The plural API ID of the collection type. You see it in the Content-Type Builder",
+        requiredWhenShown: true,
       }),
     singleType: z
       .string()
@@ -125,6 +126,7 @@ export const strapiConfig = z
         title: "Single Type",
         placeholder: "homepage",
         description: "The singular API ID of the single type",
+        requiredWhenShown: true,
       }),
     documentId: z
       .string()
@@ -133,6 +135,7 @@ export const strapiConfig = z
         ...on({ entry: ["get", "update", "delete"] }),
         title: "Document ID",
         description: "The documentId of the entry. In Strapi 4 this is the numeric ID",
+        requiredWhenShown: true,
       }),
     dataJson: z
       .string()
@@ -229,6 +232,7 @@ export const strapiConfig = z
         ...on({ media: ["get", "update", "delete"] }),
         title: "File ID",
         description: "The numeric ID of the file. The upload routes do not take a documentId",
+        requiredWhenShown: true,
       }),
     fileSource: z
       .enum(FILE_SOURCES)
@@ -257,6 +261,7 @@ export const strapiConfig = z
         showWhen: [{ resource: ["media"], operation: ["upload"], fileSource: ["url"] }],
         title: "File URL",
         placeholder: "https://example.com/image.png",
+        requiredWhenShown: true,
       }),
     fileInfo: z
       .object({
@@ -296,6 +301,7 @@ export const strapiConfig = z
         ...on({ user: ["get", "update", "delete"] }),
         title: "User ID",
         description: "The numeric ID of the user",
+        requiredWhenShown: true,
       }),
     userFields: z
       .object({
@@ -339,6 +345,7 @@ export const strapiConfig = z
         ...on({ role: ["get"] }),
         title: "Role ID",
         description: "The numeric ID of the role",
+        requiredWhenShown: true,
       }),
 
     // auth
@@ -348,33 +355,41 @@ export const strapiConfig = z
       .meta({
         ...on({ auth: ["login"] }),
         title: "Email Or Username",
+        requiredWhenShown: true,
       }),
     email: z
       .string()
       .optional()
-      .meta({ ...on({ auth: ["register", "forgotPassword", "sendEmailConfirmation"] }) }),
+      .meta({
+        ...on({ auth: ["register", "forgotPassword", "sendEmailConfirmation"] }),
+        requiredWhenShown: true,
+      }),
     username: z
       .string()
       .optional()
-      .meta({ ...on({ auth: ["register"] }) }),
+      .meta({ ...on({ auth: ["register"] }), requiredWhenShown: true }),
     password: z
       .string()
       .optional()
-      .meta({ ...on({ auth: ["login", "register", "resetPassword", "changePassword"] }) }),
+      .meta({
+        ...on({ auth: ["login", "register", "resetPassword", "changePassword"] }),
+        requiredWhenShown: true,
+      }),
     passwordConfirmation: z
       .string()
       .optional()
-      .meta({ ...on({ auth: ["resetPassword", "changePassword"] }) }),
+      .meta({ ...on({ auth: ["resetPassword", "changePassword"] }), requiredWhenShown: true }),
     currentPassword: z
       .string()
       .optional()
-      .meta({ ...on({ auth: ["changePassword"] }) }),
+      .meta({ ...on({ auth: ["changePassword"] }), requiredWhenShown: true }),
     code: z
       .string()
       .optional()
       .meta({
         ...on({ auth: ["resetPassword"] }),
         description: "The code from the reset email",
+        requiredWhenShown: true,
       }),
     registerExtraJson: z
       .string()

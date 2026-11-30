@@ -1,5 +1,7 @@
 # @zerodot/google-calendar
 
+<img src="https://raw.githubusercontent.com/zerodot-io/nodes/main/packages/google-calendar/google-calendar.svg" alt="Google Calendar logo" width="48" height="48">
+
 Create, read, update, and delete events in Google Calendar. List calendars, quick add an event, check free and busy times, and start a workflow on new or changed events. Connect with Google sign-in or a service account.
 
 ## Install

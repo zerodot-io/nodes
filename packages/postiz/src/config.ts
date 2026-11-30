@@ -210,6 +210,7 @@ export const postizConfig = z
           analytics: ["getPost"],
         }),
         description: "Delete: all posts of the same group go away too",
+        requiredWhenShown: true,
       }),
     group: z
       .string()
@@ -218,6 +219,7 @@ export const postizConfig = z
         title: "Group",
         ...on({ post: ["deleteByGroup"] }),
         description: "The group ID of the posts",
+        requiredWhenShown: true,
       }),
     integrationId: z
       .string()
@@ -229,6 +231,7 @@ export const postizConfig = z
           analytics: ["getPlatform"],
         }),
         description: "Get the ID with Channel > Get Many, or from the Postiz app",
+        requiredWhenShown: true,
       }),
     mediaId: z
       .string()
@@ -237,11 +240,12 @@ export const postizConfig = z
         title: "Media ID",
         ...on({ media: ["getStatus"] }),
         description: "The ID that the upload gave",
+        requiredWhenShown: true,
       }),
     clippingId: z
       .string()
       .optional()
-      .meta({ title: "Clipping ID", ...on({ clipping: ["get"] }) }),
+      .meta({ title: "Clipping ID", ...on({ clipping: ["get"] }), requiredWhenShown: true }),
 
     // create post
     type: z
@@ -306,6 +310,7 @@ export const postizConfig = z
         title: "Start Date (UTC)",
         ...on({ post: ["getAll"] }),
         description: "Start of the range, in UTC ISO format",
+        requiredWhenShown: true,
       }),
     endDate: z
       .string()
@@ -314,6 +319,7 @@ export const postizConfig = z
         title: "End Date (UTC)",
         ...on({ post: ["getAll"] }),
         description: "End of the range, in UTC ISO format",
+        requiredWhenShown: true,
       }),
     customer: z
       .string()
@@ -332,6 +338,7 @@ export const postizConfig = z
         title: "Release ID",
         ...on({ post: ["updateReleaseId"] }),
         description: "The ID of the content on the platform. Get it from Get Missing Content",
+        requiredWhenShown: true,
       }),
     status: z
       .enum(STATUSES)
@@ -354,6 +361,7 @@ export const postizConfig = z
         ...on({ post: ["updateSettings"] }),
         placeholder: '{"who_can_reply_post":"everyone"}',
         description: "A JSON object. Only these keys change",
+        requiredWhenShown: true,
       }),
     attachments: imageList.optional().meta({
       title: "Attachments",
@@ -370,6 +378,7 @@ export const postizConfig = z
         ...on({ channel: ["getOAuthUrl", "createConnectLink"] }),
         placeholder: "x",
         description: "The platform name, such as x, linkedin, facebook, instagram, or youtube",
+        requiredWhenShown: true,
       }),
     refresh: z
       .string()
@@ -394,6 +403,7 @@ export const postizConfig = z
         title: "Method Name",
         ...on({ channel: ["triggerTool"] }),
         description: "The name of the tool. Get it with Get Settings and Tools",
+        requiredWhenShown: true,
       }),
     triggerData: z
       .string()
@@ -453,6 +463,7 @@ export const postizConfig = z
         title: "URL",
         ...on({ media: ["uploadFromUrl"], clipping: ["create"] }),
         description: "Upload: the URL of the file. Clipping: the URL of a YouTube video",
+        requiredWhenShown: true,
       }),
     adjust: z
       .boolean()
@@ -495,6 +506,7 @@ export const postizConfig = z
         ...on({ video: ["runFunction"] }),
         placeholder: "loadVoices",
         description: "The function to run, such as loadVoices",
+        requiredWhenShown: true,
       }),
     identifier: z
       .string()
@@ -504,6 +516,7 @@ export const postizConfig = z
         ...on({ video: ["runFunction"] }),
         placeholder: "image-text-slides",
         description: "The video type of the function",
+        requiredWhenShown: true,
       }),
     additionalParameters: keyValueList.optional().meta({
       title: "Additional Parameters",

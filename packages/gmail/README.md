@@ -1,5 +1,7 @@
 # @zerodot/gmail
 
+<img src="https://raw.githubusercontent.com/zerodot-io/nodes/main/packages/gmail/gmail.svg" alt="Gmail logo" width="48" height="48">
+
 Send, reply to, and draft emails in Gmail. Read, search, label, trash, and delete messages and threads, with attachments as binary data. A trigger starts a run for each new email that matches a query. Connect with Google sign-in or a service account.
 
 ## Install

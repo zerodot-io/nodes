@@ -99,6 +99,7 @@ export const calendarConfig = z
         ...onEvent("get", "update", "delete"),
         title: "Event ID",
         description: "The ID of the event",
+        requiredWhenShown: true,
       }),
     text: z
       .string()
@@ -107,6 +108,7 @@ export const calendarConfig = z
         ...onEvent("quickAdd"),
         title: "Text",
         description: "One line that says what and when, for example: Lunch with Ann at 1pm",
+        requiredWhenShown: true,
       }),
     returnAll: z
       .boolean()
@@ -220,6 +222,7 @@ export const calendarConfig = z
         title: "Start",
         description:
           "Date and time, for example 2026-03-31T14:00:00+02:00. All day: a date. Update: empty keeps the start",
+        requiredWhen: { operation: ["create"] },
       }),
     end: z
       .string()
@@ -229,6 +232,7 @@ export const calendarConfig = z
         title: "End",
         description:
           "Date and time, like Start. All day: empty is a one-day event. Update: empty keeps the end",
+        requiredWhen: { operation: ["create"], allDay: [false] },
       }),
     timeZone: z
       .string()

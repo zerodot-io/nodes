@@ -1,5 +1,7 @@
 # @zerodot/buffer
 
+<img src="https://raw.githubusercontent.com/zerodot-io/nodes/main/packages/buffer/buffer.svg" alt="Buffer logo" width="48" height="48">
+
 Create, schedule, edit, and delete social media posts in Buffer. Manage ideas, tags, notes, snippets, post templates, and content items. Read channels, organizations, and post metrics.
 
 This package uses the current Buffer GraphQL API (`https://api.buffer.com`). It does not use the old REST API (`api.bufferapp.com`), which is deprecated.

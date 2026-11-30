@@ -1,6 +1,6 @@
 {
   "name": "@zerodot/wordpress",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Manage WordPress posts, pages, users, categories, tags, comments, media, plugins, reusable blocks, menus, themes, and settings through the REST API. Use it to publish and sync site content.",
   "license": "AGPL-3.0-only",
   "repository": {
@@ -9,7 +9,8 @@
     "directory": "packages/wordpress"
   },
   "keywords": [
-    "zerodot-node-package"
+    "zerodot-node-package",
+    "cms"
   ],
   "type": "module",
   "main": "./dist/index.cjs",

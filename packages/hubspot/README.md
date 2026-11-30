@@ -1,5 +1,7 @@
 # @zerodot/hubspot
 
+<img src="https://raw.githubusercontent.com/zerodot-io/nodes/main/packages/hubspot/hubspot.svg" alt="HubSpot logo" width="48" height="48">
+
 Manage HubSpot contacts, companies, deals, tickets, engagements, and contact lists, and start a workflow when a HubSpot app webhook event happens. Use it for CRM sync and sales automation.
 
 ## Install

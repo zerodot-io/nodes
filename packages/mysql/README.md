@@ -1,5 +1,7 @@
 # @zerodot/mysql
 
+<img src="https://raw.githubusercontent.com/zerodot-io/nodes/main/packages/mysql/mysql.svg" alt="MySQL logo" width="48" height="48">
+
 Run SQL queries on a MySQL database, or insert, update, select, and delete rows. Use it to read and write the data of your app in MySQL.
 
 ## Install

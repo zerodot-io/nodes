@@ -124,6 +124,7 @@ export const gmailConfig = z
         ...when(...MESSAGE_ID_OPERATIONS.map((operation) => on("message", operation))),
         title: "Message ID",
         description: "The ID of the message",
+        requiredWhenShown: true,
       }),
     threadId: z
       .string()
@@ -132,15 +133,16 @@ export const gmailConfig = z
         ...when(on("thread", ...THREAD_ID_OPERATIONS), on("draft", "create")),
         title: "Thread ID",
         description: "The ID of the thread. For a draft: add the draft to this thread. Optional",
+        requiredWhen: { resource: ["thread"] },
       }),
     draftId: z
       .string()
       .optional()
-      .meta({ showWhen: on("draft", "get", "delete"), title: "Draft ID" }),
+      .meta({ showWhen: on("draft", "get", "delete"), title: "Draft ID", requiredWhenShown: true }),
     labelId: z
       .string()
       .optional()
-      .meta({ showWhen: on("label", "get", "delete"), title: "Label ID" }),
+      .meta({ showWhen: on("label", "get", "delete"), title: "Label ID", requiredWhenShown: true }),
     to: z
       .string()
       .optional()
@@ -260,6 +262,7 @@ export const gmailConfig = z
         placeholder: "INBOX, Invoices",
         description:
           "Label names or IDs, with commas between. For a search: only items that have all of them",
+        requiredWhen: { operation: ["addLabels", "removeLabels"] },
       }),
     includeSpamTrash: z
       .boolean()
@@ -293,7 +296,12 @@ export const gmailConfig = z
     labelName: z
       .string()
       .optional()
-      .meta({ showWhen: on("label", "create"), title: "Name", placeholder: "Invoices" }),
+      .meta({
+        showWhen: on("label", "create"),
+        title: "Name",
+        placeholder: "Invoices",
+        requiredWhenShown: true,
+      }),
     labelListVisibility: z
       .enum(["labelShow", "labelShowIfUnread", "labelHide"])
       .default("labelShow")

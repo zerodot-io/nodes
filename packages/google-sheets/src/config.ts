@@ -92,6 +92,7 @@ export const sheetsConfig = z
         title: "Spreadsheet",
         showWhen: [{ resource: ["sheet"] }, { resource: ["spreadsheet"], operation: ["get"] }],
         description: "The URL of the spreadsheet, or its ID",
+        requiredWhenShown: true,
       }),
     sheetName: z
       .string()
@@ -110,6 +111,7 @@ export const sheetsConfig = z
           { resource: ["sheet"], operation: ["create"] },
         ],
         description: "The title of the new spreadsheet or tab",
+        requiredWhen: { resource: ["sheet"] },
       }),
     sheetTitles: z
       .string()
@@ -152,6 +154,7 @@ export const sheetsConfig = z
         ...onSheet("update", "appendOrUpdate"),
         title: "Column to Match On",
         description: "A column name from the header row, or row_number. Each item needs a value",
+        requiredWhenShown: true,
       }),
     lookupColumn: z
       .string()
@@ -251,6 +254,7 @@ export const sheetsConfig = z
         ...onSheet("deleteRows"),
         title: "Start Row",
         description: "The row number of the first row to delete",
+        requiredWhenShown: true,
       }),
     numberOfRows: z
       .number()

@@ -1,6 +1,6 @@
 {
   "name": "@zerodot/ai",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Generate text, embeddings, images, and audio with OpenAI, Anthropic, Google Gemini, Mistral, Groq, xAI, DeepSeek, OpenRouter, Ollama, Azure OpenAI, Amazon Bedrock, Google Vertex AI, or any OpenAI-compatible endpoint, in one node. Use it to add AI steps to a workflow.",
   "license": "AGPL-3.0-only",
   "repository": {
@@ -9,7 +9,8 @@
     "directory": "packages/ai"
   },
   "keywords": [
-    "zerodot-node-package"
+    "zerodot-node-package",
+    "ai"
   ],
   "type": "module",
   "main": "./dist/index.cjs",

@@ -1,5 +1,7 @@
 # @zerodot/google-sheets
 
+<img src="https://raw.githubusercontent.com/zerodot-io/nodes/main/packages/google-sheets/google-sheets.svg" alt="Google Sheets logo" width="48" height="48">
+
 Read, append, update, and delete rows in Google Sheets, with a header row that maps each row to an object. Create spreadsheets and tabs, and clear ranges. Connect with Google sign-in or a service account.
 
 ## Install

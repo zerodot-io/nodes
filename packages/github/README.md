@@ -1,5 +1,7 @@
 # @zerodot/github
 
+<img src="https://raw.githubusercontent.com/zerodot-io/nodes/main/packages/github/github.svg" alt="GitHub logo" width="48" height="48">
+
 Work with issues, repositories, files, and releases on GitHub, and start a workflow on an event in a repository, such as a push or a new issue. Use it to automate your development work.
 
 ## Install

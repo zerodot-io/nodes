@@ -101,6 +101,7 @@ export const slackConfig = z
         title: "Channel",
         description:
           "Channel ID, such as C0123456789. To send a direct message, use a user ID. Empty for a file upload means no channel",
+        requiredWhen: { resource: ["message", "channel", "reaction"] },
       }),
     messageTs: z
       .string()
@@ -109,6 +110,7 @@ export const slackConfig = z
         ...on({ message: ["update", "delete", "getPermalink"], reaction: ["add", "remove"] }),
         title: "Message Timestamp",
         description: "The `ts` of the message, such as 1712345678.123456",
+        requiredWhenShown: true,
       }),
     text: z
       .string()
@@ -156,6 +158,7 @@ export const slackConfig = z
       .meta({
         ...on({ channel: ["create"] }),
         description: "Lowercase letters, numbers, hyphens, and underscores. At most 80",
+        requiredWhenShown: true,
       }),
     isPrivate: z
       .boolean()
@@ -168,6 +171,7 @@ export const slackConfig = z
         ...on({ channel: ["invite"] }),
         title: "Users",
         description: "User IDs with commas between, at most 1000",
+        requiredWhenShown: true,
       }),
     channelTypes: z
       .array(z.enum(CHANNEL_TYPES))
@@ -201,11 +205,12 @@ export const slackConfig = z
         ...on({ user: ["get"] }),
         title: "User",
         description: "User ID, such as U0123456789",
+        requiredWhenShown: true,
       }),
     email: z
       .string()
       .optional()
-      .meta(on({ user: ["getByEmail"] })),
+      .meta({ ...on({ user: ["getByEmail"] }), requiredWhenShown: true }),
     // reactions
     reactionName: z
       .string()
@@ -214,6 +219,7 @@ export const slackConfig = z
         ...on({ reaction: ["add", "remove"] }),
         title: "Emoji",
         description: "Emoji name without colons, such as thumbsup",
+        requiredWhenShown: true,
       }),
     // files
     binaryData: z
@@ -236,6 +242,7 @@ export const slackConfig = z
       .meta({
         showWhen: { resource: ["file"], operation: ["upload"], binaryData: [false] },
         ui: "textarea",
+        requiredWhenShown: true,
       }),
     fileName: z
       .string()
