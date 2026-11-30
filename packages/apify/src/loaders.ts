@@ -1,9 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-import type {
-  LoadedOption,
-  LoadOptionsContext,
-  LoadOptionsField,
-  OptionsLoader,
+import {
+  configValue,
+  dependsOnPath,
+  type LoadedOption,
+  type LoadOptionsContext,
+  type LoadOptionsField,
+  type OptionsLoader,
 } from "@zerodot/node-sdk";
 import { apifyAccess, callApify, dataOf, segment } from "./api";
 
@@ -82,7 +84,8 @@ async function recentActors(ctx: LoadOptionsContext) {
 
 /** Choose from the Actors of the account, or from Apify Store (`actorSource`). */
 export const listActors: OptionsLoader = async (ctx) => {
-  if (ctx.config.actorSource !== "store") return await recentActors(ctx);
+  if (configValue(ctx.config, dependsOnPath("actorSource", ctx.path)) !== "store")
+    return await recentActors(ctx);
   const { items, next } = await page(ctx, "/v2/store", {
     limit: PAGE,
     search: ctx.search?.trim() || undefined,
@@ -140,7 +143,7 @@ export const listKeyValueStores: OptionsLoader = async (ctx) => {
 
 /** The keys of the store in `storeId`. Apify pages keys with `exclusiveStartKey`. */
 export const listRecordKeys: OptionsLoader = async (ctx) => {
-  const storeId = str(ctx.config.storeId).trim();
+  const storeId = str(configValue(ctx.config, dependsOnPath("storeId", ctx.path))).trim();
   if (storeId === "") return [];
   const answer = dataOf(
     await callApify(

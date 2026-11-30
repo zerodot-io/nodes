@@ -416,7 +416,11 @@ export const apifyConfig = z
       })
       .partial()
       .default({})
-      .meta({ showWhen: { resource: ["dataset"], operation: ["getItems"] }, title: "Options" }),
+      .meta({
+        showWhen: { resource: ["dataset"], operation: ["getItems"] },
+        title: "Options",
+        ui: "collection",
+      }),
 
     // key-value stores
     storeId: z

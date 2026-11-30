@@ -1395,7 +1395,7 @@ describe("apify load options", () => {
   ) => {
     const loader = def(node).loadOptions?.[name];
     assert.ok(loader, `loader ${name}`);
-    return await loader({ config, credential, signal, ...extra });
+    return await loader({ config, path: [], credential, signal, ...extra });
   };
 
   it("has no problems in the field meta", () => {
