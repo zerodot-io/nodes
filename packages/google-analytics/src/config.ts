@@ -603,7 +603,7 @@ export const analyticsConfig = z
         returnPropertyQuota: false,
         metricAggregations: [],
       })
-      .meta({ showWhen: GA4, title: "Additional Fields" }),
+      .meta({ showWhen: GA4, title: "Additional Fields", ui: "collection" }),
     additionalFieldsUA: uaAdditionalFields
       .default({
         hideTotals: false,
@@ -611,7 +611,7 @@ export const analyticsConfig = z
         includeEmptyRows: false,
         useResourceQuotas: false,
       })
-      .meta({ showWhen: UNIVERSAL, title: "Additional Fields" }),
+      .meta({ showWhen: UNIVERSAL, title: "Additional Fields", ui: "collection" }),
     activityTypes: z
       .array(z.enum(ACTIVITY_TYPES))
       .default([])

@@ -20,6 +20,7 @@ function mockFetch(answers: { body?: unknown; status?: number }[]) {
 
 const context = (config: Record<string, unknown> = {}): LoadOptionsContext => ({
   config,
+  path: [],
   credential: {
     type: "google_analytics.oauth2",
     data: { accessToken: "ya29.secret" },
