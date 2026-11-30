@@ -37,6 +37,9 @@ const IDS_HINT = "IDs with commas between, such as 12,15";
 /** The meta of a field that loads its options from the store, with a search in the store. */
 const loads = (loadOptions: string): LoadOptionsField => ({ loadOptions, searchable: true });
 
+/** A list of IDs from the store. Old workflows have text with commas, such as "12,15". */
+const idList = z.union([z.array(z.string()), z.string()]);
+
 const sortLabels = { asc: "ASC", desc: "DESC" };
 
 // ----- shared parts -----
@@ -92,9 +95,10 @@ const productFields = {
   catalogVisibility: z.enum(["visible", "catalog", "search", "hidden"]).meta({
     labels: { visible: "Visible", catalog: "Catalog", search: "Search", hidden: "Hidden" },
   }),
-  categories: z.string().meta({
-    title: "Category IDs",
-    description: `Old field. Use the Categories field. ${IDS_HINT}`,
+  categories: idList.meta({
+    title: "Category Names or IDs",
+    description: "The categories of the product",
+    ...loads("categories"),
   }),
   crossSellIds: z.string().meta({
     title: "Cross Sell IDs",
@@ -138,9 +142,11 @@ const productFields = {
     labels: { instock: "In Stock", outofstock: "Out Of Stock", onbackorder: "On Back Order" },
     description: "Controls the stock status of the product",
   }),
-  tags: z
-    .string()
-    .meta({ title: "Tag IDs", description: `Old field. Use the Tags field. ${IDS_HINT}` }),
+  tags: idList.meta({
+    title: "Tag Names or IDs",
+    description: "The tags of the product",
+    ...loads("tags"),
+  }),
   taxClass: z.string(),
   taxStatus: z.enum(["taxable", "shipping", "none"]).meta({
     labels: { taxable: "Taxable", shipping: "Shipping", none: "None" },
@@ -303,8 +309,9 @@ const productOptions = z
       .string()
       .meta({ description: `Only products published before this time. ${ISO_HINT}` }),
     category: z.string().meta({
-      title: "Category ID",
-      description: "Old field. Use the Category field",
+      title: "Category Name or ID",
+      description: "Limit result set to products assigned a specific category ID",
+      ...loads("categories"),
     }),
     context: z.enum(["view", "embed", "edit"]).meta({
       labels: { view: "View", embed: "Embed", edit: "Edit" },
@@ -342,8 +349,9 @@ const productOptions = z
       description: "Controls the stock status of the product",
     }),
     tag: z.string().meta({
-      title: "Tag ID",
-      description: "Old field. Use the Tag field",
+      title: "Tag Name or ID",
+      description: "Limit result set to products assigned a specific tag ID",
+      ...loads("tags"),
     }),
     taxClass: z.enum(["standard", "reduced-rate", "zero-rate"]).meta({
       labels: { standard: "Standard", "reduced-rate": "Reduced Rate", "zero-rate": "Zero Rate" },
@@ -469,44 +477,6 @@ export const woocommerceConfig = z.object({
   productUpdateFields: productUpdateFields
     .default({})
     .meta({ ...on(["product"], ["update"]), title: "Update Fields" }),
-  // These four fields load their options from the store. The old fields in the collections
-  // still work, so a saved workflow keeps running.
-  categories: z
-    .array(z.string())
-    .optional()
-    .meta({
-      ...productWrite,
-      title: "Category Names or IDs",
-      description: "The categories of the product",
-      ...loads("categories"),
-    }),
-  tags: z
-    .array(z.string())
-    .optional()
-    .meta({
-      ...productWrite,
-      title: "Tag Names or IDs",
-      description: "The tags of the product",
-      ...loads("tags"),
-    }),
-  category: z
-    .string()
-    .optional()
-    .meta({
-      ...on(["product"], ["getAll"]),
-      title: "Category Name or ID",
-      description: "Limit result set to products assigned a specific category ID",
-      ...loads("categories"),
-    }),
-  tag: z
-    .string()
-    .optional()
-    .meta({
-      ...on(["product"], ["getAll"]),
-      title: "Tag Name or ID",
-      description: "Limit result set to products assigned a specific tag ID",
-      ...loads("tags"),
-    }),
   dimensions: dimensions.optional().meta({ ...productWrite, description: "Product dimensions" }),
   images: z
     .array(image)

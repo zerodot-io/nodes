@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { afterEach, describe, it, mock } from "node:test";
 import { loadOptionsProblems, type NodeDefinition, type WebhookContext } from "@zerodot/node-sdk";
+import { z } from "zod";
 import { basicAuth, callWoo, callWooList, storeUrlOf, WooError, wooAccess } from "./api";
 import { woocommerceConfig } from "./config";
 import { credentialTypes, nodes } from "./index";
@@ -1015,16 +1016,14 @@ describe("woocommerce load options", () => {
     );
   });
 
-  it("uses the list fields and keeps the old text fields", () => {
-    const fresh = build({
+  it("takes a list or old text with commas in the nested fields", () => {
+    const list = build({
       resource: "product",
       operation: "create",
       name: "A",
-      categories: ["12", "15"],
-      tags: ["3"],
-      productAdditionalFields: { categories: "99", tags: "98" },
+      productAdditionalFields: { categories: ["12", "15"], tags: ["3"] },
     });
-    assert.deepEqual(fresh.call.body, {
+    assert.deepEqual(list.call.body, {
       name: "A",
       categories: [{ id: 12 }, { id: 15 }],
       tags: [{ id: 3 }],
@@ -1033,22 +1032,40 @@ describe("woocommerce load options", () => {
       resource: "product",
       operation: "update",
       productId: "5",
-      productUpdateFields: { categories: "99" },
+      productUpdateFields: { categories: "99, 98", tags: "7" },
     });
-    assert.deepEqual(old.call.body, { categories: [{ id: 99 }] });
-    const list = build({
+    assert.deepEqual(old.call.body, { categories: [{ id: 99 }, { id: 98 }], tags: [{ id: 7 }] });
+    const query = build({
       resource: "product",
       operation: "getAll",
-      category: "12",
-      tag: "3",
-      productOptions: { category: "1", tag: "2" },
+      productOptions: { category: "12", tag: "3" },
     });
-    assert.deepEqual(list.call.query, { category: "12", tag: "3" });
-    const oldList = build({
-      resource: "product",
-      operation: "getAll",
-      productOptions: { category: "1" },
+    assert.deepEqual(query.call.query, { category: "12", tag: "3" });
+  });
+
+  it("has the loader meta on the nested fields, and no top-level duplicates", () => {
+    const schema = z.toJSONSchema(woocommerceConfig, { io: "input", unrepresentable: "any" });
+    const props = schema.properties as Record<string, Record<string, unknown>>;
+    for (const key of ["categories", "tags", "category", "tag"]) assert.equal(key in props, false);
+    const loaders = new Set(Object.keys(def("woocommerce.api").loadOptions ?? {}));
+    const nested: Record<string, string> = {};
+    const walk = (node: unknown, path: string[]) => {
+      if (typeof node !== "object" || node === null) return;
+      const meta = node as { loadOptions?: unknown; properties?: Record<string, unknown> };
+      if (typeof meta.loadOptions === "string") {
+        assert.ok(loaders.has(meta.loadOptions), path.join("."));
+        nested[path.join(".")] = meta.loadOptions;
+      }
+      for (const [key, child] of Object.entries(meta.properties ?? {})) walk(child, [...path, key]);
+    };
+    walk(schema, []);
+    assert.deepEqual(nested, {
+      "productAdditionalFields.categories": "categories",
+      "productAdditionalFields.tags": "tags",
+      "productUpdateFields.categories": "categories",
+      "productUpdateFields.tags": "tags",
+      "productOptions.category": "categories",
+      "productOptions.tag": "tags",
     });
-    assert.deepEqual(oldList.call.query, { category: "1" });
   });
 });
