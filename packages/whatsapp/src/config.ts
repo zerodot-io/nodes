@@ -211,7 +211,8 @@ export const whatsappConfig = z
       .optional()
       .meta({
         ...on({ resource: ["message"] }, { resource: ["media"], operation: ["mediaUpload"] }),
-        title: "Sender Phone Number ID",
+        loadOptions: "getPhoneNumbers",
+        title: "Sender Phone Number (or ID)",
         description:
           "ID of the phone number of the business account. The messages come from it, and the files go to it",
       }),
@@ -342,7 +343,9 @@ export const whatsappConfig = z
       .optional()
       .meta({
         ...on({ operation: ["sendTemplate"] }),
-        description: "The template in the format name|language, for example hello_world|en_US",
+        loadOptions: "getTemplates",
+        description:
+          "Pick a template, or type one in the format name|language, for example hello_world|en_US",
       }),
     components: z
       .object({ component: z.array(templateComponent) })

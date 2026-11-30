@@ -1,6 +1,6 @@
 {
   "name": "@zerodot/whatsapp",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Send WhatsApp messages and templates, upload and manage media with the WhatsApp Business Cloud API, wait for a reply, and start a workflow on WhatsApp webhook events.",
   "license": "AGPL-3.0-only",
   "repository": {
@@ -21,7 +21,7 @@
     "whatsapp.svg"
   ],
   "zerodot": {
-    "sdk": "^1.2",
+    "sdk": "^1.7",
     "label": "WhatsApp",
     "summary": "Send WhatsApp messages and react to webhook events"
   },
@@ -36,12 +36,12 @@
   },
   "dependencies": {},
   "peerDependencies": {
-    "@zerodot/node-sdk": "^1.2.0",
+    "@zerodot/node-sdk": "^1.7.0",
     "zod": "^4.0.0"
   },
   "devDependencies": {
     "@types/node": "26.6.5",
-    "@zerodot/node-sdk": "^1.2.1",
+    "@zerodot/node-sdk": "^1.7.0",
     "tsdown": "0.23.2",
     "tsx": "4.23.15",
     "typescript": "7.0.2",
