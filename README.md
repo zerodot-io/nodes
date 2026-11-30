@@ -43,6 +43,7 @@ ZERODOT_NODE_PACKAGES=@zerodot/redis
 - [`mem0`](packages/mem0): long-term memory and AI Agent memory/tools for Mem0
 - [`mongodb`](packages/mongodb): documents in MongoDB
 - [`mysql`](packages/mysql): queries and rows in MySQL
+- [`nextcloud`](packages/nextcloud): files, folders, shares, trashbin, users, and groups in Nextcloud
 - [`notion`](packages/notion): pages, databases, blocks, and search
 - [`pdf`](packages/pdf): create, read, merge, split, and rotate PDF files
 - [`plausible`](packages/plausible): stats, events, sites, goals, and guests in Plausible
