@@ -186,6 +186,15 @@ export function buildRequest(c: WooCommerceConfig): WooRequest {
           c.operation === "create" ? { name: need(c.name, "name", operation), ...fields } : fields,
           operation,
         );
+        // The fields from the lists win over the old text fields in the collections.
+        if (c.categories) {
+          body.categories = idsOf(c.categories.join(","), "categories", operation).map((item) => ({
+            id: item,
+          }));
+        }
+        if (c.tags) {
+          body.tags = idsOf(c.tags.join(","), "tags", operation).map((item) => ({ id: item }));
+        }
         if (hasKeys(c.dimensions)) body.dimensions = snaked(c.dimensions);
         if (c.images?.length) body.images = c.images;
         if (c.metadata?.length) body.meta_data = c.metadata;
@@ -221,7 +230,7 @@ export function buildRequest(c: WooCommerceConfig): WooRequest {
             query: queryOf({
               after: o.after,
               before: o.before,
-              category: o.category,
+              category: c.category || o.category,
               context: o.context,
               featured: o.featured,
               max_price: o.maxPrice,
@@ -233,7 +242,7 @@ export function buildRequest(c: WooCommerceConfig): WooRequest {
               slug: o.slug,
               status: o.status,
               stock_status: o.stockStatus,
-              tag: o.tag,
+              tag: c.tag || o.tag,
               tax_class: o.taxClass,
               type: o.type,
             }),
