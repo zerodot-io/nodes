@@ -21,7 +21,7 @@ Set **Authentication** to pick the credential type: **Access Token**, **OAuth2**
 
 - **Order Create** needs at least one line item. Other fields: billing and shipping address, discount codes, email, fulfillment status, inventory behaviour, location ID, note, send receipt, send fulfillment receipt, source name, tags, and test. The node sends `test` only when you turn it on.
 - **Order Get Many** can filter by dates (created, updated, processed), IDs, since ID, status, financial status, fulfillment status, and attribution app ID. It can limit the returned fields.
-- **Location** (Order Create and Update) is a list that loads the locations of the shop (`GET /locations.json`). It needs the `read_locations` scope. The older **Location ID** inside the field group still works, and **Location** wins when both are set.
+- **Location** (in the additional fields of Order Create and the update fields of Order Update) and **Product** (in each line item) are lists that load from the shop: `GET /locations.json` (needs the `read_locations` scope) and `GET /products.json`. You can still type an ID or an expression.
 - **Order Update** changes the email, location ID, note, shipping address, source name, and tags.
 - **Product Create** and **Update** set the title, body HTML, handle, images, options, product type, published time, published scope, tags, template suffix, and vendor. Each product option has a name and values with commas between.
 - **Product Get Many** can filter by collection ID, handle, IDs, product type, published status, title, vendor, dates, and presentment currencies.

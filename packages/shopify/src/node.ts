@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-import { defineNode, LOAD_OPTIONS_MAX } from "@zerodot/node-sdk";
+import { defineNode, LOAD_OPTIONS_MAX, type ResolvedCredential } from "@zerodot/node-sdk";
 import {
   callShopify,
   callShopifyList,
@@ -11,6 +11,29 @@ import {
 import { shopifyConfig } from "./config";
 import { SHOPIFY_ICON } from "./icon";
 import { buildRequest } from "./request";
+
+/** All items of a list, as options. It reads the pages of the list. */
+async function loadList(
+  credential: ResolvedCredential | null,
+  signal: AbortSignal,
+  path: string,
+  key: string,
+  labelKey: string,
+) {
+  const items = (await callShopifyList(
+    shopifyAccess(credential),
+    { method: "GET", path, query: { fields: `id,${labelKey}` } },
+    key,
+    LOAD_OPTIONS_MAX,
+    { signal, timeoutMs: 15_000 },
+  )) as Record<string, unknown>[];
+  return items
+    .filter((item) => item.id !== undefined)
+    .map((item) => ({
+      label: typeof item[labelKey] === "string" ? item[labelKey] : String(item.id),
+      value: String(item.id),
+    }));
+}
 
 export default defineNode({
   type: "shopify.api",
@@ -55,19 +78,12 @@ export default defineNode({
     [SHOPIFY_OAUTH2_CREDENTIAL]: { showWhen: { authentication: ["oAuth2"] } },
   },
   loadOptions: {
+    // The products of the shop. The label is the title. The value is the ID.
+    products: async ({ credential, signal }) =>
+      await loadList(credential, signal, "/products.json", "products", "title"),
     // The locations of the shop. The label is the name. The value is the ID.
-    locations: async ({ credential, signal }) => {
-      const items = await callShopifyList(
-        shopifyAccess(credential),
-        { method: "GET", path: "/locations.json", query: { fields: "id,name" } },
-        "locations",
-        LOAD_OPTIONS_MAX,
-        { signal, timeoutMs: 15_000 },
-      );
-      return (items as { id?: number | string; name?: string }[])
-        .filter((item) => item.id !== undefined)
-        .map((item) => ({ label: item.name ?? String(item.id), value: String(item.id) }));
-    },
+    locations: async ({ credential, signal }) =>
+      await loadList(credential, signal, "/locations.json", "locations", "name"),
   },
   ports: { in: ["in"], out: ["out"] },
   subtitle: (config) =>

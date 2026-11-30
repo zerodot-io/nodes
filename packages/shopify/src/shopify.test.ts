@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { afterEach, describe, it, mock } from "node:test";
 import { loadOptionsProblems, type NodeDefinition, type OAuth2Config } from "@zerodot/node-sdk";
+import { z } from "zod";
 import {
   API_VERSION,
   callShopify,
@@ -762,6 +763,49 @@ describe("load options", () => {
     for (const node of nodes) assert.deepEqual(loadOptionsProblems(node), []);
   });
 
+  /** The paths of the nested fields that name a loader. */
+  function loaderPaths(schema: unknown, path: string[] = []): { path: string; name: string }[] {
+    if (typeof schema !== "object" || schema === null) return [];
+    const node = schema as Record<string, unknown>;
+    const found: { path: string; name: string }[] = [];
+    if (typeof node.loadOptions === "string")
+      found.push({ path: path.join("."), name: node.loadOptions });
+    const props = (node.properties ?? {}) as Record<string, unknown>;
+    for (const [key, child] of Object.entries(props))
+      found.push(...loaderPaths(child, [...path, key]));
+    if (node.items) found.push(...loaderPaths(node.items, [...path, "[]"]));
+    return found;
+  }
+
+  it("names a loader on the nested fields", () => {
+    const definition = def("shopify.api");
+    const schema = z.toJSONSchema(definition.config, { io: "input", unrepresentable: "any" });
+    const found = loaderPaths(schema);
+    assert.deepEqual(
+      found.sort((a, b) => a.path.localeCompare(b.path)),
+      [
+        { path: "lineItems.[].productId", name: "products" },
+        { path: "orderAdditionalFields.locationId", name: "locations" },
+        { path: "orderUpdateFields.locationId", name: "locations" },
+      ],
+    );
+    for (const item of found) assert.ok(definition.loadOptions?.[item.name]);
+  });
+
+  it("loads the products with their titles", async () => {
+    const loader = def("shopify.api").loadOptions?.products;
+    if (!loader) throw new Error("no products loader");
+    const calls = mockFetch([{ body: { products: [{ id: 5, title: "Cap" }, { id: 6 }] } }]);
+    const result = await loader({ config: {}, credential: tokenCredential, signal });
+    assert.deepEqual(result, [
+      { label: "Cap", value: "5" },
+      { label: "6", value: "6" },
+    ]);
+    const url = new URL(calls[0]?.url ?? "");
+    assert.equal(url.pathname, `/admin/api/${API_VERSION}/products.json`);
+    assert.equal(url.searchParams.get("fields"), "id,title");
+  });
+
   it("loads the locations with their names", async () => {
     const calls = mockFetch([
       {
@@ -795,19 +839,6 @@ describe("load options", () => {
     const options = await loadLocations();
     assert.equal(options.length, 2);
     assert.equal(new URL(calls[1]?.url ?? "").searchParams.get("page_info"), "n2");
-  });
-
-  it("sends the location in the order body", () => {
-    const create = build({
-      resource: "order",
-      operation: "create",
-      lineItems: [{ variantId: "1" }],
-      locationId: "77",
-      orderAdditionalFields: { locationId: "5" },
-    });
-    assert.equal((create.call.body as { order: { location_id: number } }).order.location_id, 77);
-    const update = build({ resource: "order", operation: "update", orderId: "1", locationId: "9" });
-    assert.deepEqual(update.call.body, { order: { location_id: 9 } });
   });
 
   it("needs a Shopify credential", async () => {

@@ -72,10 +72,14 @@ const address = (title: string) =>
     .meta({ title });
 
 const lineItem = z.object({
-  productId: z.string().optional().meta({
-    title: "Product ID",
-    description: "The ID of the product that the line item belongs to",
-  }),
+  productId: z
+    .string()
+    .optional()
+    .meta({
+      title: "Product",
+      description: "The product that the line item belongs to",
+      ...({ loadOptions: "products" } satisfies LoadOptionsField),
+    }),
   variantId: z.string().optional().meta({
     title: "Variant ID",
     description: "The ID of the product variant",
@@ -248,15 +252,6 @@ export const shopifyConfig = z
         title: "Line Items",
         description: "The items of the order. The order needs at least one",
       }),
-    locationId: z
-      .string()
-      .optional()
-      .meta({
-        ...on("order", "create", "update"),
-        title: "Location",
-        description: "The location where the order was processed",
-        ...({ loadOptions: "locations" } satisfies LoadOptionsField),
-      }),
     orderAdditionalFields: z
       .object({
         billingAddressUi: address("Billing Address"),
@@ -287,9 +282,9 @@ export const shopifyConfig = z
           },
         }),
         locationId: z.string().meta({
-          title: "Location ID",
-          description:
-            "The ID of the location where the order was processed. The Location field above wins when both are set",
+          title: "Location",
+          description: "The location where the order was processed",
+          ...({ loadOptions: "locations" } satisfies LoadOptionsField),
         }),
         note: z.string().meta({ description: "A note of the shop owner for the order" }),
         sendFulfillmentReceipt: z
@@ -399,9 +394,9 @@ export const shopifyConfig = z
       .object({
         email: z.string().meta({ description: "The email address of the customer" }),
         locationId: z.string().meta({
-          title: "Location ID",
-          description:
-            "The ID of the location where the order was processed. The Location field above wins when both are set",
+          title: "Location",
+          description: "The location where the order was processed",
+          ...({ loadOptions: "locations" } satisfies LoadOptionsField),
         }),
         note: z.string().meta({ description: "A note of the shop owner for the order" }),
         shippingAddressUi: address("Shipping Address"),
