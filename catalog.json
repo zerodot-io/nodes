@@ -64,7 +64,7 @@
       "label": "AI",
       "summary": "Text, images, audio, and embeddings from many AI providers",
       "description": "Generate text, embeddings, images, and audio with OpenAI, Anthropic, Google Gemini, Mistral, Groq, xAI, DeepSeek, OpenRouter, Ollama, Azure OpenAI, Amazon Bedrock, Google Vertex AI, or any OpenAI-compatible endpoint, in one node. Use it to add AI steps to a workflow.",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "sdk": "^1.2",
       "categories": [
         "ai"
@@ -99,7 +99,7 @@
       "label": "AI Agent",
       "summary": "An AI agent with ports for a chat model, memory, and tools",
       "description": "An AI agent with ports for a chat model, memory, and tools. Chat models of OpenAI, Anthropic, Google Gemini, Mistral, Groq, xAI, DeepSeek, OpenRouter, Ollama, Azure OpenAI, Amazon Bedrock, Google Vertex AI, or any OpenAI-compatible endpoint, memory in zerodot or in a data table, and other workflows, MCP servers, and vector stores as tools. Embedding models, text splitters, a data loader, and a Cohere reranker for vector stores.",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "sdk": "^1.5",
       "categories": [
         "ai"
@@ -300,7 +300,7 @@
       "label": "Apify",
       "summary": "Actors, tasks, runs, datasets, records, and run events",
       "description": "Run Apify Actors and tasks, get runs, dataset items, and key-value store records, fetch web pages, and start a workflow when a run of an Actor or task ends. Use it for web scraping and data extraction.",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "sdk": "^1.7",
       "categories": [
         "developer"
@@ -329,7 +329,7 @@
       "label": "beehiiv",
       "summary": "Subscribers, posts, segments, automations, and webhook events",
       "description": "Manage beehiiv subscriptions, posts, segments, custom fields, automations, and tiers, and start a workflow on a subscription or post event. Use it to grow and sync a newsletter audience.",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "sdk": "^1.2",
       "categories": [
         "email",
@@ -358,7 +358,7 @@
       "label": "Buffer",
       "summary": "Posts, scheduling, ideas, tags, and channels with Buffer",
       "description": "Create, schedule, edit, and delete posts, manage ideas, tags, notes, and content items, and read channels and metrics in Buffer.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "sdk": "^1.5",
       "categories": [
         "social",
@@ -382,7 +382,7 @@
       "label": "Contentful",
       "summary": "Entries, assets, content types, and webhook events from the Delivery, Preview, and Management APIs",
       "description": "Read and manage Contentful entries, assets, content types, locales, tags, environments, and webhooks with the Delivery, Preview, and Management APIs, and start a workflow on a content event.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "sdk": "^1.2",
       "categories": [
         "cms"
@@ -411,7 +411,7 @@
       "label": "DataForSEO",
       "summary": "SERP, keywords, backlinks, on-page, labs, business, app, merchant, content, and AI data",
       "description": "Use the DataForSEO API for SERP results, keyword data, backlinks, on-page audits, domain analytics, business data, app data, merchant data, content analysis, content generation, and AI optimization. Use it for SEO research and reports.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "sdk": "^1.2",
       "categories": [
         "marketing",
@@ -495,7 +495,7 @@
       "label": "Discord",
       "summary": "Bot messages, webhooks, and slash commands",
       "description": "Send, edit, and react to messages, manage channels, members, and roles with a Discord bot, post with a webhook, and start a workflow on a slash command or a button click. Use it to build Discord bots, alerts, and moderation flows.",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "sdk": "^1.2",
       "categories": [
         "communication"
@@ -524,7 +524,7 @@
       "label": "Edit Image",
       "summary": "Resize, crop, rotate, and convert images",
       "description": "Change an image: get its size, resize, crop, rotate, blur, make it gray, or convert it to JPEG, PNG, WebP, or AVIF. Use it to prepare images before you upload or send them.",
-      "version": "1.1.1",
+      "version": "1.2.0",
       "sdk": "^1.1",
       "categories": [
         "media",
@@ -545,7 +545,7 @@
       "label": "Email",
       "summary": "Send email and react to new mail",
       "description": "Send email through an SMTP server, and start a workflow when a new email arrives in an IMAP mailbox. Use it for notifications and reports, or to react to incoming mail.",
-      "version": "1.1.1",
+      "version": "1.2.0",
       "sdk": "^1.1",
       "categories": [
         "email"
@@ -573,7 +573,7 @@
       "label": "FeedbackJar",
       "summary": "Posts, comments, votes, and webhook triggers",
       "description": "Manage feedback posts, comments, votes, boards, and tags in FeedbackJar, and start a workflow when a post or comment changes. Use it to move user feedback into your other tools.",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "sdk": "^1.2",
       "categories": [
         "productivity"
@@ -601,7 +601,7 @@
       "label": "Ghost",
       "summary": "Posts, pages, members, newsletters, content, and webhook events",
       "description": "Manage Ghost posts, pages, tags, tiers, newsletters, offers, members, images, and webhooks with the Admin API, read published content with the Content API, and start a workflow on a Ghost webhook event.",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "sdk": "^1.2",
       "categories": [
         "cms",
@@ -631,7 +631,7 @@
       "label": "GitHub",
       "summary": "Issues, repos, files, and webhook triggers",
       "description": "Work with issues, repositories, files, and releases on GitHub, and start a workflow on an event in a repository, such as a push or a new issue. Use it to automate your development work.",
-      "version": "1.1.1",
+      "version": "1.2.0",
       "sdk": "^1.1",
       "categories": [
         "developer"
@@ -660,7 +660,7 @@
       "label": "Gmail",
       "summary": "Send, read, and label emails in Gmail",
       "description": "Send, reply to, and draft emails in Gmail. Read, search, label, trash, and delete messages and threads, with attachments as binary data. A trigger starts a run for each new email that matches a query. Connect with Google sign-in or a service account.",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "sdk": "^1.2",
       "categories": [
         "email"
@@ -689,7 +689,7 @@
       "label": "Google Analytics",
       "summary": "Get reports and user activity",
       "description": "Get reports and user activity from Google Analytics. Connect with Google sign-in.",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "sdk": "^1.7",
       "categories": [
         "analytics"
@@ -712,7 +712,7 @@
       "label": "Google Calendar",
       "summary": "Events, availability, and new-event triggers",
       "description": "Create, read, update, and delete events in Google Calendar. List calendars, quick add an event, check free and busy times, and start a workflow on new or changed events. Connect with Google sign-in or a service account.",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "sdk": "^1.2",
       "categories": [
         "productivity"
@@ -741,7 +741,7 @@
       "label": "Google Drive",
       "summary": "Find, upload, download, and share files",
       "description": "Find, upload, download, copy, move, delete, and share files and folders in Google Drive. Start a workflow when a file is new or changed. Connect with Google sign-in or a service account.",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "sdk": "^1.2",
       "categories": [
         "files",
@@ -771,7 +771,7 @@
       "label": "Google Sheets",
       "summary": "Read and write rows in spreadsheets",
       "description": "Read, append, update, and delete rows in Google Sheets, with a header row that maps each row to an object. Create spreadsheets and tabs, and clear ranges. Connect with Google sign-in or a service account.",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "sdk": "^1.2",
       "categories": [
         "productivity"
@@ -795,7 +795,7 @@
       "label": "Higgsfield",
       "summary": "AI image and video generation",
       "description": "Make images and videos with the Higgsfield API: run any Higgsfield model, wait for the result or check it later, and cancel or delete a request. Use it for AI video, ads, and image steps in a workflow.",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "sdk": "^1.2",
       "categories": [
         "ai",
@@ -819,7 +819,7 @@
       "label": "Hootsuite",
       "summary": "Schedule posts, upload media, and manage teams in Hootsuite",
       "description": "Schedule and manage social media posts, upload media, and read profiles, teams, and members in Hootsuite. Use it to automate your social publishing.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "sdk": "^1.2",
       "categories": [
         "social",
@@ -843,7 +843,7 @@
       "label": "HubSpot",
       "summary": "Contacts, companies, deals, tickets, engagements, lists, and app webhook events",
       "description": "Manage HubSpot contacts, companies, deals, tickets, engagements, and contact lists, and start a workflow when a HubSpot app webhook event happens. Use it for CRM sync and sales automation.",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "sdk": "^1.7",
       "categories": [
         "crm",
@@ -874,7 +874,7 @@
       "label": "Linear",
       "summary": "Issues, comments, projects, and webhook triggers",
       "description": "Work with issues, comments, projects, teams, and cycles in Linear, and start a workflow on an event, such as a new issue or comment. Use it to automate your product work.",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "sdk": "^1.1",
       "categories": [
         "productivity",
@@ -904,7 +904,7 @@
       "label": "MailCheap",
       "summary": "Newsletters, contacts, segments, automations, and images",
       "description": "Write, schedule, and send newsletters, manage contacts, segments, authors, automations, images, and sender domains, and read campaign reports with MailCheap. Use it to run a newsletter from a workflow.",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "sdk": "^1.2",
       "categories": [
         "email",
@@ -928,7 +928,7 @@
       "label": "Mailchimp",
       "summary": "Members, tags, groups, campaigns, and audience events",
       "description": "Manage Mailchimp audience members, tags, groups, and campaigns, and start a workflow when someone subscribes, unsubscribes, changes a profile, or a campaign is sent. Use it for newsletters and list sync.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "sdk": "^1.2",
       "categories": [
         "email",
@@ -957,7 +957,7 @@
       "label": "Mailgun",
       "summary": "Send email and get delivery events",
       "description": "Send emails with Mailgun, with text, HTML, attachments, tags, tracking, templates, and scheduled delivery, and start a workflow on a Mailgun event such as delivered, opened, clicked, or failed. Use it for transactional and bulk email.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "sdk": "^1.2",
       "categories": [
         "email",
@@ -986,7 +986,7 @@
       "label": "MCP Call Tool",
       "summary": "Call tools on an MCP server",
       "description": "Call a tool on an MCP server over Streamable HTTP, and use the result in your workflow. Use it to connect to any service that has an MCP server.",
-      "version": "1.1.2",
+      "version": "1.2.0",
       "sdk": "^1.2",
       "categories": [
         "ai",
@@ -1008,7 +1008,7 @@
       "label": "Mem0",
       "summary": "Long-term memory for AI agents via Mem0",
       "description": "Add, search, list, update, and delete long-term memories with Mem0, keep persistent AI Agent memory, and give Mem0 tools to an AI Agent. Supports Mem0 Cloud and self-hosted OSS servers.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "sdk": "^1.5",
       "categories": [
         "ai"
@@ -1036,7 +1036,7 @@
       "label": "Meta",
       "summary": "Publish to Instagram, Facebook Pages, and Threads",
       "description": "Publish reels, photos, carousels, page posts, and threads with the Meta Graph API, check publishing quotas, and start a workflow on Meta webhooks. Use it for Instagram, Facebook Pages, and Threads.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "sdk": "^1.2",
       "categories": [
         "social",
@@ -1065,7 +1065,7 @@
       "label": "MongoDB",
       "summary": "Documents in MongoDB",
       "description": "Find, insert, update, delete, and aggregate documents in a MongoDB collection. Use it to read and write the data of your app in MongoDB.",
-      "version": "1.1.1",
+      "version": "1.2.0",
       "sdk": "^1.1",
       "categories": [
         "database"
@@ -1088,7 +1088,7 @@
       "label": "MySQL",
       "summary": "Queries and rows in MySQL",
       "description": "Run SQL queries on a MySQL database, or insert, update, select, and delete rows. Use it to read and write the data of your app in MySQL.",
-      "version": "1.1.1",
+      "version": "1.2.0",
       "sdk": "^1.1",
       "categories": [
         "database"
@@ -1111,7 +1111,7 @@
       "label": "Nextcloud",
       "summary": "Files, folders, shares, trashbin, users, and groups in Nextcloud",
       "description": "Manage files, folders, shares, trashbin items, users, and groups in Nextcloud (self-hosted or managed) via WebDAV and OCS APIs. Start a workflow when files change.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "sdk": "^1.7",
       "categories": [
         "files",
@@ -1141,7 +1141,7 @@
       "label": "Notion",
       "summary": "Search, pages, databases, and blocks",
       "description": "Search a Notion workspace. Read and write pages, databases, and blocks. Use it to keep notes, tasks, and records the same in other tools.",
-      "version": "1.1.1",
+      "version": "1.2.0",
       "sdk": "^1.2",
       "categories": [
         "productivity"
@@ -1169,7 +1169,7 @@
       "label": "PDF",
       "summary": "Create, read, merge, split, and rotate PDF files",
       "description": "Work with PDF files: create a file from text, read the text and page count, merge files, pick pages, split a file, and rotate pages. Use it to prepare or read documents in a workflow.",
-      "version": "1.1.1",
+      "version": "1.2.0",
       "sdk": "^1.1",
       "categories": [
         "files"
@@ -1190,7 +1190,7 @@
       "label": "Plausible",
       "summary": "Stats, events, sites, goals, and guests",
       "description": "Query site stats, record events, and manage sites, goals, custom properties, shared links, and guests with Plausible Analytics. Use it for cloud or self-hosted Plausible.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "sdk": "^1.2",
       "categories": [
         "analytics"
@@ -1213,7 +1213,7 @@
       "label": "Post Bridge",
       "summary": "Publish and schedule social media posts with Post Bridge",
       "description": "Publish and schedule social media posts, upload media, manage social accounts, and read post results and analytics with Post Bridge.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "sdk": "^1.5",
       "categories": [
         "social"
@@ -1236,7 +1236,7 @@
       "label": "Postgres",
       "summary": "Queries, rows, and change triggers for Postgres",
       "description": "Run SQL queries on a Postgres database, or insert, update, select, and delete rows. Start a workflow when a new row appears or when Postgres sends a notification. Keep AI Agent memory, and store and search vectors with pgvector.",
-      "version": "1.3.0",
+      "version": "1.4.0",
       "sdk": "^1.5",
       "categories": [
         "database"
@@ -1279,7 +1279,7 @@
       "label": "PostHog",
       "summary": "Events, persons, feature flags, insights, experiments, and surveys",
       "description": "Capture events, identify users, evaluate feature flags, run HogQL queries, and manage persons, cohorts, insights, dashboards, experiments, surveys, and groups with PostHog.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "sdk": "^1.2",
       "categories": [
         "analytics",
@@ -1303,7 +1303,7 @@
       "label": "Postiz",
       "summary": "Schedule and publish social media posts with Postiz",
       "description": "Create, schedule, list, and delete social media posts, manage channels, upload media, read analytics, and make AI videos and clips with the Postiz Public API.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "sdk": "^1.5",
       "categories": [
         "social"
@@ -1326,7 +1326,7 @@
       "label": "Redis",
       "summary": "Keys, lists, and messages in Redis",
       "description": "Work with a Redis database: get, set, and delete keys, use lists and counters, and publish messages. Start a workflow when a message arrives on a channel. Use it for caches, counters, and simple queues.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "sdk": "^1.4",
       "categories": [
         "database"
@@ -1359,7 +1359,7 @@
       "label": "S3",
       "summary": "Files and buckets in S3 and compatible storage",
       "description": "Manage buckets and files in Amazon S3 or in an S3-compatible service such as MinIO or Cloudflare R2: upload, download, list, and delete objects, and make signed links. Use it to store and share files.",
-      "version": "1.1.1",
+      "version": "1.2.0",
       "sdk": "^1.1",
       "categories": [
         "files"
@@ -1382,7 +1382,7 @@
       "label": "Shopify",
       "summary": "Orders, products, and store events",
       "description": "Manage Shopify orders and products, and start a workflow when a store event happens, such as a new order or a product update. Use it for store sync and order automation.",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "sdk": "^1.7",
       "categories": [
         "commerce"
@@ -1412,7 +1412,7 @@
       "label": "Simple Analytics",
       "summary": "Stats, events, raw data export, and websites",
       "description": "Read page view stats and events, export raw data points, and list or add websites with Simple Analytics. Use it for privacy friendly web analytics in a workflow.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "sdk": "^1.2",
       "categories": [
         "analytics"
@@ -1435,7 +1435,7 @@
       "label": "Slack",
       "summary": "Messages, channels, files, and Slack events",
       "description": "Send and change messages, manage channels, find users, add reactions, and upload files with a Slack bot, and start a workflow on a Slack event, such as a new message or a mention. Use it for team notifications and chat bots.",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "sdk": "^1.2",
       "categories": [
         "communication"
@@ -1463,7 +1463,7 @@
       "label": "Spreadsheet File",
       "summary": "Read and write CSV and XLSX files",
       "description": "Read and write spreadsheet files: turn a CSV or XLSX file into rows, turn rows into a CSV or XLSX file, convert between the two formats, and list the sheets of a workbook. Use it to move table data in a workflow.",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "sdk": "^1.1",
       "categories": [
         "files"
@@ -1484,7 +1484,7 @@
       "label": "SSH, FTP and SFTP",
       "summary": "Remote commands and file transfer",
       "description": "Run commands on a server over SSH, and list, download, upload, rename, and delete files over FTP and SFTP. Use it to manage servers and to move files.",
-      "version": "1.1.2",
+      "version": "1.2.0",
       "sdk": "^1.1",
       "categories": [
         "developer",
@@ -1518,7 +1518,7 @@
       "label": "Strapi",
       "summary": "Entries, single types, media, users, auth, and webhook events",
       "description": "Manage Strapi entries, single types, media, users, roles, and authentication, and start a workflow on a Strapi webhook event. Use it to read and write the content of a headless CMS.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "sdk": "^1.2",
       "categories": [
         "cms"
@@ -1547,7 +1547,7 @@
       "label": "Stripe",
       "summary": "Customers, payments, subscriptions, and events",
       "description": "Manage customers, payments, invoices, subscriptions, refunds, and coupons with Stripe. Start a workflow when Stripe sends an event. Use it for billing and payment automation.",
-      "version": "1.0.2",
+      "version": "1.1.0",
       "sdk": "^1.2",
       "categories": [
         "commerce"
@@ -1575,7 +1575,7 @@
       "label": "Supermemory",
       "summary": "Long-term memory, profiles, and search with Supermemory",
       "description": "Add documents, search memories and chunks, fetch user profiles, forget memories, keep persistent AI Agent memory, and give Supermemory tools to an AI Agent.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "sdk": "^1.5",
       "categories": [
         "ai"
@@ -1603,7 +1603,7 @@
       "label": "Telegram",
       "summary": "Send messages and react to bot updates",
       "description": "Send messages and files with a Telegram bot, and start a workflow when the bot gets a message or other update. Use it to build chat bots and notifications.",
-      "version": "1.1.1",
+      "version": "1.2.0",
       "sdk": "^1.2",
       "categories": [
         "communication"
@@ -1631,7 +1631,7 @@
       "label": "Twilio",
       "summary": "SMS, WhatsApp, calls, lookups, and message events",
       "description": "Send and read SMS, MMS, and WhatsApp messages, make and read phone calls, and look up phone numbers with Twilio, and start a workflow on an incoming message or a status update. Use it for alerts, verification, and customer messages.",
-      "version": "1.0.2",
+      "version": "1.1.0",
       "sdk": "^1.2",
       "categories": [
         "communication"
@@ -1659,7 +1659,7 @@
       "label": "Umami",
       "summary": "Website stats, events, sessions, reports, teams, and event sending",
       "description": "Read website analytics, manage websites, teams, goals, funnels, links, and pixels, and send events with Umami Cloud or a self-hosted Umami server. Use it to feed analytics into a workflow.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "sdk": "^1.2",
       "categories": [
         "analytics"
@@ -1682,7 +1682,7 @@
       "label": "WhatsApp",
       "summary": "Send WhatsApp messages and react to webhook events",
       "description": "Send WhatsApp messages and templates, upload and manage media with the WhatsApp Business Cloud API, wait for a reply, and start a workflow on WhatsApp webhook events.",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "sdk": "^1.7",
       "categories": [
         "communication"
@@ -1711,7 +1711,7 @@
       "label": "WooCommerce",
       "summary": "Customers, orders, products, and store events",
       "description": "Manage WooCommerce customers, orders, and products, and start a workflow when a coupon, customer, order, or product is created, updated, or deleted. Use it for store sync and order automation.",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "sdk": "^1.7",
       "categories": [
         "commerce"
@@ -1739,7 +1739,7 @@
       "label": "WordPress",
       "summary": "Posts, pages, users, terms, comments, media, plugins, and settings",
       "description": "Manage WordPress posts, pages, users, categories, tags, comments, media, plugins, reusable blocks, menus, themes, and settings through the REST API. Use it to publish and sync site content.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "sdk": "^1.2",
       "categories": [
         "cms"
