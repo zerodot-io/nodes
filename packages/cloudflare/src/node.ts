@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import { defineNode } from "@zerodot/node-sdk";
-import { callCloudflare, CLOUDFLARE_CREDENTIAL, cloudflareAccess } from "./api";
+import { CLOUDFLARE_CREDENTIAL, callCloudflare, cloudflareAccess } from "./api";
 import { cloudflareConfig } from "./config";
 import { CLOUDFLARE_ICON } from "./icon";
 import { buildRequest } from "./request";

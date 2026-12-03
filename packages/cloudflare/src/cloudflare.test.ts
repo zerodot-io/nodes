@@ -57,13 +57,22 @@ afterEach(() => mock.restoreAll());
 
 describe("cloudflare config", () => {
   it("checks operation belongs to resource", () => {
-    assert.equal(cloudflareConfig.safeParse({ resource: "zone", operation: "create" }).success, false);
+    assert.equal(
+      cloudflareConfig.safeParse({ resource: "zone", operation: "create" }).success,
+      false,
+    );
     assert.equal(cloudflareConfig.safeParse({ resource: "zone", operation: "list" }).success, true);
   });
 
   it("has the node and credential", () => {
-    assert.deepEqual(nodes.map((node) => node.type), ["cloudflare.api"]);
-    assert.deepEqual(credentialTypes.map((entry) => entry.type), ["cloudflare.apiToken"]);
+    assert.deepEqual(
+      nodes.map((node) => node.type),
+      ["cloudflare.api"],
+    );
+    assert.deepEqual(
+      credentialTypes.map((entry) => entry.type),
+      ["cloudflare.apiToken"],
+    );
   });
 });
 
@@ -86,14 +95,18 @@ describe("cloudflare credential", () => {
 
 describe("cloudflare requests", () => {
   it("builds zone and dns requests", () => {
-    assert.deepEqual(buildRequest(cloudflareConfig.parse({ resource: "zone", operation: "list" })), {
-      method: "GET",
-      path: "/zones",
-      query: { page: undefined, per_page: undefined },
-    });
+    assert.deepEqual(
+      buildRequest(cloudflareConfig.parse({ resource: "zone", operation: "list" })),
+      {
+        method: "GET",
+        path: "/zones",
+        query: { page: undefined, per_page: undefined },
+      },
+    );
 
     assert.equal(
-      buildRequest(cloudflareConfig.parse({ resource: "zone", operation: "get", zoneId: "z1" })).path,
+      buildRequest(cloudflareConfig.parse({ resource: "zone", operation: "get", zoneId: "z1" }))
+        .path,
       "/zones/z1",
     );
 
@@ -111,7 +124,13 @@ describe("cloudflare requests", () => {
     );
     assert.equal(create.method, "POST");
     assert.equal(create.path, "/zones/z1/dns_records");
-    assert.deepEqual(create.body, { type: "A", name: "www", content: "1.2.3.4", ttl: 120, proxied: true });
+    assert.deepEqual(create.body, {
+      type: "A",
+      name: "www",
+      content: "1.2.3.4",
+      ttl: 120,
+      proxied: true,
+    });
 
     const update = buildRequest(
       cloudflareConfig.parse({
@@ -127,7 +146,12 @@ describe("cloudflare requests", () => {
     assert.deepEqual(update.body, { content: "2.3.4.5" });
 
     const del = buildRequest(
-      cloudflareConfig.parse({ resource: "dnsRecord", operation: "delete", zoneId: "z1", recordId: "r1" }),
+      cloudflareConfig.parse({
+        resource: "dnsRecord",
+        operation: "delete",
+        zoneId: "z1",
+        recordId: "r1",
+      }),
     );
     assert.equal(del.method, "DELETE");
   });
@@ -140,7 +164,12 @@ describe("cloudflare requests", () => {
     assert.throws(
       () =>
         buildRequest(
-          cloudflareConfig.parse({ resource: "dnsRecord", operation: "create", zoneId: "z1", name: "a" }),
+          cloudflareConfig.parse({
+            resource: "dnsRecord",
+            operation: "create",
+            zoneId: "z1",
+            name: "a",
+          }),
         ),
       /needs "recordType"/,
     );

@@ -55,7 +55,9 @@ function detailOf(answer: unknown): string | undefined {
       .map((item) => {
         if (typeof item !== "object" || item === null) return undefined;
         const err = item as { message?: unknown };
-        return typeof err.message === "string" && err.message.trim() ? err.message.trim() : undefined;
+        return typeof err.message === "string" && err.message.trim()
+          ? err.message.trim()
+          : undefined;
       })
       .filter((part): part is string => Boolean(part));
     if (parts.length > 0) return parts.join("; ");
@@ -68,11 +70,7 @@ function detailOf(answer: unknown): string | undefined {
 }
 
 /** The error for an answer with an error status. */
-export function cloudflareErrorOf(
-  label: string,
-  status: number,
-  answer: unknown,
-): CloudflareError {
+export function cloudflareErrorOf(label: string, status: number, answer: unknown): CloudflareError {
   const parts = [`Cloudflare ${label} failed (${status})`];
   const detail = detailOf(answer);
   if (detail) parts.push(detail);
