@@ -1,12 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import type { CredentialTypeDefinition } from "@zerodot/node-sdk";
 import { z } from "zod";
-import {
-  CLICKHOUSE_CREDENTIAL,
-  DEFAULT_BASE_URL,
-  callClickHouse,
-  clickhouseAccess,
-} from "./api";
+import { CLICKHOUSE_CREDENTIAL, callClickHouse, clickhouseAccess, DEFAULT_BASE_URL } from "./api";
 import { CLICKHOUSE_ICON } from "./icon";
 
 const TIMEOUT_MS = 10_000;

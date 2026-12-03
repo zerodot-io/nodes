@@ -2,12 +2,7 @@
 import assert from "node:assert/strict";
 import { afterEach, describe, it, mock } from "node:test";
 import type { NodeDefinition } from "@zerodot/node-sdk";
-import {
-  CLICKHOUSE_CREDENTIAL,
-  callClickHouse,
-  clickhouseAccess,
-  clickhouseErrorOf,
-} from "./api";
+import { CLICKHOUSE_CREDENTIAL, callClickHouse, clickhouseAccess, clickhouseErrorOf } from "./api";
 import { clickhouseConfig } from "./config";
 import { clickhouseCredential } from "./credential";
 import { credentialTypes, nodes } from "./index";
@@ -40,8 +35,7 @@ function mockFetch(answers: Answer[], calls: Call[] = []) {
   mock.method(globalThis, "fetch", async (url: URL | string, init: RequestInit) => {
     calls.push({ url: String(url), init });
     const answer = answers[calls.length - 1] ?? { body: {} };
-    const body =
-      answer.text ?? (answer.status === 204 ? "" : JSON.stringify(answer.body ?? {}));
+    const body = answer.text ?? (answer.status === 204 ? "" : JSON.stringify(answer.body ?? {}));
     return new Response(answer.status === 204 ? null : body, {
       status: answer.status ?? 200,
     });
@@ -247,10 +241,10 @@ describe("clickhouse network calls", () => {
       port: "out",
       data: { data: [{ name: "default" }, { name: "system" }] },
     });
-    assert.deepEqual(
-      await run({ resource: "table", operation: "list", database: "analytics" }),
-      { port: "out", data: { data: [{ name: "events" }] } },
-    );
+    assert.deepEqual(await run({ resource: "table", operation: "list", database: "analytics" }), {
+      port: "out",
+      data: { data: [{ name: "events" }] },
+    });
 
     assert.equal(calls[0]?.init.body, "SHOW DATABASES");
     assert.equal(calls[1]?.init.body, "SHOW TABLES FROM `analytics`");
