@@ -20,6 +20,7 @@ ZERODOT_NODE_PACKAGES=@zerodot/redis
 - <img src="packages/beehiiv/beehiiv.svg" alt="" width="16" height="16"> [`beehiiv`](packages/beehiiv): subscribers, posts, segments, automations, and webhook events
 - <img src="packages/bluesky/bluesky.svg" alt="" width="16" height="16"> [`bluesky`](packages/bluesky): posts, profiles, search, and timelines on Bluesky
 - <img src="packages/buffer/buffer.svg" alt="" width="16" height="16"> [`buffer`](packages/buffer): schedule and manage posts, ideas, tags, and channels in Buffer
+- <img src="packages/clickup/clickup.svg" alt="" width="16" height="16"> [`clickup`](packages/clickup): Tasks, lists, folders, and spaces in ClickUp
 - <img src="packages/cloudflare/cloudflare.svg" alt="" width="16" height="16"> [`cloudflare`](packages/cloudflare): zones and DNS records in Cloudflare
 - <img src="packages/contentful/contentful.svg" alt="" width="16" height="16"> [`contentful`](packages/contentful): entries, assets, content types, and webhook events from the Delivery, Preview, and Management APIs
 - <img src="packages/dataforseo/dataforseo.svg" alt="" width="16" height="16"> [`dataforseo`](packages/dataforseo): SEO data from DataForSEO: SERP, keywords, backlinks, on-page audits, labs, business, app, merchant, content, and AI data
