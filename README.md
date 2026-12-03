@@ -68,6 +68,7 @@ ZERODOT_NODE_PACKAGES=@zerodot/redis
 - <img src="packages/whatsapp/whatsapp.svg" alt="" width="16" height="16"> [`whatsapp`](packages/whatsapp): send messages and templates, manage media, and WhatsApp events
 - <img src="packages/woocommerce/woocommerce.svg" alt="" width="16" height="16"> [`woocommerce`](packages/woocommerce): customers, orders, products, and store events
 - <img src="packages/wordpress/wordpress.svg" alt="" width="16" height="16"> [`wordpress`](packages/wordpress): posts, pages, users, terms, comments, media, plugins, and settings
+- <img src="packages/x/x.svg" alt="" width="16" height="16"> [`x`](packages/x): posts, search, users, and timelines on X
 
 ## Create your own node
 
