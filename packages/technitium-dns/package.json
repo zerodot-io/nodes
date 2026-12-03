@@ -1,0 +1,54 @@
+{
+  "name": "@zerodot/technitium-dns",
+  "version": "1.0.0",
+  "description": "Manage zones and DNS records in Technitium DNS Server. Use it to list, create, and delete zones, inspect zone options, and work with DNS records.",
+  "license": "AGPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zerodot-io/nodes.git",
+    "directory": "packages/technitium-dns"
+  },
+  "keywords": [
+    "zerodot-node-package",
+    "developer"
+  ],
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "exports": {
+    ".": "./dist/index.cjs"
+  },
+  "files": [
+    "dist",
+    "technitium-dns.svg"
+  ],
+  "zerodot": {
+    "sdk": "^1.5",
+    "label": "Technitium DNS",
+    "summary": "Zones and DNS records in Technitium DNS Server",
+    "categories": [
+      "developer"
+    ]
+  },
+  "scripts": {
+    "build": "tsdown",
+    "check-types": "tsc -p tsconfig.json",
+    "test": "tsx --test src/*.test.ts",
+    "prepublishOnly": "pnpm run build"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {},
+  "peerDependencies": {
+    "@zerodot/node-sdk": "^1.5.0",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.5",
+    "@zerodot/node-sdk": "^1.5.0",
+    "tsdown": "0.23.2",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2",
+    "zod": "4.6.7"
+  }
+}

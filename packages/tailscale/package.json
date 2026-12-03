@@ -1,0 +1,54 @@
+{
+  "name": "@zerodot/tailscale",
+  "version": "1.0.0",
+  "description": "List and manage devices and DNS settings in a Tailscale tailnet. Use it to inspect devices, authorize or remove devices, and read DNS nameservers.",
+  "license": "AGPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zerodot-io/nodes.git",
+    "directory": "packages/tailscale"
+  },
+  "keywords": [
+    "zerodot-node-package",
+    "developer"
+  ],
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "exports": {
+    ".": "./dist/index.cjs"
+  },
+  "files": [
+    "dist",
+    "tailscale.svg"
+  ],
+  "zerodot": {
+    "sdk": "^1.5",
+    "label": "Tailscale",
+    "summary": "Devices and DNS settings in Tailscale",
+    "categories": [
+      "developer"
+    ]
+  },
+  "scripts": {
+    "build": "tsdown",
+    "check-types": "tsc -p tsconfig.json",
+    "test": "tsx --test src/*.test.ts",
+    "prepublishOnly": "pnpm run build"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {},
+  "peerDependencies": {
+    "@zerodot/node-sdk": "^1.5.0",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.5",
+    "@zerodot/node-sdk": "^1.5.0",
+    "tsdown": "0.23.2",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2",
+    "zod": "4.6.7"
+  }
+}
