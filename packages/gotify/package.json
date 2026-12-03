@@ -1,0 +1,54 @@
+{
+  "name": "@zerodot/gotify",
+  "version": "1.0.0",
+  "description": "Send messages, manage applications, and read clients in Gotify. Use it to publish notifications and inspect your Gotify server.",
+  "license": "AGPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zerodot-io/nodes.git",
+    "directory": "packages/gotify"
+  },
+  "keywords": [
+    "zerodot-node-package",
+    "communication"
+  ],
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "exports": {
+    ".": "./dist/index.cjs"
+  },
+  "files": [
+    "dist",
+    "gotify.svg"
+  ],
+  "zerodot": {
+    "sdk": "^1.5",
+    "label": "Gotify",
+    "summary": "Messages, applications, and clients in Gotify",
+    "categories": [
+      "communication"
+    ]
+  },
+  "scripts": {
+    "build": "tsdown",
+    "check-types": "tsc -p tsconfig.json",
+    "test": "tsx --test src/*.test.ts",
+    "prepublishOnly": "pnpm run build"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {},
+  "peerDependencies": {
+    "@zerodot/node-sdk": "^1.5.0",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.5",
+    "@zerodot/node-sdk": "^1.5.0",
+    "tsdown": "0.23.2",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2",
+    "zod": "4.6.7"
+  }
+}

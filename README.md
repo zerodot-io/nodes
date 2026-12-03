@@ -35,6 +35,7 @@ ZERODOT_NODE_PACKAGES=@zerodot/redis
 - <img src="packages/google-calendar/google-calendar.svg" alt="" width="16" height="16"> [`google-calendar`](packages/google-calendar): events, availability, and new-event triggers
 - <img src="packages/google-drive/google-drive.svg" alt="" width="16" height="16"> [`google-drive`](packages/google-drive): find, upload, download, and share files
 - <img src="packages/google-sheets/google-sheets.svg" alt="" width="16" height="16"> [`google-sheets`](packages/google-sheets): read and write rows in spreadsheets
+- <img src="packages/gotify/gotify.svg" alt="" width="16" height="16"> [`gotify`](packages/gotify): Messages, applications, and clients in Gotify
 - <img src="packages/higgsfield/higgsfield.svg" alt="" width="16" height="16"> [`higgsfield`](packages/higgsfield): AI image and video generation
 - <img src="packages/hootsuite/hootsuite.svg" alt="" width="16" height="16"> [`hootsuite`](packages/hootsuite): schedule posts, upload media, and manage teams in Hootsuite
 - <img src="packages/hubspot/hubspot.svg" alt="" width="16" height="16"> [`hubspot`](packages/hubspot): contacts, companies, deals, tickets, engagements, lists, and app webhook events
