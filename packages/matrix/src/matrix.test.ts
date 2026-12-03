@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { afterEach, describe, it, mock } from "node:test";
 import type { NodeDefinition } from "@zerodot/node-sdk";
-import { MATRIX_CREDENTIAL, callMatrix, matrixAccess, matrixErrorOf } from "./api";
+import { callMatrix, MATRIX_CREDENTIAL, matrixAccess, matrixErrorOf } from "./api";
 import { matrixConfig } from "./config";
 import { matrixCredential } from "./credential";
 import { credentialTypes, nodes } from "./index";
@@ -120,7 +120,8 @@ describe("matrix credential", () => {
       /no "accessToken"/,
     );
     assert.throws(
-      () => matrixAccess({ type: MATRIX_CREDENTIAL, data: { homeserverUrl: "", accessToken: "x" } }),
+      () =>
+        matrixAccess({ type: MATRIX_CREDENTIAL, data: { homeserverUrl: "", accessToken: "x" } }),
       /no "homeserverUrl"/,
     );
   });
@@ -287,7 +288,10 @@ describe("matrix network calls", () => {
       msgtype: "m.text",
     });
 
-    assert.match(String(calls[0]?.url), /https:\/\/matrix\.example\.com\/_matrix\/client\/v3\/rooms\//);
+    assert.match(
+      String(calls[0]?.url),
+      /https:\/\/matrix\.example\.com\/_matrix\/client\/v3\/rooms\//,
+    );
     assert.equal(calls[0]?.init.method, "PUT");
     assert.equal(headersOf(calls[0]).authorization, "Bearer mx-secret-token");
     assert.equal(headersOf(calls[0])["content-type"], "application/json");
@@ -323,10 +327,13 @@ describe("matrix network calls", () => {
       await run({ resource: "room", operation: "join", roomIdOrAlias: "#room:example.com" }),
       { port: "out", data: { room_id: "!room:example.com" } },
     );
-    assert.deepEqual(await run({ resource: "room", operation: "leave", roomId: "!room:example.com" }), {
-      port: "out",
-      data: {},
-    });
+    assert.deepEqual(
+      await run({ resource: "room", operation: "leave", roomId: "!room:example.com" }),
+      {
+        port: "out",
+        data: {},
+      },
+    );
     assert.deepEqual(await run({ resource: "room", operation: "listJoined" }), {
       port: "out",
       data: { joined_rooms: ["!room:example.com"] },
@@ -359,10 +366,7 @@ describe("matrix network calls", () => {
     );
 
     mockFetch([{ status: 429, body: { errcode: "M_LIMIT_EXCEEDED", error: "Too many requests" } }]);
-    await assert.rejects(
-      run({ resource: "room", operation: "listJoined" }),
-      /rate limit reached/i,
-    );
+    await assert.rejects(run({ resource: "room", operation: "listJoined" }), /rate limit reached/i);
   });
 
   it("never leaks the access token in errors", async () => {

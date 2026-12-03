@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import { defineNode } from "@zerodot/node-sdk";
-import { MATRIX_CREDENTIAL, callMatrix, matrixAccess } from "./api";
+import { callMatrix, MATRIX_CREDENTIAL, matrixAccess } from "./api";
 import { matrixConfig } from "./config";
 import { MATRIX_ICON } from "./icon";
 import { buildRequest } from "./request";

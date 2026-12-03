@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import type { CredentialTypeDefinition } from "@zerodot/node-sdk";
 import { z } from "zod";
-import { MATRIX_CREDENTIAL, callMatrix, matrixAccess } from "./api";
+import { callMatrix, MATRIX_CREDENTIAL, matrixAccess } from "./api";
 import { MATRIX_ICON } from "./icon";
 
 const TIMEOUT_MS = 10_000;

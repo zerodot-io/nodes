@@ -71,7 +71,8 @@ export const matrixConfig = z
       .meta({
         ...on("room", "join"),
         title: "Room ID or Alias",
-        description: "The room ID or alias to join, for example !room:example.com or #room:example.com",
+        description:
+          "The room ID or alias to join, for example !room:example.com or #room:example.com",
         requiredWhenShown: true,
       }),
     text: z
