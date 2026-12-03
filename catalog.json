@@ -354,6 +354,52 @@
       ]
     },
     {
+      "name": "@zerodot/bitly",
+      "label": "Bitly",
+      "summary": "Create, manage, and measure Bitly short links",
+      "description": "Create and manage Bitly short links, list bitlinks by group, and view click summaries.",
+      "version": "1.0.0",
+      "sdk": "^1.5",
+      "categories": [
+        "marketing"
+      ],
+      "icon": "Link01Icon",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGZpbGw9Im5vbmUiIHZpZXdCb3g9IjAgMCAyNCAyNCI+PGcgY2xpcC1wYXRoPSJ1cmwoI2EpIj48cGF0aCBkPSJNMy45OTQgMjAuOTk0UTAgMTcuMTQgMCAxMi4xOTVDMCA1LjE1NSA1LjQ2MSAwIDExLjk1OSAwIDE4LjUyNCAwIDI0IDUuMTU1IDI0IDEyLjE5NSAyNCAxOC44NSAxOC4xMjggMjQgMTMgMjRjLTIuMTIzIDAtMy42NTgtLjgwMy00LjQ2LTIuMDU0LS4yODQtLjQ0My0uNTM3LTEuMTU2LS41ODgtMS41ODlxLS4wNTEtLjQzMiAwLTIuODd2LTMuNjNjLjAzLTIuMTkyLjI2NC01LjA5My0uNjA1LTQuNDI0LS4yNTguMjQ5LS4zNjIuNTA3LS45MTQuNTMxLS41NTItLjA0LS43MDgtLjYzMi0uNjE2LS45NS4zMjctMS4xNDMgMS4yOS0yLjA1OSAyLjgyMi0xLjg5NCAxLjUzLjE2NiAyLjEyIDEuMTggMi4xNiAyLjU0OCAwIDEuNjU0LS4wNCAzLjQ2LS4wNCAzLjY3di4xNzdjLjAwNy4xNjQtLjAxNy4yOTcuMTc3LjE4N2wuNTEyLS4zNWMxLjA0OC0uNzk0IDMuNjItMS42MzIgNS42MTYuMzUuNzU5Ljc1NCAxLjY5NCAyLjM5MiAxLjE1IDQuOTE5cS0uMTMyLjM5OC4yMS4xMDVjLjE4OC0uMTg3IDIuNzY0LTIuNTA4IDIuNzY0LTYuOSAwLTQuOTIzLTQuMzE2LTkuMDMzLTkuMjMtOS4wMzMtNC4yOCAwLTkuMTggMy40MDctOS4xOCA5LjQwMiAwIDEuODYzLjY2OCA0LjE2NyAyLjMwMiA1Ljk2NnEuNDAxLjQ2LjYwNy42NDZjLjc0Ni42NDEuODQ0IDEuNDQ4LjM0OSAyLjAzNXEtLjk1Ni45NjMtMi4wNDIuMTUybTkuMDM4LjI3M2MyLjIyMy0uMDM2IDIuNTgyLTIuMzQ3IDIuNTk0LTMuNjUyIDAtMS45MjgtLjk4LTIuNjEtMi40NTEtMi4zMTEtMS4xODQuMjQtMi4zOCAxLjQ3My0yLjUxIDMuMTg1YTEwIDEwIDAgMCAwLS4wMTMgMS4xOTdjLjA2IDEuMTczIDEuMDQgMS42MDQgMi4zOCAxLjU4IiBmaWxsPSIjZWU2MTIzIi8+PC9nPjxkZWZzPjxjbGlwUGF0aCBpZD0iYSI+PHBhdGggZmlsbD0iI2ZmZiIgZD0iTTAgMGgyNHYyNEgweiIvPjwvY2xpcFBhdGg+PC9kZWZzPjwvc3ZnPg==",
+      "nodes": [
+        {
+          "type": "bitly.api",
+          "label": "Bitly",
+          "description": "Create and manage Bitly short links, list bitlinks by group, and view click summaries"
+        }
+      ],
+      "credentialTypes": [
+        "bitly.accessToken"
+      ]
+    },
+    {
+      "name": "@zerodot/bitwarden",
+      "label": "Bitwarden",
+      "summary": "Collections, members, groups, and events in Bitwarden",
+      "description": "Manage collections, members, groups, and organization events in Bitwarden. Use it to work with the Bitwarden Public API for organization administration.",
+      "version": "1.0.0",
+      "sdk": "^1.5",
+      "categories": [
+        "developer"
+      ],
+      "icon": "Shield01Icon",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbDpzcGFjZT0icHJlc2VydmUiIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cGF0aCBkPSJNNzYuOCAwaDM1OC40QzQ3Ny42IDAgNTEyIDM0LjQgNTEyIDc2Ljh2MzU4LjRjMCA0Mi40LTM0LjQgNzYuOC03Ni44IDc2LjhINzYuOEMzNC40IDUxMiAwIDQ3Ny42IDAgNDM1LjJWNzYuOEMwIDM0LjQgMzQuNCAwIDc2LjggMCIgc3R5bGU9ImZpbGw6IzE3NWRkYyIvPjxwYXRoIGQ9Ik0zNzIgMjk3VjEzMUgyNTZ2Mjk0YzQ3LTI4IDExNS03NCAxMTYtMTI4bTQ5LTE5OHYxOThjMCAxMDYtMTUyIDE4MS0xNjUgMTgxUzkxIDQwMyA5MSAyOTdWOTlzMC0xNyAxNy0xN2gyOTZzMTcgMCAxNyAxNyIgc3R5bGU9ImZpbGw6I2ZmZiIvPjwvc3ZnPg==",
+      "nodes": [
+        {
+          "type": "bitwarden.api",
+          "label": "Bitwarden",
+          "description": "Manage collections, members, groups, and organization events in Bitwarden"
+        }
+      ],
+      "credentialTypes": [
+        "bitwarden.oauth2"
+      ]
+    },
+    {
       "name": "@zerodot/bluesky",
       "label": "Bluesky",
       "summary": "Posts, profiles, search, and timelines on Bluesky",
@@ -398,6 +444,29 @@
       ],
       "credentialTypes": [
         "buffer.apiKey"
+      ]
+    },
+    {
+      "name": "@zerodot/clickhouse",
+      "label": "ClickHouse",
+      "summary": "Run queries and explore databases and tables in ClickHouse",
+      "description": "Query ClickHouse databases over the HTTP interface. Use it to execute SQL queries and explore databases and tables.",
+      "version": "1.0.0",
+      "sdk": "^1.5",
+      "categories": [
+        "database"
+      ],
+      "icon": "Database01Icon",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbDpzcGFjZT0icHJlc2VydmUiIHZpZXdCb3g9IjAgMjguNCA1MTIgNDU1LjIiPjxwYXRoIGQ9Ik0wIDQyNi43aDU2Ljl2NTYuOUgweiIgc3R5bGU9ImZpbGw6cmVkIi8+PHBhdGggZD0iTTAgMjguNGg1Ni45djM5OC4ySDB6bTExMy44IDBoNTYuOXY0NTUuMWgtNTYuOXptMTEzLjggMGg1Ni45djQ1NS4xaC01Ni45em0xMTMuNyAwaDU2Ljl2NDU1LjFoLTU2Ljl6bTExMy44IDE4NC45SDUxMnY4NS4zaC01Ni45eiIgc3R5bGU9ImZpbGw6I2ZjMCIvPjwvc3ZnPg==",
+      "nodes": [
+        {
+          "type": "clickhouse.api",
+          "label": "ClickHouse",
+          "description": "Execute queries and explore databases and tables in ClickHouse"
+        }
+      ],
+      "credentialTypes": [
+        "clickhouse.http"
       ]
     },
     {
@@ -589,6 +658,29 @@
       ]
     },
     {
+      "name": "@zerodot/discourse",
+      "label": "Discourse",
+      "summary": "Topics, posts, and users in Discourse",
+      "description": "Create and manage topics, posts, and users in Discourse. Use it to work with Discourse discussions through the REST API.",
+      "version": "1.0.0",
+      "sdk": "^1.5",
+      "categories": [
+        "communication"
+      ],
+      "icon": "Comment01Icon",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbDpzcGFjZT0icHJlc2VydmUiIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cGF0aCBkPSJNMjU4LjIgMEMxMTkuMyAwIDIuMyAxMTIuNiAyLjMgMjUxLjVWNTEybDI1NS44LS4yYzEzOC45IDAgMjUxLjUtMTE2LjkgMjUxLjUtMjU1LjhTMzk2LjkgMCAyNTguMiAwIi8+PHBhdGggZD0iTTI2MC44IDk3LjRjLTU0LjkgMC0xMDUuOCAyOS0xMzMuOSA3Ni4ycy0yOS4zIDEwNS43LTMuMiAxNTRsLTI4LjIgOTAuOCAxMDEuMy0yMi45YzU4IDI2LjEgMTI2LjEgMTQuNCAxNzItMjkuN3M2MC40LTExMS42IDM2LjctMTcwLjdjLTIzLjctNTktODAuOS05Ny44LTE0NC42LTk3Ljh6IiBzdHlsZT0iZmlsbDojZmZmOWFlIi8+PHBhdGggZD0iTTM4Mi43IDM0OS43Yy00NC4zIDU1LjktMTIwLjggNzQuNi0xODUuOSA0NS40TDk1LjUgNDE4LjNsMTAzLjEtMTIuMmM2OC40IDQwIDE1NS45IDIyLjQgMjAzLjQtNDFzNDAtMTUyLjQtMTcuNi0yMDYuOGM0My4zIDU2LjcgNDIuNiAxMzUuNi0xLjcgMTkxLjQiIHN0eWxlPSJmaWxsOiMwMGFlZWYiLz48cGF0aCBkPSJNMzc0IDMyMC4xYy0zOC4yIDYwLjItMTEyLjQgODYuOC0xODAuMSA2NC42bC05OC4zIDMzLjYgMTAxLjMtMjIuOWM3Mi4yIDMyLjYgMTU3LjMgNS45IDE5Ny45LTYyIDQwLjYtNjggMjMuOS0xNTUuNi0zOC45LTIwMy43IDQ4LjggNTEuOCA1Ni4zIDEzMC4zIDE4LjEgMTkwLjQiIHN0eWxlPSJmaWxsOiMwMGE5NGYiLz48cGF0aCBkPSJNMTMzIDMzMWMtMjguMi02OC4xLTUtMTQ2LjYgNTUuOC0xODguM3MxNDIuNC0zNS4yIDE5NS44IDE1LjdDMzM1LjIgOTMuNSAyNDQuMiA3Ny43IDE3NS44IDEyMmMtNjguNCA0NC40LTkxLjEgMTMzLjktNTIgMjA1LjVsLTI4LjIgOTAuOHoiIHN0eWxlPSJmaWxsOiNmMTVkMjIiLz48cGF0aCBkPSJNMTIzLjcgMzI3LjVjLTM1LTY0LjctMjAtMTQ1LjEgMzUuOS0xOTIuOCA1Ni00Ny43IDEzNy44LTQ5LjkgMTk2LjEtNS01Ni01OC45LTE0Ny45LTY1LTIxMS4xLTEzLjlTNjguMSAyNTggMTE0IDMyNS4xbC0xOC41IDkzLjJ6IiBzdHlsZT0iZmlsbDojZDAyMzJiIi8+PC9zdmc+",
+      "nodes": [
+        {
+          "type": "discourse.api",
+          "label": "Discourse",
+          "description": "Create and manage topics, posts, and users in Discourse"
+        }
+      ],
+      "credentialTypes": [
+        "discourse.apiKey"
+      ]
+    },
+    {
       "name": "@zerodot/edit-image",
       "label": "Edit Image",
       "summary": "Resize, crop, rotate, and convert images",
@@ -693,6 +785,29 @@
       "credentialTypes": [
         "ghost.adminApi",
         "ghost.contentApi"
+      ]
+    },
+    {
+      "name": "@zerodot/gitea",
+      "label": "Gitea",
+      "summary": "Issues and repositories in Gitea",
+      "description": "Work with issues and repositories in Gitea. Use it to create, read, and list issues and repositories on a Gitea instance.",
+      "version": "1.0.0",
+      "sdk": "^1.5",
+      "categories": [
+        "developer"
+      ],
+      "icon": "GitBranchIcon",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbDpzcGFjZT0icHJlc2VydmUiIGlkPSJtYWluX291dGxpbmUiIHg9IjAiIHk9IjAiIHZlcnNpb249IjEuMSIgdmlld0JveD0iLTAuMDUgOTguMzIgNTEyLjE1IDMxNS40OCI+PHN0eWxlPi5zdDF7ZmlsbDojNjA5OTI2fTwvc3R5bGU+PHBhdGggaWQ9InRlYWJhZyIgZD0ibTMxNy44IDM3Ni0xMDMuNC00OS43Yy0xMC4yLTQuOS0xNC42LTE3LjMtOS42LTI3LjVsNDkuNy0xMDMuNGM0LjktMTAuMiAxNy4zLTE0LjYgMjcuNS05LjYgMTQgNi44IDIyLjEgMTAuNiAyMi4xIDEwLjZsLS4xLTg4LjkgMTMuNi0uMS4xIDk1LjRzNDYuOCAxOS43IDY3LjcgMzIuN2MzIDEuOSA4LjMgNS41IDEwLjUgMTEuNyAxLjcgNSAxLjYgMTAuNy0uOCAxNS43bC00OS43IDEwMy40Yy01IDEwLjMtMTcuNCAxNC43LTI3LjYgOS43IiBzdHlsZT0iZmlsbDojZmZmIi8+PHBhdGggZD0iTTUwMi42IDEwMy43Yy0zLjMtMy4zLTcuOC0zLjMtNy44LTMuM3MtOTUuNSA1LjQtMTQ0LjkgNi41Yy0xMC44LjItMjEuNi41LTMyLjMuNlYyMDNjLTQuNS0yLjEtOS00LjMtMTMuNS02LjQgMC0yOS42LS4xLTg4LjktLjEtODguOS0yMy42LjMtNzIuNy0xLjgtNzIuNy0xLjhzLTExNS4yLTUuOC0xMjcuNy02LjljLTgtLjUtMTguMy0xLjctMzEuOCAxLjItNy4xIDEuNS0yNy4zIDYtNDMuOCAyMS45Qy04LjcgMTU0LjguNyAyMDYuNyAxLjkgMjE0LjVjMS40IDkuNSA1LjYgMzYgMjUuOCA1OSAzNy4zIDQ1LjcgMTE3LjYgNDQuNiAxMTcuNiA0NC42czkuOSAyMy41IDI0LjkgNDUuMmMyMC40IDI3IDQxLjMgNDggNjEuNyA1MC41IDUxLjMgMCAxNTMuOS0uMSAxNTMuOS0uMXM5LjguMSAyMy04LjRjMTEuNC02LjkgMjEuNi0xOS4xIDIxLjYtMTkuMXMxMC41LTExLjIgMjUuMi0zNi45YzQuNS03LjkgOC4yLTE1LjYgMTEuNS0yMi44IDAgMCA0NS05NS40IDQ1LTE4OC4yLTEtMjgtNy45LTMzLTkuNS0zNC42TTk3LjcgMjY5LjljLTIxLjEtNi45LTMwLjEtMTUuMi0zMC4xLTE1LjJTNTIgMjQzLjggNDQuMiAyMjIuM2MtMTMuNC0zNi0xLjEtNTgtMS4xLTU4czYuOC0xOC4zIDMxLjQtMjQuNGMxMS4yLTMgMjUuMi0yLjUgMjUuMi0yLjVzNS44IDQ4LjQgMTIuOCA3Ni43YzUuOSAyMy44IDIwLjIgNjMuMyAyMC4yIDYzLjNzLTIxLjMtMi42LTM1LTcuNW0yNDQuNiA4Ny42cy01IDExLjgtMTYgMTIuNWMtNC43LjMtOC40LTEtOC40LTFzLS4yLS4xLTQuMy0xLjdsLTkyLTQ0LjhzLTguOS00LjYtMTAuNC0xMi43Yy0xLjgtNi42IDIuMi0xNC43IDIuMi0xNC43bDQ0LjItOTEuMXMzLjktNy45IDkuOS0xMC42Yy41LS4yIDEuOS0uOCAzLjctMS4yIDYuNi0xLjcgMTQuNyAyLjMgMTQuNyAyLjNsOTAuMiA0My43czEwLjMgNC42IDEyLjUgMTMuMmMxLjUgNi0uNCAxMS40LTEuNSAxNC01LjIgMTIuNi00NC44IDkyLjEtNDQuOCA5Mi4xIiBjbGFzcz0ic3QxIi8+PHBhdGggZD0iTTI2MS42IDI5MS4yYy02LjcuMS0xMi41IDQuNy0xNC4xIDExLjItMS41IDYuNSAxLjYgMTMuMyA3LjQgMTYuMyA2LjMgMy4zIDE0LjMgMS41IDE4LjUtNC40IDQuMi01LjggMy41LTEzLjgtMS41LTE4LjhsMTkuNS00MGMxLjIuMSAzIC4yIDUtLjQgMy4zLS43IDUuOC0yLjkgNS44LTIuOSAzLjQgMS41IDcgMy4xIDEwLjggNSAzLjkgMiA3LjYgNCAxMC45IDUuOS43LjQgMS41LjkgMi4zIDEuNSAxLjMgMS4xIDIuOCAyLjUgMy44IDQuNSAxLjUgNC41LTEuNSAxMi4xLTEuNSAxMi4xLTEuOSA2LjItMTUgMzMuMS0xNSAzMy4xLTYuNi0uMi0xMi41IDQuMS0xNC40IDEwLjItMi4xIDYuNi45IDE0LjEgNy4yIDE3LjMgNi40IDMuMyAxNC4yIDEuNCAxOC4zLTQuMyA0LjEtNS41IDMuNy0xMy4zLS45LTE4LjRsNC42LTkuMmM0LjEtOC41IDExLTI0LjggMTEtMjQuOC43LTEuNCA0LjYtOC40IDIuMi0xNy4zLTItOS4zLTEwLjMtMTMuNi0xMC4zLTEzLjYtOS45LTYuNC0yMy44LTEyLjQtMjMuOC0xMi40czAtMy4zLS45LTUuOC0yLjMtNC4yLTMuMi01LjFjMy44LTcuOSA3LjctMTUuNyAxMS41LTIzLjYtMy4zLTEuNi02LjYtMy4zLTkuOS01LTMuOSA4LTcuOSAxNi0xMS44IDI0LTUuNS0uMS0xMC41IDIuOS0xMy4xIDcuNy0yLjggNS4xLTIuMiAxMS41IDEuNSAxNi4xLTYuNiAxMy44LTEzLjMgMjcuNS0xOS45IDQxLjEiIGNsYXNzPSJzdDEiLz48L3N2Zz4=",
+      "nodes": [
+        {
+          "type": "gitea.api",
+          "label": "Gitea",
+          "description": "Create and manage issues and repositories in Gitea"
+        }
+      ],
+      "credentialTypes": [
+        "gitea.api"
       ]
     },
     {
@@ -906,6 +1021,29 @@
       ]
     },
     {
+      "name": "@zerodot/graphql",
+      "label": "GraphQL",
+      "summary": "Execute queries and mutations against GraphQL endpoints",
+      "description": "Execute GraphQL queries and mutations against any GraphQL HTTP endpoint. Use it to read or write data from GraphQL APIs with configurable endpoint, auth, variables, and operation name.",
+      "version": "1.0.0",
+      "sdk": "^1.5",
+      "categories": [
+        "developer"
+      ],
+      "icon": "Code01Icon",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjRTEwMDk4IiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+R3JhcGhRTDwvdGl0bGU+PHBhdGggZD0iTTEyLjAwMiAwYTIuMTM4IDIuMTM4IDAgMSAwIDAgNC4yNzcgMi4xMzggMi4xMzggMCAxIDAgMC00LjI3N3ptOC41NCA0LjkzMWEyLjEzOCAyLjEzOCAwIDEgMCAwIDQuMjc3IDIuMTM4IDIuMTM4IDAgMSAwIDAtNC4yNzd6bTAgOS44NjJhMi4xMzggMi4xMzggMCAxIDAgMCA0LjI3NyAyLjEzOCAyLjEzOCAwIDEgMCAwLTQuMjc3em0tOC41NCA0LjkzMWEyLjEzOCAyLjEzOCAwIDEgMCAwIDQuMjc2IDIuMTM4IDIuMTM4IDAgMSAwIDAtNC4yNzZ6bS04LjU0Mi00LjkzYTIuMTM4IDIuMTM4IDAgMSAwIDAgNC4yNzYgMi4xMzggMi4xMzggMCAxIDAgMC00LjI3N3ptMC05Ljg2M2EyLjEzOCAyLjEzOCAwIDEgMCAwIDQuMjc3IDIuMTM4IDIuMTM4IDAgMSAwIDAtNC4yNzd6bTguNTQyLTMuMzc4TDIuOTUzIDYuNzc3djEwLjQ0OGw5LjA0OSA1LjIyNCA5LjA0Ny01LjIyNFY2Ljc3N3ptMCAxLjYwMSA3LjY2IDEzLjI3SDQuMzR6bS0xLjM4Ny4zNzFMMy45NyAxNS4wMzdWNy4zNjN6bTIuNzc0IDAgNi42NDYgMy44Mzh2Ny42NzR6TTUuMzU1IDE3LjQ0aDEzLjI5M2wtNi42NDYgMy44MzZ6Ii8+PC9zdmc+",
+      "nodes": [
+        {
+          "type": "graphql.api",
+          "label": "GraphQL",
+          "description": "Execute GraphQL queries and mutations against an HTTP endpoint"
+        }
+      ],
+      "credentialTypes": [
+        "graphql.endpoint"
+      ]
+    },
+    {
       "name": "@zerodot/higgsfield",
       "label": "Higgsfield",
       "summary": "AI image and video generation",
@@ -927,6 +1065,29 @@
       ],
       "credentialTypes": [
         "higgsfield.account"
+      ]
+    },
+    {
+      "name": "@zerodot/home-assistant",
+      "label": "Home Assistant",
+      "summary": "States, services, events, and templates in Home Assistant",
+      "description": "Control and query Home Assistant. Use it to get states, call services, fire events, and render templates.",
+      "version": "1.0.0",
+      "sdk": "^1.5",
+      "categories": [
+        "developer"
+      ],
+      "icon": "Home01Icon",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbDpzcGFjZT0icHJlc2VydmUiIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cGF0aCBkPSJNNTEyIDQ3My4zYzAgMTcuNi0xNC40IDMyLTMyIDMySDMyYy0xNy42IDAtMzItMTQuNC0zMi0zMnYtMTkyYzAtMTcuNiAxMC4yLTQyLjIgMjIuNi01NC42TDIzMy40IDE2YzEyLjQtMTIuNCAzMi44LTEyLjQgNDUuMiAwbDIxMC44IDIxMC44YzEyLjQgMTIuNCAyMi42IDM3IDIyLjYgNTQuNnoiIHN0eWxlPSJmaWxsOiNmMmY0ZjkiLz48cGF0aCBkPSJNNDg5LjQgMjI2LjcgMjc4LjYgMTZjLTEyLjQtMTIuNC0zMi44LTEyLjQtNDUuMiAwTDIyLjYgMjI2LjdDMTAuMiAyMzkuMSAwIDI2My43IDAgMjgxLjN2MTkyYzAgMTcuNiAxNC40IDMyIDMyIDMyaDE5Ni44bC04Ni43LTg2LjdjLTQuNSAxLjUtOS4yIDIuNC0xNC4yIDIuNC0yNC4xIDAtNDMuNy0xOS42LTQzLjctNDMuN3MxOS42LTQzLjcgNDMuNy00My43IDQzLjcgMTkuNiA0My43IDQzLjdjMCA1LS45IDkuNy0yLjQgMTQuMmw2Ny41IDY3LjVWMjExLjhjLTE0LjUtNy4xLTI0LjUtMjItMjQuNS0zOS4yIDAtMjQuMSAxOS42LTQzLjcgNDMuNy00My43czQzLjcgMTkuNiA0My43IDQzLjdjMCAxNy4yLTEwIDMyLjEtMjQuNSAzOS4ydjE3My40bDY3LjEtNjcuMWMtMS4zLTQuMi0yLTguNi0yLTEzLjIgMC0yNC4xIDE5LjYtNDMuNyA0My43LTQzLjdzNDMuNyAxOS42IDQzLjcgNDMuNy0xOS42IDQzLjctNDMuNyA0My43Yy01LjMgMC0xMC40LTEtMTUuMS0yLjhsLTkzLjcgOTMuN3Y2NS45SDQ4MGMxNy42IDAgMzItMTQuNCAzMi0zMnYtMTkyYzAtMTcuNi0xMC4yLTQyLjItMjIuNi01NC43IiBzdHlsZT0iZmlsbDojMThiY2YyIi8+PC9zdmc+",
+      "nodes": [
+        {
+          "type": "home_assistant.api",
+          "label": "Home Assistant",
+          "description": "Get states, call services, fire events, and render templates in Home Assistant"
+        }
+      ],
+      "credentialTypes": [
+        "home_assistant.api"
       ]
     },
     {
@@ -1166,6 +1327,29 @@
       ]
     },
     {
+      "name": "@zerodot/matrix",
+      "label": "Matrix",
+      "summary": "Messages and rooms in Matrix",
+      "description": "Send messages and manage rooms in Matrix. Use it to send messages, send room events, read room state, and join or leave rooms on a Matrix homeserver.",
+      "version": "1.0.0",
+      "sdk": "^1.5",
+      "categories": [
+        "communication"
+      ],
+      "icon": "Message01Icon",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbDpzcGFjZT0icHJlc2VydmUiIHZpZXdCb3g9IjMzLjEgMC4wMSA0NDUuOCA1MTIiPjxwYXRoIGQ9Ik00NjUuMzA1IDQ5OS43MDV2LTQ4Ny45aC0zNVYuMTA1aDQ4LjZ2NTExLjloLTQ4LjZ2LTExLjd6bS0zMDEuOS0zMzIuN3YyNC42aC43YzYuMi05IDE0LjMtMTYuNSAyMy44LTIxLjkgOS4zLTUuMiAyMC03LjggMzEuOC03LjggMTEuNSAwIDIyLjEgMi4yIDMxLjUgNi43IDkuNSA0LjUgMTYuOCAxMi4zIDIxLjggMjMuNyA1LjQtOCAxMi43LTE1LjEgMjIuMS0yMS4xIDkuMy02LjEgMjAuMy05LjIgMzMtOS4yIDkuNiAwIDE4LjYgMS4yIDI2LjcgMy41IDguMiAyLjQgMTUuMyA2LjEgMjEuMSAxMS4zIDUuOSA1LjIgMTAuNCAxMS45IDEzLjcgMjAuM3M0LjkgMTguNCA0LjkgMzAuMnYxMjIuMWgtNTAuMXYtMTAzLjNjMC02LjEtLjItMTEuOS0uNy0xNy4zLS4zLTQuOS0xLjYtOS43LTMuOS0xNC4xLTIuMS00LTUuNC03LjMtOS4zLTkuNS00LjEtMi4zLTkuNy0zLjUtMTYuOC0zLjUtNyAwLTEyLjcgMS40LTE3LjEgNC00LjQgMi43LTcuOCA2LjItMTAuMiAxMC42LTIuNSA0LjYtNC4yIDkuNi00LjkgMTQuOHEtMS4yIDguNC0xLjIgMTYuOHYxMDEuNmgtNTAuMXYtMTAyLjRjMC01LjQtLjEtMTAuOC0uMy0xNi0uMi01LTEuMi0xMC0zLTE0LjctMS43LTQuNC00LjgtOC4yLTguOC0xMC44LTQuMS0yLjctMTAuMi00LTE4LjItNC0zLjIuMS02LjMuNy05LjMgMS42LTQuMSAxLjItOCAzLjItMTEuMyA2LTMuNiAyLjktNi44IDcuMi05LjMgMTIuNy0yLjYgNS41LTMuOSAxMi44LTMuOSAyMS44djEwNS45aC01MC4ydi0xODIuNHptLTExNi43LTE1NC43djQ4Ny45aDM1djExLjdoLTQ4LjZWLjAwNWg0OC41djExLjd6IiBzdHlsZT0iZmlsbDojMDQwNDA0Ii8+PC9zdmc+",
+      "nodes": [
+        {
+          "type": "matrix.api",
+          "label": "Matrix",
+          "description": "Send messages and manage rooms in Matrix"
+        }
+      ],
+      "credentialTypes": [
+        "matrix.accessToken"
+      ]
+    },
+    {
       "name": "@zerodot/mcp",
       "label": "MCP Call Tool",
       "summary": "Call tools on an MCP server",
@@ -1186,6 +1370,29 @@
         }
       ],
       "credentialTypes": []
+    },
+    {
+      "name": "@zerodot/medium",
+      "label": "Medium",
+      "summary": "Profile, publications, and posts on Medium",
+      "description": "Get your Medium profile, list publications, create posts, and get publication contributors.",
+      "version": "1.0.0",
+      "sdk": "^1.5",
+      "categories": [
+        "social"
+      ],
+      "icon": "QuillWrite01Icon",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDQzLjYzIDU5Mi43MSI+PGcgaWQ9IkxheWVyXzIiIGRhdGEtbmFtZT0iTGF5ZXIgMiI+PGcgaWQ9IkxheWVyXzEtMiIgZGF0YS1uYW1lPSJMYXllciAxIj48cGF0aCBkPSJNNTg4LjY3LDI5Ni4zNmMwLDE2My42Ny0xMzEuNzgsMjk2LjM1LTI5NC4zMywyOTYuMzVTMCw0NjAsMCwyOTYuMzYsMTMxLjc4LDAsMjk0LjM0LDAsNTg4LjY3LDEzMi42OSw1ODguNjcsMjk2LjM2Ii8+PHBhdGggZD0iTTkxMS41NiwyOTYuMzZjMCwxNTQuMDYtNjUuODksMjc5LTE0Ny4xNywyNzlzLTE0Ny4xNy0xMjQuOTQtMTQ3LjE3LTI3OSw2NS44OC0yNzksMTQ3LjE2LTI3OSwxNDcuMTcsMTI0LjksMTQ3LjE3LDI3OSIvPjxwYXRoIGQ9Ik0xMDQzLjYzLDI5Ni4zNmMwLDEzOC0yMy4xNywyNDkuOTQtNTEuNzYsMjQ5Ljk0cy01MS43NS0xMTEuOTEtNTEuNzUtMjQ5Ljk0Uzk2My4yOSw0Ni40Miw5OTEuODcsNDYuNDJzNTEuNzYsMTExLjksNTEuNzYsMjQ5Ljk0Ii8+PC9nPjwvZz48L3N2Zz4K",
+      "nodes": [
+        {
+          "type": "medium.api",
+          "label": "Medium",
+          "description": "Get your Medium profile, list publications, create posts, and get publication contributors"
+        }
+      ],
+      "credentialTypes": [
+        "medium.accessToken"
+      ]
     },
     {
       "name": "@zerodot/mem0",
@@ -1444,6 +1651,29 @@
       "credentialTypes": []
     },
     {
+      "name": "@zerodot/pihole",
+      "label": "Pi-hole",
+      "summary": "Stats, blocking, and recent queries in Pi-hole",
+      "description": "Monitor and control Pi-hole. Get stats, check blocking status, enable or disable blocking, and inspect recent queries.",
+      "version": "1.0.0",
+      "sdk": "^1.5",
+      "categories": [
+        "developer"
+      ],
+      "icon": "Shield01Icon",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbDpzcGFjZT0icHJlc2VydmUiIGlkPSJMYXllcl8xIiB4PSIwIiB5PSIwIiB2ZXJzaW9uPSIxLjEiIHZpZXdCb3g9IjgyIDAgMzQ4IDUxMiI+PHN0eWxlPi5zdDF7ZmlsbDojOTExODBjfS5zdDJ7ZmlsbDojZjQyZTFjfTwvc3R5bGU+PGxpbmVhckdyYWRpZW50IGlkPSJTVkdJRF8xXyIgeDE9IjMxMy42NTkiIHgyPSIxMDI4Ljk2NCIgeTE9IjYyLjg3OCIgeTI9IjYyLjg3OCIgZ3JhZGllbnRUcmFuc2Zvcm09Im1hdHJpeCguMzY5NCAwIDAgLS4zNjk0IC0yMy4yMTIgMTAyLjIzOCkiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBvZmZzZXQ9IjAiIHN0eWxlPSJzdG9wLWNvbG9yOiMxMmIyMTIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0eWxlPSJzdG9wLWNvbG9yOiMwZjAiLz48L2xpbmVhckdyYWRpZW50PjxwYXRoIGQ9Ik0yMjYuMSAxNTcuM0MxNjIuMSAxNTAuNSA5Ny43IDEwMi4yIDkyLjcgMCAxOTEuOCAwIDI0NC45IDU4LjcgMjUwIDE1MS44YzE4LjgtMTExLjYgMTA2LjctOTguNSAxMDYuNy05OC41IDQuMiA2My4yLTQ3LjggMTAxLjYtMTA2LjcgMTA0LjgtMTYuNS0zNS0xMTUuNy0xMjAuNS0xMTUuNy0xMjAuNS0uMS0uMS0uMy0uMS0uNCAwcS0uMTUuMTUgMCAuM3M5NS43IDgzLjQgOTIuMiAxMTkuNCIgc3R5bGU9ImZpbGw6dXJsKCNTVkdJRF8xXykiLz48cGF0aCBkPSJNMjU2IDUxMmMtNi4yLS40LTYzLjktMi42LTY3LjQtNjcuNC0yLjgtMzkuNCAyOC4zLTY4LjUgMjguMy0xMDYuNy03LjEtOTUuNC0xMzQuOS04My42LTEzNC45IDAtLjEgMjAuOSA4LjIgNDAuOSAyMyA1NS43bDk1LjIgOTUuM2MxNC44IDE0LjggMzQuOCAyMyA1NS43IDIzIiBjbGFzcz0ic3QxIi8+PHBhdGggZD0iTTQzMCAzMzcuOWMtLjQgNi4yLTIuNiA2My45LTY3LjQgNjcuNC0zOS40IDIuOC02OC41LTI4LjMtMTA2LjctMjguMy05NS40IDcuMS04My42IDEzNC44IDAgMTM0LjggMjAuOS4xIDQwLjktOC4yIDU1LjctMjNsOTUuMy05NS4yYzE0LjgtMTQuOCAyMy0zNC44IDIzLTU1LjciIGNsYXNzPSJzdDIiLz48cGF0aCBkPSJNMjU2IDE2My45YzYuMi40IDYzLjkgMi42IDY3LjQgNjcuNCAyLjggMzkuNC0yOC4zIDY4LjUtMjguMyAxMDYuNyA3LjEgOTUuNCAxMzQuOCA4My42IDEzNC44IDAgLjEtMjAuOS04LjItNDAuOS0yMy01NS43TDMxMS43IDE4N2MtMTQuOC0xNC44LTM0LjgtMjMtNTUuNy0yMyIgY2xhc3M9InN0MSIvPjxwYXRoIGQ9Ik04Mi4zIDMzNy45Yy40LTYuMiAyLjYtNjMuOSA2Ny40LTY3LjQgMzkuNC0yLjggNjguNSAyOC4zIDEwNi43IDI4LjMgOTUuNC03LjIgODMuNi0xMzQuOCAwLTEzNC44LTIwLjktLjEtNDAuOSA4LjItNTUuNyAyM2wtOTUuMyA5NS4zYy0xNC44IDE0LjgtMjMgMzQuOC0yMyA1NS43IiBjbGFzcz0ic3QyIi8+PC9zdmc+",
+      "nodes": [
+        {
+          "type": "pihole.api",
+          "label": "Pi-hole",
+          "description": "Monitor and control Pi-hole. Get stats, check blocking status, and manage blocking"
+        }
+      ],
+      "credentialTypes": [
+        "pihole.api"
+      ]
+    },
+    {
       "name": "@zerodot/pinterest",
       "label": "Pinterest",
       "summary": "Pins, boards, and profile on Pinterest",
@@ -1464,6 +1694,29 @@
       ],
       "credentialTypes": [
         "pinterest.accessToken"
+      ]
+    },
+    {
+      "name": "@zerodot/plane",
+      "label": "Plane",
+      "summary": "Projects and work items in Plane",
+      "description": "Create and manage projects and work items in Plane. Use it to work with Plane projects and issues across your workspaces.",
+      "version": "1.0.0",
+      "sdk": "^1.5",
+      "categories": [
+        "productivity"
+      ],
+      "icon": "Task01Icon",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4NSA1MiI+PHBhdGggZmlsbD0iIzEyMTIxMiIgZD0iTTQ0LjMyMjMgMi45MjY0QzQ0LjMyMjMgMC43NTQ2NjUgNDYuNjA4MyAtMC42NTgxMSA0OC41NTA4IDAuMzEzMTIxTDgwLjQ1NTEgMTYuMjY1M0M4Mi45Mjk0IDE3LjUwMjQgODQuNDkyMiAyMC4wMzIxIDg0LjQ5MjIgMjIuNzk4NVY0OC4yNDg3Qzg0LjQ5MjIgNTAuNDIwNCA4Mi4yMDcxIDUxLjgzMyA4MC4yNjQ2IDUwLjg2MTlMNjIuMzI4MSA0MS44OTMyVjIyLjc5NzVDNjIuMzI4MSAyMC4wMzExIDYwLjc2NTMgMTcuNTAxNSA1OC4yOTEgMTYuMjY0M0w0NC4zMjIzIDkuMjc5OTJWMi45MjY0Wk0wIDIuOTI1NDNDOC4wMTY0NWUtMDUgMC43NTM3NTMgMi4yODYwOSAtMC42NTkwNjkgNC4yMjg1MiAwLjMxMjE0NEwyMi4xNTgyIDkuMjc2OTlWMjguMzc2NkMyMi4xNTgyIDMxLjE0MjggMjMuNzIxMyAzMy42NzE2IDI2LjE5NTMgMzQuOTA4OEw0MC4xNjk5IDQxLjg5NTJWNDguMjQ4N0M0MC4xNjk3IDUwLjQyMDIgMzcuODg0NyA1MS44MzIgMzUuOTQyNCA1MC44NjFMNC4wMzcxMSAzNC45MDg4QzEuNTYzMDUgMzMuNjcxNiAwIDMxLjE0MjggMCAyOC4zNzY2VjIuOTI1NDNaTTIyLjE1ODIgMi45MjU0M0MyMi4xNTgzIDAuNzUzNzUzIDI0LjQ0NDMgLTAuNjU5MDY5IDI2LjM4NjcgMC4zMTIxNDRMNDQuMzIyMyA5LjI3OTkyVjI4LjM3NzZDNDQuMzIyMyAzMS4xNDM5IDQ1Ljg4NjEgMzMuNjcyNyA0OC4zNjA0IDM0LjkwOThMNjIuMzI4MSA0MS44OTMyVjQ4LjI0ODdDNjIuMzI3OSA1MC40MjAyIDYwLjA0MjkgNTEuODMyIDU4LjEwMDYgNTAuODYxTDQwLjE2OTkgNDEuODk1MlYyMi43OTc1QzQwLjE2OTkgMjAuMDMxMSAzOC42MDcxIDE3LjUwMTUgMzYuMTMyOCAxNi4yNjQzTDIyLjE1ODIgOS4yNzY5OVYyLjkyNTQzWiIvPjwvc3ZnPgo=",
+      "nodes": [
+        {
+          "type": "plane.api",
+          "label": "Plane",
+          "description": "Create and manage projects and work items in Plane"
+        }
+      ],
+      "credentialTypes": [
+        "plane.apiKey"
       ]
     },
     {
@@ -1682,6 +1935,29 @@
       ]
     },
     {
+      "name": "@zerodot/sendy",
+      "label": "Sendy",
+      "summary": "Subscribers and campaigns in Sendy",
+      "description": "Subscribe and manage Sendy subscribers, check subscription status and active subscriber counts, and create campaigns through a self-hosted Sendy installation.",
+      "version": "1.0.0",
+      "sdk": "^1.5",
+      "categories": [
+        "email"
+      ],
+      "icon": "Mail01Icon",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMyQjdGRkYiLz4KICA8cGF0aCBmaWxsPSIjRkZGRkZGIiBkPSJNMTQgMzIuNSA0OCAxNmwtOC41IDMyLTkuMi05LjJMMjQgNDRsMi4yLTguN0w0OCAxNiAyMC44IDMzLjh6Ii8+Cjwvc3ZnPgo=",
+      "nodes": [
+        {
+          "type": "sendy.api",
+          "label": "Sendy",
+          "description": "Subscribe and manage subscribers, check status, and create campaigns in Sendy"
+        }
+      ],
+      "credentialTypes": [
+        "sendy.apiKey"
+      ]
+    },
+    {
       "name": "@zerodot/sentry",
       "label": "Sentry",
       "summary": "Issues, projects, and organizations in Sentry",
@@ -1732,6 +2008,29 @@
         "shopify.accessToken",
         "shopify.apiKey",
         "shopify.oauth2"
+      ]
+    },
+    {
+      "name": "@zerodot/signoz",
+      "label": "SigNoz",
+      "summary": "Dashboards, alert rules, and telemetry queries in SigNoz",
+      "description": "Query dashboards, alert rules, and telemetry in SigNoz. Use it to inspect SigNoz dashboards and rules, or run logs, metrics, and traces queries.",
+      "version": "1.0.0",
+      "sdk": "^1.5",
+      "categories": [
+        "developer"
+      ],
+      "icon": "Activity01Icon",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiBmaWxsPSJub25lIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0idXJsKCNhKSIgcng9IjIwIi8+PGcgZmlsbD0iI2ZmZiIgZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGZpbHRlcj0idXJsKCNiKSI+PHBhdGggZD0iTTExIDQ5Ljk0MXYtLjAwM2wuMDAyLS4wMDUuMDAzLS4wMTQuMDA3LS4wMzVhOCA4IDAgMCAxIC4xMDUtLjQyYy4wNzMtLjI2My4xODQtLjYyNC4zNDgtMS4wNzIuMzI4LS44OTYuODY2LTIuMTM1IDEuNzMtMy42MTcgMS43MzItMi45NyA0Ljc1My02Ljg4MyA5Ljk1LTEwLjk1NSA1LjIyMy00LjA5MiAxMC4yOTUtNi4yOTMgMTQuMDgtNy40NzFhMzUgMzUgMCAwIDEgNC41ODUtMS4xMTQgMjQgMjQgMCAwIDEgMS42ODctLjIyM2wuMTA4LS4wMDkuMDM0LS4wMDJoLjAxMWwuMDA3LS4wMDFzLjAwMiAwIC4xMzMgMi4yMTdjLjEzIDIuMjE4LjEzMiAyLjIxOC4xMzIgMi4yMThoLS4wMDJsLS4wNTMuMDA0YTE5IDE5IDAgMCAwLTEuMzI2LjE3OGMtLjgwOS4xMzYtMS45MzcuMzctMy4zMDIuNzYzbC0uMTI3LjA0M2MtMi43NDUuOTQtNi42NjYgMi43NzUtMTEuMjQ5IDYuMzYyLTQuNTcyIDMuNTc3LTcuMTQyIDYuOTUtOC41NjMgOS4zOTMtLjcxMSAxLjIyMi0xLjEzNyAyLjIxNS0xLjM4MyAyLjg4OWExMCAxMCAwIDAgMC0uMjkuOTMzcS4wMTEuMDU2LjA0NC4xNzNjLjA0Ni4xNjYuMTIzLjQyMy4yNDYuNzYuMjQ2LjY3NC42NzIgMS42NjcgMS4zODMgMi44OSAxLjQyMSAyLjQ0MSAzLjk5MSA1LjgxNSA4LjU2MyA5LjM5MiA0LjU4NCAzLjU4NyA4LjUwNCA1LjQyMyAxMS4yNSA2LjM2MmwuMTI2LjA0M2MxLjM2NS4zOTMgMi40OTMuNjI3IDMuMzAyLjc2M2ExOSAxOSAwIDAgMCAxLjMyNi4xNzhsLjA1My4wMDRoLjAwMnMtLjAwMiAwLS4xMzMgMi4yMThDNDMuNjYgNzUgNDMuNjU3IDc1IDQzLjY1NyA3NWgtLjAwN2wtLjAxMS0uMDAxLS4wMzQtLjAwMmE5IDkgMCAwIDEtLjQ3OC0uMDQ2IDI0IDI0IDAgMCAxLTEuMzE3LS4xODYgMzUgMzUgMCAwIDEtNC41ODQtMS4xMTRjLTMuNzg2LTEuMTc4LTguODU4LTMuMzgtMTQuMDgxLTcuNDcxLTUuMTk3LTQuMDcyLTguMjE4LTcuOTg1LTkuOTUtMTAuOTU1LS44NjQtMS40ODItMS40MDItMi43Mi0xLjczLTMuNjE3LS4xNjQtLjQ0OC0uMjc1LS44MS0uMzQ4LTEuMDcyYTggOCAwIDAgMS0uMTA1LS40MmwtLjAwNy0uMDM1LS4wMDMtLjAxNC0uMDAyLS4wMDV6bTc4IDB2LS4wMDNsLS4wMDItLjAwNS0uMDAyLS4wMTQtLjAwOC0uMDM1YTkgOSAwIDAgMC0uMTA1LS40MiAxNCAxNCAwIDAgMC0uMzQ4LTEuMDcyYy0uMzI4LS44OTYtLjg2Ni0yLjEzNS0xLjczLTMuNjE3LTEuNzMyLTIuOTctNC43NTMtNi44ODMtOS45NS0xMC45NTUtNS4yMjMtNC4wOTItMTAuMjk1LTYuMjkzLTE0LjA4LTcuNDcxYTM1IDM1IDAgMCAwLTQuNTg1LTEuMTE0IDI0IDI0IDAgMCAwLTEuNjg3LS4yMjNsLS4xMDgtLjAwOS0uMDM0LS4wMDJoLS4wMTFMNTYuMzQzIDI1cy0uMDAyIDAtLjEzMyAyLjIxN2MtLjEzIDIuMjE4LS4xMzIgMi4yMTgtLjEzMiAyLjIxOGguMDAybC4wNTMuMDA0YTE5IDE5IDAgMCAxIDEuMzI2LjE3OGMuODA5LjEzNiAxLjkzNy4zNyAzLjMwMi43NjNsLjEyNy4wNDNjMi43NDUuOTQgNi42NjYgMi43NzUgMTEuMjQ5IDYuMzYyIDQuNTcyIDMuNTc3IDcuMTQxIDYuOTUgOC41NjMgOS4zOTMuNzExIDEuMjIyIDEuMTM3IDIuMjE1IDEuMzgzIDIuODg5YTEwIDEwIDAgMCAxIC4yOS45MzMgMTAgMTAgMCAwIDEtLjI5LjkzNGMtLjI0Ni42NzMtLjY3MiAxLjY2Ni0xLjM4MyAyLjg4OC0xLjQyMiAyLjQ0Mi0zLjk5MSA1LjgxNi04LjU2MyA5LjM5My00LjU4NCAzLjU4Ny04LjUwNCA1LjQyMy0xMS4yNSA2LjM2MmwtLjEyNi4wNDNhMzAgMzAgMCAwIDEtMy4zMDIuNzYzIDE5IDE5IDAgMCAxLTEuMzI2LjE3OGwtLjA1My4wMDRoLS4wMDJzLjAwMiAwIC4xMzMgMi4yMThDNTYuMzQgNzUgNTYuMzQzIDc1IDU2LjM0MyA3NWguMDA3bC4wMTEtLjAwMS4wMzQtLjAwMmE5IDkgMCAwIDAgLjQ3OC0uMDQ2Yy4zMTQtLjAzNC43NTgtLjA5MiAxLjMxNy0uMTg2YTM1IDM1IDAgMCAwIDQuNTg0LTEuMTE0YzMuNzg2LTEuMTc4IDguODU4LTMuMzggMTQuMDgxLTcuNDcxIDUuMTk3LTQuMDcyIDguMjE4LTcuOTg1IDkuOTUtMTAuOTU1Ljg2NC0xLjQ4MiAxLjQwMi0yLjcyIDEuNzMtMy42MTcuMTY0LS40NDguMjc1LS44MS4zNDgtMS4wNzJhOSA5IDAgMCAwIC4xMDUtLjQybC4wMDgtLjAzNS4wMDItLjAxNC4wMDEtLjAwNS4wMDEtLjAwM3oiLz48cGF0aCBkPSJNNjguMzQyIDQ5Ljk5OGMwIDkuODQ2LTcuOTI0IDE3LjgyNy0xNy43IDE3LjgyN3MtMTcuNy03Ljk4MS0xNy43LTE3LjgyNyA3LjkyNS0xNy44MjcgMTcuNy0xNy44MjdjOS43NzYgMCAxNy43IDcuOTgxIDE3LjcgMTcuODI3TTQ2LjIxOCAzOS45N3MtMi4xMjcgMi41MDgtMi43NjYgNC40NTdjLS40MTIgMS4yNTctLjU1MyAzLjM0My0uNTUzIDMuMzQzaC01LjUzMXMwLTEuNjcyIDEuMTA2LTQuNDU3IDIuMjEyLTMuMzQzIDIuMjEyLTMuMzQzem0tMi43NjYgMTUuNmMuNjM5IDEuOTQ5IDIuNzY2IDQuNDU3IDIuNzY2IDQuNDU3aC01LjUzMnMtMS4xMDYtLjU1Ny0yLjIxMi0zLjM0My0xLjEwNi00LjQ1Ny0xLjEwNi00LjQ1N2g1LjUzcy4xNDIgMi4wODYuNTU0IDMuMzQzIi8+PC9nPjxkZWZzPjxyYWRpYWxHcmFkaWVudCBpZD0iYSIgY3g9IjAiIGN5PSIwIiByPSIxIiBncmFkaWVudFRyYW5zZm9ybT0ibWF0cml4KDQwLjk5OTk3IDQyIC00MiA0MC45OTk5NyA1MCA1MCkiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBvZmZzZXQ9Ii4zMyIgc3RvcC1jb2xvcj0iI0Y3NjUyNiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0Y0MzAzMCIvPjwvcmFkaWFsR3JhZGllbnQ+PGZpbHRlciBpZD0iYiIgd2lkdGg9IjkwIiBoZWlnaHQ9IjYyIiB4PSI1IiB5PSIyMyIgY29sb3ItaW50ZXJwb2xhdGlvbi1maWx0ZXJzPSJzUkdCIiBmaWx0ZXJVbml0cz0idXNlclNwYWNlT25Vc2UiPjxmZUZsb29kIGZsb29kLW9wYWNpdHk9IjAiIHJlc3VsdD0iQmFja2dyb3VuZEltYWdlRml4Ii8+PGZlQ29sb3JNYXRyaXggaW49IlNvdXJjZUFscGhhIiByZXN1bHQ9ImhhcmRBbHBoYSIgdmFsdWVzPSIwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMCAxMjcgMCIvPjxmZU9mZnNldCBkeT0iNCIvPjxmZUdhdXNzaWFuQmx1ciBzdGREZXZpYXRpb249IjMiLz48ZmVDb21wb3NpdGUgaW4yPSJoYXJkQWxwaGEiIG9wZXJhdG9yPSJvdXQiLz48ZmVDb2xvck1hdHJpeCB2YWx1ZXM9IjAgMCAwIDAgMC4zNjgzODQgMCAwIDAgMCAwLjA2MjM3NzcgMCAwIDAgMCAwLjA2MjM3NzcgMCAwIDAgMC4yNSAwIi8+PGZlQmxlbmQgaW4yPSJCYWNrZ3JvdW5kSW1hZ2VGaXgiIHJlc3VsdD0iZWZmZWN0MV9kcm9wU2hhZG93XzM5MDlfMTg3MzEiLz48ZmVCbGVuZCBpbj0iU291cmNlR3JhcGhpYyIgaW4yPSJlZmZlY3QxX2Ryb3BTaGFkb3dfMzkwOV8xODczMSIgcmVzdWx0PSJzaGFwZSIvPjxmZUNvbG9yTWF0cml4IGluPSJTb3VyY2VBbHBoYSIgcmVzdWx0PSJoYXJkQWxwaGEiIHZhbHVlcz0iMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMTI3IDAiLz48ZmVPZmZzZXQgZHk9IjQiLz48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIzIi8+PGZlQ29tcG9zaXRlIGluMj0iaGFyZEFscGhhIiBrMj0iLTEiIGszPSIxIiBvcGVyYXRvcj0iYXJpdGhtZXRpYyIvPjxmZUNvbG9yTWF0cml4IHZhbHVlcz0iMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMC4wNiAwIi8+PGZlQmxlbmQgaW4yPSJzaGFwZSIgcmVzdWx0PSJlZmZlY3QyX2lubmVyU2hhZG93XzM5MDlfMTg3MzEiLz48L2ZpbHRlcj48L2RlZnM+PC9zdmc+",
+      "nodes": [
+        {
+          "type": "signoz.api",
+          "label": "SigNoz",
+          "description": "Query dashboards, alert rules, and telemetry in SigNoz"
+        }
+      ],
+      "credentialTypes": [
+        "signoz.apiKey"
       ]
     },
     {
@@ -1995,6 +2294,75 @@
       ]
     },
     {
+      "name": "@zerodot/syncthing",
+      "label": "Syncthing",
+      "summary": "System status, folders, devices, and rescans in Syncthing",
+      "description": "Monitor and manage Syncthing. Use it to check system status, inspect folders and devices, and trigger folder rescans.",
+      "version": "1.0.0",
+      "sdk": "^1.5",
+      "categories": [
+        "files"
+      ],
+      "icon": "FolderSyncIcon",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbDpzcGFjZT0icHJlc2VydmUiIGlkPSJMYXllcl8xIiB4PSIwIiB5PSIwIiB2ZXJzaW9uPSIxLjEiIHZpZXdCb3g9IjAgMCAxMTggMTE4Ij48c3R5bGU+LnN0MXtmaWxsOm5vbmU7c3Ryb2tlOiNmZmY7c3Ryb2tlLXdpZHRoOjY7c3Ryb2tlLW1pdGVybGltaXQ6MTB9LnN0MntmaWxsOiNmZmZ9PC9zdHlsZT48bGluZWFyR3JhZGllbnQgaWQ9IlNWR0lEXzFfIiB4MT0iNTkuMDUiIHgyPSI1OS4wNSIgeTE9IjIuOTUiIHkyPSIxMjAuMzUiIGdyYWRpZW50VHJhbnNmb3JtPSJtYXRyaXgoMSAwIDAgLTEgMCAxMjAuNykiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBvZmZzZXQ9IjAiIHN0eWxlPSJzdG9wLWNvbG9yOiMwODgyYzgiLz48c3RvcCBvZmZzZXQ9IjEiIHN0eWxlPSJzdG9wLWNvbG9yOiMyNmI2ZGIiLz48L2xpbmVhckdyYWRpZW50PjxjaXJjbGUgY3g9IjU5IiBjeT0iNTkiIHI9IjU4LjciIHN0eWxlPSJmaWxsOnVybCgjU1ZHSURfMV8pIi8+PGNpcmNsZSBjeD0iNTkiIGN5PSI1OC44IiByPSI0My43IiBjbGFzcz0ic3QxIi8+PHBhdGggZD0iTTk1IDQ4LjFjNC43IDEuNiA5LjgtLjkgMTEuNC01LjZzLS45LTkuOC01LjYtMTEuNC05LjguOS0xMS40IDUuNy45IDkuNyA1LjYgMTEuMyIgY2xhc3M9InN0MiIvPjxwYXRoIGQ9Im05Ny45IDM5LjgtMzAuMSAyNSIgY2xhc3M9InN0MSIvPjxwYXRoIGQ9Ik03Ny45IDkxLjNjLS40IDQuOSAzLjIgOS4zIDguMiA5LjggNSAuNCA5LjMtMy4yIDkuOC04LjIuNC00LjktMy4yLTkuMy04LjItOS44LTQuOS0uMy05LjQgMy4yLTkuOCA4LjIiIGNsYXNzPSJzdDIiLz48cGF0aCBkPSJtODYuOCA5Mi4yLTE5LTI3LjQiIGNsYXNzPSJzdDEiLz48cGF0aCBkPSJNNjAuMyA2OS43YzIuNyA0LjIgOC4zIDUuNCAxMi40IDIuNyA0LjItMi43IDUuNC04LjMgMi43LTEyLjQtMi43LTQuMi04LjMtNS40LTEyLjQtMi43LTQuMiAyLjUtNS40IDguMS0yLjcgMTIuNG0tMzguOC03LjljLTQuMy0yLjUtOS44LTEuMS0xMi4zIDMuMS0yLjUgNC4zLTEuMSA5LjggMy4xIDEyLjMgNC4zIDIuNSA5LjggMS4xIDEyLjMtMy4xIDIuNS00LjMgMS4xLTkuOC0zLjEtMTIuMyIgY2xhc3M9InN0MiIvPjxwYXRoIGQ9Im0xNi45IDY5LjQgNTAuOS00LjYiIGNsYXNzPSJzdDEiLz48L3N2Zz4=",
+      "nodes": [
+        {
+          "type": "syncthing.api",
+          "label": "Syncthing",
+          "description": "Monitor and manage Syncthing folders, devices, and system status"
+        }
+      ],
+      "credentialTypes": [
+        "syncthing.credential"
+      ]
+    },
+    {
+      "name": "@zerodot/tailscale",
+      "label": "Tailscale",
+      "summary": "Devices and DNS settings in Tailscale",
+      "description": "List and manage devices and DNS settings in a Tailscale tailnet. Use it to inspect devices, authorize or remove devices, and read DNS nameservers.",
+      "version": "1.0.0",
+      "sdk": "^1.5",
+      "categories": [
+        "developer"
+      ],
+      "icon": "Globe02Icon",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbDpzcGFjZT0icHJlc2VydmUiIGlkPSJMYXllcl8xIiB4PSIwIiB5PSIwIiB2ZXJzaW9uPSIxLjEiIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48c3R5bGU+LnN0MHtvcGFjaXR5Oi4yO2VuYWJsZS1iYWNrZ3JvdW5kOm5ld308L3N0eWxlPjxwYXRoIGQ9Ik02NS42IDEyNy43YzM1LjMgMCA2My45LTI4LjYgNjMuOS02My45UzEwMC45IDAgNjUuNiAwIDEuOCAyOC42IDEuOCA2My45czI4LjYgNjMuOCA2My44IDYzLjgiIGNsYXNzPSJzdDAiLz48cGF0aCBkPSJNNjUuNiAzMTguMWMzNS4zIDAgNjMuOS0yOC42IDYzLjktNjMuOXMtMjguNi02My45LTYzLjktNjMuOVMxLjggMjE5IDEuOCAyNTQuMnMyOC42IDYzLjkgNjMuOCA2My45Ii8+PHBhdGggZD0iTTY1LjYgNTEyYzM1LjMgMCA2My45LTI4LjYgNjMuOS02My45cy0yOC42LTYzLjktNjMuOS02My45LTYzLjggMjguNy02My44IDYzLjlTMzAuNCA1MTIgNjUuNiA1MTIiIGNsYXNzPSJzdDAiLz48cGF0aCBkPSJNMjU3LjIgMzE4LjFjMzUuMyAwIDYzLjktMjguNiA2My45LTYzLjlzLTI4LjYtNjMuOS02My45LTYzLjktNjMuOSAyOC42LTYzLjkgNjMuOSAyOC42IDYzLjkgNjMuOSA2My45bTAgMTkzLjljMzUuMyAwIDYzLjktMjguNiA2My45LTYzLjlzLTI4LjYtNjMuOS02My45LTYzLjktNjMuOSAyOC42LTYzLjkgNjMuOSAyOC42IDYzLjkgNjMuOSA2My45Ii8+PHBhdGggZD0iTTI1Ny4yIDEyNy43YzM1LjMgMCA2My45LTI4LjYgNjMuOS02My45UzI5Mi41IDAgMjU3LjIgMHMtNjMuOSAyOC42LTYzLjkgNjMuOSAyOC42IDYzLjggNjMuOSA2My44bTE4OS4yIDBjMzUuMyAwIDYzLjktMjguNiA2My45LTYzLjlTNDgxLjYgMCA0NDYuNCAwYy0zNS4zIDAtNjMuOSAyOC42LTYzLjkgNjMuOXMyOC42IDYzLjggNjMuOSA2My44IiBjbGFzcz0ic3QwIi8+PHBhdGggZD0iTTQ0Ni40IDMxOC4xYzM1LjMgMCA2My45LTI4LjYgNjMuOS02My45cy0yOC42LTYzLjktNjMuOS02My45LTYzLjkgMjguNi02My45IDYzLjkgMjguNiA2My45IDYzLjkgNjMuOSIvPjxwYXRoIGQ9Ik00NDYuNCA1MTJjMzUuMyAwIDYzLjktMjguNiA2My45LTYzLjlzLTI4LjYtNjMuOS02My45LTYzLjktNjMuOSAyOC42LTYzLjkgNjMuOSAyOC42IDYzLjkgNjMuOSA2My45IiBjbGFzcz0ic3QwIi8+PC9zdmc+",
+      "nodes": [
+        {
+          "type": "tailscale.api",
+          "label": "Tailscale",
+          "description": "List and manage devices and DNS settings in a Tailscale tailnet"
+        }
+      ],
+      "credentialTypes": [
+        "tailscale.apiKey"
+      ]
+    },
+    {
+      "name": "@zerodot/technitium-dns",
+      "label": "Technitium DNS",
+      "summary": "Zones and DNS records in Technitium DNS Server",
+      "description": "Manage zones and DNS records in Technitium DNS Server. Use it to list, create, and delete zones, inspect zone options, and work with DNS records.",
+      "version": "1.0.0",
+      "sdk": "^1.5",
+      "categories": [
+        "developer"
+      ],
+      "icon": "Dns01Icon",
+      "iconUrl": "data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiIHN0YW5kYWxvbmU9Im5vIj8+CjwhLS0gQ3JlYXRlZCB3aXRoIElua3NjYXBlIChodHRwOi8vd3d3Lmlua3NjYXBlLm9yZy8pIC0tPgoKPHN2ZwogICB2ZXJzaW9uPSIxLjEiCiAgIGlkPSJzdmcxIgogICB3aWR0aD0iMjAwIgogICBoZWlnaHQ9IjIwMCIKICAgdmlld0JveD0iMCAwIDIwMCAyMDAiCiAgIHNvZGlwb2RpOmRvY25hbWU9InRlY2huaXRpdW0ucG5nIgogICB4bWxuczppbmtzY2FwZT0iaHR0cDovL3d3dy5pbmtzY2FwZS5vcmcvbmFtZXNwYWNlcy9pbmtzY2FwZSIKICAgeG1sbnM6c29kaXBvZGk9Imh0dHA6Ly9zb2RpcG9kaS5zb3VyY2Vmb3JnZS5uZXQvRFREL3NvZGlwb2RpLTAuZHRkIgogICB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIKICAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogICB4bWxuczpzdmc9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8ZGVmcwogICAgIGlkPSJkZWZzMSIgLz4KICA8c29kaXBvZGk6bmFtZWR2aWV3CiAgICAgaWQ9Im5hbWVkdmlldzEiCiAgICAgcGFnZWNvbG9yPSIjZmZmZmZmIgogICAgIGJvcmRlcmNvbG9yPSIjMDAwMDAwIgogICAgIGJvcmRlcm9wYWNpdHk9IjAuMjUiCiAgICAgaW5rc2NhcGU6c2hvd3BhZ2VzaGFkb3c9IjIiCiAgICAgaW5rc2NhcGU6cGFnZW9wYWNpdHk9IjAuMCIKICAgICBpbmtzY2FwZTpwYWdlY2hlY2tlcmJvYXJkPSIwIgogICAgIGlua3NjYXBlOmRlc2tjb2xvcj0iI2QxZDFkMSIgLz4KICA8ZwogICAgIGlua3NjYXBlOmdyb3VwbW9kZT0ibGF5ZXIiCiAgICAgaW5rc2NhcGU6bGFiZWw9IkltYWdlIgogICAgIGlkPSJnMSI+CiAgICA8aW1hZ2UKICAgICAgIHdpZHRoPSIyMDAiCiAgICAgICBoZWlnaHQ9IjIwMCIKICAgICAgIHByZXNlcnZlQXNwZWN0UmF0aW89Im5vbmUiCiAgICAgICB4bGluazpocmVmPSJkYXRhOmltYWdlL3BuZztiYXNlNjQsaVZCT1J3MEtHZ29BQUFBTlNVaEVVZ0FBQU1nQUFBRElBZ01BQUFEUU5rWU5BQUFBREZCTVZFVm1tZitNc3YreXpQLy8vLytTUXhsTiYjMTA7QUFBQXNrbEVRVlI0QWUzV2dRWERVQkNIOFZNVUNicEhsK2crbWFJamRJUUNtb09Pa0ZVNlFnQlU1ZXFrbnBiak5JUW52Zy93bmgvQSYjMTA7M3duVldxZDVWNUc5ZXIxNGcrV05JcTE1VTMwRUFvRkF5dlRkNThkNCtncjU2V0RlUytJZ2tNVmtNTy94UlhZV0I0RkFJTnNsY1MwRSYjMTA7c2c0NUJsZGZRazdtalJBSUJBS0JMQ1dOZXJjL1NHa1ZBb0dFblRkTklCQUlKRjNMRWdTeW1EUWFOUDgrOVZNZjNKWkpFd1FDZ2RSSCYjMTA7T3ZVdVBuMTV2VlFhdlFHSXpWbk5NeE82NFFBQUFBQkpSVTVFcmtKZ2dnPT0mIzEwOyIKICAgICAgIGlkPSJpbWFnZTEiIC8+CiAgPC9nPgo8L3N2Zz4K",
+      "nodes": [
+        {
+          "type": "technitium_dns.api",
+          "label": "Technitium DNS",
+          "description": "Manage zones and DNS records in Technitium DNS Server"
+        }
+      ],
+      "credentialTypes": [
+        "technitium_dns.apiToken"
+      ]
+    },
+    {
       "name": "@zerodot/telegram",
       "label": "Telegram",
       "summary": "Send messages and react to bot updates",
@@ -2020,6 +2388,29 @@
       ],
       "credentialTypes": [
         "telegram.bot"
+      ]
+    },
+    {
+      "name": "@zerodot/trello",
+      "label": "Trello",
+      "summary": "Cards, lists, and boards in Trello",
+      "description": "Create and manage cards, lists, and boards in Trello. Use it to work with Trello cards and organize work across boards.",
+      "version": "1.0.0",
+      "sdk": "^1.5",
+      "categories": [
+        "productivity"
+      ],
+      "icon": "Task01Icon",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PGxpbmVhckdyYWRpZW50IGlkPSJhIiB4MT0iMTYiIHgyPSIxNiIgeTE9IjI4LjE4OCIgeTI9IjMuODEyIiBncmFkaWVudFRyYW5zZm9ybT0idHJhbnNsYXRlKC03LjUwNiAtNy41MDYpc2NhbGUoMS45NjkyKSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzAwNTJjYyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzI2ODRmZiIvPjwvbGluZWFyR3JhZGllbnQ+PHBhdGggZmlsbD0idXJsKCNhKSIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNNDIuMjg5IDBINS43MUE1LjcyIDUuNzIgMCAwIDAgMCA1LjcxdjM2LjU4QTUuNzIgNS43MiAwIDAgMCA1LjcxIDQ4aDM2LjU3OWE1LjcyIDUuNzIgMCAwIDAgNS43MS01LjcxVjUuNzFBNS43MiA1LjcyIDAgMCAwIDQyLjI5IDB6TTIwLjY3NiAzNC41N2ExLjkgMS45IDAgMCAxLTEuODk4IDEuODk4aC04LjAxOWExLjkgMS45IDAgMCAxLTEuODk4LTEuODk4VjEwLjc1OWExLjkgMS45IDAgMCAxIDEuODk4LTEuODk4aDguMDE5YTEuOSAxLjkgMCAwIDEgMS44OTggMS44OTh6bTE4LjQ2My0xMC45MzNhMS45IDEuOSAwIDAgMS0xLjg5OCAxLjkzOGgtOC4wMTlhMS45IDEuOSAwIDAgMS0xLjg5OC0xLjg5OVYxMC43NThhMS45IDEuOSAwIDAgMSAxLjg5OC0xLjg5OGg4LjAxOWExLjkgMS45IDAgMCAxIDEuODk4IDEuODk4eiIgY2xpcC1ydWxlPSJldmVub2RkIi8+PC9zdmc+",
+      "nodes": [
+        {
+          "type": "trello.api",
+          "label": "Trello",
+          "description": "Create and manage cards, lists, and boards in Trello"
+        }
+      ],
+      "credentialTypes": [
+        "trello.apiKeyToken"
       ]
     },
     {
@@ -2197,6 +2588,29 @@
       ],
       "credentialTypes": [
         "x.bearerToken"
+      ]
+    },
+    {
+      "name": "@zerodot/yourls",
+      "label": "YOURLS",
+      "summary": "Shorten URLs and read statistics in YOURLS",
+      "description": "Shorten URLs, expand short links, and read link or database statistics in YOURLS. Use it to work with your self-hosted YOURLS URL shortener.",
+      "version": "1.0.0",
+      "sdk": "^1.5",
+      "categories": [
+        "marketing"
+      ],
+      "icon": "Link01Icon",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbDpzcGFjZT0icHJlc2VydmUiIGlkPSJMYXllcl8xIiB4PSIwIiB5PSIwIiB2ZXJzaW9uPSIxLjEiIHZpZXdCb3g9IjAgMTY2LjkgNTEyIDE3OC4yIj48c3R5bGU+LnN0MHtmaWxsLXJ1bGU6ZXZlbm9kZDtjbGlwLXJ1bGU6ZXZlbm9kZDtmaWxsOiMwMjYwOTB9LnN0MXtmaWxsOiNmZmZ9PC9zdHlsZT48cGF0aCBkPSJNMzUzLjEgMTcwLjRoNjguNmM0Ny4yIDAgODUuNCAzOC4zIDg1LjQgODUuNiAwIDQ3LjItMzguMiA4NS41LTg1LjQgODUuNWgtNjguNmMtNDcuMiAwLTg1LjQtMzguMy04NS40LTg1LjUgMC00Ny4zIDM4LjItODUuNiA4NS40LTg1LjZtMCA1NC45Yy0xNi45IDAtMzAuNiAxMy43LTMwLjYgMzAuNyAwIDE2LjkgMTMuNyAzMC43IDMwLjYgMzAuN2g2OC42YzE2LjkgMCAzMC42LTEzLjggMzAuNi0zMC43cy0xMy43LTMwLjctMzAuNi0zMC43eiIgY2xhc3M9InN0MCIvPjxwYXRoIGQ9Ik0zNTEuNyAxNzguNGMtNDIuOCAwLTc3LjUgMzQuNy03Ny41IDc3LjZzMzQuNyA3Ny42IDc3LjUgNzcuNmg3MS40YzQyLjggMCA3Ny41LTM0LjcgNzcuNS03Ny42cy0zNC43LTc3LjYtNzcuNS03Ny42em0wLTExLjVoNzEuNGM0OS4xIDAgODguOSAzOS45IDg4LjkgODkuMXMtMzkuOCA4OS4xLTg4LjkgODkuMWgtNzEuNGMtNDkuMSAwLTg4LjktMzkuOS04OC45LTg5LjFzMzkuOC04OS4xIDg4LjktODkuMW0wIDY4LjZjLTExLjMgMC0yMC40IDkuMi0yMC40IDIwLjVzOS4xIDIwLjUgMjAuNCAyMC41aDcxLjRjMTEuMyAwIDIwLjQtOS4yIDIwLjQtMjAuNXMtOS4xLTIwLjUtMjAuNC0yMC41em0wLTExLjRoNzEuNGMxNy42IDAgMzEuOSAxNC4zIDMxLjkgMzEuOXMtMTQuMyAzMS45LTMxLjkgMzEuOWgtNzEuNGMtMTcuNiAwLTMxLjktMTQuMy0zMS45LTMxLjlzMTQuMi0zMS45IDMxLjktMzEuOSIgY2xhc3M9InN0MSIvPjxwYXRoIGQ9Ik05MS4zIDE3Mi45aDY2LjZjNDUuOCAwIDgyLjkgMzcuMiA4Mi45IDgzLjFzLTM3LjEgODMuMS04Mi45IDgzLjFIOTEuM2MtNDUuOCAwLTgyLjktMzcuMi04Mi45LTgzLjFzMzcuMS04My4xIDgyLjktODMuMW0wIDUzLjNjLTE2LjQgMC0yOS44IDEzLjQtMjkuNyAyOS44IDAgMTYuNCAxMy4zIDI5LjggMjkuNyAyOS44aDY2LjZjMTYuNCAwIDI5LjgtMTMuMyAyOS43LTI5LjggMC0xNi40LTEzLjMtMjkuOC0yOS43LTI5Ljh6IiBjbGFzcz0ic3QwIi8+PHBhdGggZD0iTTg4LjkgMTc4LjRjLTQyLjggMC03Ny41IDM0LjctNzcuNSA3Ny42czM0LjcgNzcuNiA3Ny41IDc3LjZoNzEuNGM0Mi44IDAgNzcuNS0zNC43IDc3LjUtNzcuNnMtMzQuNy03Ny42LTc3LjUtNzcuNnptMC0xMS41aDcxLjRjNDkuMSAwIDg4LjkgMzkuOSA4OC45IDg5LjFzLTM5LjggODkuMS04OC45IDg5LjFIODguOUMzOS44IDM0NS4xIDAgMzA1LjIgMCAyNTZzMzkuOC04OS4xIDg4LjktODkuMW0wIDY4LjZjLTExLjMgMC0yMC40IDkuMi0yMC40IDIwLjVzOS4xIDIwLjUgMjAuNCAyMC41aDcxLjRjMTEuMyAwIDIwLjQtOS4yIDIwLjQtMjAuNXMtOS4xLTIwLjUtMjAuNC0yMC41em0wLTExLjRoNzEuNGMxNy42IDAgMzEuOSAxNC4zIDMxLjkgMzEuOXMtMTQuMyAzMS45LTMxLjkgMzEuOUg4OC45QzcxLjMgMjg3LjkgNTcgMjczLjYgNTcgMjU2czE0LjMtMzEuOSAzMS45LTMxLjkiIGNsYXNzPSJzdDEiLz48cGF0aCBkPSJNMTc1LjQgMjg3LjljLTE3LjYgMC0zMS45LTE0LjMtMzEuOS0zMS45czE0LjMtMzEuOSAzMS45LTMxLjlIMzM4YzE3LjYgMCAzMS45IDE0LjMgMzEuOSAzMS45cy0xNC4zIDMxLjktMzEuOSAzMS45eiIgY2xhc3M9InN0MSIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQxOS42MSAxNjYuMTg2KSI+PHBhdGggaWQ9ImEiIGQ9Ik0tMjQ0LjIgMTEwLjNoMTYyLjZjMTEuMyAwIDIwLjQtOS4yIDIwLjQtMjAuNXMtOS4xLTIwLjUtMjAuNC0yMC41aC0xNjIuNmMtMTEuMyAwLTIwLjQgOS4yLTIwLjQgMjAuNS0uMSAxMS4zIDkuMSAyMC41IDIwLjQgMjAuNSIgY2xhc3M9InN0MCIvPjwvZz48cGF0aCBkPSJNLTI0NC4yIDExNmgxNjIuNmMxNC41IDAgMjYuMi0xMS43IDI2LjItMjYuMnMtMTEuNy0yNi4yLTI2LjItMjYuMmgtMTYyLjZjLTE0LjUgMC0yNi4yIDExLjctMjYuMiAyNi4yczExLjcgMjYuMiAyNi4yIDI2LjJ6IiBzdHlsZT0iZmlsbDpub25lO3N0cm9rZTojZmZmO3N0cm9rZS13aWR0aDoxLjYyNiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDE5LjYxIDE2Ni4xODYpIi8+PC9zdmc+",
+      "nodes": [
+        {
+          "type": "yourls.api",
+          "label": "YOURLS",
+          "description": "Shorten URLs, expand short links, and read statistics in YOURLS"
+        }
+      ],
+      "credentialTypes": [
+        "yourls.api"
       ]
     },
     {
