@@ -75,6 +75,7 @@ ZERODOT_NODE_PACKAGES=@zerodot/redis
 - <img src="packages/spreadsheet/spreadsheet.svg" alt="" width="16" height="16"> [`spreadsheet`](packages/spreadsheet): read and write CSV and XLSX files
 - [`ssh`](packages/ssh): remote commands and file transfer over SSH, FTP, and SFTP
 - <img src="packages/strapi/strapi.svg" alt="" width="16" height="16"> [`strapi`](packages/strapi): entries, single types, media, users, auth, and webhook events
+- <img src="packages/strava/strava.svg" alt="" width="16" height="16"> [`strava`](packages/strava): Activities, athletes, and clubs on Strava
 - <img src="packages/stripe/stripe.svg" alt="" width="16" height="16"> [`stripe`](packages/stripe): customers, payments, subscriptions, and events
 - <img src="packages/supabase/supabase.svg" alt="" width="16" height="16"> [`supabase`](packages/supabase): query and manage rows in Supabase tables
 - <img src="packages/supermemory/supermemory.svg" alt="" width="16" height="16"> [`supermemory`](packages/supermemory): long-term memory, profiles, and AI Agent memory/tools for Supermemory
