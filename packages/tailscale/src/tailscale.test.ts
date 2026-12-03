@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { afterEach, describe, it, mock } from "node:test";
 import type { NodeDefinition } from "@zerodot/node-sdk";
-import { TAILSCALE_CREDENTIAL, callTailscale, tailscaleAccess, tailscaleErrorOf } from "./api";
+import { callTailscale, TAILSCALE_CREDENTIAL, tailscaleAccess, tailscaleErrorOf } from "./api";
 import { tailscaleConfig } from "./config";
 import { tailscaleCredential } from "./credential";
 import { credentialTypes, nodes } from "./index";
@@ -61,8 +61,14 @@ afterEach(() => mock.restoreAll());
 
 describe("tailscale config", () => {
   it("checks that the operation belongs to the resource", () => {
-    assert.equal(tailscaleConfig.safeParse({ resource: "device", operation: "getNameservers" }).success, false);
-    assert.equal(tailscaleConfig.safeParse({ resource: "dns", operation: "getNameservers" }).success, true);
+    assert.equal(
+      tailscaleConfig.safeParse({ resource: "device", operation: "getNameservers" }).success,
+      false,
+    );
+    assert.equal(
+      tailscaleConfig.safeParse({ resource: "dns", operation: "getNameservers" }).success,
+      true,
+    );
   });
 
   it("has the node and credential", () => {
@@ -173,15 +179,16 @@ describe("tailscale requests", () => {
 
   it("fails for missing required fields", () => {
     assert.throws(
-      () => buildRequest(tailscaleConfig.parse({ resource: "device", operation: "get" }), "example.com"),
+      () =>
+        buildRequest(
+          tailscaleConfig.parse({ resource: "device", operation: "get" }),
+          "example.com",
+        ),
       /needs "deviceId"/,
     );
     assert.throws(
       () =>
-        buildRequest(
-          tailscaleConfig.parse({ resource: "dns", operation: "getNameservers" }),
-          " ",
-        ),
+        buildRequest(tailscaleConfig.parse({ resource: "dns", operation: "getNameservers" }), " "),
       /needs "tailnet"/,
     );
   });
@@ -264,7 +271,11 @@ describe("tailscale network calls", () => {
   it("never leaks the API key in errors", async () => {
     mockFetch([{ status: 401, body: { message: "Unauthorized" } }]);
     await assert.rejects(
-      callTailscale(access, { method: "GET", path: "/api/v2/tailnet/example.com/devices" }, options),
+      callTailscale(
+        access,
+        { method: "GET", path: "/api/v2/tailnet/example.com/devices" },
+        options,
+      ),
       (error: unknown) => {
         const message = error instanceof Error ? error.message : String(error);
         assert.doesNotMatch(message, /tskey-api-secret/);

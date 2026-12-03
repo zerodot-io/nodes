@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import { defineNode } from "@zerodot/node-sdk";
-import { TAILSCALE_CREDENTIAL, callTailscale, tailscaleAccess } from "./api";
+import { callTailscale, TAILSCALE_CREDENTIAL, tailscaleAccess } from "./api";
 import { tailscaleConfig } from "./config";
 import { TAILSCALE_ICON } from "./icon";
 import { buildRequest } from "./request";

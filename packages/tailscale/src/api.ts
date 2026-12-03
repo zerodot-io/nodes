@@ -62,11 +62,7 @@ function detailOf(answer: unknown): string | undefined {
 }
 
 /** The error for an answer with an error status. */
-export function tailscaleErrorOf(
-  label: string,
-  status: number,
-  answer: unknown,
-): TailscaleError {
+export function tailscaleErrorOf(label: string, status: number, answer: unknown): TailscaleError {
   const parts = [`Tailscale ${label} failed (${status})`];
   const detail = detailOf(answer);
   if (detail) parts.push(detail);
