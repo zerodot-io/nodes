@@ -50,6 +50,7 @@ ZERODOT_NODE_PACKAGES=@zerodot/redis
 - <img src="packages/mem0/mem0.svg" alt="" width="16" height="16"> [`mem0`](packages/mem0): long-term memory and AI Agent memory/tools for Mem0
 - <img src="packages/meta/meta.svg" alt="" width="16" height="16"> [`meta`](packages/meta): publish to Instagram, Facebook Pages, and Threads
 - <img src="packages/mongodb/mongodb.svg" alt="" width="16" height="16"> [`mongodb`](packages/mongodb): documents in MongoDB
+- <img src="packages/mqtt/mqtt.svg" alt="" width="16" height="16"> [`mqtt`](packages/mqtt): Publish and subscribe to MQTT topics
 - <img src="packages/mysql/mysql.svg" alt="" width="16" height="16"> [`mysql`](packages/mysql): queries and rows in MySQL
 - <img src="packages/nextcloud/nextcloud.svg" alt="" width="16" height="16"> [`nextcloud`](packages/nextcloud): files, folders, shares, trashbin, users, and groups in Nextcloud
 - <img src="packages/notion/notion.svg" alt="" width="16" height="16"> [`notion`](packages/notion): pages, databases, blocks, and search
