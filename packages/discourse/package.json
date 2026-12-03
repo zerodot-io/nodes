@@ -1,0 +1,54 @@
+{
+  "name": "@zerodot/discourse",
+  "version": "1.0.0",
+  "description": "Create and manage topics, posts, and users in Discourse. Use it to work with Discourse discussions through the REST API.",
+  "license": "AGPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zerodot-io/nodes.git",
+    "directory": "packages/discourse"
+  },
+  "keywords": [
+    "zerodot-node-package",
+    "communication"
+  ],
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "exports": {
+    ".": "./dist/index.cjs"
+  },
+  "files": [
+    "dist",
+    "discourse.svg"
+  ],
+  "zerodot": {
+    "sdk": "^1.5",
+    "label": "Discourse",
+    "summary": "Topics, posts, and users in Discourse",
+    "categories": [
+      "communication"
+    ]
+  },
+  "scripts": {
+    "build": "tsdown",
+    "check-types": "tsc -p tsconfig.json",
+    "test": "tsx --test src/*.test.ts",
+    "prepublishOnly": "pnpm run build"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {},
+  "peerDependencies": {
+    "@zerodot/node-sdk": "^1.5.0",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.5",
+    "@zerodot/node-sdk": "^1.5.0",
+    "tsdown": "0.23.2",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2",
+    "zod": "4.6.7"
+  }
+}
