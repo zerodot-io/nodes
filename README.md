@@ -40,6 +40,7 @@ ZERODOT_NODE_PACKAGES=@zerodot/redis
 - <img src="packages/mailcheap/mailcheap.svg" alt="" width="16" height="16"> [`mailcheap`](packages/mailcheap): newsletters, contacts, segments, automations, and images
 - <img src="packages/mailchimp/mailchimp.svg" alt="" width="16" height="16"> [`mailchimp`](packages/mailchimp): members, tags, groups, campaigns, and audience events
 - <img src="packages/mailgun/mailgun.svg" alt="" width="16" height="16"> [`mailgun`](packages/mailgun): send email and get delivery events
+- <img src="packages/mastodon/mastodon.svg" alt="" width="16" height="16"> [`mastodon`](packages/mastodon): posts, timelines, search, and interactions on Mastodon
 - <img src="packages/mcp/mcp.svg" alt="" width="16" height="16"> [`mcp`](packages/mcp): call tools on an MCP server
 - <img src="packages/mem0/mem0.svg" alt="" width="16" height="16"> [`mem0`](packages/mem0): long-term memory and AI Agent memory/tools for Mem0
 - <img src="packages/meta/meta.svg" alt="" width="16" height="16"> [`meta`](packages/meta): publish to Instagram, Facebook Pages, and Threads
