@@ -41,6 +41,7 @@ ZERODOT_NODE_PACKAGES=@zerodot/redis
 - <img src="packages/hubspot/hubspot.svg" alt="" width="16" height="16"> [`hubspot`](packages/hubspot): contacts, companies, deals, tickets, engagements, lists, and app webhook events
 - <img src="packages/immich/immich.svg" alt="" width="16" height="16"> [`immich`](packages/immich): Assets, albums, and users in Immich
 - <img src="packages/linear/linear.svg" alt="" width="16" height="16"> [`linear`](packages/linear): issues, comments, projects, and webhook triggers
+- <img src="packages/linkedin/linkedin.svg" alt="" width="16" height="16"> [`linkedin`](packages/linkedin): Posts and profile on LinkedIn
 - <img src="packages/mailcheap/mailcheap.svg" alt="" width="16" height="16"> [`mailcheap`](packages/mailcheap): newsletters, contacts, segments, automations, and images
 - <img src="packages/mailchimp/mailchimp.svg" alt="" width="16" height="16"> [`mailchimp`](packages/mailchimp): members, tags, groups, campaigns, and audience events
 - <img src="packages/mailgun/mailgun.svg" alt="" width="16" height="16"> [`mailgun`](packages/mailgun): send email and get delivery events
