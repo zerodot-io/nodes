@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import type { CredentialTypeDefinition } from "@zerodot/node-sdk";
 import { z } from "zod";
-import { callSigNoz, signozAccess, SIGNOZ_CREDENTIAL } from "./api";
+import { callSigNoz, SIGNOZ_CREDENTIAL, signozAccess } from "./api";
 import { SIGNOZ_ICON } from "./icon";
 
 const TIMEOUT_MS = 10_000;

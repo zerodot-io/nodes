@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { afterEach, describe, it, mock } from "node:test";
 import type { NodeDefinition } from "@zerodot/node-sdk";
-import { SIGNOZ_CREDENTIAL, callSigNoz, signozAccess, signozErrorOf } from "./api";
+import { callSigNoz, SIGNOZ_CREDENTIAL, signozAccess, signozErrorOf } from "./api";
 import { signozConfig } from "./config";
 import { signozCredential } from "./credential";
 import { credentialTypes, nodes } from "./index";
@@ -61,11 +61,11 @@ afterEach(() => mock.restoreAll());
 
 describe("signoz config", () => {
   it("checks that the operation belongs to the resource", () => {
-    assert.equal(signozConfig.safeParse({ resource: "dashboard", operation: "run" }).success, false);
     assert.equal(
-      signozConfig.safeParse({ resource: "query", operation: "run" }).success,
+      signozConfig.safeParse({ resource: "dashboard", operation: "run" }).success,
       false,
     );
+    assert.equal(signozConfig.safeParse({ resource: "query", operation: "run" }).success, false);
     assert.equal(
       signozConfig.safeParse({
         resource: "query",
@@ -331,10 +331,7 @@ describe("signoz network calls", () => {
     );
 
     mockFetch([{ status: 429, body: { message: "too many requests" } }]);
-    await assert.rejects(
-      run({ resource: "dashboard", operation: "list" }),
-      /rate limit reached/i,
-    );
+    await assert.rejects(run({ resource: "dashboard", operation: "list" }), /rate limit reached/i);
   });
 
   it("never leaks the API key in errors", async () => {
