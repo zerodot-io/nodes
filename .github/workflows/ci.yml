@@ -9,14 +9,35 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # The history is necessary to find the changed packages.
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - run: npm install -g pnpm@12.15.0
       - run: pnpm install --frozen-lockfile
       - run: pnpm run lint
-      - run: pnpm run check-types
-      - run: pnpm run test
+      # check-types and test run only for the changed packages and the packages that
+      # depend on them. They run for all packages when a shared file changed.
+      - name: Find changed packages
+        id: scope
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          # On a pull request, HEAD is a merge commit. Its first parent is the base.
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then BASE=HEAD^1; fi
+          if ! changed=$(git diff --name-only "$BASE" HEAD); then
+            echo "No base commit: check all packages"
+          elif grep -qxE 'package\.json|pnpm-workspace\.yaml|tsconfig\.base\.json|\.github/workflows/ci\.yml' <<<"$changed"; then
+            echo "A shared file changed: check all packages"
+          elif grep -qx 'pnpm-lock\.yaml' <<<"$changed" && ! grep -q '^packages/' <<<"$changed"; then
+            echo "Only the lockfile changed: check all packages"
+          else
+            echo "filter=--filter=...[$BASE] --filter=!zerodot-nodes" >> "$GITHUB_OUTPUT"
+          fi
+      - run: pnpm -r ${{ steps.scope.outputs.filter }} run check-types
+      - run: pnpm -r ${{ steps.scope.outputs.filter }} run test
       - run: pnpm run build
       - run: pnpm run check-labels
       # catalog.json depends on what is on npm, so CI only checks that the script runs.
