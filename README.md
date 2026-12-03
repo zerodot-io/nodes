@@ -79,6 +79,7 @@ ZERODOT_NODE_PACKAGES=@zerodot/redis
 - <img src="packages/telegram/telegram.svg" alt="" width="16" height="16"> [`telegram`](packages/telegram): send messages and react to bot updates
 - <img src="packages/twilio/twilio.svg" alt="" width="16" height="16"> [`twilio`](packages/twilio): SMS, WhatsApp, calls, lookups, and message events
 - <img src="packages/umami/umami.svg" alt="" width="16" height="16"> [`umami`](packages/umami): website stats, events, sessions, reports, teams, and event sending (Cloud or self-hosted)
+- <img src="packages/uptime-kuma/uptime-kuma.svg" alt="" width="16" height="16"> [`uptime-kuma`](packages/uptime-kuma): Monitors, status, and notifications in Uptime Kuma
 - <img src="packages/whatsapp/whatsapp.svg" alt="" width="16" height="16"> [`whatsapp`](packages/whatsapp): send messages and templates, manage media, and WhatsApp events
 - <img src="packages/woocommerce/woocommerce.svg" alt="" width="16" height="16"> [`woocommerce`](packages/woocommerce): customers, orders, products, and store events
 - <img src="packages/wordpress/wordpress.svg" alt="" width="16" height="16"> [`wordpress`](packages/wordpress): posts, pages, users, terms, comments, media, plugins, and settings
