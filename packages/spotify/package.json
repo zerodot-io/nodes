@@ -1,0 +1,54 @@
+{
+  "name": "@zerodot/spotify",
+  "version": "1.0.0",
+  "description": "Search tracks, artists, albums, and playlists on Spotify. Use it to look up music, read playlists, and fetch the current user profile.",
+  "license": "AGPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zerodot-io/nodes.git",
+    "directory": "packages/spotify"
+  },
+  "keywords": [
+    "zerodot-node-package",
+    "media"
+  ],
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "exports": {
+    ".": "./dist/index.cjs"
+  },
+  "files": [
+    "dist",
+    "spotify.svg"
+  ],
+  "zerodot": {
+    "sdk": "^1.5",
+    "label": "Spotify",
+    "summary": "Tracks, artists, albums, playlists, and search on Spotify",
+    "categories": [
+      "media"
+    ]
+  },
+  "scripts": {
+    "build": "tsdown",
+    "check-types": "tsc -p tsconfig.json",
+    "test": "tsx --test src/*.test.ts",
+    "prepublishOnly": "pnpm run build"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {},
+  "peerDependencies": {
+    "@zerodot/node-sdk": "^1.5.0",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.5",
+    "@zerodot/node-sdk": "^1.5.0",
+    "tsdown": "0.23.2",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2",
+    "zod": "4.6.7"
+  }
+}

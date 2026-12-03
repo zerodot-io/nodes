@@ -70,6 +70,7 @@ ZERODOT_NODE_PACKAGES=@zerodot/redis
 - <img src="packages/shopify/shopify.svg" alt="" width="16" height="16"> [`shopify`](packages/shopify): orders, products, and store webhook events
 - <img src="packages/simple-analytics/simple-analytics.svg" alt="" width="16" height="16"> [`simple-analytics`](packages/simple-analytics): stats, events, raw data export, and websites in Simple Analytics
 - <img src="packages/slack/slack.svg" alt="" width="16" height="16"> [`slack`](packages/slack): messages, channels, files, and Slack events
+- <img src="packages/spotify/spotify.svg" alt="" width="16" height="16"> [`spotify`](packages/spotify): Tracks, artists, albums, playlists, and search on Spotify
 - <img src="packages/spreadsheet/spreadsheet.svg" alt="" width="16" height="16"> [`spreadsheet`](packages/spreadsheet): read and write CSV and XLSX files
 - [`ssh`](packages/ssh): remote commands and file transfer over SSH, FTP, and SFTP
 - <img src="packages/strapi/strapi.svg" alt="" width="16" height="16"> [`strapi`](packages/strapi): entries, single types, media, users, auth, and webhook events
