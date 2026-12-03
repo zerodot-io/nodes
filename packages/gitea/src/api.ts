@@ -75,7 +75,11 @@ export function giteaErrorOf(label: string, status: number, answer: unknown): Gi
 }
 
 /** The full URL, with query values. Empty values are left out. */
-export function buildUrl(access: GiteaAccess, path: string, query: GiteaRequest["query"] = {}): string {
+export function buildUrl(
+  access: GiteaAccess,
+  path: string,
+  query: GiteaRequest["query"] = {},
+): string {
   const base = access.baseUrl.endsWith("/") ? access.baseUrl : `${access.baseUrl}/`;
   const relative = path.startsWith("/") ? path.slice(1) : path;
   const url = new URL(relative, base);

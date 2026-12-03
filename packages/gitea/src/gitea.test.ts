@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { afterEach, describe, it, mock } from "node:test";
 import type { NodeDefinition } from "@zerodot/node-sdk";
-import { GITEA_CREDENTIAL, callGitea, giteaAccess, giteaErrorOf } from "./api";
+import { callGitea, GITEA_CREDENTIAL, giteaAccess, giteaErrorOf } from "./api";
 import { giteaConfig } from "./config";
 import { giteaCredential } from "./credential";
 import { credentialTypes, nodes } from "./index";
@@ -62,7 +62,10 @@ afterEach(() => mock.restoreAll());
 describe("gitea config", () => {
   it("checks that the operation belongs to the resource", () => {
     assert.equal(giteaConfig.safeParse({ resource: "issue", operation: "delete" }).success, false);
-    assert.equal(giteaConfig.safeParse({ resource: "repository", operation: "list" }).success, true);
+    assert.equal(
+      giteaConfig.safeParse({ resource: "repository", operation: "list" }).success,
+      true,
+    );
   });
 
   it("has the node and credential", () => {
@@ -266,7 +269,10 @@ describe("gitea requests", () => {
       /Issue create needs a title|needs "title"/,
     );
     assert.throws(
-      () => buildRequest(giteaConfig.parse({ resource: "issue", operation: "get", owner: "o", repo: "r" })),
+      () =>
+        buildRequest(
+          giteaConfig.parse({ resource: "issue", operation: "get", owner: "o", repo: "r" }),
+        ),
       /needs an issue index|issueIndex/i,
     );
     assert.throws(
@@ -298,13 +304,16 @@ describe("gitea network calls", () => {
   });
 
   it("runs get and list issue operations", async () => {
-    const calls = mockFetch([
-      { body: { id: 1, number: 7 } },
-      { body: [{ id: 1, number: 7 }] },
-    ]);
+    const calls = mockFetch([{ body: { id: 1, number: 7 } }, { body: [{ id: 1, number: 7 }] }]);
 
     assert.deepEqual(
-      await run({ resource: "issue", operation: "get", owner: "octo", repo: "hello", issueIndex: 7 }),
+      await run({
+        resource: "issue",
+        operation: "get",
+        owner: "octo",
+        repo: "hello",
+        issueIndex: 7,
+      }),
       { port: "out", data: { id: 1, number: 7 } },
     );
     assert.deepEqual(
@@ -339,7 +348,12 @@ describe("gitea network calls", () => {
     ]);
 
     assert.deepEqual(
-      await run({ resource: "repository", operation: "create", repoName: "new-repo", private: false }),
+      await run({
+        resource: "repository",
+        operation: "create",
+        repoName: "new-repo",
+        private: false,
+      }),
       { port: "out", data: { id: 10, name: "new-repo" } },
     );
     assert.deepEqual(
@@ -352,10 +366,13 @@ describe("gitea network calls", () => {
       }),
       { port: "out", data: { id: 11, name: "org-repo" } },
     );
-    assert.deepEqual(await run({ resource: "repository", operation: "get", owner: "octo", repo: "hello" }), {
-      port: "out",
-      data: { id: 10, full_name: "octo/hello" },
-    });
+    assert.deepEqual(
+      await run({ resource: "repository", operation: "get", owner: "octo", repo: "hello" }),
+      {
+        port: "out",
+        data: { id: 10, full_name: "octo/hello" },
+      },
+    );
     assert.deepEqual(
       await run({ resource: "repository", operation: "list", repoScope: "authenticated" }),
       { port: "out", data: [{ id: 10 }] },
@@ -419,7 +436,10 @@ describe("gitea network calls", () => {
 
   it("fails without the right credential", async () => {
     await assert.rejects(
-      run({ resource: "issue", operation: "get", owner: "octo", repo: "hello", issueIndex: 7 }, null),
+      run(
+        { resource: "issue", operation: "get", owner: "octo", repo: "hello", issueIndex: 7 },
+        null,
+      ),
       /needs a Gitea credential/,
     );
   });
