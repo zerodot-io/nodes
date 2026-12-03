@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import type { CredentialTypeDefinition } from "@zerodot/node-sdk";
 import { z } from "zod";
-import { HOME_ASSISTANT_CREDENTIAL, callHomeAssistant, homeAssistantAccess } from "./api";
+import { callHomeAssistant, HOME_ASSISTANT_CREDENTIAL, homeAssistantAccess } from "./api";
 import { HOME_ASSISTANT_ICON } from "./icon";
 
 const TIMEOUT_MS = 10_000;

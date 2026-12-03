@@ -3,8 +3,8 @@ import assert from "node:assert/strict";
 import { afterEach, describe, it, mock } from "node:test";
 import type { NodeDefinition } from "@zerodot/node-sdk";
 import {
-  HOME_ASSISTANT_CREDENTIAL,
   callHomeAssistant,
+  HOME_ASSISTANT_CREDENTIAL,
   homeAssistantAccess,
   homeAssistantErrorOf,
 } from "./api";
@@ -140,7 +140,9 @@ describe("home assistant requests", () => {
   });
 
   it("gets many states", () => {
-    const request = buildRequest(homeAssistantConfig.parse({ resource: "state", operation: "getMany" }));
+    const request = buildRequest(
+      homeAssistantConfig.parse({ resource: "state", operation: "getMany" }),
+    );
     assert.deepEqual(request, { method: "GET", path: "/api/states" });
   });
 
@@ -178,7 +180,9 @@ describe("home assistant requests", () => {
   });
 
   it("gets many services", () => {
-    const request = buildRequest(homeAssistantConfig.parse({ resource: "service", operation: "getMany" }));
+    const request = buildRequest(
+      homeAssistantConfig.parse({ resource: "service", operation: "getMany" }),
+    );
     assert.deepEqual(request, { method: "GET", path: "/api/services" });
   });
 

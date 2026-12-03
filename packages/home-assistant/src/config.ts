@@ -120,7 +120,8 @@ export const homeAssistantConfig = z
         ...on("template", "render"),
         ui: "textarea",
         title: "Template",
-        description: 'The Home Assistant template to render, for example "{{ states(\'sensor.time\') }}"',
+        description:
+          "The Home Assistant template to render, for example \"{{ states('sensor.time') }}\"",
         requiredWhenShown: true,
       }),
     timeoutMs: z.number().int().min(1).max(300_000).default(30_000),
