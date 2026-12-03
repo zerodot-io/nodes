@@ -13,8 +13,7 @@ const optionalString = (value: string | undefined): string | undefined => {
   return trimmed ? trimmed : undefined;
 };
 
-const boolString = (value: boolean | undefined): string | undefined =>
-  value ? "true" : undefined;
+const boolString = (value: boolean | undefined): string | undefined => (value ? "true" : undefined);
 
 /** The Sendy API request for one operation, without the network. */
 export function buildRequest(config: SendyConfig): SendyRequest {

@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { afterEach, describe, it, mock } from "node:test";
 import type { NodeDefinition } from "@zerodot/node-sdk";
-import { SENDY_CREDENTIAL, callSendy, sendyAccess, sendyErrorOf } from "./api";
+import { callSendy, SENDY_CREDENTIAL, sendyAccess, sendyErrorOf } from "./api";
 import { sendyConfig } from "./config";
 import { sendyCredential } from "./credential";
 import { credentialTypes, nodes } from "./index";
@@ -144,7 +144,10 @@ describe("sendy credential", () => {
     const calls = mockFetch([{ text: '[{"id":"1","name":"Brand"}]' }]);
     await sendyCredential.test?.(credential as never);
     assert.equal(urlOf(calls[0]).toString(), "https://sendy.example.com/api/brands/get-brands.php");
-    assert.equal(headersOf(calls[0])["content-type"], "application/x-www-form-urlencoded;charset=UTF-8");
+    assert.equal(
+      headersOf(calls[0])["content-type"],
+      "application/x-www-form-urlencoded;charset=UTF-8",
+    );
     assert.equal(formOf(calls[0]).get("api_key"), "sendy-secret-key");
   });
 
@@ -294,7 +297,10 @@ describe("sendy requests", () => {
 
   it("fails for missing required fields", () => {
     assert.throws(
-      () => buildRequest(sendyConfig.parse({ resource: "subscriber", operation: "subscribe", listId: "l" })),
+      () =>
+        buildRequest(
+          sendyConfig.parse({ resource: "subscriber", operation: "subscribe", listId: "l" }),
+        ),
       /needs "email"|email/i,
     );
     assert.throws(
@@ -330,7 +336,10 @@ describe("sendy network calls", () => {
 
     assert.equal(calls[0]?.url, "https://sendy.example.com/subscribe");
     assert.equal(calls[0]?.init.method, "POST");
-    assert.equal(headersOf(calls[0])["content-type"], "application/x-www-form-urlencoded;charset=UTF-8");
+    assert.equal(
+      headersOf(calls[0])["content-type"],
+      "application/x-www-form-urlencoded;charset=UTF-8",
+    );
     const form = formOf(calls[0]);
     assert.equal(form.get("api_key"), "sendy-secret-key");
     assert.equal(form.get("email"), "person@example.com");
@@ -349,7 +358,12 @@ describe("sendy network calls", () => {
     ]);
 
     assert.deepEqual(
-      await run({ resource: "subscriber", operation: "unsubscribe", email: "a@b.com", listId: "l1" }),
+      await run({
+        resource: "subscriber",
+        operation: "unsubscribe",
+        email: "a@b.com",
+        listId: "l1",
+      }),
       { port: "out", data: { result: "1" } },
     );
     assert.deepEqual(

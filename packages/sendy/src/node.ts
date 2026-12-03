@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import { defineNode } from "@zerodot/node-sdk";
-import { SENDY_CREDENTIAL, callSendy, sendyAccess } from "./api";
+import { callSendy, SENDY_CREDENTIAL, sendyAccess } from "./api";
 import { sendyConfig } from "./config";
 import { SENDY_ICON } from "./icon";
 import { buildRequest } from "./request";

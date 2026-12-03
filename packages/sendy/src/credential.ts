@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import type { CredentialTypeDefinition } from "@zerodot/node-sdk";
 import { z } from "zod";
-import { SENDY_CREDENTIAL, callSendy, sendyAccess } from "./api";
+import { callSendy, SENDY_CREDENTIAL, sendyAccess } from "./api";
 import { SENDY_ICON } from "./icon";
 
 const TIMEOUT_MS = 10_000;

@@ -97,7 +97,12 @@ const HINTS: Array<{ match: (detail: string, status: number) => boolean; hint: s
 ];
 
 /** The error for an answer with an error status or an error message. */
-export function sendyErrorOf(label: string, status: number, answer: unknown, text: string): SendyError {
+export function sendyErrorOf(
+  label: string,
+  status: number,
+  answer: unknown,
+  text: string,
+): SendyError {
   const detail = detailOf(answer, text);
   const parts = [`Sendy ${label} failed (${status})`];
   if (detail) parts.push(detail);
@@ -124,10 +129,7 @@ export function isSendyErrorText(text: string): boolean {
 }
 
 /** The form body, with empty values left out and the API key added when requested. */
-export function buildForm(
-  access: SendyAccess,
-  request: SendyRequest,
-): URLSearchParams {
+export function buildForm(access: SendyAccess, request: SendyRequest): URLSearchParams {
   const form = new URLSearchParams();
   if (request.apiKey) form.set("api_key", access.apiKey);
   for (const [key, value] of Object.entries(request.body)) {
