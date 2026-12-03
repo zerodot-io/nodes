@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { afterEach, describe, it, mock } from "node:test";
 import type { NodeDefinition } from "@zerodot/node-sdk";
-import { PLANE_CREDENTIAL, callPlane, planeAccess, planeErrorOf } from "./api";
+import { callPlane, PLANE_CREDENTIAL, planeAccess, planeErrorOf } from "./api";
 import { planeConfig } from "./config";
 import { planeCredential } from "./credential";
 import { credentialTypes, nodes } from "./index";
@@ -61,7 +61,10 @@ afterEach(() => mock.restoreAll());
 
 describe("plane config", () => {
   it("checks that the operation belongs to the resource", () => {
-    assert.equal(planeConfig.safeParse({ resource: "project", operation: "create" }).success, false);
+    assert.equal(
+      planeConfig.safeParse({ resource: "project", operation: "create" }).success,
+      false,
+    );
     assert.equal(
       planeConfig.safeParse({
         resource: "issue",
@@ -229,7 +232,10 @@ describe("plane requests", () => {
         issueId: "issue/1",
       }),
     );
-    assert.equal(request.path, "/api/v2/workspaces/my%2Fteam/projects/proj%2F1/work-items/issue%2F1/");
+    assert.equal(
+      request.path,
+      "/api/v2/workspaces/my%2Fteam/projects/proj%2F1/work-items/issue%2F1/",
+    );
   });
 
   it("fails for missing required fields", () => {
@@ -336,7 +342,10 @@ describe("plane network calls", () => {
       urlOf(calls[2]).pathname,
       "/api/v2/workspaces/my-team/projects/proj-1/work-items/issue-1/",
     );
-    assert.equal(urlOf(calls[3]).pathname, "/api/v2/workspaces/my-team/projects/proj-1/work-items/");
+    assert.equal(
+      urlOf(calls[3]).pathname,
+      "/api/v2/workspaces/my-team/projects/proj-1/work-items/",
+    );
   });
 
   it("supports a self-hosted base URL", async () => {
@@ -348,7 +357,10 @@ describe("plane network calls", () => {
         data: { apiKey: "plane-secret-key", baseUrl: "https://plane.example.com/base/" },
       },
     );
-    assert.equal(calls[0]?.url, "https://plane.example.com/base/api/v2/workspaces/my-team/projects/");
+    assert.equal(
+      calls[0]?.url,
+      "https://plane.example.com/base/api/v2/workspaces/my-team/projects/",
+    );
   });
 
   it("returns success for an empty answer", async () => {
@@ -370,7 +382,16 @@ describe("plane network calls", () => {
       /Invalid token.*did not accept the API key/,
     );
 
-    mockFetch([{ status: 404, body: { type: "not_found", code: "not_found", detail: "No project matches the given query." } }]);
+    mockFetch([
+      {
+        status: 404,
+        body: {
+          type: "not_found",
+          code: "not_found",
+          detail: "No project matches the given query.",
+        },
+      },
+    ]);
     await assert.rejects(
       run({
         resource: "project",
