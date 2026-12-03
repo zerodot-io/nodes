@@ -29,6 +29,7 @@ ZERODOT_NODE_PACKAGES=@zerodot/redis
 - <img src="packages/feedbackjar/feedbackjar.svg" alt="" width="16" height="16"> [`feedbackjar`](packages/feedbackjar): posts, comments, votes, and webhook triggers
 - <img src="packages/ghost/ghost.svg" alt="" width="16" height="16"> [`ghost`](packages/ghost): posts, pages, members, newsletters, content, and webhook events
 - <img src="packages/github/github.svg" alt="" width="16" height="16"> [`github`](packages/github): issues, repos, files, and webhook triggers
+- <img src="packages/gitlab/gitlab.svg" alt="" width="16" height="16"> [`gitlab`](packages/gitlab): issues, merge requests, projects, and branches in GitLab
 - <img src="packages/gmail/gmail.svg" alt="" width="16" height="16"> [`gmail`](packages/gmail): send, read, and label emails in Gmail
 - <img src="packages/google-analytics/google-analytics.svg" alt="" width="16" height="16"> [`google-analytics`](packages/google-analytics): reports and user activity from Google Analytics
 - <img src="packages/google-calendar/google-calendar.svg" alt="" width="16" height="16"> [`google-calendar`](packages/google-calendar): events, availability, and new-event triggers
