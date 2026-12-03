@@ -63,6 +63,7 @@ ZERODOT_NODE_PACKAGES=@zerodot/redis
 - <img src="packages/postgres/postgresql.svg" alt="" width="16" height="16"> [`postgres`](packages/postgres): queries, rows, change triggers, AI Agent memory, and a pgvector vector store for Postgres
 - <img src="packages/posthog/posthog.svg" alt="" width="16" height="16"> [`posthog`](packages/posthog): events, persons, feature flags, insights, experiments, and surveys in PostHog
 - <img src="packages/postiz/postiz.svg" alt="" width="16" height="16"> [`postiz`](packages/postiz): schedule and publish social media posts, channels, media, analytics, and AI videos with Postiz
+- <img src="packages/reddit/reddit.svg" alt="" width="16" height="16"> [`reddit`](packages/reddit): Posts, search, subreddits, and profiles on Reddit
 - <img src="packages/redis/redis.svg" alt="" width="16" height="16"> [`redis`](packages/redis): keys, lists, messages, and AI Agent memory in Redis
 - <img src="packages/s3/amazon-s3.svg" alt="" width="16" height="16"> [`s3`](packages/s3): files and buckets in S3 and compatible storage
 - <img src="packages/sentry/sentry.svg" alt="" width="16" height="16"> [`sentry`](packages/sentry): issues, projects, and organizations in Sentry
