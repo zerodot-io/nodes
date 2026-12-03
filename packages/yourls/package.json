@@ -1,0 +1,54 @@
+{
+  "name": "@zerodot/yourls",
+  "version": "1.0.0",
+  "description": "Shorten URLs, expand short links, and read link or database statistics in YOURLS. Use it to work with your self-hosted YOURLS URL shortener.",
+  "license": "AGPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zerodot-io/nodes.git",
+    "directory": "packages/yourls"
+  },
+  "keywords": [
+    "zerodot-node-package",
+    "marketing"
+  ],
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "exports": {
+    ".": "./dist/index.cjs"
+  },
+  "files": [
+    "dist",
+    "yourls.svg"
+  ],
+  "zerodot": {
+    "sdk": "^1.5",
+    "label": "YOURLS",
+    "summary": "Shorten URLs and read statistics in YOURLS",
+    "categories": [
+      "marketing"
+    ]
+  },
+  "scripts": {
+    "build": "tsdown",
+    "check-types": "tsc -p tsconfig.json",
+    "test": "tsx --test src/*.test.ts",
+    "prepublishOnly": "pnpm run build"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {},
+  "peerDependencies": {
+    "@zerodot/node-sdk": "^1.5.0",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.5",
+    "@zerodot/node-sdk": "^1.5.0",
+    "tsdown": "0.23.2",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2",
+    "zod": "4.6.7"
+  }
+}
