@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import { defineNode } from "@zerodot/node-sdk";
-import { GRAPHQL_CREDENTIAL, callGraphql, graphqlAccess, parseVariables } from "./api";
+import { callGraphql, GRAPHQL_CREDENTIAL, graphqlAccess, parseVariables } from "./api";
 import { graphqlConfig } from "./config";
 import { GRAPHQL_ICON } from "./icon";
 

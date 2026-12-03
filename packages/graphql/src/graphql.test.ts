@@ -2,7 +2,13 @@
 import assert from "node:assert/strict";
 import { afterEach, describe, it, mock } from "node:test";
 import type { NodeDefinition } from "@zerodot/node-sdk";
-import { GRAPHQL_CREDENTIAL, callGraphql, graphqlAccess, parseHeaders, parseVariables } from "./api";
+import {
+  callGraphql,
+  GRAPHQL_CREDENTIAL,
+  graphqlAccess,
+  parseHeaders,
+  parseVariables,
+} from "./api";
 import { graphqlConfig } from "./config";
 import { graphqlCredential } from "./credential";
 import { credentialTypes, nodes } from "./index";

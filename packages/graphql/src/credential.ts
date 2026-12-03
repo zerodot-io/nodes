@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import type { CredentialTypeDefinition } from "@zerodot/node-sdk";
 import { z } from "zod";
-import { GRAPHQL_CREDENTIAL, callGraphql, graphqlAccess } from "./api";
+import { callGraphql, GRAPHQL_CREDENTIAL, graphqlAccess } from "./api";
 import { GRAPHQL_ICON } from "./icon";
 
 const TIMEOUT_MS = 10_000;
@@ -21,14 +21,11 @@ export const graphqlCredential: CredentialTypeDefinition = {
       description: "Optional bearer token sent as an Authorization header",
     }),
     /** Optional JSON object with custom headers. */
-    headers: z
-      .string()
-      .optional()
-      .meta({
-        ui: "textarea",
-        title: "Headers",
-        description: 'Optional JSON object with custom headers, for example {"X-Api-Key":"..."}',
-      }),
+    headers: z.string().optional().meta({
+      ui: "textarea",
+      title: "Headers",
+      description: 'Optional JSON object with custom headers, for example {"X-Api-Key":"..."}',
+    }),
   }),
   secretFields: ["bearerToken", "headers"],
   icon: "CodeIcon",
