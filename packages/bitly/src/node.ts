@@ -8,7 +8,8 @@ import { buildRequest } from "./request";
 export default defineNode({
   type: "bitly.api",
   label: "Bitly",
-  description: "Create and manage Bitly short links, list bitlinks by group, and view click summaries",
+  description:
+    "Create and manage Bitly short links, list bitlinks by group, and view click summaries",
   category: "integration",
   app: "Bitly",
   actions: [

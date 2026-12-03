@@ -62,7 +62,10 @@ describe("bitly config", () => {
       bitlyConfig.safeParse({ resource: "bitlink", operation: "unknown" }).success,
       false,
     );
-    assert.equal(bitlyConfig.safeParse({ resource: "bitlink", operation: "getMany" }).success, true);
+    assert.equal(
+      bitlyConfig.safeParse({ resource: "bitlink", operation: "getMany" }).success,
+      true,
+    );
   });
 
   it("has the node and credential", () => {
