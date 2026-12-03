@@ -55,9 +55,10 @@ async function send(access: GitLabAccess, url: URL, request: GitLabRequest, opti
     signal: AbortSignal.any([options.signal, AbortSignal.timeout(options.timeoutMs)]),
   });
   if (!response.ok) {
-    const answer = (await response.json().catch(() => null)) as
-      | { message?: unknown; error?: unknown }
-      | null;
+    const answer = (await response.json().catch(() => null)) as {
+      message?: unknown;
+      error?: unknown;
+    } | null;
     const detail =
       typeof answer?.message === "string"
         ? answer.message

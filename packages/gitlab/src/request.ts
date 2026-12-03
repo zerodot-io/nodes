@@ -16,7 +16,8 @@ const need = (value: string | undefined, name: string, operation: string): strin
 };
 
 const needNum = (value: number | undefined, name: string, operation: string): number => {
-  if (value === undefined || Number.isNaN(value)) throw new Error(`GitLab ${operation} needs "${name}"`);
+  if (value === undefined || Number.isNaN(value))
+    throw new Error(`GitLab ${operation} needs "${name}"`);
   return value;
 };
 
@@ -36,7 +37,10 @@ export function buildRequest(c: GitLabConfig): GitLabRequest & { list?: boolean 
       return {
         method: "GET",
         path: "/projects",
-        query: { search: text(c.search), owned: c.owned === undefined ? undefined : String(c.owned) },
+        query: {
+          search: text(c.search),
+          owned: c.owned === undefined ? undefined : String(c.owned),
+        },
         list: true,
       };
 

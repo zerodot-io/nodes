@@ -51,7 +51,10 @@ export const gitlabConfig = z
       .optional()
       .meta({
         showWhen: [
-          { resource: ["issue", "mergeRequest", "branch"], operation: ["create", "get", "list", "update", "createNote", "delete"] },
+          {
+            resource: ["issue", "mergeRequest", "branch"],
+            operation: ["create", "get", "list", "update", "createNote", "delete"],
+          },
           { resource: ["project"], operation: ["get"] },
         ],
         title: "Project ID",

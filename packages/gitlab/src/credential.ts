@@ -15,14 +15,11 @@ export const gitlabCredential: CredentialTypeDefinition = {
       title: "Access Token",
       description: "A GitLab personal, project, or group access token",
     }),
-    server: z
-      .string()
-      .default("https://gitlab.com/api/v4")
-      .meta({
-        title: "Server",
-        description: "GitLab API base URL. Use the default for GitLab.com",
-        placeholder: "https://gitlab.com/api/v4",
-      }),
+    server: z.string().default("https://gitlab.com/api/v4").meta({
+      title: "Server",
+      description: "GitLab API base URL. Use the default for GitLab.com",
+      placeholder: "https://gitlab.com/api/v4",
+    }),
   }),
   secretFields: ["accessToken"],
   icon: "Key01Icon",

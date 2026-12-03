@@ -21,7 +21,10 @@ export default defineNode({
     { label: "Get a merge request", config: { resource: "mergeRequest", operation: "get" } },
     { label: "List merge requests", config: { resource: "mergeRequest", operation: "list" } },
     { label: "Update a merge request", config: { resource: "mergeRequest", operation: "update" } },
-    { label: "Create a merge request note", config: { resource: "mergeRequest", operation: "createNote" } },
+    {
+      label: "Create a merge request note",
+      config: { resource: "mergeRequest", operation: "createNote" },
+    },
     { label: "Get a project", config: { resource: "project", operation: "get" } },
     { label: "List projects", config: { resource: "project", operation: "list" } },
     { label: "Create a branch", config: { resource: "branch", operation: "create" } },

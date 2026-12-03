@@ -59,13 +59,22 @@ afterEach(() => mock.restoreAll());
 
 describe("gitlab config", () => {
   it("checks operation belongs to resource", () => {
-    assert.equal(gitlabConfig.safeParse({ resource: "project", operation: "create" }).success, false);
+    assert.equal(
+      gitlabConfig.safeParse({ resource: "project", operation: "create" }).success,
+      false,
+    );
     assert.equal(gitlabConfig.safeParse({ resource: "project", operation: "list" }).success, true);
   });
 
   it("has the node and credential", () => {
-    assert.deepEqual(nodes.map((node) => node.type), ["gitlab.api"]);
-    assert.deepEqual(credentialTypes.map((entry) => entry.type), ["gitlab.token"]);
+    assert.deepEqual(
+      nodes.map((node) => node.type),
+      ["gitlab.api"],
+    );
+    assert.deepEqual(
+      credentialTypes.map((entry) => entry.type),
+      ["gitlab.token"],
+    );
   });
 });
 
@@ -148,7 +157,10 @@ describe("gitlab requests", () => {
 
   it("fails for missing required fields", () => {
     assert.throws(
-      () => buildRequest(gitlabConfig.parse({ resource: "issue", operation: "create", projectId: "1" })),
+      () =>
+        buildRequest(
+          gitlabConfig.parse({ resource: "issue", operation: "create", projectId: "1" }),
+        ),
       /needs "title"/,
     );
   });
