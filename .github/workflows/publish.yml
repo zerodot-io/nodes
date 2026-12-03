@@ -29,11 +29,13 @@ jobs:
           actual=$(node -p "require('./$dir/package.json').version")
           [ "$actual" = "$version" ] || { echo "Tag $version, package.json $actual"; exit 1; }
           echo "dir=$dir" >> "$GITHUB_OUTPUT"
+          echo "name=$(node -p "require('./$dir/package.json').name")" >> "$GITHUB_OUTPUT"
       - run: pnpm install --frozen-lockfile
       - run: pnpm run lint
-      - run: pnpm run check-types
-      - run: pnpm run test
-      - run: pnpm run build
+      # Only the tagged package and the workspace packages that it depends on.
+      - run: pnpm --filter "${{ steps.pkg.outputs.name }}..." run check-types
+      - run: pnpm --filter "${{ steps.pkg.outputs.name }}..." run test
+      - run: pnpm --filter "${{ steps.pkg.outputs.name }}..." run build
       - name: Publish
         working-directory: ${{ steps.pkg.outputs.dir }}
         run: pnpm publish --access public --no-git-checks
