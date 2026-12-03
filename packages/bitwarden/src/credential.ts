@@ -21,21 +21,15 @@ export const bitwardenCredential: CredentialTypeDefinition = {
       description: "Organization API client secret from Bitwarden Admin Console",
     }),
     /** Optional API base URL for self-hosted or EU cloud instances. */
-    apiBaseUrl: z
-      .string()
-      .optional()
-      .meta({
-        title: "API Base URL",
-        description: "Optional. Defaults to https://api.bitwarden.com",
-      }),
+    apiBaseUrl: z.string().optional().meta({
+      title: "API Base URL",
+      description: "Optional. Defaults to https://api.bitwarden.com",
+    }),
     /** Optional identity base URL for self-hosted or EU cloud instances. */
-    identityBaseUrl: z
-      .string()
-      .optional()
-      .meta({
-        title: "Identity Base URL",
-        description: "Optional. Defaults to https://identity.bitwarden.com",
-      }),
+    identityBaseUrl: z.string().optional().meta({
+      title: "Identity Base URL",
+      description: "Optional. Defaults to https://identity.bitwarden.com",
+    }),
   }),
   secretFields: ["clientSecret"],
   icon: "Key01Icon",

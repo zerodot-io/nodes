@@ -94,7 +94,11 @@ export function bitwardenErrorOf(label: string, status: number, answer: unknown)
 }
 
 /** The full API URL, with query values. Empty values are left out. */
-export function buildUrl(base: string, path: string, query: BitwardenRequest["query"] = {}): string {
+export function buildUrl(
+  base: string,
+  path: string,
+  query: BitwardenRequest["query"] = {},
+): string {
   const baseUrl = base.endsWith("/") ? base : `${base}/`;
   const relative = path.startsWith("/") ? path.slice(1) : path;
   const url = new URL(relative, baseUrl);

@@ -50,7 +50,7 @@ function mockFetch(answers: Answer[], calls: Call[] = []) {
   return calls;
 }
 
-const bodyOf = (call: Call | undefined): unknown => JSON.parse(String(call?.init.body));
+const _bodyOf = (call: Call | undefined): unknown => JSON.parse(String(call?.init.body));
 const headersOf = (call: Call | undefined): Record<string, string> =>
   call?.init.headers as Record<string, string>;
 const urlOf = (call: Call | undefined): URL => new URL(String(call?.url));
@@ -76,7 +76,10 @@ afterEach(() => mock.restoreAll());
 
 describe("bitwarden config", () => {
   it("checks that the operation belongs to the resource", () => {
-    assert.equal(bitwardenConfig.safeParse({ resource: "collection", operation: "delete" }).success, false);
+    assert.equal(
+      bitwardenConfig.safeParse({ resource: "collection", operation: "delete" }).success,
+      false,
+    );
     assert.equal(bitwardenConfig.safeParse({ resource: "event", operation: "list" }).success, true);
   });
 
@@ -96,11 +99,13 @@ describe("bitwarden credential", () => {
   it("needs the right type and credentials", () => {
     assert.throws(() => bitwardenAccess(null), /needs a Bitwarden OAuth2 credential/);
     assert.throws(
-      () => bitwardenAccess({ type: BITWARDEN_CREDENTIAL, data: { clientId: " ", clientSecret: "x" } }),
+      () =>
+        bitwardenAccess({ type: BITWARDEN_CREDENTIAL, data: { clientId: " ", clientSecret: "x" } }),
       /no "clientId"/,
     );
     assert.throws(
-      () => bitwardenAccess({ type: BITWARDEN_CREDENTIAL, data: { clientId: "x", clientSecret: "" } }),
+      () =>
+        bitwardenAccess({ type: BITWARDEN_CREDENTIAL, data: { clientId: "x", clientSecret: "" } }),
       /no "clientSecret"/,
     );
   });
@@ -140,7 +145,9 @@ describe("bitwarden credential", () => {
   });
 
   it("fails the test with the Bitwarden message", async () => {
-    mockFetch([{ status: 400, body: { error: "invalid_client", error_description: "Invalid client" } }]);
+    mockFetch([
+      { status: 400, body: { error: "invalid_client", error_description: "Invalid client" } },
+    ]);
     await assert.rejects(
       Promise.resolve(bitwardenCredential.test?.(credential as never)),
       /Invalid client/,
@@ -150,7 +157,9 @@ describe("bitwarden credential", () => {
 
 describe("bitwarden requests", () => {
   it("lists collections", () => {
-    const request = buildRequest(bitwardenConfig.parse({ resource: "collection", operation: "list" }));
+    const request = buildRequest(
+      bitwardenConfig.parse({ resource: "collection", operation: "list" }),
+    );
     assert.deepEqual(request, { method: "GET", path: "/public/collections", query: undefined });
   });
 
@@ -214,7 +223,10 @@ describe("bitwarden requests", () => {
 
 describe("bitwarden network calls", () => {
   it("fetches a token and calls the API", async () => {
-    const calls = mockFetch([tokenAnswer, { body: { object: "list", data: [], continuationToken: null } }]);
+    const calls = mockFetch([
+      tokenAnswer,
+      { body: { object: "list", data: [], continuationToken: null } },
+    ]);
     const result = await run({ resource: "collection", operation: "list" });
 
     assert.equal(calls[0]?.url, "https://identity.bitwarden.com/connect/token");
@@ -222,7 +234,10 @@ describe("bitwarden network calls", () => {
     assert.equal(calls[1]?.init.method, "GET");
     assert.equal(headersOf(calls[1]).authorization, "Bearer bw-token");
     assert.equal(headersOf(calls[1]).accept, "application/json");
-    assert.deepEqual(result, { port: "out", data: { object: "list", data: [], continuationToken: null } });
+    assert.deepEqual(result, {
+      port: "out",
+      data: { object: "list", data: [], continuationToken: null },
+    });
   });
 
   it("runs get collection, list members, list groups, and list events", async () => {
@@ -237,10 +252,13 @@ describe("bitwarden network calls", () => {
       { body: { object: "list", data: [{ type: 1000 }] } },
     ]);
 
-    assert.deepEqual(await run({ resource: "collection", operation: "get", collectionId: "col-1" }), {
-      port: "out",
-      data: { object: "collection", id: "col-1" },
-    });
+    assert.deepEqual(
+      await run({ resource: "collection", operation: "get", collectionId: "col-1" }),
+      {
+        port: "out",
+        data: { object: "collection", id: "col-1" },
+      },
+    );
     assert.deepEqual(await run({ resource: "member", operation: "list" }), {
       port: "out",
       data: { object: "list", data: [{ id: "m-1" }] },
@@ -287,13 +305,20 @@ describe("bitwarden network calls", () => {
 
   it("returns success for an empty answer", async () => {
     mockFetch([tokenAnswer, { status: 204 }]);
-    const result = await callBitwarden(access, { method: "GET", path: "/public/collections" }, options);
+    const result = await callBitwarden(
+      access,
+      { method: "GET", path: "/public/collections" },
+      options,
+    );
     assert.equal(result, null);
   });
 
   it("maps Bitwarden error shapes and status hints", async () => {
     mockFetch([tokenAnswer, { status: 401, body: { message: "Unauthorized" } }]);
-    await assert.rejects(run({ resource: "collection", operation: "list" }), /did not accept the access token/);
+    await assert.rejects(
+      run({ resource: "collection", operation: "list" }),
+      /did not accept the access token/,
+    );
 
     mockFetch([tokenAnswer, { status: 403, body: { message: "Forbidden" } }]);
     await assert.rejects(run({ resource: "collection", operation: "list" }), /may lack access/);
