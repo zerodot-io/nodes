@@ -57,6 +57,7 @@ ZERODOT_NODE_PACKAGES=@zerodot/redis
 - <img src="packages/ntfy/ntfy.svg" alt="" width="16" height="16"> [`ntfy`](packages/ntfy): Publish and read notifications in ntfy topics
 - <img src="packages/openweather/openweather.svg" alt="" width="16" height="16"> [`openweather`](packages/openweather): current weather, forecasts, and geocoding
 - <img src="packages/pdf/pdf.svg" alt="" width="16" height="16"> [`pdf`](packages/pdf): create, read, merge, split, and rotate PDF files
+- <img src="packages/pinterest/pinterest.svg" alt="" width="16" height="16"> [`pinterest`](packages/pinterest): Pins, boards, and profile on Pinterest
 - <img src="packages/plausible/plausible.svg" alt="" width="16" height="16"> [`plausible`](packages/plausible): stats, events, sites, goals, and guests in Plausible
 - <img src="packages/post-bridge/post-bridge.svg" alt="" width="16" height="16"> [`post-bridge`](packages/post-bridge): publish and schedule social media posts, upload media, and read results and analytics
 - <img src="packages/postgres/postgresql.svg" alt="" width="16" height="16"> [`postgres`](packages/postgres): queries, rows, change triggers, AI Agent memory, and a pgvector vector store for Postgres
