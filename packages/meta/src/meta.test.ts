@@ -468,4 +468,51 @@ describe("meta trigger", () => {
     const messages = triggerConfig.parse({ object: "instagram", fields: ["messages"] });
     assert.equal(checkMetaWebhook(messages, body).verdict, "accept");
   });
+
+  it("fetches lead data for a leadgen event", async () => {
+    const leadgenConfig = triggerConfig.parse({ object: "page", fields: ["leadgen"] });
+    const body = JSON.stringify({
+      object: "page",
+      entry: [
+        {
+          id: "123",
+          time: 1,
+          changes: [
+            {
+              field: "leadgen",
+              value: { leadgen_id: "lead-1", page_id: "123", form_id: "456" },
+            },
+          ],
+        },
+      ],
+    });
+    mock.method(globalThis, "fetch", async () =>
+      Response.json({ id: "lead-1", field_data: [{ name: "email", values: ["a@b.com"] }] }),
+    );
+    const trigger = def("trigger.meta");
+    const verdict = await trigger.webhook?.receive({
+      config: leadgenConfig,
+      credential,
+      url: "https://example/hooks/abc",
+      workflow: { id: "1", name: "w" },
+      node: { id: "1", name: "n" },
+      state: null,
+      signal,
+      request: {
+        method: "POST",
+        headers: { "x-hub-signature-256": metaSignature("shh", body) },
+        query: {},
+        body: JSON.parse(body),
+        rawBody: body,
+      },
+    } as never);
+    assert.ok(verdict);
+    assert.equal(verdict.verdict, "accept");
+    if (verdict.verdict === "accept") {
+      const input = verdict.input as {
+        entry: Array<{ changes?: Array<{ value?: { lead?: { id?: string } } }> }>;
+      };
+      assert.equal(input.entry[0]?.changes?.[0]?.value?.lead?.id, "lead-1");
+    }
+  });
 });

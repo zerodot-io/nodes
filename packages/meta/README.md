@@ -37,12 +37,14 @@ The media must be at a public HTTPS address, such as an S3 object or a CDN link.
 
 ## Trigger
 
-The Meta Trigger starts the workflow on a webhook event: comments, mentions, messages, story insights, and more, for Instagram, a Facebook Page, or Threads.
+The Meta Trigger starts the workflow on a webhook event: comments, mentions, messages, story insights, lead ads, and more, for Instagram, a Facebook Page, or Threads.
 
 1. In the Webhooks settings of the Meta app, subscribe to the object.
 2. Set the Callback URL to the webhook address of the trigger, and the Verify token to any text.
 3. Meta sends a GET with `hub.challenge`, and the trigger answers with it.
 4. Put the **App secret** of the app in the credential. Each event comes signed with `X-Hub-Signature-256`, and the trigger checks it.
+
+For Facebook Lead Ads (`leadgen`), the trigger also fetches the lead details from the Graph API and includes them as `value.lead` in the webhook event.
 
 ## Development
 

@@ -16,6 +16,7 @@ export const EVENT_FIELDS = [
   "story_insights",
   "feed",
   "live_comments",
+  "leadgen",
 ] as const;
 
 export const triggerConfig = z.object({
@@ -46,6 +47,7 @@ export const triggerConfig = z.object({
         story_insights: "Story Insights",
         feed: "Feed",
         live_comments: "Live Comments",
+        leadgen: "Lead Ads",
       },
       hints: {
         "*": "All events that the app subscribes to",
@@ -56,6 +58,7 @@ export const triggerConfig = z.object({
         story_insights: "Metrics of an expired story",
         feed: "The Page feed changed, for example on a new post",
         live_comments: "Someone commented on a live video",
+        leadgen: "A new lead was submitted through a Facebook Lead Ad form",
       },
     }),
 });
@@ -121,6 +124,43 @@ export function checkMetaWebhook(config: MetaTriggerConfig, body: unknown): Webh
   };
 }
 
+const LEAD_FIELDS =
+  "created_time,id,ad_id,ad_name,adset_id,adset_name,campaign_id,campaign_name,form_id,field_data,is_organic,platform";
+
+async function enrichLeadgen(
+  input: { object: unknown; entry: WebhookEntry[] },
+  credential: Pick<ResolvedCredential, "type" | "data"> | null,
+  signal: AbortSignal,
+) {
+  const access = metaAccess(credential);
+  const entry = await Promise.all(
+    input.entry.map(async (item) => {
+      const changes = await Promise.all(
+        (item.changes ?? []).map(async (change) => {
+          if (change?.field !== "leadgen") return change;
+          const value = change.value as Record<string, unknown> | undefined;
+          const leadgenId = typeof value?.leadgen_id === "string" ? value.leadgen_id : undefined;
+          if (!leadgenId) return change;
+          const lead = await callGraph(
+            access,
+            {
+              host: GRAPH_HOST,
+              version: "v23.0",
+              path: `/${encodeURIComponent(leadgenId)}`,
+              method: "GET",
+              params: { fields: LEAD_FIELDS },
+            },
+            { signal, timeoutMs: 15_000 },
+          ).catch(() => null);
+          return lead ? { ...change, value: { ...value, lead } } : change;
+        }),
+      );
+      return { ...item, changes };
+    }),
+  );
+  return { ...input, entry };
+}
+
 function appSecretOf(credential: Pick<ResolvedCredential, "type" | "data"> | null) {
   if (!credential || credential.type !== META_CREDENTIAL) return undefined;
   const secret = credential.data.appSecret;
@@ -173,7 +213,19 @@ export default defineNode({
       if (!secret || !verifyMetaRequest(secret, request)) {
         return { verdict: "forbidden", status: 401 };
       }
-      return checkMetaWebhook(triggerConfig.parse(raw), request.body);
+      const config = triggerConfig.parse(raw);
+      const verdict = checkMetaWebhook(config, request.body);
+      if (verdict.verdict !== "accept") return verdict;
+      const input = verdict.input as { object: unknown; entry: WebhookEntry[] };
+      const wantsLeadgen = config.fields.includes("*") || config.fields.includes("leadgen");
+      const hasLeadgen = input.entry.some((entry) =>
+        (entry.changes ?? []).some((change) => change?.field === "leadgen"),
+      );
+      if (!wantsLeadgen || !hasLeadgen) return verdict;
+      return {
+        ...verdict,
+        input: await enrichLeadgen(input, credential, AbortSignal.timeout(15_000)),
+      };
     },
     /** Checks the credential: the trigger needs the app secret, and a token that works. */
     async activate({ credential, signal }) {
