@@ -18,6 +18,7 @@ ZERODOT_NODE_PACKAGES=@zerodot/redis
 - <img src="packages/ai/ai.svg" alt="" width="16" height="16"> [`ai`](packages/ai): text, images, audio, and embeddings from OpenAI, Anthropic, Gemini, Mistral, Groq, xAI, DeepSeek, OpenRouter, Ollama, Azure, Bedrock, Vertex, and compatible APIs
 - <img src="packages/apify/apify.svg" alt="" width="16" height="16"> [`apify`](packages/apify): run Actors and tasks, get runs, datasets, and records, fetch web pages, and run events
 - <img src="packages/beehiiv/beehiiv.svg" alt="" width="16" height="16"> [`beehiiv`](packages/beehiiv): subscribers, posts, segments, automations, and webhook events
+- <img src="packages/bluesky/bluesky.svg" alt="" width="16" height="16"> [`bluesky`](packages/bluesky): posts, profiles, search, and timelines on Bluesky
 - <img src="packages/buffer/buffer.svg" alt="" width="16" height="16"> [`buffer`](packages/buffer): schedule and manage posts, ideas, tags, and channels in Buffer
 - <img src="packages/contentful/contentful.svg" alt="" width="16" height="16"> [`contentful`](packages/contentful): entries, assets, content types, and webhook events from the Delivery, Preview, and Management APIs
 - <img src="packages/dataforseo/dataforseo.svg" alt="" width="16" height="16"> [`dataforseo`](packages/dataforseo): SEO data from DataForSEO: SERP, keywords, backlinks, on-page audits, labs, business, app, merchant, content, and AI data
