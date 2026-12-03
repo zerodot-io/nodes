@@ -1,0 +1,54 @@
+{
+  "name": "@zerodot/reddit",
+  "version": "1.0.0",
+  "description": "Create posts, search content, and read subreddits and profiles on Reddit. Use it to publish posts, find discussions, and fetch Reddit data.",
+  "license": "AGPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zerodot-io/nodes.git",
+    "directory": "packages/reddit"
+  },
+  "keywords": [
+    "zerodot-node-package",
+    "social"
+  ],
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "exports": {
+    ".": "./dist/index.cjs"
+  },
+  "files": [
+    "dist",
+    "reddit.svg"
+  ],
+  "zerodot": {
+    "sdk": "^1.5",
+    "label": "Reddit",
+    "summary": "Posts, search, subreddits, and profiles on Reddit",
+    "categories": [
+      "social"
+    ]
+  },
+  "scripts": {
+    "build": "tsdown",
+    "check-types": "tsc -p tsconfig.json",
+    "test": "tsx --test src/*.test.ts",
+    "prepublishOnly": "pnpm run build"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {},
+  "peerDependencies": {
+    "@zerodot/node-sdk": "^1.5.0",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.5",
+    "@zerodot/node-sdk": "^1.5.0",
+    "tsdown": "0.23.2",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2",
+    "zod": "4.6.7"
+  }
+}
