@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import type { CredentialTypeDefinition } from "@zerodot/node-sdk";
 import { z } from "zod";
-import { TECHNITIUM_DNS_CREDENTIAL, callTechnitiumDns, technitiumDnsAccess } from "./api";
+import { callTechnitiumDns, TECHNITIUM_DNS_CREDENTIAL, technitiumDnsAccess } from "./api";
 import { TECHNITIUM_DNS_ICON } from "./icon";
 
 const TIMEOUT_MS = 10_000;

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import { defineNode } from "@zerodot/node-sdk";
-import { TECHNITIUM_DNS_CREDENTIAL, callTechnitiumDns, technitiumDnsAccess } from "./api";
+import { callTechnitiumDns, TECHNITIUM_DNS_CREDENTIAL, technitiumDnsAccess } from "./api";
 import { technitiumDnsConfig } from "./config";
 import { TECHNITIUM_DNS_ICON } from "./icon";
 import { buildRequest } from "./request";

@@ -3,8 +3,8 @@ import assert from "node:assert/strict";
 import { afterEach, describe, it, mock } from "node:test";
 import type { NodeDefinition } from "@zerodot/node-sdk";
 import {
-  TECHNITIUM_DNS_CREDENTIAL,
   callTechnitiumDns,
+  TECHNITIUM_DNS_CREDENTIAL,
   technitiumDnsAccess,
   technitiumDnsErrorOf,
 } from "./api";
@@ -289,7 +289,12 @@ describe("technitium dns network calls", () => {
     ]);
 
     assert.deepEqual(
-      await run({ resource: "zone", operation: "create", zone: "example.com", zoneType: "Primary" }),
+      await run({
+        resource: "zone",
+        operation: "create",
+        zone: "example.com",
+        zoneType: "Primary",
+      }),
       { port: "out", data: { status: "ok", response: { domain: "example.com" } } },
     );
     assert.deepEqual(
@@ -309,7 +314,10 @@ describe("technitium dns network calls", () => {
         recordType: "A",
         ipAddress: "1.2.3.4",
       }),
-      { port: "out", data: { status: "ok", response: { addedRecord: { name: "www.example.com" } } } },
+      {
+        port: "out",
+        data: { status: "ok", response: { addedRecord: { name: "www.example.com" } } },
+      },
     );
     assert.deepEqual(
       await run({
@@ -349,12 +357,18 @@ describe("technitium dns network calls", () => {
     );
 
     mockFetch([{ body: { status: "invalid-token" } }]);
-    await assert.rejects(run({ resource: "zone", operation: "getAll" }), /did not accept the API token/);
+    await assert.rejects(
+      run({ resource: "zone", operation: "getAll" }),
+      /did not accept the API token/,
+    );
   });
 
   it("maps HTTP error status hints", async () => {
     mockFetch([{ status: 403, body: { status: "error", errorMessage: "Access denied" } }]);
-    await assert.rejects(run({ resource: "zone", operation: "getAll" }), /Access denied.*may lack access/);
+    await assert.rejects(
+      run({ resource: "zone", operation: "getAll" }),
+      /Access denied.*may lack access/,
+    );
   });
 
   it("never leaks the API token in errors", async () => {

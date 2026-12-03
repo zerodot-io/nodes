@@ -238,7 +238,10 @@ export const technitiumDnsConfig = z
         message: `"${config.operation}" is not an operation of "${config.resource}"`,
       });
     }
-    if (config.resource === "zone" && ["create", "getOptions", "delete"].includes(config.operation)) {
+    if (
+      config.resource === "zone" &&
+      ["create", "getOptions", "delete"].includes(config.operation)
+    ) {
       if (!config.zone?.trim()) {
         context.addIssue({
           code: "custom",
@@ -266,7 +269,11 @@ export const technitiumDnsConfig = z
         });
       }
       if (type === "CNAME" && !config.cname?.trim()) {
-        context.addIssue({ code: "custom", path: ["cname"], message: "Record add CNAME needs a CNAME" });
+        context.addIssue({
+          code: "custom",
+          path: ["cname"],
+          message: "Record add CNAME needs a CNAME",
+        });
       }
       if (type === "NS" && !config.nameServer?.trim()) {
         context.addIssue({
