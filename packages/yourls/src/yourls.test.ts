@@ -267,19 +267,19 @@ describe("yourls network calls", () => {
         body: { status: "fail", code: "error:nourl", message: "Missing URL", statusCode: 400 },
       },
     ]);
-    await assert.rejects(run({ resource: "url", operation: "shorten", url: "https://x.com" }), /Missing URL/);
+    await assert.rejects(
+      run({ resource: "url", operation: "shorten", url: "https://x.com" }),
+      /Missing URL/,
+    );
   });
 
   it("never leaks the signature in errors", async () => {
     mockFetch([{ status: 401, body: { message: "Unauthorized" } }]);
-    await assert.rejects(
-      callYourls(access, { action: "db-stats" }, options),
-      (error: unknown) => {
-        const message = error instanceof Error ? error.message : String(error);
-        assert.doesNotMatch(message, /secret-signature/);
-        return true;
-      },
-    );
+    await assert.rejects(callYourls(access, { action: "db-stats" }, options), (error: unknown) => {
+      const message = error instanceof Error ? error.message : String(error);
+      assert.doesNotMatch(message, /secret-signature/);
+      return true;
+    });
   });
 
   it("fails without the right credential", async () => {

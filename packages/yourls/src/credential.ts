@@ -26,9 +26,13 @@ export const yourlsCredential: CredentialTypeDefinition = {
   iconUrl: YOURLS_ICON,
   async test(credential) {
     const access = yourlsAccess(credential);
-    await callYourls(access, { action: "db-stats" }, {
-      signal: AbortSignal.timeout(TIMEOUT_MS),
-      timeoutMs: TIMEOUT_MS,
-    });
+    await callYourls(
+      access,
+      { action: "db-stats" },
+      {
+        signal: AbortSignal.timeout(TIMEOUT_MS),
+        timeoutMs: TIMEOUT_MS,
+      },
+    );
   },
 };
