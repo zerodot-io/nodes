@@ -76,7 +76,9 @@ function detailOf(answer: unknown): string | undefined {
 
   const errors = body.errors;
   if (Array.isArray(errors)) {
-    const parts = errors.filter((value): value is string => typeof value === "string" && value.trim() !== "");
+    const parts = errors.filter(
+      (value): value is string => typeof value === "string" && value.trim() !== "",
+    );
     if (parts.length > 0) return parts.join("; ");
   }
 

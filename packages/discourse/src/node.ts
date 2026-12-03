@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import { defineNode } from "@zerodot/node-sdk";
-import { DISCOURSE_CREDENTIAL, callDiscourse, discourseAccess } from "./api";
+import { callDiscourse, DISCOURSE_CREDENTIAL, discourseAccess } from "./api";
 import { discourseConfig } from "./config";
 import { DISCOURSE_ICON } from "./icon";
 import { buildRequest } from "./request";

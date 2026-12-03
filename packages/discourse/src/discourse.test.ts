@@ -2,15 +2,15 @@
 import assert from "node:assert/strict";
 import { afterEach, describe, it, mock } from "node:test";
 import type { NodeDefinition } from "@zerodot/node-sdk";
-import { DISCOURSE_CREDENTIAL, callDiscourse, discourseAccess, discourseErrorOf } from "./api";
+import { DISCOURSE_CREDENTIAL, discourseAccess, discourseErrorOf } from "./api";
 import { discourseConfig } from "./config";
 import { discourseCredential } from "./credential";
 import { credentialTypes, nodes } from "./index";
 import { buildRequest } from "./request";
 
 const signal = new AbortController().signal;
-const options = { signal, timeoutMs: 5_000 };
-const access = { baseUrl: "https://forum.example.com", apiKey: "key123", apiUsername: "alice" };
+const _options = { signal, timeoutMs: 5_000 };
+const _access = { baseUrl: "https://forum.example.com", apiKey: "key123", apiUsername: "alice" };
 type Cred = { type: string; data: Record<string, unknown> };
 const credential: Cred = {
   type: DISCOURSE_CREDENTIAL,
@@ -61,8 +61,14 @@ afterEach(() => mock.restoreAll());
 
 describe("discourse config", () => {
   it("checks that the operation belongs to the resource", () => {
-    assert.equal(discourseConfig.safeParse({ resource: "topic", operation: "listLatest" }).success, true);
-    assert.equal(discourseConfig.safeParse({ resource: "user", operation: "listLatest" }).success, false);
+    assert.equal(
+      discourseConfig.safeParse({ resource: "topic", operation: "listLatest" }).success,
+      true,
+    );
+    assert.equal(
+      discourseConfig.safeParse({ resource: "user", operation: "listLatest" }).success,
+      false,
+    );
   });
 
   it("has the node and credential", () => {
@@ -81,15 +87,27 @@ describe("discourse credential", () => {
   it("needs the right type and fields", () => {
     assert.throws(() => discourseAccess(null), /needs a Discourse API key credential/);
     assert.throws(
-      () => discourseAccess({ type: DISCOURSE_CREDENTIAL, data: { baseUrl: "", apiKey: "k", apiUsername: "u" } }),
+      () =>
+        discourseAccess({
+          type: DISCOURSE_CREDENTIAL,
+          data: { baseUrl: "", apiKey: "k", apiUsername: "u" },
+        }),
       /no "baseUrl"/,
     );
     assert.throws(
-      () => discourseAccess({ type: DISCOURSE_CREDENTIAL, data: { baseUrl: "https://f.com", apiKey: "", apiUsername: "u" } }),
+      () =>
+        discourseAccess({
+          type: DISCOURSE_CREDENTIAL,
+          data: { baseUrl: "https://f.com", apiKey: "", apiUsername: "u" },
+        }),
       /no "apiKey"/,
     );
     assert.throws(
-      () => discourseAccess({ type: DISCOURSE_CREDENTIAL, data: { baseUrl: "https://f.com", apiKey: "k", apiUsername: "" } }),
+      () =>
+        discourseAccess({
+          type: DISCOURSE_CREDENTIAL,
+          data: { baseUrl: "https://f.com", apiKey: "k", apiUsername: "" },
+        }),
       /no "apiUsername"/,
     );
   });
@@ -151,7 +169,12 @@ describe("discourse requests", () => {
 
   it("creates a post", () => {
     const request = buildRequest(
-      discourseConfig.parse({ resource: "post", operation: "create", topicId: 123, raw: "Reply text" }),
+      discourseConfig.parse({
+        resource: "post",
+        operation: "create",
+        topicId: 123,
+        raw: "Reply text",
+      }),
     );
     assert.deepEqual(request, {
       method: "POST",
@@ -176,7 +199,10 @@ describe("discourse requests", () => {
 
   it("fails for missing required fields", () => {
     assert.throws(
-      () => buildRequest(discourseConfig.parse({ resource: "topic", operation: "create", title: "Hi" })),
+      () =>
+        buildRequest(
+          discourseConfig.parse({ resource: "topic", operation: "create", title: "Hi" }),
+        ),
       /needs content|raw/i,
     );
     assert.throws(
@@ -225,10 +251,13 @@ describe("discourse network calls", () => {
       port: "out",
       data: { topic_list: { topics: [] } },
     });
-    assert.deepEqual(await run({ resource: "post", operation: "create", topicId: 123, raw: "Hi" }), {
-      port: "out",
-      data: { id: 10 },
-    });
+    assert.deepEqual(
+      await run({ resource: "post", operation: "create", topicId: 123, raw: "Hi" }),
+      {
+        port: "out",
+        data: { id: 10 },
+      },
+    );
     assert.deepEqual(await run({ resource: "user", operation: "get", username: "alice" }), {
       port: "out",
       data: { user: { username: "alice" } },
@@ -253,7 +282,9 @@ describe("discourse network calls", () => {
       /Invalid API key.*did not accept/,
     );
 
-    mockFetch([{ status: 403, body: { error: "You are not permitted to view the requested resource." } }]);
+    mockFetch([
+      { status: 403, body: { error: "You are not permitted to view the requested resource." } },
+    ]);
     await assert.rejects(
       run({ resource: "topic", operation: "get", topicId: 1 }),
       /not permitted/i,
