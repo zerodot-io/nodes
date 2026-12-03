@@ -24,7 +24,9 @@ export function buildRequest(config: PiholeConfig): PiholeRequest {
         method: "POST",
         path: "/api/dns/blocking",
         body:
-          config.timer !== undefined ? { blocking: false, timer: config.timer } : { blocking: false },
+          config.timer !== undefined
+            ? { blocking: false, timer: config.timer }
+            : { blocking: false },
       };
     case "queries.getRecent":
       return {

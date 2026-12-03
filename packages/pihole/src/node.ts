@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import { defineNode } from "@zerodot/node-sdk";
-import { PIHOLE_CREDENTIAL, callPiHole, piholeAccess } from "./api";
+import { callPiHole, PIHOLE_CREDENTIAL, piholeAccess } from "./api";
 import { piholeConfig } from "./config";
 import { PIHOLE_ICON } from "./icon";
 import { buildRequest } from "./request";

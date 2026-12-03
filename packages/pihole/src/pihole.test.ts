@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { afterEach, describe, it, mock } from "node:test";
 import type { NodeDefinition } from "@zerodot/node-sdk";
-import { PIHOLE_CREDENTIAL, callPiHole, login, piholeAccess, piholeErrorOf } from "./api";
+import { callPiHole, login, PIHOLE_CREDENTIAL, piholeAccess, piholeErrorOf } from "./api";
 import { piholeConfig } from "./config";
 import { piholeCredential } from "./credential";
 import { credentialTypes, nodes } from "./index";
@@ -133,12 +133,17 @@ describe("pihole credential", () => {
 
 describe("pihole requests", () => {
   it("builds stats requests", () => {
-    assert.deepEqual(buildRequest(piholeConfig.parse({ resource: "stats", operation: "getSummary" })), {
-      method: "GET",
-      path: "/api/stats/summary",
-    });
     assert.deepEqual(
-      buildRequest(piholeConfig.parse({ resource: "stats", operation: "getRecentBlocked", count: 5 })),
+      buildRequest(piholeConfig.parse({ resource: "stats", operation: "getSummary" })),
+      {
+        method: "GET",
+        path: "/api/stats/summary",
+      },
+    );
+    assert.deepEqual(
+      buildRequest(
+        piholeConfig.parse({ resource: "stats", operation: "getRecentBlocked", count: 5 }),
+      ),
       { method: "GET", path: "/api/stats/recent_blocked", query: { count: 5 } },
     );
   });
@@ -148,11 +153,14 @@ describe("pihole requests", () => {
       buildRequest(piholeConfig.parse({ resource: "blocking", operation: "getStatus" })),
       { method: "GET", path: "/api/dns/blocking" },
     );
-    assert.deepEqual(buildRequest(piholeConfig.parse({ resource: "blocking", operation: "enable" })), {
-      method: "POST",
-      path: "/api/dns/blocking",
-      body: { blocking: true },
-    });
+    assert.deepEqual(
+      buildRequest(piholeConfig.parse({ resource: "blocking", operation: "enable" })),
+      {
+        method: "POST",
+        path: "/api/dns/blocking",
+        body: { blocking: true },
+      },
+    );
     assert.deepEqual(
       buildRequest(piholeConfig.parse({ resource: "blocking", operation: "disable", timer: 300 })),
       { method: "POST", path: "/api/dns/blocking", body: { blocking: false, timer: 300 } },

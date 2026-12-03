@@ -103,7 +103,11 @@ function requestSignal(options: CallOptions): AbortSignal {
 }
 
 /** The full URL, with query values. Empty values are left out. */
-export function buildUrl(baseUrl: string, path: string, query: PiholeRequest["query"] = {}): string {
+export function buildUrl(
+  baseUrl: string,
+  path: string,
+  query: PiholeRequest["query"] = {},
+): string {
   const url = new URL(path, baseUrl);
   for (const [key, value] of Object.entries(query)) {
     if (value === undefined || value === "") continue;
