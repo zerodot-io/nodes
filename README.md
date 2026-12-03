@@ -59,6 +59,7 @@ ZERODOT_NODE_PACKAGES=@zerodot/redis
 - <img src="packages/postiz/postiz.svg" alt="" width="16" height="16"> [`postiz`](packages/postiz): schedule and publish social media posts, channels, media, analytics, and AI videos with Postiz
 - <img src="packages/redis/redis.svg" alt="" width="16" height="16"> [`redis`](packages/redis): keys, lists, messages, and AI Agent memory in Redis
 - <img src="packages/s3/amazon-s3.svg" alt="" width="16" height="16"> [`s3`](packages/s3): files and buckets in S3 and compatible storage
+- <img src="packages/sentry/sentry.svg" alt="" width="16" height="16"> [`sentry`](packages/sentry): issues, projects, and organizations in Sentry
 - <img src="packages/shopify/shopify.svg" alt="" width="16" height="16"> [`shopify`](packages/shopify): orders, products, and store webhook events
 - <img src="packages/simple-analytics/simple-analytics.svg" alt="" width="16" height="16"> [`simple-analytics`](packages/simple-analytics): stats, events, raw data export, and websites in Simple Analytics
 - <img src="packages/slack/slack.svg" alt="" width="16" height="16"> [`slack`](packages/slack): messages, channels, files, and Slack events
