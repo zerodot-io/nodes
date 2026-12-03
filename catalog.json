@@ -401,6 +401,29 @@
       ]
     },
     {
+      "name": "@zerodot/clickup",
+      "label": "ClickUp",
+      "summary": "Tasks, lists, folders, and spaces in ClickUp",
+      "description": "Create and manage tasks, lists, folders, and spaces in ClickUp. Use it to work with ClickUp tasks and organize work across your workspace.",
+      "version": "1.0.0",
+      "sdk": "^1.5",
+      "categories": [
+        "productivity"
+      ],
+      "icon": "Tick02Icon",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB2ZXJzaW9uPSIxLjEiIGlkPSJMYXllcl8xIiB4bWxuczp4PSJuc19leHRlbmQ7IiB4bWxuczppPSJuc19haTsiIHhtbG5zOmdyYXBoPSJuc19ncmFwaHM7IiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB4PSIwcHgiIHk9IjBweCIgdmlld0JveD0iMCAwIDU0LjggNjUuOCIgc3R5bGU9ImVuYWJsZS1iYWNrZ3JvdW5kOm5ldyAwIDAgNTQuOCA2NS44OyIgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI+CiA8c3R5bGUgdHlwZT0idGV4dC9jc3MiPgogIC5zdDB7ZmlsbC1ydWxlOmV2ZW5vZGQ7Y2xpcC1ydWxlOmV2ZW5vZGQ7ZmlsbDp1cmwoI1NWR0lEXzFfKTt9Cgkuc3Qxe2ZpbGwtcnVsZTpldmVub2RkO2NsaXAtcnVsZTpldmVub2RkO2ZpbGw6dXJsKCNTVkdJRF8yXyk7fQogPC9zdHlsZT4KIDxtZXRhZGF0YT4KICA8c2Z3IHhtbG5zPSJuc19zZnc7Ij4KICAgPHNsaWNlcz4KICAgPC9zbGljZXM+CiAgIDxzbGljZVNvdXJjZUJvdW5kcyBib3R0b21MZWZ0T3JpZ2luPSJ0cnVlIiBoZWlnaHQ9IjY1LjgiIHdpZHRoPSI1NC44IiB4PSIwLjgiIHk9IjIuOSI+CiAgIDwvc2xpY2VTb3VyY2VCb3VuZHM+CiAgPC9zZnc+CiA8L21ldGFkYXRhPgogPGc+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJTVkdJRF8xXyIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIHgxPSIwIiB5MT0iMTUuMDQ5MiIgeDI9IjU0Ljg0NDYiIHkyPSIxNS4wNDkyIiBncmFkaWVudFRyYW5zZm9ybT0ibWF0cml4KDEgMCAwIC0xIDAgNjkuMzYwNCkiPgogICA8c3RvcCBvZmZzZXQ9IjAiIHN0eWxlPSJzdG9wLWNvbG9yOiM4OTMwRkQiPgogICA8L3N0b3A+CiAgIDxzdG9wIG9mZnNldD0iMSIgc3R5bGU9InN0b3AtY29sb3I6IzQ5Q0NGOSI+CiAgIDwvc3RvcD4KICA8L2xpbmVhckdyYWRpZW50PgogIDxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik0wLDUwLjZsMTAuMS03LjhjNS40LDcsMTEuMSwxMC4zLDE3LjQsMTAuM2M2LjMsMCwxMS45LTMuMiwxNy0xMC4ybDEwLjMsNy42Yy03LjQsMTAtMTYuNiwxNS4zLTI3LjMsMTUuMwoJCUMxNi45LDY1LjgsNy42LDYwLjUsMCw1MC42eiI+CiAgPC9wYXRoPgogIDxsaW5lYXJHcmFkaWVudCBpZD0iU1ZHSURfMl8iIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIiB4MT0iMS4xOTUzIiB5MT0iNTMuMTY2IiB4Mj0iNTMuNzQ0NyIgeTI9IjUzLjE2NiIgZ3JhZGllbnRUcmFuc2Zvcm09Im1hdHJpeCgxIDAgMCAtMSAwIDY5LjM2MDQpIj4KICAgPHN0b3Agb2Zmc2V0PSIwIiBzdHlsZT0ic3RvcC1jb2xvcjojRkYwMkYwIj4KICAgPC9zdG9wPgogICA8c3RvcCBvZmZzZXQ9IjEiIHN0eWxlPSJzdG9wLWNvbG9yOiNGRkM4MDAiPgogICA8L3N0b3A+CiAgPC9saW5lYXJHcmFkaWVudD4KICA8cGF0aCBjbGFzcz0ic3QxIiBkPSJNMjcuNSwxNi45bC0xOCwxNS41bC04LjMtOS43TDI3LjYsMGwyNi4yLDIyLjdsLTguNCw5LjZMMjcuNSwxNi45eiI+CiAgPC9wYXRoPgogPC9nPgo8L3N2Zz4K",
+      "nodes": [
+        {
+          "type": "clickup.api",
+          "label": "ClickUp",
+          "description": "Create and manage tasks, lists, folders, and spaces in ClickUp"
+        }
+      ],
+      "credentialTypes": [
+        "clickup.apiToken"
+      ]
+    },
+    {
       "name": "@zerodot/cloudflare",
       "label": "Cloudflare",
       "summary": "Zones and DNS records in Cloudflare",
@@ -1196,8 +1219,8 @@
       "name": "@zerodot/meta",
       "label": "Meta",
       "summary": "Publish to Instagram, Facebook Pages, and Threads",
-      "description": "Publish reels, photos, carousels, page posts, and threads with the Meta Graph API, check publishing quotas, and start a workflow on Meta webhooks. Use it for Instagram, Facebook Pages, and Threads.",
-      "version": "1.1.0",
+      "description": "Publish reels, photos, carousels, page posts, and threads with the Meta Graph API, check publishing quotas, and start a workflow on Meta webhooks, including Facebook Lead Ads. Use it for Instagram, Facebook Pages, and Threads.",
+      "version": "1.2.0",
       "sdk": "^1.2",
       "categories": [
         "social",
@@ -1763,6 +1786,29 @@
       ]
     },
     {
+      "name": "@zerodot/spotify",
+      "label": "Spotify",
+      "summary": "Tracks, artists, albums, playlists, and search on Spotify",
+      "description": "Search tracks, artists, albums, and playlists on Spotify. Use it to look up music, read playlists, and fetch the current user profile.",
+      "version": "1.0.0",
+      "sdk": "^1.5",
+      "categories": [
+        "media"
+      ],
+      "icon": "SpotifyIcon",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMjYuNzMzIDIyNi43MzMiIGhlaWdodD0iMjI2LjczMyIgd2lkdGg9IjIyNi43MzMiIHhtbDpzcGFjZT0icHJlc2VydmUiPgogIDxwYXRoIHN0eWxlPSJmaWxsOiMxZWQ3NjA7ZmlsbC1vcGFjaXR5OjE7ZmlsbC1ydWxlOm5vbnplcm87c3Ryb2tlOm5vbmUiIGQ9Ik0xMzQ1LjYyIDk0NS4yODFjLTI2OS45NCAxNjAuMzA5LTcxNS4yMDIgMTc1LjA0OS05NzIuODkzIDk2LjgzOS00MS4zODMtMTIuNTYtODUuMTQ1IDEwLjgxLTk3LjY4IDUyLjE4LTEyLjU0MyA0MS40MSAxMC43OTMgODUuMTQgNTIuMjA3IDk3LjcyIDI5NS44MTIgODkuNzkgNzg3LjU1NiA3Mi40NSAxMDk4LjMxNi0xMTIuMDIgMzcuMjItMjIuMSA0OS40My03MC4xNyAyNy4zNy0xMDcuMzI4LTIyLjA4LTM3LjIxOS03MC4xOS00OS40ODgtMTA3LjMyLTI3LjM5MW0tOC44NC0yMzcuNDQxYy0xOC45NC0zMC43MzEtNTkuMTItNDAuMzcxLTg5LjgxLTIxLjUtMjI1LjA1IDEzOC4zMzYtNTY4LjIxNiAxNzguNDEtODM0LjQ2NiA5Ny41OS0zNC41MjctMTAuNDM0LTcwLjk5NiA5LjAzNS04MS40ODQgNDMuNDk2LTEwLjQwMyAzNC41MjcgOS4wNzQgNzAuOTI5IDQzLjUzOSA4MS40MjkgMzA0LjE1MiA5Mi4yOTUgNjgyLjI2MSA0Ny41OSA5NDAuNzQxLTExMS4yNTMgMzAuNjktMTguOTAzIDQwLjM1LTU5LjEwMiAyMS40OC04OS43NjJtLTEwMi40Ny0yMjguMDMxYy0xNS4wNS0yNC42OC00Ny4xOC0zMi40MTEtNzEuNzctMTcuMzY4LTE5Ni42NTMgMTIwLjE4OC00NDQuMTczIDE0Ny4zMjktNzM1LjY3MyA4MC43NS0yOC4wOS02LjQ0MS01Ni4wODYgMTEuMTYxLTYyLjQ5MiAzOS4yNS02LjQzNCAyOC4wNzkgMTEuMTAyIDU2LjA3OSAzOS4yNTQgNjIuNDg5IDMxOC45OTYgNzIuOTI1IDU5Mi42MzMgNDEuNTM5IDgxMy4zNjEtOTMuMzQgMjQuNjEtMTUuMDMxIDMyLjM2LTQ3LjE4IDE3LjMyLTcxLjc4MU04NTAuMjU0IDE2ODcuNjhjLTQ2Mi40OTYgMC04MzcuNDM0LTM3NC45My04MzcuNDM0LTgzNy40MTggMC00NjIuNTQzIDM3NC45MzgtODM3LjQ0MiA4MzcuNDM0LTgzNy40NDIgNDYyLjUwNiAwIDgzNy40MjYgMzc0Ljg5OSA4MzcuNDI2IDgzNy40NDIgMCA0NjIuNDg4LTM3NC45MiA4MzcuNDE4LTgzNy40MjYgODM3LjQxOCIgdHJhbnNmb3JtPSJtYXRyaXgoLjEzMzMzIDAgMCAtLjEzMzMzIDAgMjI2LjczMykiLz4KPC9zdmc+Cg==",
+      "nodes": [
+        {
+          "type": "spotify.api",
+          "label": "Spotify",
+          "description": "Search tracks, artists, albums, and playlists on Spotify"
+        }
+      ],
+      "credentialTypes": [
+        "spotify.accessToken"
+      ]
+    },
+    {
       "name": "@zerodot/spreadsheet",
       "label": "Spreadsheet File",
       "summary": "Read and write CSV and XLSX files",
@@ -1847,6 +1893,29 @@
       ]
     },
     {
+      "name": "@zerodot/strava",
+      "label": "Strava",
+      "summary": "Activities, athletes, and clubs on Strava",
+      "description": "Track activities, athletes, and clubs on Strava. Use it to list activities, get activity details, and read athlete profiles.",
+      "version": "1.0.0",
+      "sdk": "^1.5",
+      "categories": [
+        "social"
+      ],
+      "icon": "Activity01Icon",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiBzdHlsZT0iZW5hYmxlLWJhY2tncm91bmQ6bmV3IDAgMCA1MTIgNTEyOyIgdmVyc2lvbj0iMS4xIiB4bWw6c3BhY2U9InByZXNlcnZlIiB2aWV3Qm94PSI5MC4xNSAyNiAzMzEuNyA0NjAiPjxnIGlkPSJfeDMzXzIzLXN0cmF2YSI+PGc+PHBvbHlnb24gcG9pbnRzPSIyMjYuMTcyLDI2LjAwMSA5MC4xNDksMjg4LjM0NSAxNzAuMjksMjg4LjM0NSAyMjYuMTcyLDE4NC4wMzYgMjgxLjYwNSwyODguMzQ1ICAgICAzNjEuMTE2LDI4OC4zNDUgICAiIHN0eWxlPSJmaWxsOiNGRjU1MDA7Ii8+PHBvbHlnb24gcG9pbnRzPSIzNjEuMTE2LDI4OC4zNDUgMzIxLjY3NSwzNjcuNTg2IDI4MS42MDUsMjg4LjM0NSAyMjAuODcxLDI4OC4zNDUgMzIxLjY3NSw0ODUuOTk5ICAgICA0MjEuODUxLDI4OC4zNDUgICAiIHN0eWxlPSJmaWxsOiNGRkFGOEE7Ii8+PC9nPjwvZz48ZyBpZD0iTGF5ZXJfMSIvPjwvc3ZnPgo=",
+      "nodes": [
+        {
+          "type": "strava.api",
+          "label": "Strava",
+          "description": "Track activities, athletes, and clubs on Strava"
+        }
+      ],
+      "credentialTypes": [
+        "strava.accessToken"
+      ]
+    },
+    {
       "name": "@zerodot/stripe",
       "label": "Stripe",
       "summary": "Customers, payments, subscriptions, and events",
@@ -1879,13 +1948,13 @@
       "label": "Supabase",
       "summary": "Query and manage rows in Supabase tables",
       "description": "Query and manage rows in Supabase tables. Use it to read, create, update, and delete data through the Supabase REST API.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "^1.5",
       "categories": [
         "database"
       ],
       "icon": "Database01Icon",
-      "iconUrl": "data:image/svg+xml;base64,UGFja2FnZSBzaXplIGV4Y2VlZGVkIHRoZSBjb25maWd1cmVkIGxpbWl0IG9mIDUwIE1CLiBUcnkgaHR0cHM6Ly9naXRodWIuY29tL2hvbWFyci1sYWJzL2Rhc2hib2FyZC1pY29ucy90cmVlL0hFQUQvc3ZnL3N1cGFiYXNlLnN2ZyBpbnN0ZWFkLg==",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48bGluZWFyR3JhZGllbnQgaWQ9ImEiIHgxPSIyMzcuMTA5IiB4Mj0iNDE5LjEwNiIgeTE9IjIyMy4yMTkiIHkyPSIxNDYuODkiIGdyYWRpZW50VHJhbnNmb3JtPSJtYXRyaXgoMSAwIDAgLTEgMCA1MTMpIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHN0b3Agb2Zmc2V0PSIwIiBzdHlsZT0ic3RvcC1jb2xvcjojMjQ5MzYxIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdHlsZT0ic3RvcC1jb2xvcjojM2VjZjhlIi8+PC9saW5lYXJHcmFkaWVudD48cGF0aCBkPSJNMjk3LjYgNTAxYy0xMi45IDE2LjMtMzkuMiA3LjQtMzkuNS0xMy40TDI1My42IDE4M2gyMDQuOGMzNy4xIDAgNTcuOCA0Mi44IDM0LjcgNzEuOXoiIHN0eWxlPSJmaWxsOnVybCgjYSkiLz48bGluZWFyR3JhZGllbnQgaWQ9ImIiIHgxPSIyNDUuODI5IiB4Mj0iMzI4LjgyOSIgeTE9IjQxMS42ODEiIHkyPSIyNTUuNDM4IiBncmFkaWVudFRyYW5zZm9ybT0ibWF0cml4KDEgMCAwIC0xIDAgNTEzKSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIG9mZnNldD0iMCIgc3R5bGU9InN0b3AtY29sb3I6IzAwMCIvPjxzdG9wIG9mZnNldD0iMSIgc3R5bGU9InN0b3AtY29sb3I6IzAwMDtzdG9wLW9wYWNpdHk6MCIvPjwvbGluZWFyR3JhZGllbnQ+PHBhdGggZD0iTTI5Ny42IDUwMWMtMTIuOSAxNi4zLTM5LjIgNy40LTM5LjUtMTMuNEwyNTMuNiAxODNoMjA0LjhjMzcuMSAwIDU3LjggNDIuOCAzNC43IDcxLjl6IiBzdHlsZT0iZmlsbDp1cmwoI2IpO2ZpbGwtb3BhY2l0eTouMiIvPjxwYXRoIGQ9Ik0yMTQuNCAxMWMxMi45LTE2LjMgMzkuMi03LjQgMzkuNSAxMy40bDIgMzA0LjVINTMuN2MtMzcuMSAwLTU3LjgtNDIuOC0zNC43LTcxLjl6IiBzdHlsZT0iZmlsbDojM2VjZjhlIi8+PC9zdmc+Cg==",
       "nodes": [
         {
           "type": "supabase.api",
@@ -2128,6 +2197,29 @@
       ],
       "credentialTypes": [
         "x.bearerToken"
+      ]
+    },
+    {
+      "name": "@zerodot/youtube",
+      "label": "YouTube",
+      "summary": "Videos, channels, search, and playlists on YouTube",
+      "description": "Search videos, read channel and video details, and manage playlists on YouTube. Use it to find videos, inspect channels, and work with the YouTube Data API.",
+      "version": "1.0.0",
+      "sdk": "^1.5",
+      "categories": [
+        "social"
+      ],
+      "icon": "YoutubeIcon",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbDpzcGFjZT0icHJlc2VydmUiIHZpZXdCb3g9IjAgNzYuOCA1MTIgMzU4LjQiPjxwYXRoIGQ9Ik01MDEuMyAxMzIuOGMtNS45LTIyLTIzLjItMzkuNC00NS4zLTQ1LjMtMzkuOS0xMC43LTIwMC0xMC43LTIwMC0xMC43cy0xNjAuMSAwLTIwMCAxMC43Yy0yMiA1LjktMzkuNCAyMy4yLTQ1LjMgNDUuM0MwIDE3Mi43IDAgMjU2IDAgMjU2czAgODMuMyAxMC43IDEyMy4yYzUuOSAyMiAyMy4yIDM5LjQgNDUuMyA0NS4zIDM5LjkgMTAuNyAyMDAgMTAuNyAyMDAgMTAuN3MxNjAuMSAwIDIwMC0xMC43YzIyLTUuOSAzOS40LTIzLjIgNDUuMy00NS4zQzUxMiAzMzkuMyA1MTIgMjU2IDUxMiAyNTZzMC04My4zLTEwLjctMTIzLjIiIHN0eWxlPSJmaWxsOnJlZCIvPjxwYXRoIGQ9Im0yMDQuOCAzMzIuOCAxMzMtNzYuOC0xMzMtNzYuOHoiIHN0eWxlPSJmaWxsOiNmZmYiLz48L3N2Zz4=",
+      "nodes": [
+        {
+          "type": "youtube.api",
+          "label": "YouTube",
+          "description": "Search videos, read channel and video details, and manage playlists on YouTube"
+        }
+      ],
+      "credentialTypes": [
+        "youtube.accessToken"
       ]
     }
   ]
