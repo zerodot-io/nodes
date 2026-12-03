@@ -64,6 +64,7 @@ ZERODOT_NODE_PACKAGES=@zerodot/redis
 - [`ssh`](packages/ssh): remote commands and file transfer over SSH, FTP, and SFTP
 - <img src="packages/strapi/strapi.svg" alt="" width="16" height="16"> [`strapi`](packages/strapi): entries, single types, media, users, auth, and webhook events
 - <img src="packages/stripe/stripe.svg" alt="" width="16" height="16"> [`stripe`](packages/stripe): customers, payments, subscriptions, and events
+- <img src="packages/supabase/supabase.svg" alt="" width="16" height="16"> [`supabase`](packages/supabase): query and manage rows in Supabase tables
 - <img src="packages/supermemory/supermemory.svg" alt="" width="16" height="16"> [`supermemory`](packages/supermemory): long-term memory, profiles, and AI Agent memory/tools for Supermemory
 - <img src="packages/telegram/telegram.svg" alt="" width="16" height="16"> [`telegram`](packages/telegram): send messages and react to bot updates
 - <img src="packages/twilio/twilio.svg" alt="" width="16" height="16"> [`twilio`](packages/twilio): SMS, WhatsApp, calls, lookups, and message events
