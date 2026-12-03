@@ -2,12 +2,7 @@
 import assert from "node:assert/strict";
 import { afterEach, describe, it, mock } from "node:test";
 import type { NodeDefinition } from "@zerodot/node-sdk";
-import {
-  callSyncthing,
-  SYNCTHING_CREDENTIAL,
-  syncthingAccess,
-  syncthingErrorOf,
-} from "./api";
+import { callSyncthing, SYNCTHING_CREDENTIAL, syncthingAccess, syncthingErrorOf } from "./api";
 import { syncthingConfig } from "./config";
 import { syncthingCredential } from "./credential";
 import { credentialTypes, nodes } from "./index";
@@ -44,7 +39,7 @@ function mockFetch(answers: Answer[], calls: Call[] = []) {
   return calls;
 }
 
-const bodyOf = (call: Call | undefined): unknown => JSON.parse(String(call?.init.body));
+const _bodyOf = (call: Call | undefined): unknown => JSON.parse(String(call?.init.body));
 const headersOf = (call: Call | undefined): Record<string, string> =>
   call?.init.headers as Record<string, string>;
 const urlOf = (call: Call | undefined): URL => new URL(String(call?.url));
@@ -66,7 +61,10 @@ afterEach(() => mock.restoreAll());
 
 describe("syncthing config", () => {
   it("checks that the operation belongs to the resource", () => {
-    assert.equal(syncthingConfig.safeParse({ resource: "system", operation: "list" }).success, false);
+    assert.equal(
+      syncthingConfig.safeParse({ resource: "system", operation: "list" }).success,
+      false,
+    );
     assert.equal(
       syncthingConfig.safeParse({ resource: "folder", operation: "rescan" }).success,
       true,
@@ -120,7 +118,9 @@ describe("syncthing credential", () => {
 
 describe("syncthing requests", () => {
   it("gets system status", () => {
-    const request = buildRequest(syncthingConfig.parse({ resource: "system", operation: "status" }));
+    const request = buildRequest(
+      syncthingConfig.parse({ resource: "system", operation: "status" }),
+    );
     assert.deepEqual(request, { method: "GET", path: "/rest/system/status" });
   });
 
