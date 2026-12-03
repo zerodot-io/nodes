@@ -71,7 +71,8 @@ export const trelloConfig = z
       .meta({
         ...on("card", "create", "update"),
         title: "List ID",
-        description: "The ID of the list. Required when creating a card; optional when moving a card",
+        description:
+          "The ID of the list. Required when creating a card; optional when moving a card",
       }),
     boardId: z
       .string()

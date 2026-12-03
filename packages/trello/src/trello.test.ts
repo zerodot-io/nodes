@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { afterEach, describe, it, mock } from "node:test";
 import type { NodeDefinition } from "@zerodot/node-sdk";
-import { TRELLO_CREDENTIAL, callTrello, trelloAccess, trelloErrorOf } from "./api";
+import { callTrello, TRELLO_CREDENTIAL, trelloAccess, trelloErrorOf } from "./api";
 import { trelloConfig } from "./config";
 import { trelloCredential } from "./credential";
 import { credentialTypes, nodes } from "./index";
@@ -291,10 +291,7 @@ describe("trello network calls", () => {
   });
 
   it("runs list and board operations", async () => {
-    const calls = mockFetch([
-      { body: [{ id: "list1" }] },
-      { body: [{ id: "board1" }] },
-    ]);
+    const calls = mockFetch([{ body: [{ id: "list1" }] }, { body: [{ id: "board1" }] }]);
 
     assert.deepEqual(await run({ resource: "list", operation: "getAll", boardId: "board1" }), {
       port: "out",

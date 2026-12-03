@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import type { CredentialTypeDefinition } from "@zerodot/node-sdk";
 import { z } from "zod";
-import { TRELLO_CREDENTIAL, callTrello, trelloAccess } from "./api";
+import { callTrello, TRELLO_CREDENTIAL, trelloAccess } from "./api";
 import { TRELLO_ICON } from "./icon";
 
 const TIMEOUT_MS = 10_000;

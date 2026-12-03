@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import { defineNode } from "@zerodot/node-sdk";
-import { TRELLO_CREDENTIAL, callTrello, trelloAccess } from "./api";
+import { callTrello, TRELLO_CREDENTIAL, trelloAccess } from "./api";
 import { trelloConfig } from "./config";
 import { TRELLO_ICON } from "./icon";
 import { buildRequest } from "./request";
