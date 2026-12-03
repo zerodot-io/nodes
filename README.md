@@ -48,6 +48,7 @@ ZERODOT_NODE_PACKAGES=@zerodot/redis
 - <img src="packages/mysql/mysql.svg" alt="" width="16" height="16"> [`mysql`](packages/mysql): queries and rows in MySQL
 - <img src="packages/nextcloud/nextcloud.svg" alt="" width="16" height="16"> [`nextcloud`](packages/nextcloud): files, folders, shares, trashbin, users, and groups in Nextcloud
 - <img src="packages/notion/notion.svg" alt="" width="16" height="16"> [`notion`](packages/notion): pages, databases, blocks, and search
+- <img src="packages/openweather/openweather.svg" alt="" width="16" height="16"> [`openweather`](packages/openweather): current weather, forecasts, and geocoding
 - <img src="packages/pdf/pdf.svg" alt="" width="16" height="16"> [`pdf`](packages/pdf): create, read, merge, split, and rotate PDF files
 - <img src="packages/plausible/plausible.svg" alt="" width="16" height="16"> [`plausible`](packages/plausible): stats, events, sites, goals, and guests in Plausible
 - <img src="packages/post-bridge/post-bridge.svg" alt="" width="16" height="16"> [`post-bridge`](packages/post-bridge): publish and schedule social media posts, upload media, and read results and analytics
