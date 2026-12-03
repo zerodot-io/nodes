@@ -92,7 +92,8 @@ export const mediumConfig = z
       .meta({
         ...on("post", "create"),
         title: "Title",
-        description: "The post title. Used for SEO and listings; include it in content too if you want it shown in the post",
+        description:
+          "The post title. Used for SEO and listings; include it in content too if you want it shown in the post",
         requiredWhenShown: true,
       }),
     contentFormat: z
@@ -173,7 +174,11 @@ export const mediumConfig = z
         message: `"${config.operation}" is not an operation of "${config.resource}"`,
       });
     }
-    if (config.resource === "publication" && config.operation === "list" && !config.userId?.trim()) {
+    if (
+      config.resource === "publication" &&
+      config.operation === "list" &&
+      !config.userId?.trim()
+    ) {
       context.addIssue({
         code: "custom",
         path: ["userId"],

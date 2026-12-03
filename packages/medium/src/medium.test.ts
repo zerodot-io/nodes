@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { afterEach, describe, it, mock } from "node:test";
 import type { NodeDefinition } from "@zerodot/node-sdk";
-import { MEDIUM_CREDENTIAL, callMedium, mediumAccess, mediumErrorOf } from "./api";
+import { callMedium, MEDIUM_CREDENTIAL, mediumAccess, mediumErrorOf } from "./api";
 import { mediumConfig } from "./config";
 import { mediumCredential } from "./credential";
 import { credentialTypes, nodes } from "./index";
@@ -292,10 +292,10 @@ describe("medium network calls", () => {
       port: "out",
       data: { data: { id: "u1", username: "me" } },
     });
-    assert.deepEqual(
-      await run({ resource: "publication", operation: "list", userId: "u1" }),
-      { port: "out", data: { data: [{ id: "p1" }] } },
-    );
+    assert.deepEqual(await run({ resource: "publication", operation: "list", userId: "u1" }), {
+      port: "out",
+      data: { data: [{ id: "p1" }] },
+    });
     assert.deepEqual(
       await run({ resource: "publication", operation: "getContributors", publicationId: "p1" }),
       { port: "out", data: { data: [{ userId: "u2", role: "editor" }] } },

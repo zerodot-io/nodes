@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import { defineNode } from "@zerodot/node-sdk";
-import { MEDIUM_CREDENTIAL, callMedium, mediumAccess } from "./api";
+import { callMedium, MEDIUM_CREDENTIAL, mediumAccess } from "./api";
 import { mediumConfig } from "./config";
 import { MEDIUM_ICON } from "./icon";
 import { buildRequest } from "./request";
@@ -8,7 +8,8 @@ import { buildRequest } from "./request";
 export default defineNode({
   type: "medium.api",
   label: "Medium",
-  description: "Get your Medium profile, list publications, create posts, and get publication contributors",
+  description:
+    "Get your Medium profile, list publications, create posts, and get publication contributors",
   category: "integration",
   app: "Medium",
   actions: [
