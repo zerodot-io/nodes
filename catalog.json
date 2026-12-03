@@ -354,6 +354,29 @@
       ]
     },
     {
+      "name": "@zerodot/bluesky",
+      "label": "Bluesky",
+      "summary": "Posts, profiles, search, and timelines on Bluesky",
+      "description": "Create posts, reply, search, and manage your profile on Bluesky. Use it to publish updates, read timelines, and interact with the AT Protocol network.",
+      "version": "1.0.0",
+      "sdk": "^1.5",
+      "categories": [
+        "social"
+      ],
+      "icon": "Message01Icon",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbDpzcGFjZT0icHJlc2VydmUiIHZpZXdCb3g9IjAgMzAuNTYgNTEyIDQ1MC44NCI+PHBhdGggZD0iTTExMSA2MC45YzU4LjcgNDQuMSAxMjEuOCAxMzMuNCAxNDUgMTgxLjQgMjMuMi00Ny45IDg2LjMtMTM3LjMgMTQ1LTE4MS40IDQyLjQtMzEuOCAxMTEtNTYuNCAxMTEgMjEuOSAwIDE1LjYtOSAxMzEuMy0xNC4yIDE1MC4xLTE4LjMgNjUuMy04NC45IDgyLTE0NC4xIDcxLjkgMTAzLjUgMTcuNiAxMjkuOSA3NiA3MyAxMzQuNC0xMDggMTEwLjktMTU1LjMtMjcuOC0xNjcuNC02My40LTIuMi02LjUtMy4zLTkuNi0zLjMtNyAwLTIuNi0xLjEuNS0zLjMgNy0xMi4xIDM1LjUtNTkuNCAxNzQuMi0xNjcuNCA2My40LTU2LjktNTguNC0zMC41LTExNi44IDczLTEzNC40LTU5LjIgMTAuMS0xMjUuOC02LjUtMTQ0LjEtNzEuOEM5IDIxNC4yIDAgOTguNSAwIDgyLjggMCA0LjUgNjguNiAyOS4xIDExMSA2MC45IiBzdHlsZT0iZmlsbDojMTE4NWZlIi8+PC9zdmc+",
+      "nodes": [
+        {
+          "type": "bluesky.api",
+          "label": "Bluesky",
+          "description": "Create posts, search, and manage your Bluesky account"
+        }
+      ],
+      "credentialTypes": [
+        "bluesky.appPassword"
+      ]
+    },
+    {
       "name": "@zerodot/buffer",
       "label": "Buffer",
       "summary": "Posts, scheduling, ideas, tags, and channels with Buffer",
@@ -375,6 +398,29 @@
       ],
       "credentialTypes": [
         "buffer.apiKey"
+      ]
+    },
+    {
+      "name": "@zerodot/cloudflare",
+      "label": "Cloudflare",
+      "summary": "Zones and DNS records in Cloudflare",
+      "description": "Manage Cloudflare zones and DNS records. Use it to list zones, inspect DNS records, and create, update, or delete records.",
+      "version": "1.0.0",
+      "sdk": "^1.5",
+      "categories": [
+        "developer"
+      ],
+      "icon": "CloudIcon",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbDpzcGFjZT0icHJlc2VydmUiIHZpZXdCb3g9IjAgMTQwLjIgNTEyIDIzMS42Ij48cGF0aCBkPSJtNDA0LjcgMjQwLTEwLjYtNC4yYy00OS45IDExMi4zLTI0OC41IDQ0LTI2MC41IDc3LjUtMiAyMi42IDEwOC41IDQuMyAxODcuNCA4LjEgMjQuMSAxLjIgMzYuMiAxOS4zIDI1LjkgNDlsMjAuMS4xYzIzLjItNzIuNCA5Ny40LTM1LjUgMTAwLjUtNTkuNC01LTE1LjgtODUuMS0uMS02Mi44LTcxLjEiIHN0eWxlPSJmaWxsOiNmZmYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAgLTEpIi8+PHBhdGggZD0iTTM1Mi43IDM1Ny45YzMuMi0xMC42IDIuMS0yMS4yLTMuMi0yNy42cy0xMi43LTEwLjYtMjIuMy0xMS43bC0xODQuOC0yLjFjLTEuMSAwLTIuMS0xLjEtMy4yLTEuMS0xLjEtMS4xLTEuMS0yLjEgMC0zLjIgMS4xLTIuMSAyLjEtMy4yIDQuMi0zLjJsMTg1LjktMi4xYzIyLjMtMS4xIDQ1LjctMTkuMSA1NC4yLTQwLjRsMTAuNi0yNy42YzAtMS4xIDEuMS0yLjEgMC0zLjItMTEuNy01NC4yLTYwLjUtOTQuNS0xMTcuOS05NC41LTUzLjEgMC05OC44IDM0LTExNC43IDgxLjgtMTAuNi03LjQtMjMuNC0xMS43LTM4LjItMTAuNi0yNS41IDIuMS00NS43IDIzLjQtNDguOSA0OC45LTEuMSA2LjQgMCAxMi43IDEuMSAxOS4xLTQxLjUgMS03NS41IDM1LTc1LjUgNzcuNSAwIDQuMiAwIDcuNCAxLjEgMTEuNyAwIDIuMSAyLjEgMy4yIDMuMiAzLjJoMzQxYzIuMSAwIDQuMy0xLjEgNC4zLTMuMnoiIHN0eWxlPSJmaWxsOiNmNDgxMWYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAgLTEpIi8+PHBhdGggZD0iTTQxMS4xIDIzOC45aC01LjNjLTEuMSAwLTIuMSAxLjEtMy4yIDIuMWwtNy40IDI1LjVjLTMuMiAxMC42LTIuMSAyMS4yIDMuMiAyNy42czEyLjcgMTAuNiAyMi4zIDExLjdMNDYwIDMwOGMxLjEgMCAyLjEgMS4xIDMuMiAxLjEgMS4xIDEuMSAxLjEgMi4xIDAgMy4yLTEuMSAyLjEtMi4xIDMuMi00LjIgMy4ybC00MC40IDIuMWMtMjIuMyAxLjEtNDUuNyAxOS4xLTU0LjIgNDAuNGwtMi4xIDkuNmMtMS4xIDEuMSAwIDMuMiAyLjEgMy4yaDE0MC4yYzIuMSAwIDMuMi0xLjEgMy4yLTMuMiAyLjEtOC41IDQuMi0xOC4xIDQuMi0yNy42IDAtNTUuNC00NS43LTEwMS4xLTEwMC45LTEwMS4xIiBzdHlsZT0iZmlsbDojZmFhZDNmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIC0xKSIvPjwvc3ZnPg==",
+      "nodes": [
+        {
+          "type": "cloudflare.api",
+          "label": "Cloudflare",
+          "description": "Manage Cloudflare zones and DNS records"
+        }
+      ],
+      "credentialTypes": [
+        "cloudflare.apiToken"
       ]
     },
     {
@@ -653,6 +699,29 @@
       "credentialTypes": [
         "github.token",
         "github.oauth2"
+      ]
+    },
+    {
+      "name": "@zerodot/gitlab",
+      "label": "GitLab",
+      "summary": "Issues, merge requests, projects, and branches in GitLab",
+      "description": "Work with issues, merge requests, projects, and branches in GitLab. Use it to create, read, update, and comment on work items.",
+      "version": "1.0.0",
+      "sdk": "^1.5",
+      "categories": [
+        "developer"
+      ],
+      "icon": "GitBranchIcon",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjkzLjk3IDk3LjUyIDE5Mi4wNSAxODQuOTkiPjxkZWZzPjxzdHlsZT4uY2xzLTJ7ZmlsbDojZmM2ZDI2fTwvc3R5bGU+PC9kZWZzPjxnIGlkPSJMT0dPIj48cGF0aCBkPSJtMjgyLjgzIDE3MC43My0uMjctLjY5LTI2LjE0LTY4LjIyYTYuOCA2LjggMCAwIDAtMi42OS0zLjI0IDcgNyAwIDAgMC04IC40MyA3IDcgMCAwIDAtMi4zMiAzLjUybC0xNy42NSA1NGgtNzEuNDdsLTE3LjY1LTU0YTYuODYgNi44NiAwIDAgMC0yLjMyLTMuNTMgNyA3IDAgMCAwLTgtLjQzIDYuODcgNi44NyAwIDAgMC0yLjY5IDMuMjRMOTcuNDQgMTcwbC0uMjYuNjlhNDguNTQgNDguNTQgMCAwIDAgMTYuMSA1Ni4xbC4wOS4wNy4yNC4xNyAzOS44MiAyOS44MiAxOS43IDE0LjkxIDEyIDkuMDZhOC4wNyA4LjA3IDAgMCAwIDkuNzYgMGwxMi05LjA2IDE5LjctMTQuOTEgNDAuMDYtMzAgLjEtLjA4YTQ4LjU2IDQ4LjU2IDAgMCAwIDE2LjA4LTU2LjA0IiBzdHlsZT0iZmlsbDojZTI0MzI5Ii8+PHBhdGggZD0ibTI4Mi44MyAxNzAuNzMtLjI3LS42OWE4OC4zIDg4LjMgMCAwIDAtMzUuMTUgMTUuOEwxOTAgMjI5LjI1YzE5LjU1IDE0Ljc5IDM2LjU3IDI3LjY0IDM2LjU3IDI3LjY0bDQwLjA2LTMwIC4xLS4wOGE0OC41NiA0OC41NiAwIDAgMCAxNi4xLTU2LjA4IiBjbGFzcz0iY2xzLTIiLz48cGF0aCBkPSJtMTUzLjQzIDI1Ni44OSAxOS43IDE0LjkxIDEyIDkuMDZhOC4wNyA4LjA3IDAgMCAwIDkuNzYgMGwxMi05LjA2IDE5LjctMTQuOTFTMjA5LjU1IDI0NCAxOTAgMjI5LjI1Yy0xOS41NSAxNC43NS0zNi41NyAyNy42NC0zNi41NyAyNy42NCIgc3R5bGU9ImZpbGw6I2ZjYTMyNiIvPjxwYXRoIGQ9Ik0xMzIuNTggMTg1Ljg0QTg4LjIgODguMiAwIDAgMCA5Ny40NCAxNzBsLS4yNi42OWE0OC41NCA0OC41NCAwIDAgMCAxNi4xIDU2LjFsLjA5LjA3LjI0LjE3IDM5LjgyIDI5LjgyTDE5MCAyMjkuMjFaIiBjbGFzcz0iY2xzLTIiLz48L2c+PC9zdmc+",
+      "nodes": [
+        {
+          "type": "gitlab.api",
+          "label": "GitLab",
+          "description": "Work with issues, merge requests, projects, and branches in GitLab"
+        }
+      ],
+      "credentialTypes": [
+        "gitlab.token"
       ]
     },
     {
@@ -982,6 +1051,29 @@
       ]
     },
     {
+      "name": "@zerodot/mastodon",
+      "label": "Mastodon",
+      "summary": "Posts, timelines, search, and interactions on Mastodon",
+      "description": "Post statuses, read timelines, search, and manage your Mastodon account. Use it to publish updates, interact with posts, and work with any Mastodon-compatible instance.",
+      "version": "1.0.0",
+      "sdk": "^1.5",
+      "categories": [
+        "social"
+      ],
+      "icon": "Message01Icon",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbDpzcGFjZT0icHJlc2VydmUiIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48bGluZWFyR3JhZGllbnQgaWQ9ImEiIHgxPSIyNTQiIHgyPSIyNTQiIHkxPSI1MTMiIHkyPSIxIiBncmFkaWVudFRyYW5zZm9ybT0ibWF0cml4KDEgMCAwIC0xIDIgNTEzKSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIG9mZnNldD0iMCIgc3R5bGU9InN0b3AtY29sb3I6IzYzNjRmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3R5bGU9InN0b3AtY29sb3I6IzU2M2FjYyIvPjwvbGluZWFyR3JhZGllbnQ+PHBhdGggZD0iTTQ5NC4zIDExMy40QzQ4Ni45IDU4LjMgNDM5IDE1IDM4Mi4xIDYuNiAzNzIuNSA1LjIgMzM2LjIgMCAyNTIgMGgtLjZjLTg0LjIgMC0xMDIuMiA1LjItMTExLjggNi42LTU1LjMgOC4yLTEwNS43IDQ3LjEtMTE4IDEwMi44LTUuOSAyNy40LTYuNSA1Ny44LTUuNCA4NS43IDEuNiA0MCAxLjkgNzkuOSA1LjUgMTE5LjcgMi41IDI2LjQgNi45IDUyLjcgMTMuMSA3OC41IDExLjYgNDcuNyA1OC43IDg3LjQgMTA0LjkgMTAzLjYgNDkuNCAxNi45IDEwMi42IDE5LjcgMTUzLjUgOC4xIDUuNi0xLjMgMTEuMS0yLjggMTYuNi00LjUgMTIuNC0zLjkgMjYuOS04LjMgMzcuNS0xNi4xLjEtLjEuMy0uMi40LS40cy4xLS4zLjEtLjV2LTM4LjZjMC0uMiAwLS4zLS4xLS41cy0uMi0uMy0uMy0uNC0uMy0uMi0uNS0uMmgtLjVjLTMyLjYgNy44LTY2LjEgMTEuNy05OS42IDExLjYtNTcuNyAwLTczLjItMjcuNC03Ny43LTM4LjgtMy42LTkuOS01LjgtMjAuMS02LjctMzAuNiAwLS4yIDAtLjQuMS0uNS4xLS4yLjItLjMuMy0uNHMuMy0uMi41LS4yaC41YzMyLjEgNy43IDY1IDExLjYgOTggMTEuNiA3LjkgMCAxNS44IDAgMjMuOC0uMiAzMy4yLS45IDY4LjItMi42IDEwMC44LTkgLjgtLjIgMS42LS4zIDIuMy0uNSA1MS41LTkuOSAxMDAuNS00MC45IDEwNS41LTExOS41LjItMy4xLjctMzIuNC43LTM1LjYtLjEtMTEgMy40LTc3LjUtLjYtMTE4LjMiIHN0eWxlPSJmaWxsOnVybCgjYSkiLz48cGF0aCBkPSJNNDEyLjcgMTc1LjJ2MTM2LjdoLTU0LjJWMTc5LjJjMC0yNy45LTExLjYtNDIuMi0zNS4zLTQyLjItMjYgMC0zOS4xIDE2LjgtMzkuMSA1MC4xdjcyLjZoLTUzLjh2LTcyLjZjMC0zMy4zLTEzLjEtNTAuMS0zOS4xLTUwLjEtMjMuNSAwLTM1LjMgMTQuMi0zNS4zIDQyLjJ2MTMyLjZoLTU0LjFWMTc1LjJjMC0yNy45IDcuMS01MC4xIDIxLjQtNjYuNiAxNC43LTE2LjQgMzQtMjQuOCA1OC0yNC44IDI3LjcgMCA0OC43IDEwLjcgNjIuNiAzMmwxMy41IDIyLjYgMTMuNS0yMi42YzE0LTIxLjMgMzQuOS0zMiA2Mi42LTMyIDIzLjkgMCA0My4yIDguNCA1OCAyNC44cTIxLjMgMjQuNiAyMS4zIDY2LjYiIHN0eWxlPSJmaWxsOiNmZmYiLz48L3N2Zz4=",
+      "nodes": [
+        {
+          "type": "mastodon.api",
+          "label": "Mastodon",
+          "description": "Post statuses, read timelines, and interact on Mastodon"
+        }
+      ],
+      "credentialTypes": [
+        "mastodon.accessToken"
+      ]
+    },
+    {
       "name": "@zerodot/mcp",
       "label": "MCP Call Tool",
       "summary": "Call tools on an MCP server",
@@ -1162,6 +1254,29 @@
       ],
       "credentialTypes": [
         "notion.integration"
+      ]
+    },
+    {
+      "name": "@zerodot/openweather",
+      "label": "OpenWeather",
+      "summary": "Current weather, forecasts, and geocoding",
+      "description": "Get current weather, forecasts, and geocoding from OpenWeather. Use it to look up weather by city, coordinates, or zip code.",
+      "version": "1.0.0",
+      "sdk": "^1.5",
+      "categories": [
+        "developer"
+      ],
+      "icon": "Sun01Icon",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48Y2lyY2xlIGN4PSIyMDgiIGN5PSIyMDgiIHI9IjExMiIgZmlsbD0iI0Y1OUUwQiIvPjxnIGZpbGw9IiNGNTlFMEIiPjxyZWN0IHg9IjE5MiIgeT0iMTYiIHdpZHRoPSIzMiIgaGVpZ2h0PSI1NiIgcng9IjE2Ii8+PHJlY3QgeD0iMTkyIiB5PSIzNDQiIHdpZHRoPSIzMiIgaGVpZ2h0PSI1NiIgcng9IjE2Ii8+PHJlY3QgeD0iMTYiIHk9IjE5MiIgd2lkdGg9IjU2IiBoZWlnaHQ9IjMyIiByeD0iMTYiLz48cmVjdCB4PSIzNDQiIHk9IjE5MiIgd2lkdGg9IjU2IiBoZWlnaHQ9IjMyIiByeD0iMTYiLz48cmVjdCB4PSI2Mi4xIiB5PSI2Mi4xIiB3aWR0aD0iMzIiIGhlaWdodD0iNTYiIHJ4PSIxNiIgdHJhbnNmb3JtPSJyb3RhdGUoLTQ1IDc4LjEgOTAuMSkiLz48cmVjdCB4PSIzMjEuOSIgeT0iMzIxLjkiIHdpZHRoPSIzMiIgaGVpZ2h0PSI1NiIgcng9IjE2IiB0cmFuc2Zvcm09InJvdGF0ZSgtNDUgMzM3LjkgMzQ5LjkpIi8+PHJlY3QgeD0iNjIuMSIgeT0iMzIxLjkiIHdpZHRoPSI1NiIgaGVpZ2h0PSIzMiIgcng9IjE2IiB0cmFuc2Zvcm09InJvdGF0ZSgtNDUgOTAuMSAzMzcuOSkiLz48cmVjdCB4PSIzMjEuOSIgeT0iNjIuMSIgd2lkdGg9IjU2IiBoZWlnaHQ9IjMyIiByeD0iMTYiIHRyYW5zZm9ybT0icm90YXRlKC00NSAzNDkuOSA3OC4xKSIvPjwvZz48cGF0aCBkPSJNNDAwIDI1NmE5NiA5NiAwIDAgMC0xODUuMy0zNEE4MCA4MCAwIDEgMCAxNDQgMzg0aDI0MGE2NCA2NCAwIDAgMCAxNi0xMjZ6IiBmaWxsPSIjNjBBNUZBIi8+PC9zdmc+Cg==",
+      "nodes": [
+        {
+          "type": "openweather.api",
+          "label": "OpenWeather",
+          "description": "Get current weather, forecasts, and geocoding from OpenWeather"
+        }
+      ],
+      "credentialTypes": [
+        "openweather.apiKey"
       ]
     },
     {
@@ -1378,6 +1493,29 @@
       ]
     },
     {
+      "name": "@zerodot/sentry",
+      "label": "Sentry",
+      "summary": "Issues, projects, and organizations in Sentry",
+      "description": "Work with issues, projects, and organizations in Sentry. Use it to list, inspect, update, or resolve issues and explore projects.",
+      "version": "1.0.0",
+      "sdk": "^1.5",
+      "categories": [
+        "developer"
+      ],
+      "icon": "Bug01Icon",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbDpzcGFjZT0icHJlc2VydmUiIHZpZXdCb3g9Ii0wLjA1IDI3Ljk5IDUxMi4wNSA0NTYuMDEiPjxwYXRoIGQ9Ik01MDUuNCA0NjAuNGM4LjgtMTQuOCA4LjgtMzMuMiAwLTQ4TDI5Ni44IDUxYy04LjQtMTQuNi0yNC4xLTIzLjQtNDAuOS0yMy0xNi44LS4yLTMyLjQgOC41LTQwLjkgMjNsLTY3LjIgMTE3LjEgMTYuNiAxMC4yYzUwLjMgMjguOSA5MiA3MC42IDEyMC45IDEyMC45IDI1LjggNDQuMyA0MC43IDk0IDQzLjUgMTQ1LjJoLTQ3LjNjLTMtNDIuOC0xNS43LTg0LjQtMzcuMS0xMjEuNS0yNC42LTQzLjQtNjAuNC03OS40LTEwMy42LTEwNC4zbC0xNy4zLTkuNi02Mi43IDEwOC43TDc3LjQgMzI4YzQyLjQgMjQuOCA3MC45IDY3LjggNzcuNCAxMTYuNEg0Ni4xYy0yLjctLjEtNS4xLTEuNS02LjQtMy44LTEuNi0yLjUtMS42LTUuOCAwLTguM2wzMC43LTUxLjJjLTEwLjItOC44LTIxLjktMTUuOC0zNC41LTIwLjVMNi40IDQxM2MtOC42IDE0LjYtOC42IDMyLjcgMCA0Ny4zIDguMyAxNC43IDI0IDIzLjggNDAuOSAyMy43aDE0OC40di0yMC41YzAtMzQuMy04LjgtNjgtMjUuNi05Ny45LTE0LjEtMjQuMS0zMy00NS01NS42LTYxLjRsMjMuNy00MC45YzI5LjYgMjAuNSA1NC4zIDQ3LjQgNzIuMyA3OC43IDIxLjMgMzcgMzIuNiA3OC45IDMyLjYgMTIxLjV2MTkuMmgxMjZ2LTE5LjJjLS4xLTY0LjctMTcuMy0xMjguMy00OS45LTE4NC4yLTI4LjctNTAuNy02OS05My45LTExNy43LTEyNmw0OC04My4yYzEuMy0yLjMgMy43LTMuOCA2LjQtMy44IDIuNy4xIDUuMSAxLjUgNi40IDMuOGwyMDkuMiAzNjEuNGMxLjQgMi40IDEuNCA1LjMgMCA3LjdhNi44OCA2Ljg4IDAgMCAxLTYuNCAzLjhoLTQ5LjN2MzkuN2g0OS4zYzE2LjguMiAzMi4zLTguOSA0MC4zLTIzLjd6Ii8+PC9zdmc+",
+      "nodes": [
+        {
+          "type": "sentry.api",
+          "label": "Sentry",
+          "description": "Work with issues, projects, and organizations in Sentry"
+        }
+      ],
+      "credentialTypes": [
+        "sentry.token"
+      ]
+    },
+    {
       "name": "@zerodot/shopify",
       "label": "Shopify",
       "summary": "Orders, products, and store events",
@@ -1571,6 +1709,29 @@
       ]
     },
     {
+      "name": "@zerodot/supabase",
+      "label": "Supabase",
+      "summary": "Query and manage rows in Supabase tables",
+      "description": "Query and manage rows in Supabase tables. Use it to read, create, update, and delete data through the Supabase REST API.",
+      "version": "1.0.0",
+      "sdk": "^1.5",
+      "categories": [
+        "database"
+      ],
+      "icon": "Database01Icon",
+      "iconUrl": "data:image/svg+xml;base64,UGFja2FnZSBzaXplIGV4Y2VlZGVkIHRoZSBjb25maWd1cmVkIGxpbWl0IG9mIDUwIE1CLiBUcnkgaHR0cHM6Ly9naXRodWIuY29tL2hvbWFyci1sYWJzL2Rhc2hib2FyZC1pY29ucy90cmVlL0hFQUQvc3ZnL3N1cGFiYXNlLnN2ZyBpbnN0ZWFkLg==",
+      "nodes": [
+        {
+          "type": "supabase.api",
+          "label": "Supabase",
+          "description": "Query and manage rows in Supabase tables through the REST API"
+        }
+      ],
+      "credentialTypes": [
+        "supabase.apiKey"
+      ]
+    },
+    {
       "name": "@zerodot/supermemory",
       "label": "Supermemory",
       "summary": "Long-term memory, profiles, and search with Supermemory",
@@ -1755,6 +1916,29 @@
       ],
       "credentialTypes": [
         "wordpress.applicationPassword"
+      ]
+    },
+    {
+      "name": "@zerodot/x",
+      "label": "X",
+      "summary": "Posts, search, users, and timelines on X",
+      "description": "Post, search, and manage content on X (formerly Twitter). Use it to publish posts, read timelines, search posts, and interact with users.",
+      "version": "1.0.0",
+      "sdk": "^1.5",
+      "categories": [
+        "social"
+      ],
+      "icon": "NewTwitterIcon",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbDpzcGFjZT0icHJlc2VydmUiIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cGF0aCBkPSJNMzA0LjcgMjE2LjggNDk1LjIgMGgtNDUuMUwyODQuNiAxODguMiAxNTIuNiAwSC4ybDE5OS43IDI4NC43TC4yIDUxMmg0NS4xTDIyMCAzMTMuMiAzNTkuNCA1MTJoMTUyLjNNNjEuNiAzMy4zaDY5LjNsMzE5LjEgNDQ3aC02OS4zIi8+PC9zdmc+",
+      "nodes": [
+        {
+          "type": "x.api",
+          "label": "X",
+          "description": "Post, search, and manage content on X (formerly Twitter)"
+        }
+      ],
+      "credentialTypes": [
+        "x.bearerToken"
       ]
     }
   ]
