@@ -2,15 +2,15 @@
 import assert from "node:assert/strict";
 import { afterEach, describe, it, mock } from "node:test";
 import type { NodeDefinition } from "@zerodot/node-sdk";
-import { callSupabase, SUPABASE_CREDENTIAL, supabaseAccess, supabaseErrorOf } from "./api";
+import { SUPABASE_CREDENTIAL, supabaseAccess, supabaseErrorOf } from "./api";
 import { supabaseConfig } from "./config";
 import { supabaseCredential } from "./credential";
 import { credentialTypes, nodes } from "./index";
 import { buildRequest } from "./request";
 
 const signal = new AbortController().signal;
-const options = { signal, timeoutMs: 5_000 };
-const access = { projectUrl: "https://project.supabase.co", apiKey: "sb-secret-key" };
+const _options = { signal, timeoutMs: 5_000 };
+const _access = { projectUrl: "https://project.supabase.co", apiKey: "sb-secret-key" };
 type Cred = { type: string; data: Record<string, unknown> };
 const credential: Cred = {
   type: SUPABASE_CREDENTIAL,
@@ -60,7 +60,10 @@ afterEach(() => mock.restoreAll());
 
 describe("supabase config", () => {
   it("checks that the operation belongs to the resource", () => {
-    assert.equal(supabaseConfig.safeParse({ resource: "row", operation: "missing" }).success, false);
+    assert.equal(
+      supabaseConfig.safeParse({ resource: "row", operation: "missing" }).success,
+      false,
+    );
     assert.equal(
       supabaseConfig.safeParse({ resource: "row", operation: "getMany", table: "users" }).success,
       true,
@@ -68,8 +71,14 @@ describe("supabase config", () => {
   });
 
   it("has the node and credential", () => {
-    assert.deepEqual(nodes.map((node) => node.type), ["supabase.api"]);
-    assert.deepEqual(credentialTypes.map((entry) => entry.type), ["supabase.apiKey"]);
+    assert.deepEqual(
+      nodes.map((node) => node.type),
+      ["supabase.api"],
+    );
+    assert.deepEqual(
+      credentialTypes.map((entry) => entry.type),
+      ["supabase.apiKey"],
+    );
   });
 });
 
@@ -163,7 +172,10 @@ describe("supabase requests", () => {
 
   it("fails for missing required fields", () => {
     assert.throws(
-      () => buildRequest(supabaseConfig.parse({ resource: "row", operation: "create", table: "users" })),
+      () =>
+        buildRequest(
+          supabaseConfig.parse({ resource: "row", operation: "create", table: "users" }),
+        ),
       /needs "data"/,
     );
     assert.throws(
