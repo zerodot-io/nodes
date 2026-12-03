@@ -87,7 +87,7 @@ export const sentryConfig = z
       .meta({
         ...on("issue", "update"),
         title: "Assigned To",
-        description: 'User or team to assign, or empty/omit to leave unchanged',
+        description: "User or team to assign, or empty/omit to leave unchanged",
       }),
     query: z
       .string()

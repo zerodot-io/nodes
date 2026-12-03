@@ -59,13 +59,22 @@ afterEach(() => mock.restoreAll());
 
 describe("sentry config", () => {
   it("checks operation belongs to resource", () => {
-    assert.equal(sentryConfig.safeParse({ resource: "organization", operation: "delete" }).success, false);
+    assert.equal(
+      sentryConfig.safeParse({ resource: "organization", operation: "delete" }).success,
+      false,
+    );
     assert.equal(sentryConfig.safeParse({ resource: "issue", operation: "list" }).success, true);
   });
 
   it("has the node and credential", () => {
-    assert.deepEqual(nodes.map((node) => node.type), ["sentry.api"]);
-    assert.deepEqual(credentialTypes.map((entry) => entry.type), ["sentry.token"]);
+    assert.deepEqual(
+      nodes.map((node) => node.type),
+      ["sentry.api"],
+    );
+    assert.deepEqual(
+      credentialTypes.map((entry) => entry.type),
+      ["sentry.token"],
+    );
   });
 });
 
@@ -103,7 +112,12 @@ describe("sentry requests", () => {
     assert.equal(listIssues.list, true);
 
     const update = buildRequest(
-      sentryConfig.parse({ resource: "issue", operation: "update", issueId: "123", status: "resolved" }),
+      sentryConfig.parse({
+        resource: "issue",
+        operation: "update",
+        issueId: "123",
+        status: "resolved",
+      }),
     );
     assert.equal(update.method, "PUT");
     assert.equal(update.path, "/api/0/issues/123/");
@@ -136,7 +150,12 @@ describe("sentry network calls", () => {
     assert.equal(urlOf(calls[0]).searchParams.get("per_page"), "10");
     assert.deepEqual(list, { port: "out", data: [{ id: "1", title: "Error" }] });
 
-    const update = await run({ resource: "issue", operation: "update", issueId: "1", status: "resolved" });
+    const update = await run({
+      resource: "issue",
+      operation: "update",
+      issueId: "1",
+      status: "resolved",
+    });
     assert.equal(calls[1]?.init.method, "PUT");
     assert.deepEqual(bodyOf(calls[1]), { status: "resolved" });
     assert.deepEqual(update, { port: "out", data: { id: "1", status: "resolved" } });
