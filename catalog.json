@@ -860,6 +860,29 @@
       ]
     },
     {
+      "name": "@zerodot/gotify",
+      "label": "Gotify",
+      "summary": "Messages, applications, and clients in Gotify",
+      "description": "Send messages, manage applications, and read clients in Gotify. Use it to publish notifications and inspect your Gotify server.",
+      "version": "1.0.0",
+      "sdk": "^1.5",
+      "categories": [
+        "communication"
+      ],
+      "icon": "Notification03Icon",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbDpzcGFjZT0icHJlc2VydmUiIGlkPSJMYXllcl8yIiB4PSIwIiB5PSIwIiB2ZXJzaW9uPSIxLjEiIHZpZXdCb3g9IjQ2LjYgMTEzLjQ2IDM3Ny4yIDMwNy44MSI+PHN0eWxlPi5zdDB7ZmlsbDojZGRjYmEyfS5zdDAsLnN0MSwuc3QyLC5zdDQsLnN0NXtzdHJva2U6IzAwMDtzdHJva2Utd2lkdGg6MjtzdHJva2UtbGluZWNhcDpyb3VuZDtzdHJva2UtbWl0ZXJsaW1pdDoxMH0uc3Qxe2ZpbGw6IzcxY2FlZX0uc3Qye2ZpbGw6I2ZmZn0uc3Q0e2ZpbGw6I2YwZjBmMH0uc3Q1e2ZpbGw6bm9uZX08L3N0eWxlPjxzd2l0Y2g+PGZvcmVpZ25PYmplY3Qgd2lkdGg9IjEiIGhlaWdodD0iMSIgeD0iMCIgeT0iMCIgcmVxdWlyZWRFeHRlbnNpb25zPSJodHRwOi8vbnMuYWRvYmUuY29tL0Fkb2JlSWxsdXN0cmF0b3IvMTAuMC8iLz48Zz48cGF0aCBkPSJNMzE3LjcgMzc2LjJjNi4yLTEuNyAxNS44IDAgMTkuNSAzLjIgNS41IDQuOCA0LjkgMjAuOSAxLjEgMjktLjggMS43LTEuOCAzLjQtMy4yIDQuNHMtMy40IDEuMi00LjcgMC0xLjctMy4zLTEuOS01LjJjLS4yLTMuMS0uMi02LjIuMy05LjIuMi0xLjMuMi0yLjktLjItNC4yLS42LTIuMi0yLjUtMy4xLTQuNS0zLjUtMy40LS44LTE0LjMtLjctMTkuNS0uNy0uOCAwIDEuNS05LjEgMi05LjcgMi42LTIuOSA3LjUtMy4xIDExLjEtNC4xeiIgY2xhc3M9InN0MCIvPjxwYXRoIGQ9Im0yNTguOSAxMTkuNy05LTIuN2MtNC42LTEuNC05LjItMi44LTE0LTIuNS0yLjguMi02LjEgMS4zLTYuOSA0LS42IDItMS42IDcuMy0xLjMgNy45IDEuNSAzLjQgMTMuOSA2LjcgMTguMyA2LjciIGNsYXNzPSJzdDEiLz48cGF0aCBkPSJNMzkyLjYgMTc3LjljLTEuNCAxLjQtMi4yIDMuNS0yLjUgNS41LS4yIDEuNC0uMSAzIC41IDQuM3MxLjggMi4zIDMuMSAzYzEuMy42IDIuOC45IDQuMy45IDEuMSAwIDIuMy0uMSAzLjEtLjkuNi0uNy44LTEuNi45LTIuNS4yLTIuMy0uMS00LjctLjktNi45LS40LTEuMS0uOS0yLjMtMS44LTMuMS0xLjctMS44LTQuNS0yLjItNi40LS41LS4xIDAtLjIuMS0uMy4yIi8+PHBhdGggZD0iTTM1OC41IDE2NC4yYy0xLTEgMC0yLjcgMS0zLjcgNS44LTUuMiAxNS4xLTQuNiAyMS44LS42IDEwLjkgNi42IDE1LjYgMTkuOSAxNy4yIDMyLjUuNiA1LjIuOSAxMC42LS41IDE1LjdzLTQuNiA5LjktOS4zIDEyLjFjLTEuMS41LTIuMy45LTMuNC41cy0xLjktMS44LTEuMi0yLjhjLTkuNC0xMy42LTE5LTI2LjgtMjAuOS00My4yLS41LTQuMS0xLjgtNy40LTQuNy0xMC41eiIgY2xhc3M9InN0MiIvPjxwYXRoIGQ9Ik0xMzQuNyAzMjguNGMtNS4xLTMuMS05LjktNi42LTE0LjMtMTAuNi0xLjMtMS4yLTIuNi0yLjUtMi42LTQuMyAwLTEuMi42LTIuMiAxLjItMy4yLjgtMS40IDEuNy0yLjggMi41LTQuMSAxLjEtMS44IDIuOS0zLjkgNC45LTMuMi45LjMgMS41IDEuMSAyIDEuOCAyLjQgMy4zIDQuOSA2LjYgNy4zIDkuOCAxLjUgMiAzLjcgNC4zIDYuMSAzLjUiIGNsYXNzPSJzdDEiLz48cGF0aCBkPSJNMjA5LjYgMTMzYzMzLjItMTggNzcuOC0xOS42IDExMS41LTguNyAyNC4zIDcuOSA0My40IDI2LjcgNTMuMyA1MCA4LjcgMjAuNiAxMC41IDQzLjYgOC4xIDY1LjctNC40IDQwLjItMjAuMiA3Ny45LTQwLjMgMTEyLjYtMTEuMSAxOS0yMS44IDM2LTQwLjUgNDguNS0zNi44IDI0LjYtODcuMiAyMi4xLTEyOC40IDExLjUtMTkuOS01LjEtMzkuNy0xNy4zLTQ3LjItMzcuMy00LjgtMTIuOC00LjItMjcuNiAxLjUtNDAgMTEuNi0yNC44IDQzLjItMzguNCA0NS42LTY3LjkuNy04LjctMS42LTE3LjMtMy42LTI1LjctNS42LTIzLjQtOC45LTQ1LjggMS40LTY4LjcgOC4xLTE3LjcgMjEuOS0zMSAzOC42LTQweiIgY2xhc3M9InN0MSIvPjxwYXRoIGQ9Ik0xODkuOCAxNTEuNGMtNS40LTUuMi0xMS45LTguOC0xOS0xMC4zLTIuMi0uNS00LjctLjctNi45LjctMS44IDEuMi0zLjEgMy4zLTQuMiA1LjMtMS42IDMtMyA2LjItNC4xIDkuNC0uNCAxLjItLjYgMi41IDAgMy41LjMuNi45LjkgMS41IDEuMiA4LjEgNC4yIDE2LjggNy4xIDI1LjUgOS44IiBjbGFzcz0ic3QxIi8+PHBhdGggZD0iTTE4My43IDE1OC43Yy0yLjUtMS44LTE2LjgtMTIuMS0xOC43LTQuOC0uNCAxLjYuNSAzLjkgMS41IDQuOCIgY2xhc3M9InN0MSIvPjxwYXRoIGQ9Ik0yNjQuNSAxNzQuOWMtLjUuNS0uOSAxLTEuMyAxLjYtOSAxMS42LTEyIDI3LjktOS4zIDQyLjEgMS43IDkgNS45IDE3LjkgMTMuMiAyMy40IDE5LjMgMTQuNiA1MS41IDEzLjUgNjguNC0xLjUgMjQuNC0yMS43IDEzLTY3LjYtMTQtNzguOC0xNy42LTcuMi00My43LTEuNi01NyAxMy4yem0xMTcuNiA2Mi4yYzEuNC0uMSAyLjktLjEgNC4zLjEuMyAwIC43LjEgMSAuNC4yLjMuNC43LjUgMS4xIDEgMy45LjUgOC4yLjEgMTIuNC0uMS45LS4yIDEuOC0uNiAyLjYtMSAyLjEtMy4xIDIuNy00LjcgMi43LS4xIDAtLjIgMC0uMy0uMS0uMy0uMi0uMy0uNy0uMi0xLjIuMy01LjktLjEtMTEuOS0uMS0xOHEwIC4xNSAwIDB6IiBjbGFzcz0ic3QyIi8+PHBhdGggZD0iTTM3OC43IDIzNi44Yy0xLjQuNC0yLjUgMi0yLjggNC40LS41IDQuNC0uNyA4LjktLjUgMTMuNCAwIC45LjEgMS45LjUgMi40LjIuMy41LjQuOC40IDEuNi4zIDQuMS0uNiA1LjYtMSAwIDAgMC01LjItLjEtOHMtLjEtNi4xLS4yLTguOXYtMi4yYy4xLS43LTIuNi0uNy0zLjMtLjV6IiBjbGFzcz0ic3QyIi8+PHBhdGggZD0iTTM1OC4zIDIzMS44Yy0uMyAyLjIuMSA0LjcgMS43IDcuNCAyLjYgNC40IDcgNi4xIDExLjkgNS44IDguOS0uNiAyNS4zLTUuNCAyNy41LTE1LjcuNi0zLS4zLTYuMS0yLjItOC41LTYuMi03LjgtMTcuOC01LjctMjUuNi0yLTUuOSAyLjctMTIuNCA3LTEzLjMgMTN6IiBjbGFzcz0ic3QwIi8+PHBhdGggZD0iTTM4Ni40IDIwOC42YzIuMiAxLjQgMy43IDMuOCA0IDcgLjMgMy42LTEuNCA3LjUtNSA4LjgtMi45IDEuMS02LjIuNi05LjEtLjRzLTUuOC0yLjgtNi44LTUuN2MtLjctMi0uMy00LjMuNy02LjEgMS4xLTEuOCAyLjgtMy4yIDQuNy00LjEgMy45LTEuOCA4LjQtMS42IDExLjUuNXoiIHN0eWxlPSJmaWxsOiM4ODhlOTM7c3Ryb2tlOiMwMDA7c3Ryb2tlLXdpZHRoOjI7c3Ryb2tlLWxpbmVjYXA6cm91bmQ7c3Ryb2tlLW1pdGVybGltaXQ6MTAiLz48cGF0aCBkPSJNNDE0LjcgMjYyLjZjMi40LjYgNC44IDIuMSA1LjYgNC40cy4xIDQuOS0xLjYgNi43LTQuMiAyLjUtNi42IDIuNWMtLjggMC0xLjctLjEtMi40LS41LTIuNS0xLjEtMy41LTQtNC4yLTYuNi0xLjgtNi44IDMuNi03LjggOS4yLTYuNXoiIGNsYXNzPSJzdDAiLz48cGF0aCBkPSJNMjY3LjEgMjg0LjdjMi4zLTQuNSAxNDEuMy0zNi4yIDE0NC43LTMxLjYgMy40IDQuNSAxNS44IDg4LjIgOSA5MC40LTYuOCAyLjMtMTE5LjggMzcuMy0xMjYuNiAzNXMtMjkuNC04OS4zLTI3LjEtOTMuOHoiIGNsYXNzPSJzdDQiLz48cGF0aCBkPSJNMjk0LjIgMzc4LjVzNTQuMy03NC42IDU5LjktNzYuOWM1LjctMi4zIDY3LjMgNDEuMyA2Ny4zIDQxLjMiIGNsYXNzPSJzdDUiLz48cGF0aCBkPSJNMjY3IDI4Ny43czg2IDM4LjggOTEuNiAzNi42YzUuNy0yLjMgNTMuMS03MS4yIDUzLjEtNzEuMiIgY2xhc3M9InN0NCIvPjxsaW5lYXJHcmFkaWVudCBpZD0iU1ZHSURfMV8iIHgxPSIxMzEuMTE5IiB4Mj0iMTAzLjI1OSIgeTE9IjM3My41NzMiIHkyPSIzOTYuOTUxIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHN0b3Agb2Zmc2V0PSIwIiBzdHlsZT0ic3RvcC1jb2xvcjojNzFjYWVlIi8+PHN0b3Agb2Zmc2V0PSIuMDQxIiBzdHlsZT0ic3RvcC1jb2xvcjojODNjYWUyIi8+PHN0b3Agb2Zmc2V0PSIuMTIxIiBzdHlsZT0ic3RvcC1jb2xvcjojOWZjYWNlIi8+PHN0b3Agb2Zmc2V0PSIuMjExIiBzdHlsZT0ic3RvcC1jb2xvcjojYjZjYmJlIi8+PHN0b3Agb2Zmc2V0PSIuMzE0IiBzdHlsZT0ic3RvcC1jb2xvcjojYzdjYmIxIi8+PHN0b3Agb2Zmc2V0PSIuNDM4IiBzdHlsZT0ic3RvcC1jb2xvcjojZDRjYmE4Ii8+PHN0b3Agb2Zmc2V0PSIuNjA2IiBzdHlsZT0ic3RvcC1jb2xvcjojZGJjYmEzIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdHlsZT0ic3RvcC1jb2xvcjojZGRjYmEyIi8+PC9saW5lYXJHcmFkaWVudD48cGF0aCBkPSJNMTMyLjggMzc1LjZjLTMuNSAzLjgtNy4zIDcuOC0xMyA5LjItNC42IDEuMi0xMCAuMi0xMy42LTIuMy0xLjQtMS0yLjYtMi4yLTQtMy4yLTEuNS0xLTMuNC0xLjctNS4zLTEuMy0yLjcuNS00LjEgMy4xLTMuNiA1LjMgMiA4LjggMTcgMTUuNiAyNy41IDE1LjUgOSAwIDE5LTQuNiAyMS40LTExLjgiIHN0eWxlPSJmaWxsOnVybCgjU1ZHSURfMV8pIi8+PHBhdGggZD0iTTEzMi44IDM3NS42Yy0zLjUgMy44LTcuMyA3LjgtMTMgOS4yLTQuNiAxLjItMTAgLjItMTMuNi0yLjMtMS40LTEtMi42LTIuMi00LTMuMi0xLjUtMS0zLjQtMS43LTUuMy0xLjMtMi43LjUtNC4xIDMuMS0zLjYgNS4zIDIgOC44IDE3IDE1LjYgMjcuNSAxNS41IDkgMCAxOS00LjYgMjEuNC0xMS44IiBjbGFzcz0ic3Q1Ii8+PGxpbmVhckdyYWRpZW50IGlkPSJTVkdJRF8yXyIgeDE9IjI2NS4wMzMiIHgyPSIyNzUuMzAxIiB5MT0iMjgwLjI5NSIgeTI9IjMwMi4zMTQiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBvZmZzZXQ9IjAiIHN0eWxlPSJzdG9wLWNvbG9yOiM3MWNhZWUiLz48c3RvcCBvZmZzZXQ9Ii4wNDEiIHN0eWxlPSJzdG9wLWNvbG9yOiM4M2NhZTIiLz48c3RvcCBvZmZzZXQ9Ii4xMjEiIHN0eWxlPSJzdG9wLWNvbG9yOiM5ZmNhY2UiLz48c3RvcCBvZmZzZXQ9Ii4yMTEiIHN0eWxlPSJzdG9wLWNvbG9yOiNiNmNiYmUiLz48c3RvcCBvZmZzZXQ9Ii4zMTQiIHN0eWxlPSJzdG9wLWNvbG9yOiNjN2NiYjEiLz48c3RvcCBvZmZzZXQ9Ii40MzgiIHN0eWxlPSJzdG9wLWNvbG9yOiNkNGNiYTgiLz48c3RvcCBvZmZzZXQ9Ii42MDYiIHN0eWxlPSJzdG9wLWNvbG9yOiNkYmNiYTMiLz48c3RvcCBvZmZzZXQ9IjEiIHN0eWxlPSJzdG9wLWNvbG9yOiNkZGNiYTIiLz48L2xpbmVhckdyYWRpZW50PjxwYXRoIGQ9Ik0yNjEuOSAyODMuNWMtLjEgNC4yIDQuMyA3LjMgOC40IDcuNnM4LjItMS4zIDEyLjItMi42YzEuNC0uNCAyLjktLjggNC4yLS4yIDEuOC45IDIuNyA0LjEgMS44IDUuOXMtMy40IDMuNS01LjMgNC40Yy02LjUgMy0xMi45IDMuNi0xOS45IDItNS4zLTEuMi0xMS4zLTQuMy0xMy0xMy41IiBzdHlsZT0iZmlsbDp1cmwoI1NWR0lEXzJfKSIvPjxwYXRoIGQ9Ik0yNjEuOSAyODMuNWMtLjEgNC4yIDQuMyA3LjMgOC40IDcuNnM4LjItMS4zIDEyLjItMi42YzEuNC0uNCAyLjktLjggNC4yLS4yIDEuOC45IDIuNyA0LjEgMS44IDUuOXMtMy40IDMuNS01LjMgNC40Yy02LjUgMy0xMi45IDMuNi0xOS45IDItNS4zLTEuMi0xMS4zLTQuMy0xMy0xMy41IiBjbGFzcz0ic3Q1Ii8+PHBhdGggZD0iTTMxOC40IDE5OC40Yy0yLS4zLTQuMS4xLTUuOSAxLjMtMy4yIDIuMS00LjcgNi4yLTQuNyA5LjkgMCAxLjkuNCAzLjggMS40IDUuMyAxLjIgMS43IDMuMSAyLjkgNS4yIDMuNCAzLjQuOCA4LjIuNyAxMC41LTIuNSAxLTEuNSAxLjQtMy4zIDEuNS01LjEuNS01LjctMS44LTExLjQtOC0xMi4zIi8+PHBhdGggZD0iTTMyMC40IDIwMy4zYy45LjMgMS43LjggMi4xIDEuNy40LjguNCAxLjcuMyAyLjUtLjEgMS0uNiAyLTEuNSAyLjctLjcuNS0xLjcuNy0yLjYuNXMtMS43LS44LTIuMi0xLjZjLTEuMS0xLjYtLjktNC40LjktNS41LjktLjQgMi0uNiAzLS4zIiBzdHlsZT0iZmlsbDojZmZmIi8+PGxpbmVhckdyYWRpZW50IGlkPSJTVkdJRF8zXyIgeDE9Ii0xOC40NTYiIHgyPSIxMTAuMzgyIiB5MT0iMjUyLjI4NiIgeTI9IjI1Mi4yODYiIGdyYWRpZW50VHJhbnNmb3JtPSJyb3RhdGUoLTUuMjk3IC0yNi40MDkgLTg1Ni43MylzY2FsZSguOTk5OTcpIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHN0b3Agb2Zmc2V0PSIwIiBzdHlsZT0ic3RvcC1jb2xvcjojMzMzO3N0b3Atb3BhY2l0eTowIi8+PHN0b3Agb2Zmc2V0PSIuNDc3IiBzdHlsZT0ic3RvcC1jb2xvcjojNTc1NzU2O3N0b3Atb3BhY2l0eTouMiIvPjxzdG9wIG9mZnNldD0iLjk5NSIgc3R5bGU9InN0b3AtY29sb3I6IzMzMztzdG9wLW9wYWNpdHk6MS45MTE1NTFlLTAzIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdHlsZT0ic3RvcC1jb2xvcjojMzMzO3N0b3Atb3BhY2l0eTowIi8+PC9saW5lYXJHcmFkaWVudD48cGF0aCBkPSJNODEuNiAyMjIuNHM1Ni41IDY4LjQgMTIzLjkgNDIuNGw2LjYtMjkuN0MxNTAgMjcyLjIgODIuOCAyMTQuMyA4Mi44IDIxNC4zeiIgc3R5bGU9ImZpbGw6dXJsKCNTVkdJRF8zXykiLz48bGluZWFyR3JhZGllbnQgaWQ9IlNWR0lEXzRfIiB4MT0iMTEwLjE5OCIgeDI9IjI4My43MzciIHkxPSIyNjIuNDkzIiB5Mj0iMjYyLjQ5MyIgZ3JhZGllbnRUcmFuc2Zvcm09Im1hdHJpeCguOTk5MSAuMDQxNjQgLS4wNDE2NCAuOTk5MSAtMzYuMzIzIDEuMDUxKSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIG9mZnNldD0iMCIgc3R5bGU9InN0b3AtY29sb3I6IzMzMztzdG9wLW9wYWNpdHk6MCIvPjxzdG9wIG9mZnNldD0iLjQ3NyIgc3R5bGU9InN0b3AtY29sb3I6IzU3NTc1NjtzdG9wLW9wYWNpdHk6LjIiLz48c3RvcCBvZmZzZXQ9Ii45OTUiIHN0eWxlPSJzdG9wLWNvbG9yOiMzMzM7c3RvcC1vcGFjaXR5OjEuOTExNTUxZS0wMyIvPjxzdG9wIG9mZnNldD0iMSIgc3R5bGU9InN0b3AtY29sb3I6IzMzMztzdG9wLW9wYWNpdHk6MCIvPjwvbGluZWFyR3JhZGllbnQ+PHBhdGggZD0iTTY0LjIgMjM0LjlzNjMuMSAxMDEuNSAxNTcuOCA3OC45bDE0LjItMzguNWMtODkuNSAzOC4zLTE2OC45LTUxLTE2OC45LTUxeiIgc3R5bGU9ImZpbGw6dXJsKCNTVkdJRF80XykiLz48bGluZWFyR3JhZGllbnQgaWQ9IlNWR0lEXzVfIiB4MT0iMjE4Ljk2NyIgeDI9IjQyOC43NDUiIHkxPSIyNjMuNTk0IiB5Mj0iMjYzLjU5NCIgZ3JhZGllbnRUcmFuc2Zvcm09InJvdGF0ZSg5LjI2NSAtMzguODMyIC04MjYuMDAyKSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIG9mZnNldD0iMCIgc3R5bGU9InN0b3AtY29sb3I6IzMzMztzdG9wLW9wYWNpdHk6MCIvPjxzdG9wIG9mZnNldD0iLjQ3NyIgc3R5bGU9InN0b3AtY29sb3I6IzU3NTc1NjtzdG9wLW9wYWNpdHk6LjIiLz48c3RvcCBvZmZzZXQ9Ii45OTUiIHN0eWxlPSJzdG9wLWNvbG9yOiMzMzM7c3RvcC1vcGFjaXR5OjEuOTExNTUxZS0wMyIvPjxzdG9wIG9mZnNldD0iMSIgc3R5bGU9InN0b3AtY29sb3I6IzMzMztzdG9wLW9wYWNpdHk6MCIvPjwvbGluZWFyR3JhZGllbnQ+PHBhdGggZD0iTTQ2LjYgMjUxLjVzNjEuMSAxMzAuOSAxNzggMTE3LjVsMjIuNi00NC4yYy0xMTMgMzMtMTk1LjMtODUuNy0xOTUuMy04NS43eiIgc3R5bGU9ImZpbGw6dXJsKCNTVkdJRF81XykiLz48L2c+PC9zd2l0Y2g+PC9zdmc+Cg==",
+      "nodes": [
+        {
+          "type": "gotify.api",
+          "label": "Gotify",
+          "description": "Send messages, manage applications, and read clients in Gotify"
+        }
+      ],
+      "credentialTypes": [
+        "gotify.credential"
+      ]
+    },
+    {
       "name": "@zerodot/higgsfield",
       "label": "Higgsfield",
       "summary": "AI image and video generation",
@@ -939,6 +962,29 @@
       ]
     },
     {
+      "name": "@zerodot/immich",
+      "label": "Immich",
+      "summary": "Assets, albums, and users in Immich",
+      "description": "Manage assets, albums, and users in Immich. Use it to search assets, list albums, and interact with your Immich instance.",
+      "version": "1.0.0",
+      "sdk": "^1.5",
+      "categories": [
+        "media"
+      ],
+      "icon": "Image01Icon",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbDpzcGFjZT0icHJlc2VydmUiIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cGF0aCBkPSJNMjM4LjggMTU1LjVjMzMuNSAyOS43IDYwLjUgNjEuNSA3Ny45IDkxLjUgMjkuOS01My40IDQ5LjgtMTE2LjkgNTAuMS0xNTcuM3YtLjhjMC01OS44LTU5LjctODMuMS0xMTEuMS04My4xUzE0NC42IDI5IDE0NC42IDg4LjhWOTJjMjguNyAxMi44IDYyLjYgMzUuNiA5NC4yIDYzLjUiIHN0eWxlPSJmaWxsOiNmYTI5MjEiLz48cGF0aCBkPSJNNTUuOSAzMTguNmMyMS0yMy4zIDUzLjEtNDguNiA4OS40LTY5LjkgMzguNi0yMi43IDc3LjItMzguNiAxMTEuMS00NS44LTQxLjYtNDQuOS05NS44LTgzLjUtMTM0LjEtOTYuMi0uMy0uMS0uNS0uMi0uNy0uMi01Ny0xOC43LTk3LjYgMzAuOS0xMTMuNSA3OS44Uy00LjEgMjk5LjEgNTIuOCAzMTcuNmMuOC4yIDEuOC42IDMuMSAxIiBzdHlsZT0iZmlsbDojZWQ3OWI1Ii8+PHBhdGggZD0iTTUwMy45IDE4NS40QzQ4OCAxMzYuNiA0NDcuNCA4NyAzOTAuNSAxMDUuNWMtLjguMy0xLjguNi0zLjEgMS0zLjMgMzEuMi0xNC40IDcwLjUtMzEuMiAxMDkuMS0xNy45IDQxLjEtMzkuOCA3Ni42LTYyLjkgMTAyLjQgNjAgMTEuOSAxMjYuNSAxMS4zIDE2NS4xLTEgLjMtLjEuNS0uMi43LS4yIDU3LTE4LjYgNjAuNi04Mi41IDQ0LjgtMTMxLjQiIHN0eWxlPSJmaWxsOiNmZmI0MDAiLz48cGF0aCBkPSJNMjA1IDM2Ni4zYy05LjctNDMuNy0xMi44LTg1LjMtOS4zLTExOS44LTU1LjUgMjUuNy0xMDkgNjUuMy0xMzMgOTcuOC0uMi4yLS4zLjQtLjUuNi0zNS4yIDQ4LjQtLjYgMTAyLjMgNDEgMTMyLjVzMTAzLjUgNDYuNCAxMzguNy0xLjljLjUtLjcgMS4xLTEuNSAxLjktMi42LTE1LjYtMjcuMS0yOS43LTY1LjUtMzguOC0xMDYuNiIgc3R5bGU9ImZpbGw6IzFlODNmNyIvPjxwYXRoIGQ9Ik00NDguOCAzNDEuOWMtMzAuNyA2LjUtNzEuNSA4LjEtMTEzLjQgNC00NC42LTQuMy04NS4xLTE0LjItMTE2LjgtMjguMiA3LjIgNjAuOCAyOC40IDEyMy44IDUxLjkgMTU2LjcuMi4yLjMuNC41LjYgMzUuMiA0OC40IDk3LjEgMzIuMiAxMzguNyAxLjkgNDEuNi0zMC4yIDc2LjItODQuMSA0MS0xMzIuNS0uNS0uNi0xLjEtMS40LTEuOS0yLjUiIHN0eWxlPSJmaWxsOiMxOGMyNDkiLz48L3N2Zz4K",
+      "nodes": [
+        {
+          "type": "immich.api",
+          "label": "Immich",
+          "description": "Manage assets, albums, and users in Immich"
+        }
+      ],
+      "credentialTypes": [
+        "immich.credential"
+      ]
+    },
+    {
       "name": "@zerodot/linear",
       "label": "Linear",
       "summary": "Issues, comments, projects, and webhook triggers",
@@ -966,6 +1012,29 @@
       "credentialTypes": [
         "linear.apiKey",
         "linear.oauth2"
+      ]
+    },
+    {
+      "name": "@zerodot/linkedin",
+      "label": "LinkedIn",
+      "summary": "Posts and profile on LinkedIn",
+      "description": "Create posts, read profile info, and manage content on LinkedIn. Use it to publish updates and fetch the authenticated member profile.",
+      "version": "1.0.0",
+      "sdk": "^1.5",
+      "categories": [
+        "social"
+      ],
+      "icon": "Linkedin01Icon",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbDpzcGFjZT0icHJlc2VydmUiIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cGF0aCBkPSJNNTYuOSA1MTJoMzk4LjJjMzEuNCAwIDU2LjktMjUuNSA1Ni45LTU2LjlWNTYuOUM1MTIgMjUuNSA0ODYuNSAwIDQ1NS4xIDBINTYuOUMyNS41IDAgMCAyNS41IDAgNTYuOXYzOTguMkMwIDQ4Ni41IDI1LjUgNTEyIDU2LjkgNTEyIiBzdHlsZT0iZmlsbC1ydWxlOmV2ZW5vZGQ7Y2xpcC1ydWxlOmV2ZW5vZGQ7ZmlsbDojMDA3ZWJiIi8+PHBhdGggZD0iTTQ0MC45IDQ0MC45aC03NlYzMTEuNWMwLTM1LjUtMTMuNS01NS4zLTQxLjYtNTUuMy0zMC41IDAtNDYuNSAyMC42LTQ2LjUgNTUuM3YxMjkuNGgtNzMuMlYxOTQuNGg3My4ydjMzLjJzMjItNDAuNyA3NC4zLTQwLjcgODkuNyAzMS45IDg5LjcgOTh2MTU2ek0xMTYuMyAxNjIuMWMtMjQuOSAwLTQ1LjItMjAuNC00NS4yLTQ1LjVzMjAuMi00NS41IDQ1LjItNDUuNSA0NS4xIDIwLjQgNDUuMSA0NS41LTIwLjIgNDUuNS00NS4xIDQ1LjVNNzguNSA0NDAuOWg3Ni40VjE5NC40SDc4LjV6IiBzdHlsZT0iZmlsbC1ydWxlOmV2ZW5vZGQ7Y2xpcC1ydWxlOmV2ZW5vZGQ7ZmlsbDojZmZmIi8+PC9zdmc+Cg==",
+      "nodes": [
+        {
+          "type": "linkedin.api",
+          "label": "LinkedIn",
+          "description": "Create posts and read profile info on LinkedIn"
+        }
+      ],
+      "credentialTypes": [
+        "linkedin.accessToken"
       ]
     },
     {
@@ -1176,6 +1245,34 @@
       ]
     },
     {
+      "name": "@zerodot/mqtt",
+      "label": "MQTT",
+      "summary": "Publish and subscribe to MQTT topics",
+      "description": "Publish messages to MQTT topics and subscribe to incoming messages. Use it to send MQTT messages and trigger workflows from topic subscriptions.",
+      "version": "1.0.0",
+      "sdk": "^1.4",
+      "categories": [
+        "communication"
+      ],
+      "icon": "Message01Icon",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbDpzcGFjZT0icHJlc2VydmUiIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cGF0aCBkPSJNMS41IDI5MC4ySDBWNDg2YzAgMTQuMSAxMS42IDI1LjcgMjUuNyAyNS43aDIwMS42QzIyNS42IDM4OS40IDEyNS4yIDI5MC4yIDEuNSAyOTAuMm0wLTE2MS41SDBWMjEyYzE2Ni4zLjggMzAxLjUgMTM0LjUgMzAzLjMgMjk5LjhoODYuM0MzODguMSAzMDAuMyAyMTQuNyAxMjguNyAxLjUgMTI4LjdNNTEyIDQ4Ni4zVjMwOS40QzQ1My41IDE2NiAzMzUuNiA1Mi43IDE4OSAwSDI1LjdDMTEuNiAwIDAgMTEuNiAwIDI1Ljd2MjVjMjU1LjkuOCA0NjQuMSAyMDYuOSA0NjUuNiA0NjEuM2gyMC43YzE0LjMtLjMgMjUuNy0xMS42IDI1LjctMjUuN000NDQuNiA3MS40YzIzLjcgMjMuNyA0Ny45IDUzLjcgNjcuNCA4MC4yVjI1LjVjMC0xNC0xMS4zLTI1LjQtMjUuMy0yNS41SDM1Ni41YzMwLjMgMjAuOSA2MS42IDQ0LjkgODguMSA3MS40IiBzdHlsZT0iZmlsbDojNjA2Ii8+PC9zdmc+Cg==",
+      "nodes": [
+        {
+          "type": "mqtt.publish",
+          "label": "MQTT Publish",
+          "description": "Publish a message to an MQTT topic"
+        },
+        {
+          "type": "trigger.mqtt",
+          "label": "On MQTT message",
+          "description": "Start a run when a message arrives on an MQTT topic"
+        }
+      ],
+      "credentialTypes": [
+        "mqtt.connection"
+      ]
+    },
+    {
       "name": "@zerodot/mysql",
       "label": "MySQL",
       "summary": "Queries and rows in MySQL",
@@ -1257,6 +1354,29 @@
       ]
     },
     {
+      "name": "@zerodot/ntfy",
+      "label": "ntfy",
+      "summary": "Publish and read notifications in ntfy topics",
+      "description": "Publish notifications and read messages from ntfy topics. Use it to send push notifications and fetch cached topic messages.",
+      "version": "1.0.0",
+      "sdk": "^1.5",
+      "categories": [
+        "communication"
+      ],
+      "icon": "Notification03Icon",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbDpzcGFjZT0icHJlc2VydmUiIGlkPSJMYXllcl8xIiB4PSIwIiB5PSIwIiB2ZXJzaW9uPSIxLjEiIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48c3R5bGU+LnN0MXtmaWxsOiNmZmZ9PC9zdHlsZT48bGluZWFyR3JhZGllbnQgaWQ9IlNWR0lEXzFfIiB4MT0iMTE1LjA0NSIgeDI9IjE0Mi45MyIgeTE9IjUxMi43NDciIHkyPSI0OTEuNzQxIiBncmFkaWVudFRyYW5zZm9ybT0ibWF0cml4KDE1Ljg1ODQgMCAwIC0xNS44NTg0IC0xODE2LjI0NiA4MjAwLjE4KSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIG9mZnNldD0iMCIgc3R5bGU9InN0b3AtY29sb3I6IzM0ODg3OCIvPjxzdG9wIG9mZnNldD0iMSIgc3R5bGU9InN0b3AtY29sb3I6IzU2YmRhOCIvPjwvbGluZWFyR3JhZGllbnQ+PHBhdGggZD0iTTQ0MS44IDY0LjhIODQuN2MtMjQuNSAwLTQ0LjYgMTktNDQuNiA0Mi4xbC4zIDI4NS4zLTYuNyAzOC40IDk1LjYtMjguOGgzMTIuNGMyNC41IDAgNDQuNi0xOSA0NC42LTQyLjFWMTA2LjljLjEtMjMuMi0yMC00Mi4xLTQ0LjUtNDIuMSIgc3R5bGU9ImZpbGw6dXJsKCNTVkdJRF8xXykiLz48cGF0aCBkPSJNNzguMSAzMi43QzQwLjkgMzIuNyA5IDYyIDkgOTkuMmwuNCAzMTEuMi05LjQgNjkgMTI3LjEtMzMuOEg0NDNjMzcuMiAwIDY5LjEtMjkuMyA2OS4xLTY2LjVWOTkuMmMwLTM3LjItMzEuOS02Ni41LTY5LTY2LjV6bTAgNDYuOUg0NDNjMTMuMSAwIDIyLjEgOS41IDIyLjEgMTkuNlYzNzljMCAxMC05IDE5LjgtMjIuMSAxOS42SDEyMC4ybC02NC42IDE5LjUuNy0zLjgtLjQtMzE1LjFjMC0xMC4xIDkuMS0xOS42IDIyLjItMTkuNiIgY2xhc3M9InN0MSIvPjxwYXRoIGQ9Ik0xMTYuNCAzMTAuOXYtMzQuOGw3My4xLTM4LjdjMi40LTEuMiA0LjYtMi4xIDYuOC0yLjcgMi4zLS44IDQuNS0xLjQgNi4zLTEuOGw2LS42VjIzMHEtMy0uMy02LTEuMi0yLjg1LS42LTYuMy0xLjVjLTIuMi0uOC00LjUtMS44LTYuOC0zbC03My4xLTM4Ljd2LTM1LjFsMTEzIDYxLjV2MzcuNHoiIGNsYXNzPSJzdDEiLz48cGF0aCBkPSJNMTEwLjUgMTM5Ljd2NTAuNGw3Ni42IDQwLjYuNS4yLS41LjItNzYuNiA0MC42djUwLjFsOC4yLTQuNUwyMzUuMSAyNTR2LTQ2LjR6bTExLjggMjEuNyAxMDEuMiA1NS4xVjI0NWwtMTAxLjIgNTUuMXYtMTkuNGw2OS42LTM2LjguMS0uMWMxLjktMSAzLjgtMS43IDUuOC0yLjNoLjFsLjItLjFjMi4xLS43IDMuOS0xLjIgNS41LTEuNmwxMS4xLTEuMXYtMTUuMmwtNS40LS41Yy0xLjctLjItMy41LS41LTUuMS0xLjFoLS4ybC0uMi0uMWMtMi0uNC0zLjktLjktNS45LTEuNC0yLS43LTQtMS42LTUuOS0yLjZsLS4xLS4xLTY5LjYtMzYuN3ptMTUyLjMgMTM3LjRoMTIwLjd2MzIuNkgyNzQuNnoiIGNsYXNzPSJzdDEiLz48cGF0aCBkPSJNMjY4LjcgMjkyLjF2NDZoMTMyLjR2LTQ2em0xMS43IDEzLjRoMTA5djE5LjJoLTEwOXoiIGNsYXNzPSJzdDEiLz48L3N2Zz4K",
+      "nodes": [
+        {
+          "type": "ntfy.api",
+          "label": "ntfy",
+          "description": "Publish notifications and read messages from ntfy topics"
+        }
+      ],
+      "credentialTypes": [
+        "ntfy.credential"
+      ]
+    },
+    {
       "name": "@zerodot/openweather",
       "label": "OpenWeather",
       "summary": "Current weather, forecasts, and geocoding",
@@ -1299,6 +1419,29 @@
         }
       ],
       "credentialTypes": []
+    },
+    {
+      "name": "@zerodot/pinterest",
+      "label": "Pinterest",
+      "summary": "Pins, boards, and profile on Pinterest",
+      "description": "Create pins, manage boards, and read profile data on Pinterest. Use it to publish pins, list boards, and fetch account information.",
+      "version": "1.0.0",
+      "sdk": "^1.5",
+      "categories": [
+        "social"
+      ],
+      "icon": "PinterestIcon",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbDpzcGFjZT0icHJlc2VydmUiIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cGF0aCBkPSJNMjY3IDEzMWMwIDE0MS40LTExNC42IDI1Ni0yNTYgMjU2cy0yNTYtMTE0LjYtMjU2LTI1NiAxMTQuNi0yNTYgMjU2LTI1NlMyNjctMTAuNCAyNjcgMTMxIiBzdHlsZT0iZmlsbDojZmZmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNDUuMDM0IDEyNSkiLz48cGF0aCBkPSJNMTMzLTI0N0MtOC40LTI0Ny0xMjMtMTMyLjQtMTIzIDljMCAxMDguNSA2Ny41IDIwMS4yIDE2Mi43IDIzOC41LTIuMi0yMC4zLTQuMy01MS40LjktNzMuNSA0LjctMjAgMzAtMTI3LjIgMzAtMTI3LjJzLTcuNy0xNS4zLTcuNy0zOGMwLTM1LjYgMjAuNi02Mi4yIDQ2LjMtNjIuMiAyMS44IDAgMzIuNCAxNi40IDMyLjQgMzYuMSAwIDIyLTE0IDU0LjgtMjEuMiA4NS4yLTYgMjUuNSAxMi44IDQ2LjMgMzcuOSA0Ni4zIDQ1LjUgMCA4MC41LTQ4IDgwLjUtMTE3LjIgMC02MS4zLTQ0LTEwNC4yLTEwNi45LTEwNC4yQzU5LTEwNy4zIDE2LjMtNTIuNyAxNi4zIDMuOGMwIDIyIDguNSA0NS42IDE5LjEgNTguNCAyLjEgMi41IDIuNCA0LjggMS44IDcuMy0xLjkgOC4xLTYuMyAyNS41LTcuMSAyOS0xLjEgNC43LTMuNyA1LjctOC42IDMuNC0zMi0xNC45LTUyLTYxLjYtNTItOTkuMiAwLTgwLjggNTguNy0xNTQuOSAxNjkuMS0xNTQuOSA4OC44IDAgMTU3LjggNjMuMyAxNTcuOCAxNDcuOUMyOTYuNCA4NCAyNDAuOCAxNTUgMTYzLjYgMTU1Yy0yNS45IDAtNTAuMy0xMy41LTU4LjctMjkuNCAwIDAtMTIuOCA0OC45LTE1LjkgNjAuOS01LjggMjIuMi0yMS40IDUwLjEtMzEuOCA2Ny4xIDI0IDcuNCA0OS40IDExLjQgNzUuOCAxMS40IDE0MS40IDAgMjU2LTExNC42IDI1Ni0yNTZTMjc0LjMtMjQ3IDEzMy0yNDciIHN0eWxlPSJmaWxsOiNlNjAwMjMiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEyMy4wNDIgMjQ2Ljk5MikiLz48L3N2Zz4=",
+      "nodes": [
+        {
+          "type": "pinterest.api",
+          "label": "Pinterest",
+          "description": "Create pins, manage boards, and read profile data on Pinterest"
+        }
+      ],
+      "credentialTypes": [
+        "pinterest.accessToken"
+      ]
     },
     {
       "name": "@zerodot/plausible",
@@ -1434,6 +1577,29 @@
       ],
       "credentialTypes": [
         "postiz.api"
+      ]
+    },
+    {
+      "name": "@zerodot/reddit",
+      "label": "Reddit",
+      "summary": "Posts, search, subreddits, and profiles on Reddit",
+      "description": "Create posts, search content, and read subreddits and profiles on Reddit. Use it to publish posts, find discussions, and fetch Reddit data.",
+      "version": "1.0.0",
+      "sdk": "^1.5",
+      "categories": [
+        "social"
+      ],
+      "icon": "RedditIcon",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbDpzcGFjZT0icHJlc2VydmUiIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxLjQwNyAxLjQwNylzY2FsZSgyLjgxKSI+PGNpcmNsZSBjeD0iOTAuNiIgY3k9IjkwLjYiIHI9IjkxLjEiIHN0eWxlPSJmaWxsOiNmZjQ1MDAiLz48cGF0aCBkPSJNMTUxLjQgOTAuNmMtLjMtNy4zLTYuNC0xMy4xLTEzLjgtMTIuOC0zLjMuMS02LjQgMS40LTguNyAzLjctMTAuNC03LjEtMjIuNi0xMC45LTM1LjEtMTEuMmw1LjktMjguNCAxOS41IDQuMWMuNSA1IDUgOC42IDEwIDguMXM4LjYtNSA4LjEtMTAtNS04LjYtMTAtOC4xYy0yLjkuMy01LjUgMi02LjkgNC41TDk4LjEgMzZjLTEuNS0uMy0zIC42LTMuNCAyLjJMODggNjkuN2MtMTIuNy4yLTI1IDQuMS0zNS41IDExLjItNS4zLTUtMTMuOC00LjgtMTguOC42LTUgNS4zLTQuOCAxMy44LjYgMTguOHExLjUgMS41IDMuNiAyLjRjLS4xIDEuMy0uMSAyLjcgMCA0IDAgMjAuNCAyMy44IDM3IDUzLjEgMzdzNTMuMS0xNi42IDUzLjEtMzdjLjEtMS4zLjEtMi43IDAtNCA0LjUtMi4zIDcuNC03IDcuMy0xMi4xbS05MS4xIDkuMWMwLTUgNC4xLTkuMSA5LjEtOS4xczkuMSA0LjEgOS4xIDkuMS00LjEgOS4xLTkuMSA5LjFjLTUuMSAwLTkuMS00LTkuMS05LjFtNTIuOSAyNS40di0uNGMtNi41IDQuOS0xNC40IDcuNC0yMi41IDctOC4xLjMtMTYtMi4yLTIyLjUtNy0uOS0xLS43LTIuNi4zLTMuNS45LS43IDIuMi0uNyAzLjEgMCA1LjUgNCAxMi4yIDYgMTkgNS43IDYuOC40IDEzLjUtMS42IDE5LTUuNSAxLTEgMi42LTEgMy42IDAgMSAxLjEgMSAyLjggMCAzLjdtLTEuMy0xNS42aC0uNWwuMS0uM2MtNSAwLTkuMS00LjEtOS4xLTkuMXM0LjEtOS4xIDkuMS05LjEgOS4xIDQuMSA5LjEgOS4xYy4zIDUtMy42IDkuMi04LjcgOS40IiBzdHlsZT0iZmlsbDojZmZmIi8+PC9nPjwvc3ZnPgo=",
+      "nodes": [
+        {
+          "type": "reddit.api",
+          "label": "Reddit",
+          "description": "Post, search, and read content on Reddit"
+        }
+      ],
+      "credentialTypes": [
+        "reddit.accessToken"
       ]
     },
     {
@@ -1836,6 +2002,29 @@
       ],
       "credentialTypes": [
         "umami.account"
+      ]
+    },
+    {
+      "name": "@zerodot/uptime-kuma",
+      "label": "Uptime Kuma",
+      "summary": "Monitors, status, and notifications in Uptime Kuma",
+      "description": "Manage monitors, notifications, and status pages in Uptime Kuma. Use it to list monitors, read status, and work with your Uptime Kuma instance.",
+      "version": "1.0.0",
+      "sdk": "^1.5",
+      "categories": [
+        "developer"
+      ],
+      "icon": "Activity01Icon",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbDpzcGFjZT0icHJlc2VydmUiIHZpZXdCb3g9IjAgMCA2MjIgNjIyIj48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMjAgMzIwKSI+PGxpbmVhckdyYWRpZW50IGlkPSJhIiB4MT0iLTgyLjQwNCIgeDI9IjEyMS42NjYiIHkxPSIzOC4wNzciIHkyPSItMTU3LjI2MyIgZ3JhZGllbnRUcmFuc2Zvcm09Im1hdHJpeCgxIDAgMCAtMSAuMDAxIC0xNikiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBvZmZzZXQ9IjAiIHN0eWxlPSJzdG9wLWNvbG9yOiM1Y2RkOGIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0eWxlPSJzdG9wLWNvbG9yOiM4NmU2YTkiLz48L2xpbmVhckdyYWRpZW50PjxwYXRoIGQ9Ik0xNjEuNC05My40YzUzLjcgMTIyLjcgNTMuNyAxOTkuNyAwIDIzMC45LTgwLjUgNDYuNy0yOTAuNCA2MS0zNTAuOS0xMC45LTQwLjMtNDcuOS00MC4zLTEyMS4yIDAtMjIwIDQxLTY3LjUgOTkuMi0xMDEuMiAxNzQuNi0xMDEuMiA3NS41IDAgMTM0LjMgMzMuOCAxNzYuMyAxMDEuMnoiIHN0eWxlPSJmaWxsOnVybCgjYSk7c3Ryb2tlOiNmMmYyZjI7c3Ryb2tlLXdpZHRoOjIwMDtzdHJva2Utb3BhY2l0eTouNTEiLz48L2c+PC9zdmc+Cg==",
+      "nodes": [
+        {
+          "type": "uptime-kuma.api",
+          "label": "Uptime Kuma",
+          "description": "Read public status pages and send Push monitor heartbeats in Uptime Kuma"
+        }
+      ],
+      "credentialTypes": [
+        "uptime-kuma.server"
       ]
     },
     {
