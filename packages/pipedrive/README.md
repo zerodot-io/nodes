@@ -24,3 +24,4 @@ Create a **Pipedrive API Token** credential with:
 - `Get Many` supports **Return All** and handles both v2 cursor pagination and v1 offset pagination.
 - Lead IDs are UUID strings; deal, person, organization, activity, and note IDs are numeric.
 - The package icon is a temporary fallback SVG; replace it with the official Pipedrive icon when available.
+
