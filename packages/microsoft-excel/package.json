@@ -1,0 +1,54 @@
+{
+  "name": "@zerodot/microsoft-excel",
+  "version": "1.0.0",
+  "description": "Read and write data in Microsoft Excel workbooks via Microsoft Graph.",
+  "license": "AGPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zerodot-io/nodes.git",
+    "directory": "packages/microsoft-excel"
+  },
+  "keywords": [
+    "zerodot-node-package",
+    "productivity"
+  ],
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "exports": {
+    ".": "./dist/index.cjs"
+  },
+  "files": [
+    "dist",
+    "microsoft-excel.svg"
+  ],
+  "zerodot": {
+    "sdk": "^1.5",
+    "label": "Microsoft Excel",
+    "summary": "Read and write Excel workbooks via Microsoft Graph",
+    "categories": [
+      "productivity"
+    ]
+  },
+  "scripts": {
+    "build": "tsdown",
+    "check-types": "tsc -p tsconfig.json",
+    "test": "tsx --test src/*.test.ts",
+    "prepublishOnly": "pnpm run build"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {},
+  "peerDependencies": {
+    "@zerodot/node-sdk": "^1.5.0",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.5",
+    "@zerodot/node-sdk": "^1.5.0",
+    "tsdown": "0.23.2",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2",
+    "zod": "4.6.7"
+  }
+}
