@@ -10,7 +10,8 @@
   },
   "keywords": [
     "zerodot-node-package",
-    "monitoring"
+    "developer",
+    "analytics"
   ],
   "type": "module",
   "main": "./dist/index.cjs",
@@ -26,7 +27,8 @@
     "label": "Grafana",
     "summary": "Manage dashboards, folders, datasources, and annotations in Grafana",
     "categories": [
-      "monitoring"
+      "developer",
+      "analytics"
     ]
   },
   "scripts": {

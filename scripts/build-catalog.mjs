@@ -24,6 +24,7 @@ const categories = [
   { id: "media", label: "Media" },
   { id: "productivity", label: "Productivity" },
   { id: "social", label: "Social media" },
+  { id: "support", label: "Customer support" },
 ];
 const categoryIds = new Set(categories.map((category) => category.id));
 

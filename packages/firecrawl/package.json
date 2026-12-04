@@ -10,7 +10,8 @@
   },
   "keywords": [
     "zerodot-node-package",
-    "web"
+    "ai",
+    "developer"
   ],
   "type": "module",
   "main": "./dist/index.cjs",
@@ -26,7 +27,8 @@
     "label": "Firecrawl",
     "summary": "Scrape, crawl, map, and search the web with Firecrawl",
     "categories": [
-      "web"
+      "ai",
+      "developer"
     ]
   },
   "scripts": {

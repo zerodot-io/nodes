@@ -10,7 +10,7 @@
   },
   "keywords": [
     "zerodot-node-package",
-    "payments"
+    "commerce"
   ],
   "type": "module",
   "main": "./dist/index.cjs",
@@ -26,7 +26,7 @@
     "label": "PayPal",
     "summary": "Create orders, invoices, and payouts in PayPal",
     "categories": [
-      "payments"
+      "commerce"
     ]
   },
   "scripts": {

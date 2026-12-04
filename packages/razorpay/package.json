@@ -10,7 +10,7 @@
   },
   "keywords": [
     "zerodot-node-package",
-    "payments"
+    "commerce"
   ],
   "type": "module",
   "main": "./dist/index.cjs",
@@ -26,7 +26,7 @@
     "label": "Razorpay",
     "summary": "Manage payments and invoices in Razorpay",
     "categories": [
-      "payments"
+      "commerce"
     ]
   },
   "scripts": {

@@ -10,8 +10,7 @@
   },
   "keywords": [
     "zerodot-node-package",
-    "crm",
-    "sales"
+    "crm"
   ],
   "type": "module",
   "main": "./dist/index.cjs",
@@ -27,8 +26,7 @@
     "label": "Zoho CRM",
     "summary": "Manage leads, contacts, accounts, and deals in Zoho CRM",
     "categories": [
-      "crm",
-      "sales"
+      "crm"
     ]
   },
   "scripts": {
