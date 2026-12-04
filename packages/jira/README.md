@@ -22,4 +22,3 @@ Both credentials are tested with `GET /rest/api/3/myself`.
 - Issue search uses Jira enhanced JQL search (`/search/jql`) with token pagination.
 - Project and comment listing use classic `startAt`/`maxResults` pagination.
 - Description and comment body accept plain text and are converted to minimal Atlassian Document Format (ADF). Raw ADF document objects are also accepted when passed as JSON.
-
