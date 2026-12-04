@@ -7,6 +7,7 @@ Rules for AI agents that work in this repository.
 - Commands: `pnpm install`, `pnpm run lint`, `pnpm run check-types`, `pnpm test`, `pnpm run build`, `pnpm run check-labels`.
 - Use `packages/gmail/` as the reference for structure, code style, tests and README.
 - License header: `AGPL-3.0-only`.
+- `zerodot.categories` in package.json must use only the category IDs listed in `scripts/build-catalog.mjs`. Add a new category there only when none fits.
 
 ## Process
 - Use subagents, in batches of up to 5 nodes. Finish and verify a batch before starting the next.
@@ -40,7 +41,7 @@ Document only what the code does. Check every operation against the source. Writ
 Also add each package to the Nodes list in the root README.md, in alphabetical order.
 
 ## Quality rules
-Before any PR, these must pass: pnpm run lint, check-types, test, build, check-labels.
+Before any PR, these must pass: pnpm run lint, check-types, test, build, check-labels, catalog (after build; do not commit the changed catalog.json).
 Also fail the node if README.md is missing, or if `grep -E "<text|<image" packages/<name>/*.svg` matches.
 
 ## Git and PRs
