@@ -3,6 +3,7 @@
 Rules for AI agents that work in this repository.
 
 ## Repository
+
 - One package per node: `packages/<name>/`.
 - Commands: `pnpm install`, `pnpm run lint`, `pnpm run check-types`, `pnpm test`, `pnpm run build`, `pnpm run check-labels`.
 - Use `packages/gmail/` as the reference for structure, code style, tests and README.
@@ -10,12 +11,14 @@ Rules for AI agents that work in this repository.
 - `zerodot.categories` in package.json must use only the category IDs listed in `scripts/build-catalog.mjs`. Add a new category there only when none fits.
 
 ## Process
+
 - Use subagents, in batches of up to 5 nodes. Finish and verify a batch before starting the next.
 - Give each subagent its own git worktree and branch, and pass it the Icon, README and Quality rules below in full.
 - Skip nodes that already exist in packages/, and say which you skipped.
 - Use only the service's official API docs for endpoints, auth, scopes, pagination and limits. Don't guess. If there is no official public API, stop that node and ask me.
 
 ## Icon rules (strict)
+
 1. Look for the official logo as SVG, in this order:
    a. https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/<slug>.svg (browse https://dashboardicons.com/ to find the exact slug, e.g. microsoft-onedrive)
    b. https://cdn.jsdelivr.net/gh/selfhst/icons/svg/<slug>.svg
@@ -29,6 +32,7 @@ Rules for AI agents that work in this repository.
 7. Report a table: node, source URL, visual check result.
 
 ## README rules
+
 Every package needs README.md, at least as detailed as packages/gmail/README.md:
 - Title, logo <img> (48x48, raw GitHub URL), one-paragraph summary
 - Install
@@ -37,19 +41,23 @@ Every package needs README.md, at least as detailed as packages/gmail/README.md:
 - Triggers, if any: how they work, options, first-run behavior
 - Credentials: each type and ID, every field, which are secret, required scopes, numbered setup steps
 - License: AGPL-3.0-only
+
 Document only what the code does. Check every operation against the source. Write in short, plain sentences.
 Also add each package to the Nodes list in the root README.md, in alphabetical order.
 
 ## Quality rules
+
 Before any PR, these must pass: pnpm run lint, check-types, test, build, check-labels, catalog (after build; do not commit the changed catalog.json).
 Also fail the node if README.md is missing, or if `grep -E "<text|<image" packages/<name>/*.svg` matches.
 
 ## Git and PRs
+
 - One branch and one PR per node: branch feat/add-<name>-node, commit "feat(<name>): add <Label> node".
 - No model or tool attribution anywhere: no Co-Authored-By, no "Generated with", no session links, in commits or PRs.
 - Open the PRs, report them with CI status, then stop. Do not merge or tag until I say so.
 
 ## Release (only after I confirm the PRs are merged)
+
 - Never batch-tag or tag HEAD. For each package, find the commit that introduced it:
   git log --diff-filter=A --format=%H -- packages/<dir>/package.json | tail -1
 - Tag that exact commit as <dir>@<version>, matching packages/<dir>/package.json.
