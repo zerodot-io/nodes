@@ -1,0 +1,11 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+import { defineConfig } from "tsdown";
+
+export default defineConfig({
+  entry: ["src/index.ts"],
+  format: ["cjs"],
+  platform: "node",
+  dts: false,
+  clean: true,
+  deps: { neverBundle: ["@zerodot/node-sdk", "zod"] },
+});
