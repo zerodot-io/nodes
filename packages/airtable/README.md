@@ -20,3 +20,4 @@ Create an **Airtable Personal Access Token** credential with a personal access t
 - Create and Update accept record `fields` as an object. Set **Typecast** to let Airtable convert string values.
 - Delete removes a single record by record ID using repeated `records[]` query parameters.
 - Rate limits are retried on HTTP 429, respecting `Retry-After` when present.
+
