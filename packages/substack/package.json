@@ -1,8 +1,9 @@
 {
   "name": "@zerodot/substack",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Read publication metadata and posts from Substack via RSS.",
   "license": "AGPL-3.0-only",
+  "homepage": "https://github.com/zerodot-io/nodes/tree/main/packages/substack",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/zerodot-io/nodes.git",

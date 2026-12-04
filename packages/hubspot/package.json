@@ -1,8 +1,9 @@
 {
   "name": "@zerodot/hubspot",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Manage HubSpot contacts, companies, deals, tickets, engagements, and contact lists, and start a workflow when a HubSpot app webhook event happens. Use it for CRM sync and sales automation.",
   "license": "AGPL-3.0-only",
+  "homepage": "https://github.com/zerodot-io/nodes/tree/main/packages/hubspot",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/zerodot-io/nodes.git",

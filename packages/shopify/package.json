@@ -1,8 +1,9 @@
 {
   "name": "@zerodot/shopify",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Manage Shopify orders and products, and start a workflow when a store event happens, such as a new order or a product update. Use it for store sync and order automation.",
   "license": "AGPL-3.0-only",
+  "homepage": "https://github.com/zerodot-io/nodes/tree/main/packages/shopify",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/zerodot-io/nodes.git",

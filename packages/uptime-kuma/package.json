@@ -1,8 +1,9 @@
 {
   "name": "@zerodot/uptime-kuma",
-  "version": "1.0.0",
-  "description": "Manage monitors, notifications, and status pages in Uptime Kuma. Use it to list monitors, read status, and work with your Uptime Kuma instance.",
+  "version": "1.0.1",
+  "description": "Read public status pages and send Push monitor heartbeats in Uptime Kuma.",
   "license": "AGPL-3.0-only",
+  "homepage": "https://github.com/zerodot-io/nodes/tree/main/packages/uptime-kuma",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/zerodot-io/nodes.git",
@@ -24,7 +25,7 @@
   "zerodot": {
     "sdk": "^1.5",
     "label": "Uptime Kuma",
-    "summary": "Monitors, status, and notifications in Uptime Kuma",
+    "summary": "Public status pages and Push monitor heartbeats in Uptime Kuma",
     "categories": [
       "developer"
     ]

@@ -1,8 +1,9 @@
 {
   "name": "@zerodot/post-bridge",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Publish and schedule social media posts, upload media, manage social accounts, and read post results and analytics with Post Bridge.",
   "license": "AGPL-3.0-only",
+  "homepage": "https://github.com/zerodot-io/nodes/tree/main/packages/post-bridge",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/zerodot-io/nodes.git",

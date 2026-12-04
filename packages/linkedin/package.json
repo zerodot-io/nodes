@@ -1,8 +1,9 @@
 {
   "name": "@zerodot/linkedin",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Create posts, read profile info, and manage content on LinkedIn. Use it to publish updates and fetch the authenticated member profile.",
   "license": "AGPL-3.0-only",
+  "homepage": "https://github.com/zerodot-io/nodes/tree/main/packages/linkedin",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/zerodot-io/nodes.git",

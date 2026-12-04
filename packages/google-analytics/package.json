@@ -1,8 +1,9 @@
 {
   "name": "@zerodot/google-analytics",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Get reports and user activity from Google Analytics. Connect with Google sign-in.",
   "license": "AGPL-3.0-only",
+  "homepage": "https://github.com/zerodot-io/nodes/tree/main/packages/google-analytics",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/zerodot-io/nodes.git",

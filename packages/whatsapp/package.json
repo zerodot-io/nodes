@@ -1,8 +1,9 @@
 {
   "name": "@zerodot/whatsapp",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Send WhatsApp messages and templates, upload and manage media with the WhatsApp Business Cloud API, wait for a reply, and start a workflow on WhatsApp webhook events.",
   "license": "AGPL-3.0-only",
+  "homepage": "https://github.com/zerodot-io/nodes/tree/main/packages/whatsapp",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/zerodot-io/nodes.git",

@@ -1,8 +1,9 @@
 {
   "name": "@zerodot/mem0",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Add, search, list, update, and delete long-term memories with Mem0, keep persistent AI Agent memory, and give Mem0 tools to an AI Agent. Supports Mem0 Cloud and self-hosted OSS servers.",
   "license": "AGPL-3.0-only",
+  "homepage": "https://github.com/zerodot-io/nodes/tree/main/packages/mem0",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/zerodot-io/nodes.git",

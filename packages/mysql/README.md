@@ -21,6 +21,13 @@ Manual: install `@zerodot/mysql` where the web app and the worker run, and add i
 - Update rows in a table
 - Delete a table or rows (truncate, delete rows, or drop the table)
 
+**Expressions in Query.** The **Query** field of **Execute SQL** can use `{{ }}` expressions. An expression is not written into the SQL text. Its value is bound as a parameter, so an input value cannot change the SQL. An array gives one parameter for each element, and an empty array gives `NULL`. The `?` marks that you write take the **Query Parameters** in order. The driver escapes each value and the node puts it into the statement.
+
+- An expression cannot be inside quotes or a name, for example `'{{ $json.name }}'`. The run fails. Join the text in SQL instead.
+- An expression is a value. It cannot be a table name, a column name, or a keyword such as `DESC`.
+- Expressions in comments are ignored.
+- One exception: when the whole **Query** is one expression, such as `{{ $json.sql }}`, its value is run as SQL. Use this only for SQL that you trust.
+
 ## Credential
 
 **MySQL** (`mysql`): `host`, `port`, `database`, `user`, `password`, `ssl`, `allowUnauthorizedCerts`. The password is secret.

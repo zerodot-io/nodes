@@ -1,8 +1,9 @@
 {
   "name": "@zerodot/mongodb",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Find, insert, update, delete, and aggregate documents in a MongoDB collection. Use it to read and write the data of your app in MongoDB.",
   "license": "AGPL-3.0-only",
+  "homepage": "https://github.com/zerodot-io/nodes/tree/main/packages/mongodb",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/zerodot-io/nodes.git",

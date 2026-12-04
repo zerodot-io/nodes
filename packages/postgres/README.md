@@ -21,6 +21,13 @@ Manual: install `@zerodot/postgres` where the web app and the worker run, and ad
 - Update rows in a table
 - Delete a table or rows (truncate, delete rows, or drop the table)
 
+**Expressions in Query.** The **Query** field of **Execute SQL** can use `{{ }}` expressions. An expression is not written into the SQL text. Its value is bound as a parameter, so an input value cannot change the SQL. An array gives one parameter for each element, and an empty array gives `NULL`. The expression values are numbered after the **Query Parameters**: with two of them, the first expression is `$3`. Postgres can need a cast to find the type of a value, for example `{{ $json.count }}::int`. Dollar quotes count as quotes.
+
+- An expression cannot be inside quotes or a name, for example `'{{ $json.name }}'`. The run fails. Join the text in SQL instead.
+- An expression is a value. It cannot be a table name, a column name, or a keyword such as `DESC`.
+- Expressions in comments are ignored.
+- One exception: when the whole **Query** is one expression, such as `{{ $json.sql }}`, its value is run as SQL. Use this only for SQL that you trust.
+
 ### On new Postgres row (`trigger.postgres`)
 
 Checks a table on a timer (15 seconds to 1 day) and starts a run for each new row. A tracking column (default `id`) tells which rows are new.

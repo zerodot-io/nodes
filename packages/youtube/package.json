@@ -1,8 +1,9 @@
 {
   "name": "@zerodot/youtube",
-  "version": "1.0.0",
-  "description": "Search videos, read channel and video details, and manage playlists on YouTube. Use it to find videos, inspect channels, and work with the YouTube Data API.",
+  "version": "1.0.1",
+  "description": "Search videos, read channel and video details, and read playlists on YouTube. Use it to find videos, inspect channels, and work with the YouTube Data API.",
   "license": "AGPL-3.0-only",
+  "homepage": "https://github.com/zerodot-io/nodes/tree/main/packages/youtube",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/zerodot-io/nodes.git",

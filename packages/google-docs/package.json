@@ -1,8 +1,9 @@
 {
   "name": "@zerodot/google-docs",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Create and edit Google Docs documents. Get documents, insert text, replace text, and run batch updates.",
   "license": "AGPL-3.0-only",
+  "homepage": "https://github.com/zerodot-io/nodes/tree/main/packages/google-docs",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/zerodot-io/nodes.git",

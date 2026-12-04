@@ -1,8 +1,9 @@
 {
   "name": "@zerodot/technitium-dns",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Manage zones and DNS records in Technitium DNS Server. Use it to list, create, and delete zones, inspect zone options, and work with DNS records.",
   "license": "AGPL-3.0-only",
+  "homepage": "https://github.com/zerodot-io/nodes/tree/main/packages/technitium-dns",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/zerodot-io/nodes.git",

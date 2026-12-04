@@ -1,8 +1,9 @@
 {
   "name": "@zerodot/apify",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Run Apify Actors and tasks, get runs, dataset items, and key-value store records, fetch web pages, and start a workflow when a run of an Actor or task ends. Use it for web scraping and data extraction.",
   "license": "AGPL-3.0-only",
+  "homepage": "https://github.com/zerodot-io/nodes/tree/main/packages/apify",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/zerodot-io/nodes.git",

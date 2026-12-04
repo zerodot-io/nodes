@@ -1,8 +1,9 @@
 {
   "name": "@zerodot/postgres",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "description": "Run SQL queries on a Postgres database, or insert, update, select, and delete rows. Start a workflow when a new row appears or when Postgres sends a notification. Keep AI Agent memory, and store and search vectors with pgvector.",
   "license": "AGPL-3.0-only",
+  "homepage": "https://github.com/zerodot-io/nodes/tree/main/packages/postgres",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/zerodot-io/nodes.git",

@@ -1,8 +1,9 @@
 {
   "name": "@zerodot/strapi",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Manage Strapi entries, single types, media, users, roles, and authentication, and start a workflow on a Strapi webhook event. Use it to read and write the content of a headless CMS.",
   "license": "AGPL-3.0-only",
+  "homepage": "https://github.com/zerodot-io/nodes/tree/main/packages/strapi",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/zerodot-io/nodes.git",

@@ -1,8 +1,9 @@
 {
   "name": "@zerodot/grafana",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Manage dashboards, folders, datasources, and annotations in Grafana.",
   "license": "AGPL-3.0-only",
+  "homepage": "https://github.com/zerodot-io/nodes/tree/main/packages/grafana",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/zerodot-io/nodes.git",

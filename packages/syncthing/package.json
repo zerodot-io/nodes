@@ -1,8 +1,9 @@
 {
   "name": "@zerodot/syncthing",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Monitor and manage Syncthing. Use it to check system status, inspect folders and devices, and trigger folder rescans.",
   "license": "AGPL-3.0-only",
+  "homepage": "https://github.com/zerodot-io/nodes/tree/main/packages/syncthing",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/zerodot-io/nodes.git",

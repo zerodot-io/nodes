@@ -1,8 +1,9 @@
 {
   "name": "@zerodot/umami",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Read website analytics, manage websites, teams, goals, funnels, links, and pixels, and send events with Umami Cloud or a self-hosted Umami server. Use it to feed analytics into a workflow.",
   "license": "AGPL-3.0-only",
+  "homepage": "https://github.com/zerodot-io/nodes/tree/main/packages/umami",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/zerodot-io/nodes.git",

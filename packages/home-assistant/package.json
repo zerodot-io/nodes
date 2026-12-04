@@ -1,8 +1,9 @@
 {
   "name": "@zerodot/home-assistant",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Control and query Home Assistant. Use it to get states, call services, fire events, and render templates.",
   "license": "AGPL-3.0-only",
+  "homepage": "https://github.com/zerodot-io/nodes/tree/main/packages/home-assistant",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/zerodot-io/nodes.git",

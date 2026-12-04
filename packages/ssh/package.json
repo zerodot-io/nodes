@@ -1,8 +1,9 @@
 {
   "name": "@zerodot/ssh",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Run commands on a server over SSH, and list, download, upload, rename, and delete files over FTP and SFTP. Use it to manage servers and to move files.",
   "license": "AGPL-3.0-only",
+  "homepage": "https://github.com/zerodot-io/nodes/tree/main/packages/ssh",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/zerodot-io/nodes.git",

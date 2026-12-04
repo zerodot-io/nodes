@@ -1,8 +1,9 @@
 {
   "name": "@zerodot/mcp",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Call a tool on an MCP server over Streamable HTTP, and use the result in your workflow. Use it to connect to any service that has an MCP server.",
   "license": "AGPL-3.0-only",
+  "homepage": "https://github.com/zerodot-io/nodes/tree/main/packages/mcp",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/zerodot-io/nodes.git",

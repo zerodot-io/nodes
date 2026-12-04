@@ -1,8 +1,9 @@
 {
   "name": "@zerodot/penpot",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Manage teams, projects, and files in Penpot.",
   "license": "AGPL-3.0-only",
+  "homepage": "https://github.com/zerodot-io/nodes/tree/main/packages/penpot",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/zerodot-io/nodes.git",

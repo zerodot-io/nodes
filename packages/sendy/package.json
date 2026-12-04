@@ -1,8 +1,9 @@
 {
   "name": "@zerodot/sendy",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Subscribe and manage Sendy subscribers, check subscription status and active subscriber counts, and create campaigns through a self-hosted Sendy installation.",
   "license": "AGPL-3.0-only",
+  "homepage": "https://github.com/zerodot-io/nodes/tree/main/packages/sendy",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/zerodot-io/nodes.git",
