@@ -56,9 +56,37 @@
     {
       "id": "social",
       "label": "Social media"
+    },
+    {
+      "id": "support",
+      "label": "Customer support"
     }
   ],
   "packages": [
+    {
+      "name": "@zerodot/activecampaign",
+      "label": "ActiveCampaign",
+      "summary": "Manage contacts, deals, accounts, tags, and lists in ActiveCampaign",
+      "description": "Manage contacts, deals, accounts, tags, and lists in ActiveCampaign.",
+      "version": "1.0.0",
+      "sdk": "^1.5",
+      "categories": [
+        "crm",
+        "marketing"
+      ],
+      "icon": "UserGroupIcon",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwMDRDRkYiLz4KICA8dGV4dCB4PSIzMiIgeT0iMzYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0id2hpdGUiPkFDPC90ZXh0Pgo8L3N2Zz4K",
+      "nodes": [
+        {
+          "type": "activecampaign.api",
+          "label": "ActiveCampaign",
+          "description": "Manage contacts, deals, accounts, tags, and lists in ActiveCampaign."
+        }
+      ],
+      "credentialTypes": [
+        "activecampaign.api"
+      ]
+    },
     {
       "name": "@zerodot/ai",
       "label": "AI",
@@ -296,6 +324,29 @@
       ]
     },
     {
+      "name": "@zerodot/airtable",
+      "label": "Airtable",
+      "summary": "Create and manage records in Airtable bases",
+      "description": "Work with Airtable records. List, get, create, update, and delete records in your bases.",
+      "version": "1.0.0",
+      "sdk": "^1.5",
+      "categories": [
+        "productivity"
+      ],
+      "icon": "Database01Icon",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbDpzcGFjZT0icHJlc2VydmUiIHNoYXBlLXJlbmRlcmluZz0iZ2VvbWV0cmljUHJlY2lzaW9uIiB2aWV3Qm94PSIwIDQxLjggNTEyIDQyOC40Ij48cGF0aCBkPSJtMjI4LjYgNDcuMi0xOTAuOSA3OWMtMTAuNiA0LjQtMTAuNSAxOS41LjIgMjMuN2wxOTEuNyA3NmMxNi44IDYuNyAzNS42IDYuNyA1Mi40IDBsMTkxLjctNzZjMTAuNy00LjIgMTAuOC0xOS4zLjItMjMuN0wyODMgNDcuMmMtMTcuNC03LjItMzctNy4yLTU0LjQgMCIgc3R5bGU9ImZpbGw6I2ZjYjQwMCIvPjxwYXRoIGQ9Ik0yNzIuOCAyNjcuNXYxODkuOWMwIDkgOS4xIDE1LjIgMTcuNSAxMS45bDIxMy42LTgyLjljNC45LTEuOSA4LjEtNi42IDguMS0xMS45VjE4NC42YzAtOS05LjEtMTUuMi0xNy41LTExLjlsLTIxMy42IDgyLjljLTQuOSAxLjktOC4xIDYuNi04LjEgMTEuOSIgc3R5bGU9ImZpbGw6IzE4YmZmZiIvPjxwYXRoIGQ9Im0yMjIuOSAyNzcuMy02My40IDMwLjYtNi40IDMuMS0xMzMuOCA2NC4xQzEwLjggMzc5LjIgMCAzNzMgMCAzNjMuNlYxODUuNGMwLTMuNCAxLjctNi40IDQuMS04LjYgMS0xIDIuMS0xLjggMy4yLTIuNCAzLjItMS45IDcuOC0yLjQgMTEuNi0uOWwyMDIuOSA4MC40YzEwLjQgNC4xIDExLjIgMTguNSAxLjEgMjMuNCIgc3R5bGU9ImZpbGw6I2Y4MmI2MCIvPjxwYXRoIGQ9Im0yMjIuOSAyNzcuMy02My40IDMwLjZMNC4xIDE3Ni44YzEtMSAyLjEtMS44IDMuMi0yLjQgMy4yLTEuOSA3LjgtMi40IDExLjYtLjlsMjAyLjkgODAuNGMxMC40IDQuMSAxMS4yIDE4LjUgMS4xIDIzLjQiIHN0eWxlPSJvcGFjaXR5Oi4yOSIvPjwvc3ZnPg==",
+      "nodes": [
+        {
+          "type": "airtable.api",
+          "label": "Airtable",
+          "description": "List, get, create, update, and delete records in Airtable bases"
+        }
+      ],
+      "credentialTypes": [
+        "airtable.personalAccessToken"
+      ]
+    },
+    {
       "name": "@zerodot/apify",
       "label": "Apify",
       "summary": "Actors, tasks, runs, datasets, records, and run events",
@@ -322,6 +373,53 @@
       "credentialTypes": [
         "apify.apiKey",
         "apify.oauth2"
+      ]
+    },
+    {
+      "name": "@zerodot/asana",
+      "label": "Asana",
+      "summary": "Create and manage tasks and projects in Asana",
+      "description": "Create and manage tasks and projects in Asana.",
+      "version": "1.0.0",
+      "sdk": "^1.5",
+      "categories": [
+        "productivity"
+      ],
+      "icon": "CheckmarkSquare02Icon",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ijc4MS4zNiAwIDk0NC44OSA4NzMuMzgiPjxyYWRpYWxHcmFkaWVudCBpZD0iYSIgY3g9Ijk0My45OTIiIGN5PSIxMjIxLjQxNiIgcj0iLjY2MyIgZ3JhZGllbnRUcmFuc2Zvcm09Im1hdHJpeCg5NDQuODkzNCAwIDAgLTg3My4zNzcyIC04OTA3MTcuODc1IDEwNjcyMzQuNzUpIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZiOTAwIi8+PHN0b3Agb2Zmc2V0PSIuNiIgc3RvcC1jb2xvcj0iI2Y5NWQ4ZiIvPjxzdG9wIG9mZnNldD0iLjk5OSIgc3RvcC1jb2xvcj0iI2Y5NTM1MyIvPjwvcmFkaWFsR3JhZGllbnQ+PHBhdGggZmlsbD0idXJsKCNhKSIgZD0iTTE1MjAuNzY2IDQ2Mi4zNzFjLTExMy41MDggMC0yMDUuNTA4IDkyLTIwNS41MDggMjA1LjQ4OCAwIDExMy40OTkgOTIgMjA1LjUxOCAyMDUuNTA4IDIwNS41MTggMTEzLjQ4OSAwIDIwNS40ODgtOTIuMDE5IDIwNS40ODgtMjA1LjUxOCAwLTExMy40ODgtOTEuOTk5LTIwNS40ODgtMjA1LjQ4OC0yMDUuNDg4bS01MzMuOTA3LjAxYy0xMTMuNDg5LjAxLTIwNS40OTggOTEuOTktMjA1LjQ5OCAyMDUuNDg4IDAgMTEzLjQ4OSA5Mi4wMDkgMjA1LjQ5OCAyMDUuNDk4IDIwNS40OTggMTEzLjQ5OCAwIDIwNS41MDgtOTIuMDA5IDIwNS41MDgtMjA1LjQ5OCAwLTExMy40OTktOTIuMDEtMjA1LjQ4OC0yMDUuNTE4LTIwNS40ODh6bTQ3Mi40NDctMjU2Ljg4M2MwIDExMy40ODktOTEuOTk5IDIwNS41MTgtMjA1LjQ4OCAyMDUuNTE4LTExMy41MDggMC0yMDUuNTA4LTkyLjAyOS0yMDUuNTA4LTIwNS41MThTMTE0MC4zMSAwIDEyNTMuODE3IDBjMTEzLjQ4OSAwIDIwNS40NzkgOTIuMDA5IDIwNS40NzkgMjA1LjQ5OHoiLz48L3N2Zz4=",
+      "nodes": [
+        {
+          "type": "asana.api",
+          "label": "Asana",
+          "description": "Create and manage tasks and projects in Asana"
+        }
+      ],
+      "credentialTypes": [
+        "asana.pat",
+        "asana.oauth2"
+      ]
+    },
+    {
+      "name": "@zerodot/baserow",
+      "label": "Baserow",
+      "summary": "Manage rows and tables in Baserow",
+      "description": "Create and manage rows, tables, and fields in Baserow.",
+      "version": "1.0.0",
+      "sdk": "^1.5",
+      "categories": [
+        "database"
+      ],
+      "icon": "Database01Icon",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbDpzcGFjZT0icHJlc2VydmUiIGlkPSJXYXJzdHdhXzEiIHg9IjAiIHk9IjAiIHZlcnNpb249IjEuMSIgdmlld0JveD0iMCAwIDUxMiA1MTIiPjxzdHlsZT4uc3Qwe2ZpbGw6IzRkNjhjNH0uc3Qye2ZpbGw6IzJiYzNmMX08L3N0eWxlPjxwYXRoIGQ9Ik0yOTEuOCA1MTJIMjcuNUMxMi4zIDUxMiAwIDQ5OS43IDAgNDg0LjVWNDEzYzAtMTUuMiAxMi4zLTI3LjUgMjcuNS0yNy41aDI2NC4yYzE1LjIgMCAyNy41IDEyLjMgMjcuNSAyNy41djcxLjVjLjEgMTUuMi0xMi4yIDI3LjUtMjcuNCAyNy41IiBjbGFzcz0ic3QwIi8+PHBhdGggZD0iTTQ4NC41IDMxOS4zaC00NTdDMTIuMyAzMTkuMyAwIDMwNyAwIDI5MS44di03MS41YzAtMTUuMiAxMi4zLTI3LjUgMjcuNS0yNy41aDQ1N2MxNS4yIDAgMjcuNSAxMi4zIDI3LjUgMjcuNXY3MS41YzAgMTUuMi0xMi4zIDI3LjUtMjcuNSAyNy41IiBzdHlsZT0iZmlsbDojNTE5MGVmIi8+PHBhdGggZD0iTTQ4NC41IDEyNi42SDIyMC4yYy0xNS4yIDAtMjcuNS0xMi4zLTI3LjUtMjcuNVYyNy41QzE5Mi43IDEyLjMgMjA1IDAgMjIwLjIgMGgyNjQuMkM0OTkuNyAwIDUxMiAxMi4zIDUxMiAyNy41Vjk5YzAgMTUuMy0xMi4zIDI3LjYtMjcuNSAyNy42IiBjbGFzcz0ic3QyIi8+PHBhdGggZD0iTTQ4NC41IDUxMkg0MTNjLTE1LjIgMC0yNy41LTEyLjMtMjcuNS0yNy41VjQxM2MwLTE1LjIgMTIuMy0yNy41IDI3LjUtMjcuNWg3MS41YzE1LjIgMCAyNy41IDEyLjMgMjcuNSAyNy41djcxLjVjMCAxNS4yLTEyLjMgMjcuNS0yNy41IDI3LjUiIGNsYXNzPSJzdDAiLz48cGF0aCBkPSJNMjcuNSAwSDk5YzE1LjIgMCAyNy41IDEyLjMgMjcuNSAyNy41Vjk5YzAgMTUuMi0xMi4zIDI3LjUtMjcuNSAyNy41SDI3LjVDMTIuMyAxMjYuNiAwIDExNC4zIDAgOTkuMVYyNy41QzAgMTIuMyAxMi4zIDAgMjcuNSAwIiBjbGFzcz0ic3QyIi8+PC9zdmc+",
+      "nodes": [
+        {
+          "type": "baserow.api",
+          "label": "Baserow",
+          "description": "Create and manage rows, tables, and fields in Baserow"
+        }
+      ],
+      "credentialTypes": [
+        "baserow.databaseToken"
       ]
     },
     {
@@ -423,6 +521,30 @@
       ]
     },
     {
+      "name": "@zerodot/brevo",
+      "label": "Brevo",
+      "summary": "Manage contacts and send transactional emails in Brevo",
+      "description": "Manage contacts and send transactional emails in Brevo.",
+      "version": "1.0.0",
+      "sdk": "^1.5",
+      "categories": [
+        "marketing",
+        "email"
+      ],
+      "icon": "Mail01Icon",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjE4IDAgNDc0LjUzIDUwOS40OSI+PHBhdGggZmlsbD0iIzAwOTJGRiIgZD0iTTQ3My43MjIgMTI3LjQ2NGMtMTguMDI3LTMxLjkwMS00OC4yNzItNTUuMjE1LTgzLjg2NS02NC42NDdhMTQyIDE0MiAwIDAgMC0yMi40NzEtMy44ODVDMzQyLjA2NSAyMi4wNiAzMDAuMDI2IDAgMjU1LjA4IDBjLTQ0Ljk0NCAwLTg2Ljk4MyAyMi4wNi0xMTIuMzA0IDU4LjkzMkM5OC4xNTcgNjMuMTQyIDU4LjQgODguNjggMzYuMjQgMTI3LjM2NWExMzkuMDggMTM5LjA4IDAgMCAwLTUuMzE2IDEyNy40MDIgMTM5LjY3IDEzOS42NyAwIDAgMCA1LjMxNiAxMjcuMTA0YzE4LjA1MyAzMS44NzkgNDguMjg3IDU1LjE4NCA4My44NjUgNjQuNjQ3YTEzMCAxMzAgMCAwIDAgMjIuOTczIDMuODg1YzI1LjI2MSAzNi45NTggNjcuMzIyIDU5LjA4NyAxMTIuMzA0IDU5LjA4N3M4Ny4wNDMtMjIuMTMgMTEyLjMwNS01OS4wODdjNDQuNjM4LTQuMTYxIDg0LjQxNC0yOS43MSAxMDYuNTM2LTY4LjQzM2ExMzguNTkgMTM4LjU5IDAgMCAwIDUuMzE3LTEyNy40MDIgMTM5LjM4IDEzOS4zOCAwIDAgMC01LjgxOC0xMjcuMTA0bS0zMy44NjEgMjAuMTRjMTAuOCAxOC44OSAxNC44OCA0MC43NjkgMTEuNiA2Mi4xODZhMTQwLjMgMTQwLjMgMCAwIDAtMjQuMDE1LTE3LjU2OGMtMzEuNzc3LTE4LjQyMy02OS43ODctMjMuNDk3LTEwNS40MjgtMTQuMDc0LTIxLjY3NCA1LjcyMi00MS42MTIgMTYuNTEtNTguMTA3IDMxLjQ0Mi02LjA5My0zOC41MDYgMTIuMjcxLTc2Ljc4MyA0Ni40MDQtOTYuNzIyIDIxLjQwMy0xMi42MSA0Ny4wOS0xNi4yMSA3MS4yMzUtOS45ODEgMjQuODE1IDYuNTMzIDQ1Ljg2IDIyLjY3MyA1OC4zMSA0NC43MTdNMjU0LjgxMyA0NC45NTVjMjEuMTUzLjExNyA0MS42MTIgNy41MiA1Ny44OTIgMjAuOTQ4YTE0MC4yIDE0MC4yIDAgMCAwLTI3LjI3MiAxMi4wNGMtNTAuODQzIDMwLjE5My03Ni42MDUgODkuMzAyLTYzLjk5NiAxNDYuODMyLTM1LjQ4Ni0xNC4zMy01OC42NjYtNDguNjQ4LTU4LjU4MS04Ni43MjktLjIyLTUwLjgwNyA0MC44NTgtOTIuMjYgOTEuOTU3LTkyLjc5N3pNNzEuMDc1IDE0OS44OTNjMTAuNzYzLTE4LjE0OCAyNy41OTUtMzIuMjQ5IDQ3Ljc1Mi00MC4wMDNhMTM0LjMgMTM0LjMgMCAwIDAtMy40NTUgMjkuMzQyYy0uMTc0IDU4Ljk1MiAzOS4xOTMgMTExLjI3NCA5Ny40MzMgMTI5LjQ5NS0xMC4zNzYgOC4zNi0yMi41MDYgMTQuNDY2LTM1LjU2IDE3Ljg5OC0yNC4wMzcgNi4yNi00OS42ODMgMi45MS03MS4xMTgtOS4yOTEtNDUuOTAzLTI2LjA4Ny02MS43MDYtODIuNzI0LTM1LjU2LTEyNy40NDF6bS0uNDU4IDIxMS45MDFjLTEwLjgyLTE4Ljg1LTE0Ljg3LTQwLjcxNi0xMS41MDMtNjIuMDk0YTE0NSAxNDUgMCAwIDAgMjMuOTIyIDE3LjU3YzIxLjA5NiAxMi4yIDQ1LjEzNiAxOC42NDYgNjkuNjI3IDE4LjY2OGExNDIuNSAxNDIuNSAwIDAgMCAzNS44MzEtNC42OTJjMjEuNjktNS43IDQxLjY0LTE2LjQ5MyA1OC4xMjUtMzEuNDQ2IDYuMDcyIDM4LjUxMS0xMi4yMzkgNzYuNzkzLTQ2LjMxNiA5Ni44MzUtMjEuNDE3IDEyLjU5LTQ3LjEwMiAxNi4xODgtNzEuMjU2IDkuOTgzLTI1LjAxOS02LjMzMS00Ni4zMTItMjIuNDE3LTU4LjkzOS00NC41MjR6bTE4NS4xMiAxMDIuNTQ2Yy0yMS4xOTQtLjEzMS00MS42NzctNy42MDEtNTcuOTE3LTIxLjEyMWExMzQgMTM0IDAgMCAwIDI3LjI4NC0xMS44MzJjNTAuODY1LTMwLjE2IDc2LjYzOC04OS4yMDQgNjQuMDI0LTE0Ni42NzIgNDEuMjY3IDE2LjcxMyA2NS4wNTUgNTkuODggNTYuOTc1IDEwMy4zOTItOC4wOCA0My41MS00NS44MDkgNzUuNDIxLTkwLjM2NiA3Ni40Mjh6bTE3NC41Ni0xMDQuNzgxYy0xMC4zNjUgMTguMjMtMjYuNzMgMzIuMzY4LTQ2LjM1IDQwLjA0MWExMzIuMyAxMzIuMyAwIDAgMCAzLjM1My0yOS4zN2MuMTM4LTU4Ljk5OS0zOC4wNjMtMTExLjM1NS05NC41NzUtMTI5LjYyYTkxLjQ1IDkxLjQ1IDAgMCAxIDM0LjUxNi0xNy45MTVjMjMuNDAxLTYuMDg2IDQ4LjI4NS0yLjU1NyA2OS4wMzMgOS43OSA0NC4yNjMgMjYuMjY4IDU5LjM1OCA4Mi43NzggMzQuMDI0IDEyNy4zNjh6Ii8+PC9zdmc+",
+      "nodes": [
+        {
+          "type": "brevo.api",
+          "label": "Brevo",
+          "description": "Manage contacts and send transactional emails in Brevo"
+        }
+      ],
+      "credentialTypes": [
+        "brevo.apiKey"
+      ]
+    },
+    {
       "name": "@zerodot/buffer",
       "label": "Buffer",
       "summary": "Posts, scheduling, ideas, tags, and channels with Buffer",
@@ -516,6 +638,29 @@
       ]
     },
     {
+      "name": "@zerodot/cloudinary",
+      "label": "Cloudinary",
+      "summary": "Upload and manage assets in Cloudinary",
+      "description": "Upload and manage assets in Cloudinary.",
+      "version": "1.0.0",
+      "sdk": "^1.5",
+      "categories": [
+        "media"
+      ],
+      "icon": "CloudUploadIcon",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMzNDQ4QzUiLz4KICA8dGV4dCB4PSIzMiIgeT0iMzYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0id2hpdGUiPkNMRDwvdGV4dD4KPC9zdmc+Cg==",
+      "nodes": [
+        {
+          "type": "cloudinary.asset",
+          "label": "Cloudinary",
+          "description": "Upload and manage assets in Cloudinary"
+        }
+      ],
+      "credentialTypes": [
+        "cloudinary.api"
+      ]
+    },
+    {
       "name": "@zerodot/contentful",
       "label": "Contentful",
       "summary": "Entries, assets, content types, and webhook events from the Delivery, Preview, and Management APIs",
@@ -542,6 +687,76 @@
       "credentialTypes": [
         "contentful.deliveryApi",
         "contentful.managementApi"
+      ]
+    },
+    {
+      "name": "@zerodot/convertkit",
+      "label": "ConvertKit",
+      "summary": "Manage subscribers, tags, forms, and broadcasts in Kit",
+      "description": "Manage subscribers, tags, forms, and broadcasts in Kit.",
+      "version": "1.0.0",
+      "sdk": "^1.5",
+      "categories": [
+        "marketing",
+        "email"
+      ],
+      "icon": "Mail01Icon",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiNGQjY5NzAiLz4KICA8dGV4dCB4PSIzMiIgeT0iMzYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0id2hpdGUiPkNLPC90ZXh0Pgo8L3N2Zz4K",
+      "nodes": [
+        {
+          "type": "convertkit.api",
+          "label": "ConvertKit",
+          "description": "Manage subscribers, tags, forms, and broadcasts in Kit"
+        }
+      ],
+      "credentialTypes": [
+        "convertkit.apiKey"
+      ]
+    },
+    {
+      "name": "@zerodot/convex",
+      "label": "Convex",
+      "summary": "Run Convex functions",
+      "description": "Run queries, mutations, and actions in Convex.",
+      "version": "1.0.0",
+      "sdk": "^1.5",
+      "categories": [
+        "database"
+      ],
+      "icon": "Database01Icon",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGZpbGw9Im5vbmUiIHZpZXdCb3g9IjMxIDMxLjUgMTIyIDEyNSI+CjxwYXRoIGQ9Ik0xMDguMDkyIDEzMC4wMjFDMTI2LjI1OCAxMjguMDAzIDE0My4zODUgMTE4LjMyMyAxNTIuODE1IDEwMi4xNjdDMTQ4LjM0OSAxNDIuMTI4IDEwNC42NTMgMTY3LjM4NSA2OC45ODU4IDE1MS44NzhDNjUuNjk5MiAxNTAuNDUzIDYyLjg3MDIgMTQ4LjA4MiA2MC45Mjg4IDE0NS4wMzRDNTIuOTEzNCAxMzIuNDQ4IDUwLjI3ODYgMTE2LjQzMyA1NC4wNjQ0IDEwMS44OTlDNjQuODgxIDEyMC41NjcgODYuODc0OCAxMzIuMDEgMTA4LjA5MiAxMzAuMDIxWiIgZmlsbD0iI0YzQjAxQyIvPgo8cGF0aCBkPSJNNTMuNDAxMiA5MC4xNzM1QzQ2LjAzNzUgMTA3LjE5MSA0NS43MTg2IDEyNy4xMTQgNTQuNzQ2MyAxNDMuNTFDMjIuOTc1OSAxMTkuNjA4IDIzLjMyMjYgNjguNDU3OCA1NC4zNTggNDQuNzk0OUM1Ny4yMjg2IDQyLjYwNzggNjAuNjQgNDEuMzA5NyA2NC4yMTc4IDQxLjExMjFDNzguOTMxMiA0MC4zMzYgOTMuODgwNCA0Ni4wMjI1IDEwNC4zNjQgNTYuNjE5M0M4My4wNjM3IDU2LjgzMSA2Mi4zMTggNzAuNDc1NiA1My40MDEyIDkwLjE3MzVaIiBmaWxsPSIjOEQyNjc2Ii8+CjxwYXRoIGQ9Ik0xMTQuNjM3IDYxLjg1NTJDMTAzLjg5IDQ2Ljg3MDEgODcuMDY4NiAzNi42Njg0IDY4LjYzODcgMzYuMzU4QzEwNC4yNjQgMjAuMTg3NiAxNDguMDg1IDQ2LjQwNDUgMTUyLjg1NiA4NS4xNjU0QzE1My4zIDg4Ljc2MzUgMTUyLjcxNyA5Mi40MzIyIDE1MS4xMjIgOTUuNjc3NUMxNDQuNDY2IDEwOS4xOTUgMTMyLjEyNCAxMTkuNjc5IDExNy43MDIgMTIzLjU1OUMxMjguMjY5IDEwMy45NiAxMjYuOTY1IDgwLjAxNTEgMTE0LjYzNyA2MS44NTUyWiIgZmlsbD0iI0VFMzQyRiIvPgo8L3N2Zz4=",
+      "nodes": [
+        {
+          "type": "convex.api",
+          "label": "Convex",
+          "description": "Run queries, mutations, and actions in Convex"
+        }
+      ],
+      "credentialTypes": [
+        "convex.connection"
+      ]
+    },
+    {
+      "name": "@zerodot/crisp",
+      "label": "Crisp",
+      "summary": "Manage conversations, messages, and people in Crisp",
+      "description": "Manage conversations, messages, and people in Crisp.",
+      "version": "1.0.0",
+      "sdk": "^1.5",
+      "categories": [
+        "support"
+      ],
+      "icon": "Message01Icon",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxOTcyRjUiLz4KICA8dGV4dCB4PSIzMiIgeT0iMzYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0id2hpdGUiPkNSPC90ZXh0Pgo8L3N2Zz4K",
+      "nodes": [
+        {
+          "type": "crisp.api",
+          "label": "Crisp",
+          "description": "Manage conversations, messages, and people in Crisp"
+        }
+      ],
+      "credentialTypes": [
+        "crisp.api"
       ]
     },
     {
@@ -681,6 +896,76 @@
       ]
     },
     {
+      "name": "@zerodot/drip",
+      "label": "Drip",
+      "summary": "Manage subscribers, tags, events, campaigns, and workflows in Drip",
+      "description": "Manage subscribers, tags, events, campaigns, and workflows in Drip.",
+      "version": "1.0.0",
+      "sdk": "^1.2",
+      "categories": [
+        "marketing",
+        "email"
+      ],
+      "icon": "Mail01Icon",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiM5MDM1RTciLz4KICA8dGV4dCB4PSIzMiIgeT0iMzYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0id2hpdGUiPkRSSVA8L3RleHQ+Cjwvc3ZnPgo=",
+      "nodes": [
+        {
+          "type": "drip.api",
+          "label": "Drip",
+          "description": "Manage subscribers, tags, events, campaigns, and workflows in Drip"
+        }
+      ],
+      "credentialTypes": [
+        "drip.apiToken"
+      ]
+    },
+    {
+      "name": "@zerodot/dropbox",
+      "label": "Dropbox",
+      "summary": "Manage files and folders in Dropbox",
+      "description": "Manage files and folders in Dropbox.",
+      "version": "1.0.0",
+      "sdk": "^1.5",
+      "categories": [
+        "files"
+      ],
+      "icon": "CloudIcon",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbDpzcGFjZT0icHJlc2VydmUiIHZpZXdCb3g9IjAgMTcuNSA1MTIgNDc3LjEiPjxwYXRoIGQ9Ik0xNTAuOSAxNy41IDAgMTE1LjNsMTA1LjEgODQuNUwyNTYgMTA1Ljd6TTAgMjgybDE1MC45IDk5TDI1NiAyOTIuOGwtMTUwLjktOTN6bTI1NiAxMC44TDM2Mi4zIDM4MSA1MTIgMjgzLjJsLTEwMy44LTgzLjNjMC0uMS0xNTIuMiA5Mi45LTE1Mi4yIDkyLjltMjU2LTE3Ny41TDM2Mi4zIDE3LjUgMjU2IDEwNS43bDE1Mi4yIDk0LjJ6TTI1Ny4yIDMxMi4ybC0xMDYuMyA4OC4yLTQ0LjctMzAuMlY0MDRsMTUwLjkgOTAuNkw0MDggNDA0di0zMy44bC00NS45IDMwLjJjLjItLjEtMTA0LjktODguMi0xMDQuOS04OC4yIiBzdHlsZT0iZmlsbDojMDA3ZWU1Ii8+PC9zdmc+",
+      "nodes": [
+        {
+          "type": "dropbox.api",
+          "label": "Dropbox",
+          "description": "Manage files and folders in Dropbox"
+        }
+      ],
+      "credentialTypes": [
+        "dropbox.oauth2"
+      ]
+    },
+    {
+      "name": "@zerodot/duckdb",
+      "label": "DuckDB",
+      "summary": "Queries and rows in DuckDB",
+      "description": "Run SQL queries on DuckDB.",
+      "version": "1.0.0",
+      "sdk": "^1.5",
+      "categories": [
+        "database"
+      ],
+      "icon": "Database01Icon",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiNGRkYwMDAiLz4KICA8dGV4dCB4PSIzMiIgeT0iMzYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzExMTExMSI+RERCPC90ZXh0Pgo8L3N2Zz4K",
+      "nodes": [
+        {
+          "type": "duckdb.database",
+          "label": "DuckDB",
+          "description": "Run SQL queries on DuckDB"
+        }
+      ],
+      "credentialTypes": [
+        "duckdb"
+      ]
+    },
+    {
       "name": "@zerodot/edit-image",
       "label": "Edit Image",
       "summary": "Resize, crop, rotate, and convert images",
@@ -700,6 +985,52 @@
         }
       ],
       "credentialTypes": []
+    },
+    {
+      "name": "@zerodot/elasticsearch",
+      "label": "Elasticsearch",
+      "summary": "Index and search documents in Elasticsearch",
+      "description": "Index, search, and manage documents in Elasticsearch.",
+      "version": "1.0.0",
+      "sdk": "^1.5",
+      "categories": [
+        "database"
+      ],
+      "icon": "Database01Icon",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNTAwIiBoZWlnaHQ9IjI1MDAiIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaW5ZTWluIG1lZXQiIHZpZXdCb3g9IjAgMCAyNTYgMjU2Ij48cGF0aCBmaWxsPSIjRkZGIiBkPSJNMjU1Ljk2IDEzNC4zOTNjMC0yMS41MjEtMTMuMzczLTQwLjExNy0zMy4yMjMtNDcuNDNhNzUgNzUgMCAwIDAgMS4yNTMtMTMuNzkxYzAtMzkuOTA5LTMyLjM4Ni03Mi4yOTUtNzIuMjk1LTcyLjI5NS0yMy4xOTMgMC00NC45MjMgMTEuMDc0LTU4LjUwNSAzMC4wODgtNi42ODYtNS4yMjQtMTQuODM1LTcuOTQtMjMuNDAyLTcuOTQtMjEuMTA0IDAtMzguNDQ2IDE3LjEzMy0zOC40NDYgMzguNDQ2IDAgNC41OTcuODM2IDkuMTk0IDIuMjk4IDEzLjM3M0MxMy41ODIgODEuNzM5IDAgMTAwLjk2MiAwIDEyMi4yNzRjMCAyMS41MjIgMTMuMzczIDQwLjMyNyAzMy40MzEgNDcuNjRxLTEuMjUzIDYuNTgyLTEuMjUzIDEzLjc5YzAgMzkuNyAzMi4zODYgNzIuMDg3IDcyLjA4NiA3Mi4wODcgMjMuNDAyIDAgNDQuOTI0LTExLjI4MyA1OC41MDUtMzAuMDg4IDYuNjg2IDUuMjIzIDE1LjA0NCA4LjE0OSAyMy42MTEgOC4xNDkgMjEuMTA0IDAgMzguNDQ2LTE3LjEzNCAzOC40NDYtMzguNDQ2IDAtNC41OTctLjgzNi05LjE5NC0yLjI5OC0xMy4zNzMgMTkuNjQtNy4xMDQgMzMuNDMxLTI2LjMyNyAzMy40MzEtNDcuNjR6Ii8+PHBhdGggZmlsbD0iI0Y0QkQxOSIgZD0ibTEwMC4wODUgMTEwLjM2NCA1Ny4wNDMgMjYuMTE5IDU3LjY2OS01MC41NjVhNjQuMyA2NC4zIDAgMCAwIDEuMjUzLTEyLjc0NmMwLTM1LjUyLTI4LjgzNC02NC4zNTUtNjQuMzU1LTY0LjM1NS0yMS4zMTMgMC00MS4xNjIgMTAuNDQ3LTUzLjA3MiAyNy45OThsLTkuNjEyIDQ5LjczIDExLjA3NCAyMy44MnoiLz48cGF0aCBmaWxsPSIjM0NCRUIxIiBkPSJNNDAuOTUzIDE3MC43NWMtLjgzNSA0LjE3OS0xLjI1MyA4LjU2Ny0xLjI1MyAxMi45NTUgMCAzNS41MiAyOS4wNDMgNjQuNTY0IDY0LjU2NCA2NC41NjQgMjEuNTIyIDAgNDEuMzcyLTEwLjY1NiA1My40OS0yOC4yMDhsOS40MDMtNDkuNzI5LTEyLjc0Ni0yNC4yMzgtNTcuMjUxLTI2LjExOHoiLz48cGF0aCBmaWxsPSIjRTk0NzhDIiBkPSJtNDAuNTM2IDcxLjkxOCAzOS4wNzMgOS4xOTQgOC43NzUtNDQuNTA2Yy01LjQzMi00LjE3OS0xMS45MS02LjI2OC0xOC44MDUtNi4yNjgtMTYuOTI1IDAtMzAuOTI0IDEzLjc5LTMwLjkyNCAzMC45MjQgMCAzLjU1Mi42MjcgNy4zMTMgMS44OCAxMC42NTZ6Ii8+PHBhdGggZmlsbD0iIzJDNDU4RiIgZD0iTTM3LjE5MiA4MS4zMmMtMTcuNTUxIDUuNjQyLTI5LjY3IDIyLjU2Ny0yOS42NyA0MC45NTQgMCAxNy45NyAxMS4wNzQgMzQuMDU5IDI3Ljc5IDQwLjMyN2w1NC45NTMtNDkuNzMtMTAuMDMtMjEuNTItNDMuMDQzLTEwLjAzeiIvPjxwYXRoIGZpbGw9IiM5NUM2M0QiIGQ9Ik0xNjcuNzg0IDIxOS44NTJjNS40MzIgNC4xOCAxMS45MSA2LjQ3OCAxOC41OTYgNi40NzggMTYuOTI1IDAgMzAuOTI0LTEzLjc5IDMwLjkyNC0zMC45MjRxMC01LjY0Mi0xLjg4LTEwLjY1N2wtMzkuMDczLTkuMTkzeiIvPjxwYXRoIGZpbGw9IiMxNzY2NTUiIGQ9Im0xNzUuNzI0IDE2NS4zMTcgNDMuMDQzIDEwLjAzYzE3LjU1MS01Ljg1IDI5LjY3LTIyLjU2NiAyOS42Ny00MC45NTQgMC0xNy45Ny0xMS4wNzQtMzMuODQ5LTI3Ljc5LTQwLjMyNmwtNTYuNDE1IDQ5LjMxMSAxMS40OTIgMjEuOTR6Ii8+PC9zdmc+",
+      "nodes": [
+        {
+          "type": "elasticsearch.api",
+          "label": "Elasticsearch",
+          "description": "Index, search, and manage documents in Elasticsearch"
+        }
+      ],
+      "credentialTypes": [
+        "elasticsearch.api"
+      ]
+    },
+    {
+      "name": "@zerodot/elevenlabs",
+      "label": "ElevenLabs",
+      "summary": "Generate speech and manage voices in ElevenLabs",
+      "description": "Generate speech and manage voices in ElevenLabs.",
+      "version": "1.0.0",
+      "sdk": "^1.5",
+      "categories": [
+        "ai"
+      ],
+      "icon": "VolumeHighIcon",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjk0IiBoZWlnaHQ9IjkwIiB2aWV3Qm94PSIwIDAgNjk0IDkwIiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8cGF0aCBkPSJNMjQ4LjI2MSAyMi4xOTAxSDIzMC40NjZMMjUxLjk2OCA4OC41MTI0SDI3MS4xMjNMMjkyLjYyNSAyMi4xOTAxSDI3NC44M0wyNjEuMzY1IDcyLjE0ODhMMjQ4LjI2MSAyMi4xOTAxWiIgZmlsbD0id2hpdGUiLz4KPHBhdGggZD0iTTAgMEgxOC40MTNWODguNTEyNEgwVjBaIiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNMzYuNTc4OCAwSDU0Ljk5MTdWODguNTEyNEgzNi41Nzg4VjBaIiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNNzMuMTU1MSAwSDEyNy42NTJWMTQuNzUyMUg5MS41NjhWMzUuODI2NEgxMjUuMTgxVjUwLjU3ODVIOTEuNTY4VjczLjc2MDNIMTI3LjY1MlY4OC41MTI0SDczLjE1NTFWMFoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik0xMzguODk2IDBIMTU2LjMyVjg4LjUxMjRIMTM4Ljg5NlYwWiIgZmlsbD0id2hpdGUiLz4KPHBhdGggZD0iTTE2Ni44MjQgNTUuMjg5M0MxNjYuODI0IDMxLjExNTcgMTc4LjgxMSAyMC43MDI1IDE5Ny40NzEgMjAuNzAyNUMyMTYuMTMxIDIwLjcwMjUgMjI2Ljc1OSAzMC45OTE3IDIyNi43NTkgNTUuNTM3MlY1OS41MDQxSDE4NC4wMDFDMTg0LjYxOSA3My44ODQzIDE4OC45NDQgNzguNzE5IDE5Ny4yMjQgNzguNzE5QzIwMy43NzMgNzguNzE5IDIwNy44NTEgNzQuODc2IDIwOC41OTMgNjguMTgxOEgyMjYuMDE3QzIyNC45MDUgODIuODA5OSAyMTIuNzk1IDkwIDE5Ny4yMjQgOTBDMTc3LjQ1MiA5MCAxNjYuODI0IDc5LjQ2MjggMTY2LjgyNCA1NS4yODkzWk0yMDkuNTgyIDQ3Ljk3NTJDMjA4LjcxNyAzNS44MjY0IDIwNC41MTUgMzEuODU5NSAxOTcuMjI0IDMxLjg1OTVDMTg5LjkzMyAzMS44NTk1IDE4NS4zNiAzNS45NTA0IDE4NC4xMjUgNDcuOTc1MkgyMDkuNTgyWiIgZmlsbD0id2hpdGUiLz4KPHBhdGggZD0iTTI5NS45NjIgNTUuMjg5M0MyOTUuOTYyIDMxLjExNTcgMzA3Ljk0OSAyMC43MDI1IDMyNi42MDkgMjAuNzAyNUMzNDUuMjY5IDIwLjcwMjUgMzU1Ljg5NyAzMC45OTE3IDM1NS44OTcgNTUuNTM3MlY1OS41MDQxSDMxMy4xMzlDMzEzLjc1NyA3My44ODQzIDMxOC4wODIgNzguNzE5IDMyNi4zNjIgNzguNzE5QzMzMi45MTEgNzguNzE5IDMzNi45ODkgNzQuODc2IDMzNy43MzEgNjguMTgxOEgzNTUuMTU1QzM1NC4wNDMgODIuODA5OSAzNDEuOTMyIDkwIDMyNi4zNjIgOTBDMzA2LjU4OSA5MCAyOTUuOTYyIDc5LjQ2MjggMjk1Ljk2MiA1NS4yODkzWk0zMzguNzE5IDQ3Ljk3NTJDMzM3Ljg1NCAzNS44MjY0IDMzMy42NTMgMzEuODU5NSAzMjYuMzYyIDMxLjg1OTVDMzE5LjA3MSAzMS44NTk1IDMxNC40OTggMzUuOTUwNCAzMTMuMjYzIDQ3Ljk3NTJIMzM4LjcxOVoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik00MzguNDQzIDBINDU2Ljg1NlY3My43NjAzSDQ5MS40NTdWODguNTEyNEg0MzguNDQzVjBaIiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTQ5NS43ODMgNTUuMjg5M0M0OTUuNzgzIDMwIDUwNy4zOTkgMjAuNzAyNSA1MjIuMzUyIDIwLjcwMjVDNTI5Ljc2NiAyMC43MDI1IDUzNi41NjMgMjQuOTE3NCA1MzkuMjgyIDI5LjM4MDJWMjIuMTkwMUg1NTcuMDc3Vjg4LjUxMjRINTM5Ljc3NlY4MC43MDI1QzUzNy4xODEgODUuOTA5MSA1MjkuODkgOTAgNTIxLjg1NyA5MEM1MDYuMDQgOTAgNDk1Ljc4MyA3OS44MzQ3IDQ5NS43ODMgNTUuMjg5M1pNNTI2LjkyNCAzMy43MTlDNTM1LjU3NCAzMy43MTkgNTQwLjI3IDQwLjI4OTMgNTQwLjI3IDU1LjI4OTNDNTQwLjI3IDcwLjI4OTMgNTM1LjU3NCA3Ni45ODM1IDUyNi45MjQgNzYuOTgzNUM1MTguMjc0IDc2Ljk4MzUgNTEzLjMzMSA3MC4yODkzIDUxMy4zMzEgNTUuMjg5M0M1MTMuMzMxIDQwLjI4OTMgNTE4LjI3NCAzMy43MTkgNTI2LjkyNCAzMy43MTlaIiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTU4Ny44NDcgODAuNzAyNVY4OC41MTI0SDU3MC41NDdWMEg1ODcuOTcxVjI5LjM4MDJDNTkwLjkzNyAyNC43OTM0IDU5Ny44NTcgMjAuNzAyNSA2MDUuMjcyIDIwLjcwMjVDNjE5Ljg1NCAyMC43MDI1IDYzMS40NyAzMCA2MzEuNDcgNTUuMjg5M0M2MzEuNDcgODAuNTc4NSA2MjAuMTAxIDkwIDYwNC45MDEgOTBDNTk2Ljg2OSA5MCA1OTAuMzE5IDg1LjkwOTEgNTg3Ljg0NyA4MC43MDI1Wk02MDAuMzI5IDMzLjg0M0M2MDguOTc5IDMzLjg0MyA2MTMuOTIyIDQwLjI4OTMgNjEzLjkyMiA1NS4yODkzQzYxMy45MjIgNzAuMjg5MyA2MDguOTc5IDc2Ljk4MzUgNjAwLjMyOSA3Ni45ODM1QzU5MS42NzggNzYuOTgzNSA1ODYuOTgyIDcwLjI4OTMgNTg2Ljk4MiA1NS4yODkzQzU4Ni45ODIgNDAuMjg5MyA1OTEuNjc4IDMzLjg0MyA2MDAuMzI5IDMzLjg0M1oiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik02MzguNjM4IDY4LjgwMTdINjU2LjA2MkM2NTYuMzA5IDc1Ljc0MzggNjYwLjAxNiA3OS4wOTA5IDY2Ni41NjYgNzkuMDkwOUM2NzMuMTE1IDc5LjA5MDkgNjc2LjgyMyA3Ni4xMTU3IDY3Ni44MjMgNzAuOTA5MUM2NzYuODIzIDY2LjE5ODMgNjczLjk4MSA2NC40NjI4IDY2Ny44MDIgNjIuOTc1Mkw2NjIuNDg4IDYxLjYxMTZDNjQ3LjQxMiA1Ny43Njg2IDYzOS44NzMgNTMuNjc3NyA2MzkuODczIDQxLjE1N0M2MzkuODczIDI4LjYzNjQgNjUxLjQ5IDIwLjcwMjUgNjY2LjMxOSAyMC43MDI1QzY4MS4xNDggMjAuNzAyNSA2OTIuMzk0IDI2LjUyODkgNjkyLjg4OCA0MC4yODkzSDY3NS40NjNDNjc1LjA5MyAzNC4yMTQ5IDY3MS4zODUgMzEuNjExNiA2NjYuMDcyIDMxLjYxMTZDNjYwLjc1OCAzMS42MTE2IDY1Ny4wNSAzNC4yMTQ5IDY1Ny4wNSAzOS4xNzM2QzY1Ny4wNSA0My43NjAzIDY2MC4wMTYgNDUuNDk1OSA2NjUuMjA3IDQ2LjczNTVMNjcwLjY0NCA0OC4wOTkyQzY4NC45NzkgNTEuNjk0MiA2OTQgNTUuMjg5MyA2OTQgNjguNjc3N0M2OTQgODIuMDY2MSA2ODIuMTM3IDkwIDY2Ni4wNzIgOTBDNjQ4LjY0NyA5MCA2MzkuMDA4IDgzLjQyOTcgNjM4LjYzOCA2OC44MDE3WiIgZmlsbD0id2hpdGUiLz4KPHBhdGggZD0iTTM4NC4wNzIgNDkuNDYyOEMzODQuMDcyIDM5LjA0OTYgMzg5LjAxNSAzMy4zNDcxIDM5Ni42NzcgMzMuMzQ3MUM0MDIuOTc5IDMzLjM0NzEgNDA2LjU2MyAzNy4zMTQgNDA2LjU2MyA0NS44Njc4Vjg4LjUxMjRINDIzLjk4N1Y0My4xNDA1QzQyMy45ODcgMjcuNzY4NiA0MTUuMzM3IDIwLjcwMjUgNDAyLjczMiAyMC43MDI1QzM5NC4yMDUgMjAuNzAyNSAzODcuMTYyIDI1LjA0MTMgMzg0LjA3MiAzMC43NDM4VjIyLjE5MDFIMzY2LjQwMVY4OC41MTI0SDM4NC4wNzJWNDkuNDYyOFoiIGZpbGw9IndoaXRlIi8+Cjwvc3ZnPgo=",
+      "nodes": [
+        {
+          "type": "elevenlabs.api.node",
+          "label": "ElevenLabs",
+          "description": "Generate speech audio, list voices, get voice details, and list models in ElevenLabs"
+        }
+      ],
+      "credentialTypes": [
+        "elevenlabs.api"
+      ]
     },
     {
       "name": "@zerodot/email",
@@ -755,6 +1086,53 @@
       ],
       "credentialTypes": [
         "feedbackjar.token"
+      ]
+    },
+    {
+      "name": "@zerodot/firecrawl",
+      "label": "Firecrawl",
+      "summary": "Scrape, crawl, map, and search the web with Firecrawl",
+      "description": "Scrape, crawl, map, and search the web with Firecrawl.",
+      "version": "1.0.0",
+      "sdk": "^1.5",
+      "categories": [
+        "ai",
+        "developer"
+      ],
+      "icon": "Globe02Icon",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiBkYXRhLXNlbGZoc3Q9ImZpcmVjcmF3bCI+PHBhdGggZD0ibTM3Ni41IDE2My42Yy0xOS45IDUuOS0zNC45IDE5LjMtNDUuOSAzMy44LTIuNCAzLjEtNy4zLjgtNi4zLTMgMjEuMS04Ni42LTYuOC0xNTguNS05My41LTE5NC00LjQtMS44LTkgMi4xLTcuOCA2LjggMzkuNCAxNTguNC0xMjYuNSAxNDUtMTA1LjUgMzI0LjUuNCAzLjEtMy4xIDUuMi01LjYgMy40LTcuOS01LjYtMTYuNi0xNy40LTIyLjctMjUuNy0xLjgtMi40LTUuNi0xLjctNi40IDEuMi00LjggMTcuMy03LjEgMzMuNy03LjEgNDkuOSAwIDYzLjEgMzIuNCAxMTguNiA4MS41IDE1MC44IDIuOCAxLjggNi40LS44IDUuNS00LTIuNS04LjUtMy45LTE3LjQtNC4xLTI2LjcgMC01LjcuNC0xMS41IDEuMi0xNi45IDIuMS0xMy42IDYuOC0yNi41IDE0LjctMzguMyAyNy4yLTQwLjggODEuNy04MC4zIDczLTEzMy44LS42LTMuNCAzLjQtNS42IDYtMy4zIDM4LjQgMzUuMSA0NiA4Mi4zIDM5LjcgMTI0LjctLjUgMy43IDQuMSA1LjYgNi40IDIuOCA1LjktNy40IDEzLjEtMTMuOCAyMC45LTE4LjcgMS45LTEuMiA0LjUtLjMgNS4zIDEuOSA0LjMgMTIuNiAxMC44IDI0LjUgMTYuOSAzNi40IDcuMyAxNC4zIDExLjIgMzAuNSAxMC41IDQ3LjgtLjMgOC40LTEuNyAxNi41LTQgMjQuMi0xIDMuMyAyLjYgNiA1LjQgNC4xIDQ5LjEtMzIuMiA4MS42LTg3LjcgODEuNi0xNTAuOSAwLTIxLjktMy44LTQzLjQtMTEuMS02My42LTE1LjItNDIuMy01My45LTc0LTQ0LjEtMTI5LjEuNS0yLjctMS45LTUtNC41LTQuMyIgZmlsbD0iI2YxNWYyMyIvPjwvc3ZnPg==",
+      "nodes": [
+        {
+          "type": "firecrawl.api",
+          "label": "Firecrawl",
+          "description": "Scrape, crawl, map, and search the web with Firecrawl"
+        }
+      ],
+      "credentialTypes": [
+        "firecrawl.api"
+      ]
+    },
+    {
+      "name": "@zerodot/freshdesk",
+      "label": "Freshdesk",
+      "summary": "Manage tickets, contacts, and companies in Freshdesk",
+      "description": "Manage tickets, contacts, and companies in Freshdesk.",
+      "version": "1.0.0",
+      "sdk": "^1.7",
+      "categories": [
+        "support"
+      ],
+      "icon": "HeadphonesIcon",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMyNUMxNkYiLz4KICA8dGV4dCB4PSIzMiIgeT0iMzYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0id2hpdGUiPkZEPC90ZXh0Pgo8L3N2Zz4K",
+      "nodes": [
+        {
+          "type": "freshdesk.api",
+          "label": "Freshdesk",
+          "description": "Manage tickets, contacts, and companies in Freshdesk"
+        }
+      ],
+      "credentialTypes": [
+        "freshdesk.apiKey"
       ]
     },
     {
@@ -944,6 +1322,30 @@
       ]
     },
     {
+      "name": "@zerodot/google-docs",
+      "label": "Google Docs",
+      "summary": "Create and edit Google Docs documents",
+      "description": "Create and edit Google Docs documents. Get documents, insert text, replace text, and run batch updates.",
+      "version": "1.0.0",
+      "sdk": "^1.5",
+      "categories": [
+        "productivity"
+      ],
+      "icon": "File02Icon",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB3aWR0aD0iNDciIGhlaWdodD0iNjUiPjxkZWZzPjxwYXRoIGlkPSJhIiBkPSJNMjkuMzc1IDBINC40MDZDMS45ODMgMCAwIDEuOTk0IDAgNC40MzJ2NTYuMTM2QzAgNjMuMDA2IDEuOTgzIDY1IDQuNDA2IDY1aDM4LjE4OEM0NS4wMTcgNjUgNDcgNjMuMDA2IDQ3IDYwLjU2OHYtNDIuODR6Ii8+PHBhdGggaWQ9ImMiIGQ9Ik0yOS4zNzUgMEg0LjQwNkMxLjk4MyAwIDAgMS45OTQgMCA0LjQzMnY1Ni4xMzZDMCA2My4wMDYgMS45ODMgNjUgNC40MDYgNjVoMzguMTg4QzQ1LjAxNyA2NSA0NyA2My4wMDYgNDcgNjAuNTY4di00Mi44NHoiLz48cGF0aCBpZD0iZiIgZD0iTTI5LjM3NSAwSDQuNDA2QzEuOTgzIDAgMCAxLjk5NCAwIDQuNDMydjU2LjEzNkMwIDYzLjAwNiAxLjk4MyA2NSA0LjQwNiA2NWgzOC4xODhDNDUuMDE3IDY1IDQ3IDYzLjAwNiA0NyA2MC41Njh2LTQyLjg0eiIvPjxwYXRoIGlkPSJoIiBkPSJNMjkuMzc1IDBINC40MDZDMS45ODMgMCAwIDEuOTk0IDAgNC40MzJ2NTYuMTM2QzAgNjMuMDA2IDEuOTgzIDY1IDQuNDA2IDY1aDM4LjE4OEM0NS4wMTcgNjUgNDcgNjMuMDA2IDQ3IDYwLjU2OHYtNDIuODR6Ii8+PHBhdGggaWQ9ImoiIGQ9Ik0yOS4zNzUgMEg0LjQwNkMxLjk4MyAwIDAgMS45OTQgMCA0LjQzMnY1Ni4xMzZDMCA2My4wMDYgMS45ODMgNjUgNC40MDYgNjVoMzguMTg4QzQ1LjAxNyA2NSA0NyA2My4wMDYgNDcgNjAuNTY4di00Mi44NHoiLz48cGF0aCBpZD0ibCIgZD0iTTI5LjM3NSAwSDQuNDA2QzEuOTgzIDAgMCAxLjk5NCAwIDQuNDMydjU2LjEzNkMwIDYzLjAwNiAxLjk4MyA2NSA0LjQwNiA2NWgzOC4xODhDNDUuMDE3IDY1IDQ3IDYzLjAwNiA0NyA2MC41Njh2LTQyLjg0eiIvPjxwYXRoIGlkPSJuIiBkPSJNMjkuMzc1IDBINC40MDZDMS45ODMgMCAwIDEuOTk0IDAgNC40MzJ2NTYuMTM2QzAgNjMuMDA2IDEuOTgzIDY1IDQuNDA2IDY1aDM4LjE4OEM0NS4wMTcgNjUgNDcgNjMuMDA2IDQ3IDYwLjU2OHYtNDIuODR6Ii8+PHJhZGlhbEdyYWRpZW50IGlkPSJwIiBjeD0iMy4xNjglIiBjeT0iMi43MTclIiByPSIxNjEuMjQ5JSIgZng9IjMuMTY4JSIgZnk9IjIuNzE3JSIgZ3JhZGllbnRUcmFuc2Zvcm09Im1hdHJpeCgxIDAgMCAuNzIzMDggMCAuMDA4KSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI0ZGRiIgc3RvcC1vcGFjaXR5PSIuMSIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI0ZGRiIgc3RvcC1vcGFjaXR5PSIwIi8+PC9yYWRpYWxHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9ImQiIHgxPSI1MC4wMDUlIiB4Mj0iNTAuMDA1JSIgeTE9IjguNTg2JSIgeTI9IjEwMC4wMTQlIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMUEyMzdFIiBzdG9wLW9wYWNpdHk9Ii4yIi8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMUEyMzdFIiBzdG9wLW9wYWNpdHk9Ii4wMiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxnIGZpbGw9Im5vbmUiIGZpbGwtcnVsZT0iZXZlbm9kZCI+PG1hc2sgaWQ9ImIiIGZpbGw9IiNmZmYiPjx1c2UgeGxpbms6aHJlZj0iI2EiLz48L21hc2s+PHBhdGggZmlsbD0iIzQyODVGNCIgZmlsbC1ydWxlPSJub256ZXJvIiBkPSJNMjkuMzc1IDBINC40MDZDMS45ODMgMCAwIDEuOTk0IDAgNC40MzJ2NTYuMTM2QzAgNjMuMDA2IDEuOTgzIDY1IDQuNDA2IDY1aDM4LjE4OEM0NS4wMTcgNjUgNDcgNjMuMDA2IDQ3IDYwLjU2OHYtNDIuODRMMzYuNzE5IDEwLjM0eiIgbWFzaz0idXJsKCNiKSIvPjxtYXNrIGlkPSJlIiBmaWxsPSIjZmZmIj48dXNlIHhsaW5rOmhyZWY9IiNjIi8+PC9tYXNrPjxwYXRoIGZpbGw9InVybCgjZCkiIGZpbGwtcnVsZT0ibm9uemVybyIgZD0iTTMwLjY2NCAxNi40MzEgNDcgMzIuODU4VjE3LjcyN3oiIG1hc2s9InVybCgjZSkiLz48bWFzayBpZD0iZyIgZmlsbD0iI2ZmZiI+PHVzZSB4bGluazpocmVmPSIjZiIvPjwvbWFzaz48cGF0aCBmaWxsPSIjRjFGMUYxIiBmaWxsLXJ1bGU9Im5vbnplcm8iIGQ9Ik0xMS43NSA0Ny4yNzNoMjMuNXYtMi45NTVoLTIzLjV6bTAgNS45MDloMTcuNjI1di0yLjk1NUgxMS43NXptMC0yMC42ODJ2Mi45NTVoMjMuNVYzMi41em0wIDguODY0aDIzLjV2LTIuOTU1aC0yMy41eiIgbWFzaz0idXJsKCNnKSIvPjxtYXNrIGlkPSJpIiBmaWxsPSIjZmZmIj48dXNlIHhsaW5rOmhyZWY9IiNoIi8+PC9tYXNrPjxnIG1hc2s9InVybCgjaSkiPjxwYXRoIGZpbGw9IiNBMUMyRkEiIGZpbGwtcnVsZT0ibm9uemVybyIgZD0iTTI5LjM3NSAwdjEzLjI5NWMwIDIuNDQ5IDEuOTcyIDQuNDMyIDQuNDA2IDQuNDMySDQ3eiIvPjwvZz48bWFzayBpZD0iayIgZmlsbD0iI2ZmZiI+PHVzZSB4bGluazpocmVmPSIjaiIvPjwvbWFzaz48cGF0aCBmaWxsPSIjRkZGIiBmaWxsLW9wYWNpdHk9Ii4yIiBmaWxsLXJ1bGU9Im5vbnplcm8iIGQ9Ik00LjQwNiAwQzEuOTgzIDAgMCAxLjk5NCAwIDQuNDMydi4zN0MwIDIuMzYzIDEuOTgzLjM2OCA0LjQwNi4zNjhoMjQuOTY5VjB6IiBtYXNrPSJ1cmwoI2spIi8+PG1hc2sgaWQ9Im0iIGZpbGw9IiNmZmYiPjx1c2UgeGxpbms6aHJlZj0iI2wiLz48L21hc2s+PHBhdGggZmlsbD0iIzFBMjM3RSIgZmlsbC1vcGFjaXR5PSIuMiIgZmlsbC1ydWxlPSJub256ZXJvIiBkPSJNNDIuNTk0IDY0LjYzSDQuNDA2QzEuOTgzIDY0LjYzIDAgNjIuNjM3IDAgNjAuMnYuMzdDMCA2My4wMDUgMS45ODMgNjUgNC40MDYgNjVoMzguMTg4QzQ1LjAxNyA2NSA0NyA2My4wMDYgNDcgNjAuNTY4di0uMzdjMCAyLjQzOC0xLjk4MyA0LjQzMy00LjQwNiA0LjQzMyIgbWFzaz0idXJsKCNtKSIvPjxtYXNrIGlkPSJvIiBmaWxsPSIjZmZmIj48dXNlIHhsaW5rOmhyZWY9IiNuIi8+PC9tYXNrPjxwYXRoIGZpbGw9IiMxQTIzN0UiIGZpbGwtb3BhY2l0eT0iLjEiIGZpbGwtcnVsZT0ibm9uemVybyIgZD0iTTMzLjc4MSAxNy43MjdjLTIuNDM0IDAtNC40MDYtMS45ODMtNC40MDYtNC40MzJ2LjM3YzAgMi40NDggMS45NzIgNC40MzIgNC40MDYgNC40MzJINDd2LS4zN3oiIG1hc2s9InVybCgjbykiLz48cGF0aCBmaWxsPSJ1cmwoI3ApIiBmaWxsLXJ1bGU9Im5vbnplcm8iIGQ9Ik0yOS4zNzUgMEg0LjQwNkMxLjk4MyAwIDAgMS45OTQgMCA0LjQzMnY1Ni4xMzZDMCA2My4wMDYgMS45ODMgNjUgNC40MDYgNjVoMzguMTg4QzQ1LjAxNyA2NSA0NyA2My4wMDYgNDcgNjAuNTY4di00Mi44NHoiLz48L2c+PC9zdmc+",
+      "nodes": [
+        {
+          "type": "google_docs.api",
+          "label": "Google Docs",
+          "description": "Create and edit Google Docs documents"
+        }
+      ],
+      "credentialTypes": [
+        "google_docs.oauth2",
+        "google_docs.service_account"
+      ]
+    },
+    {
       "name": "@zerodot/google-drive",
       "label": "Google Drive",
       "summary": "Find, upload, download, and share files",
@@ -1021,6 +1423,30 @@
       ]
     },
     {
+      "name": "@zerodot/grafana",
+      "label": "Grafana",
+      "summary": "Manage dashboards, folders, datasources, and annotations in Grafana",
+      "description": "Manage dashboards, folders, datasources, and annotations in Grafana.",
+      "version": "1.0.0",
+      "sdk": "^1.5",
+      "categories": [
+        "developer",
+        "analytics"
+      ],
+      "icon": "ChartLineData01Icon",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbDpzcGFjZT0icHJlc2VydmUiIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48bGluZWFyR3JhZGllbnQgaWQ9ImEiIHgxPSIyNTYiIHgyPSIyNTYiIHkxPSIzNTkuOTY0IiB5Mj0iNC43MzgiIGdyYWRpZW50VHJhbnNmb3JtPSJtYXRyaXgoMSAwIDAgLTEgMCA1MTMpIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHN0b3Agb2Zmc2V0PSIwIiBzdHlsZT0ic3RvcC1jb2xvcjojZjA1YTI4Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdHlsZT0ic3RvcC1jb2xvcjojZmJjYTBhIi8+PC9saW5lYXJHcmFkaWVudD48cGF0aCBkPSJNNDkwLjggMjI2Yy0uOC04LjYtMi4zLTE4LjUtNS4xLTI5LjUtMi44LTEwLjktNy4xLTIyLjgtMTMuMy0zNS4zLTYuMi0xMi40LTE0LjItMjUuMi0yNC43LTM3LjgtNC4xLTQuOS04LjYtOS43LTEzLjQtMTQuNCA3LjItMjguNi04LjctNTMuNS04LjctNTMuNS0yNy41LTEuNy00NSA4LjYtNTEuNSAxMy4zLTEuMS0uNC0yLjEtMS0zLjItMS40LTQuNy0xLjgtOS41LTMuNy0xNC41LTUuMi00LjktMS42LTEwLTMtMTUuMi00LjItNS4yLTEuMy0xMC40LTIuMy0xNS44LTMuMS0xLS4xLTEuOC0uMy0yLjgtLjRDMzEwLjYgMTYuMSAyNzYuMSAwIDI3Ni4xIDBjLTM4LjUgMjQuNC00NS43IDU4LjUtNDUuNyA1OC41cy0uMS43LS40IDJjLTIuMS42LTQuMiAxLjMtNi4zIDEuOC0zIC44LTUuOSAyLTguNyAzLjEtMyAxLjEtNS44IDIuMy04LjcgMy41LTUuOCAyLjUtMTEuNiA1LjQtMTcuMiA4LjUtNS41IDMuMS0xMC45IDYuNS0xNi4xIDEwbC0xLjQtLjZDMTE4LjIgNjYuNiA3MC45IDkxIDcwLjkgOTFjLTQuNCA1Ni43IDIxLjMgOTIuNCAyNi40IDk4LjktMS4zIDMuNS0yLjQgNy4xLTMuNSAxMC42LTMuOSAxMi44LTYuOSAyNi04LjcgMzkuNi0uMyAyLS42IDMuOS0uNyA1LjktNDkuNCAyNC40LTYzLjkgNzQuMi02My45IDc0LjIgNDEgNDcuMyA4OSA1MC4yIDg5IDUwLjJsLjEtLjFxOS4xNSAxNi4zNSAyMSAzMC45YzMuNCA0LjEgNi44IDcuOSAxMC40IDExLjctMTUgNDIuOSAyLjEgNzguNCAyLjEgNzguNCA0NS43IDEuNyA3NS43LTIwIDgyLjEtMjUgNC41IDEuNiA5LjIgMyAxMy44IDQuMSAxNC4xIDMuNyAyOC41IDUuOCA0Mi45IDYuMyAzLjUuMSA3LjIuMyAxMC43LjFoNS4xbDIuMy0uMXYuMWMyMS42IDMwLjcgNTkuNCAzNS4xIDU5LjQgMzUuMSAyNi45LTI4LjQgMjguNS01Ni42IDI4LjUtNjIuNnYtMi41YzUuNi0zLjkgMTEtOC4yIDE2LjEtMTIuOCAxMC43LTkuNyAyMC4yLTIwLjkgMjguMS0zMi45LjctMS4xIDEuNC0yLjMgMi4xLTMuNCAzMC41IDEuNyA1Mi0xOC45IDUyLTE4LjktNS4xLTMxLjctMjMuMS00Ny4zLTI2LjktNTAuMiAwIDAtLjEtLjEtLjQtLjMtLjMtLjEtLjMtLjMtLjMtLjMtLjEtLjEtLjQtLjMtLjctLjQuMS0yIC4zLTMuOC40LTUuOC4zLTMuNC4zLTYuOS4zLTEwLjN2LTUuM2wtLjEtMi4xLS4xLTIuOGMwLTEtLjEtMS44LS4zLTIuN3MtLjEtMS44LS4zLTIuN2wtLjMtMi43LS40LTIuN2MtLjYtMy41LTEuMS02LjktMi0xMC40LTMuMi0xMy43LTguNi0yNi43LTE1LjUtMzguNC03LjEtMTEuNy0xNS44LTIyLTI1LjgtMzAuNy05LjktOC43LTIxLTE1LjgtMzIuNi0yMS0xMS43LTUuMi0yMy44LTguNi0zNi0xMC4yLTYuMS0uOC0xMi4xLTEuMS0xOC4yLTFoLTQuNmwtMi4zLjFjLS44IDAtMS43LjEtMi40LjEtMy4xLjMtNi4yLjctOS4yIDEuMy0xMi4xIDIuMy0yMy42IDYuNi0zMy42IDEyLjdzLTE4LjggMTMuNS0yNS44IDIyYy03LjEgOC41LTEyLjYgMTcuOS0xNi40IDI3LjZzLTUuOSAxOS45LTYuNSAyOS42Yy0uMSAyLjQtLjEgNC45LS4xIDcuM3YxLjhsLjEgMmMuMSAxLjEuMSAyLjQuMyAzLjUuNCA0LjkgMS40IDkuNyAyLjcgMTQuMiAyLjcgOS4yIDYuOSAxNy41IDEyLjEgMjQuNSA1LjIgNy4xIDExLjYgMTIuOCAxOC4yIDE3LjUgNi42IDQuNSAxMy44IDcuOCAyMC45IDkuOXMxNC4xIDMgMjAuNyAzaDMuN2MuNSAwIC44IDAgMS4zLS4xLjcgMCAxLjQtLjEgMi4xLS4xLjEgMCAuNCAwIC42LS4xbC43LS4xYy40IDAgLjgtLjEgMS4zLS4xLjgtLjEgMS42LS4zIDIuNC0uNHMxLjYtLjMgMi4zLS42YzEuNi0uMyAzLS44IDQuNC0xLjMgMi44LTEgNS42LTIuMSA4LTMuNCAyLjUtMS4zIDQuOC0yLjggNy4xLTQuMi42LS40IDEuMy0uOCAxLjgtMS40IDIuMy0xLjggMi43LTUuMi44LTcuNS0xLjYtMi00LjQtMi41LTYuNi0xLjMtLjYuMy0xLjEuNi0xLjcuOC0yIDEtMy45IDEuOC02LjEgMi41LTIuMS43LTQuNCAxLjMtNi42IDEuNy0xLjEuMS0yLjMuMy0zLjUuNC0uNiAwLTEuMS4xLTEuOC4xaC0zLjRjLS43IDAtMS40IDAtMi4xLS4xaC0uOGMtLjMgMC0uNyAwLTEtLjEtLjctLjEtMS4zLS4xLTItLjMtNS4yLS43LTEwLjQtMi4zLTE1LjQtNC41LTUuMS0yLjMtOS45LTUuNC0xNC4yLTkuM3MtOC4yLTguNi0xMS4xLTE0Yy0zLTUuNC01LjEtMTEuMy02LjEtMTcuNS0uNC0zLjEtLjctNi4zLS42LTkuNSAwLS44LjEtMS43LjEtMi41di0xLjFjMC0uNC4xLS44LjEtMS4zLjEtMS43LjQtMy40LjctNS4xIDIuNC0xMy41IDkuMi0yNi44IDE5LjYtMzYuOCAyLjctMi41IDUuNS00LjggOC41LTYuOXM2LjItMy45IDkuNi01LjUgNi44LTIuOCAxMC40LTMuOGMzLjUtMSA3LjItMS42IDExLTIgMS44LS4xIDMuNy0uMyA1LjYtLjNoNC40bDEuNi4xYzQuMS4zIDggLjggMTIgMS44IDcuOSAxLjcgMTUuNyA0LjcgMjIuOCA4LjYgMTQuNCA4IDI2LjcgMjAuNSAzNC4xIDM1LjQgMy44IDcuNSA2LjUgMTUuNSA3LjggMjMuOC4zIDIuMS42IDQuMi43IDYuM2wuMSAxLjYuMSAxLjZ2Ni4yYzAgMS0uMSAyLjctLjEgMy43LS4xIDIuMy0uNCA0LjctLjcgNi45LS4zIDIuMy0uNyA0LjUtMS4xIDYuOHMtMSA0LjUtMS42IDYuNmMtMS4xIDQuNC0yLjUgOC43LTQuMiAxMy4xLTMuNCA4LjUtNy45IDE2LjYtMTMuMyAyNC4xLTEwLjkgMTUtMjUuNyAyNy4xLTQyLjYgMzQuOC04LjUgMy44LTE3LjMgNi42LTI2LjUgOC00LjUuOC05LjIgMS4zLTEzLjggMS40aC03Yy0yLjUgMC00LjktLjEtNy41LS40LTkuOS0uNy0xOS42LTIuNS0yOS4yLTUuMi05LjUtMi43LTE4LjYtNi41LTI3LjQtMTEtMTcuMy05LjMtMzMtMjItNDUuMS0zNy40LTYuMS03LjYtMTEuNC0xNS45LTE1LjgtMjQuNXMtNy45LTE3LjgtMTAuNC0yNi45Yy0yLjUtOS4zLTQuMS0xOC44LTQuOC0yOC40bC0uMS0xLjh2LTEyLjJjLjEtNC43LjYtOS42IDEuMS0xNC40LjYtNC44IDEuNC05LjcgMi40LTE0LjVzMi4xLTkuNiAzLjUtMTQuNGMyLjctOS41IDYuMS0xOC42IDEwLTI3LjIgOC0xNy4yIDE4LjUtMzIuNiAzMS00NC45IDMuMS0zLjEgNi4zLTUuOSA5LjctOC43IDMuNC0yLjcgNi45LTUuMiAxMC42LTcuNiAzLjUtMi40IDcuMy00LjUgMTEuMS02LjUgMS44LTEgMy44LTIgNS44LTIuOCAxLS40IDItLjggMy0xLjMgMS0uNCAyLS44IDMtMS4zIDMuOS0xLjcgOC0zLjEgMTIuMy00LjQgMS0uMyAyLjEtLjYgMy4xLTEgMS0uMyAyLjEtLjYgMy4xLS44IDIuMS0uNiA0LjItMS4xIDYuMy0xLjYgMS0uMyAyLjEtLjQgMy4yLS43czIuMS0uNCAzLjItLjdjMS4xLS4xIDIuMS0uNCAzLjItLjZsMS42LS4zIDEuNy0uM2MxLjEtLjEgMi4xLS4zIDMuMi0uNCAxLjMtLjEgMi40LS4zIDMuNy0uNCAxLS4xIDIuNy0uMyAzLjctLjQuNy0uMSAxLjYtLjEgMi4zLS4zbDEuNi0uMS43LS4xaC44YzEuMy0uMSAyLjQtLjEgMy43LS4zbDEuOC0uMWgxLjNjMSAwIDIuMS0uMSAzLjEtLjEgNC4xLS4xIDguMy0uMSAxMi40IDAgOC4yLjMgMTYuMiAxLjMgMjQgMi43IDE1LjcgMyAzMC4zIDcuOSA0My43IDE0LjUgMTMuNCA2LjUgMjUuMiAxNC41IDM1LjcgMjMuMy43LjYgMS4zIDEuMSAyIDEuNy42LjYgMS4zIDEuMSAxLjggMS43IDEuMyAxLjEgMi40IDIuMyAzLjcgMy40czIuNCAyLjMgMy41IDMuNCAyLjMgMi4zIDMuNCAzLjVjNC40IDQuNyA4LjUgOS4zIDEyLjEgMTQuMSA3LjMgOS41IDEzLjMgMTkgMTcuOSAyOC4xLjMuNi42IDEuMS44IDEuNy4zLjYuNiAxLjEuOCAxLjcuNiAxLjEgMS4xIDIuMyAxLjYgMy40LjYgMS4xIDEgMi4xIDEuNiAzLjIuNCAxLjEgMSAyLjEgMS40IDMuMiAxLjcgNC4yIDMuNCA4LjMgNC43IDEyLjEgMi4xIDYuMiAzLjcgMTEuNyA0LjkgMTYuNS40IDIgMi4zIDMuMiA0LjIgMyAyLjEtLjEgMy43LTEuOCAzLjctMy45LjQtNS40LjItMTEuNC0uNS0xOC4zIiBzdHlsZT0iZmlsbDp1cmwoI2EpIi8+PC9zdmc+",
+      "nodes": [
+        {
+          "type": "grafana.api",
+          "label": "Grafana",
+          "description": "Manage dashboards, folders, datasources, and annotations in Grafana"
+        }
+      ],
+      "credentialTypes": [
+        "grafana.api"
+      ]
+    },
+    {
       "name": "@zerodot/graphql",
       "label": "GraphQL",
       "summary": "Execute queries and mutations against GraphQL endpoints",
@@ -1041,6 +1467,29 @@
       ],
       "credentialTypes": [
         "graphql.endpoint"
+      ]
+    },
+    {
+      "name": "@zerodot/gupshup",
+      "label": "Gupshup",
+      "summary": "Send WhatsApp messages and manage templates in Gupshup",
+      "description": "Send WhatsApp messages and manage templates in Gupshup.",
+      "version": "1.0.0",
+      "sdk": "^1.5",
+      "categories": [
+        "communication"
+      ],
+      "icon": "BubbleChatIcon",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiNFNjRBMTkiLz4KICA8dGV4dCB4PSIzMiIgeT0iMzYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0id2hpdGUiPkdTPC90ZXh0Pgo8L3N2Zz4K",
+      "nodes": [
+        {
+          "type": "gupshup.whatsapp",
+          "label": "Gupshup",
+          "description": "Send WhatsApp messages and manage templates in Gupshup"
+        }
+      ],
+      "credentialTypes": [
+        "gupshup.api"
       ]
     },
     {
@@ -1166,6 +1615,100 @@
       ],
       "credentialTypes": [
         "immich.credential"
+      ]
+    },
+    {
+      "name": "@zerodot/intercom",
+      "label": "Intercom",
+      "summary": "Manage contacts, conversations, and notes in Intercom",
+      "description": "Manage contacts, conversations, and notes in Intercom.",
+      "version": "1.0.0",
+      "sdk": "^1.5",
+      "categories": [
+        "support"
+      ],
+      "icon": "BubbleChatIcon",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxRjhERUQiLz4KICA8dGV4dCB4PSIzMiIgeT0iMzYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0id2hpdGUiPklDPC90ZXh0Pgo8L3N2Zz4K",
+      "nodes": [
+        {
+          "type": "intercom.api",
+          "label": "Intercom",
+          "description": "Manage contacts, conversations, and notes in Intercom"
+        }
+      ],
+      "credentialTypes": [
+        "intercom.api"
+      ]
+    },
+    {
+      "name": "@zerodot/jira",
+      "label": "Jira",
+      "summary": "Manage issues and projects in Jira Cloud",
+      "description": "Create and manage issues, projects, comments, and users in Jira Cloud.",
+      "version": "1.0.0",
+      "sdk": "^1.5",
+      "categories": [
+        "productivity"
+      ],
+      "icon": "Bug01Icon",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbDpzcGFjZT0icHJlc2VydmUiIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cGF0aCBkPSJNNDkwLjYgNy40SDI0My45YzAgNTkuNiA0OS45IDEwOCAxMTEuMiAxMDhoNDUuNnY0Mi4yYzAgNTkuNiA0OS45IDEwOCAxMTEuMiAxMDhWMjguMWMuMS0xMS43LTkuMi0yMC43LTIxLjMtMjAuNyIgc3R5bGU9ImZpbGw6IzI2ODRmZiIvPjxsaW5lYXJHcmFkaWVudCBpZD0iYSIgeDE9IjM4MC44OTYiIHgyPSIyNzkuMTQ1IiB5MT0iMzkwLjYwOSIgeTI9IjI4Mi41NzQiIGdyYWRpZW50VHJhbnNmb3JtPSJtYXRyaXgoMSAwIDAgLTEgMCA1MTQpIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHN0b3Agb2Zmc2V0PSIuMTc2IiBzdHlsZT0ic3RvcC1jb2xvcjojMDA1MmNjIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdHlsZT0ic3RvcC1jb2xvcjojMjY4NGZmIi8+PC9saW5lYXJHcmFkaWVudD48cGF0aCBkPSJNMzY4LjcgMTI2LjVIMTIxLjljMCA1OS42IDQ5LjkgMTA4IDExMS4yIDEwOGg0NS42djQyLjljMCA1OS42IDQ5LjkgMTA4IDExMS4yIDEwOFYxNDcuM2MuMi0xMS4xLTkuMS0yMC44LTIxLjItMjAuOCIgc3R5bGU9ImZpbGw6dXJsKCNhKSIvPjxsaW5lYXJHcmFkaWVudCBpZD0iYiIgeDE9IjI2NS45NjUiIHgyPSIxNDguMTE3IiB5MT0iMjcwLjY2MSIgeTI9IjE1Mi42MDciIGdyYWRpZW50VHJhbnNmb3JtPSJtYXRyaXgoMSAwIDAgLTEgMCA1MTQpIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHN0b3Agb2Zmc2V0PSIuMTc2IiBzdHlsZT0ic3RvcC1jb2xvcjojMDA1MmNjIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdHlsZT0ic3RvcC1jb2xvcjojMjY4NGZmIi8+PC9saW5lYXJHcmFkaWVudD48cGF0aCBkPSJNMjQ2LjcgMjQ2LjNIMGMwIDU5LjYgNDkuOSAxMDggMTExLjIgMTA4aDQ1LjZ2NDIuMmMwIDU5LjYgNDkuOSAxMDggMTExLjIgMTA4VjI2Ny4xYy4xLTExLjgtOS45LTIwLjgtMjEuMy0yMC44IiBzdHlsZT0iZmlsbDp1cmwoI2IpIi8+PC9zdmc+",
+      "nodes": [
+        {
+          "type": "jira.api",
+          "label": "Jira",
+          "description": "Work with issues, projects, comments, and users in Jira Cloud"
+        }
+      ],
+      "credentialTypes": [
+        "jira.apiToken",
+        "jira.oauth2"
+      ]
+    },
+    {
+      "name": "@zerodot/karakeep",
+      "label": "Karakeep",
+      "summary": "Save and organize bookmarks in Karakeep",
+      "description": "Save and organize bookmarks in Karakeep.",
+      "version": "1.0.0",
+      "sdk": "^1.5",
+      "categories": [
+        "productivity"
+      ],
+      "icon": "Bookmark02Icon",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbDpzcGFjZT0icHJlc2VydmUiIHZpZXdCb3g9IjAgMS4xIDUxMi4xIDUwOS44Ij48cGF0aCBmaWxsPSIjZmZmIiBkPSJNNDgxLjcgMS4xSDMwLjNDMTMuNiAxLjEgMCAxNC42IDAgMzEuNHY0NDkuMmMwIDE2LjcgMTMuNSAzMC4zIDMwLjMgMzAuM2g0NTEuNWMxNi43IDAgMzAuMy0xMy41IDMwLjMtMzAuM1YzMS40Yy0uMS0xNi43LTEzLjYtMzAuMy0zMC40LTMwLjNNMjIzLjcgNDM2YzAgNC40LTMuNSA3LjktNy45IDcuOUg3Ni42Yy00LjQgMC03LjktMy41LTcuOS03LjlWNzQuNGMwLTQuNCAzLjUtNy45IDcuOS03LjloMTM3YzQuNCAwIDcuOSAzLjUgNy45IDcuOVYyMTJzLS44IDU5LjIgMi4yIDEwNS43em0yMTcuNCAwYzAgNi4zLTcgMTAtMTIuMiA2LjZsLTYzLjUtNDEuNWMtMi43LTEuOC02LjMtMS43LTkgLjJsLTU1LjYgNDAuMmMtMi4zIDEuNy01IDEuOC03LjQgMS0yLTEuNC0zLjQtMy44LTMuNC02LjVWMTU1LjJjNy41LTEuNCAxNS45LTIuMyAyNS42LTIuMyA0Ny41IDAgMTI1LjQgMjYuOSAxMjUuNCAxMDIuNnoiLz48L3N2Zz4=",
+      "nodes": [
+        {
+          "type": "karakeep.api",
+          "label": "Karakeep",
+          "description": "Save and organize bookmarks in Karakeep"
+        }
+      ],
+      "credentialTypes": [
+        "karakeep.api"
+      ]
+    },
+    {
+      "name": "@zerodot/klaviyo",
+      "label": "Klaviyo",
+      "summary": "Manage profiles, lists, events, and campaigns in Klaviyo",
+      "description": "Manage profiles, lists, events, and campaigns in Klaviyo.",
+      "version": "1.0.0",
+      "sdk": "^1.2",
+      "categories": [
+        "marketing",
+        "email"
+      ],
+      "icon": "Mail01Icon",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxQTFBMUEiLz4KICA8dGV4dCB4PSIzMiIgeT0iMzYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0id2hpdGUiPktMPC90ZXh0Pgo8L3N2Zz4K",
+      "nodes": [
+        {
+          "type": "klaviyo.api",
+          "label": "Klaviyo",
+          "description": "Manage profiles, lists, events, and campaigns in Klaviyo"
+        }
+      ],
+      "credentialTypes": [
+        "klaviyo.privateKey"
       ]
     },
     {
@@ -1350,6 +1893,29 @@
       ]
     },
     {
+      "name": "@zerodot/mautic",
+      "label": "Mautic",
+      "summary": "Manage contacts, companies, campaigns, emails, and segments in Mautic",
+      "description": "Manage contacts, companies, campaigns, emails, and segments in Mautic.",
+      "version": "1.0.0",
+      "sdk": "^1.5",
+      "categories": [
+        "marketing"
+      ],
+      "icon": "UserMultiple02Icon",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbDpzcGFjZT0icHJlc2VydmUiIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cGF0aCBkPSJNMjU2LjMgNTEyQzExNS4yIDUxMiAwIDM5Ni44IDAgMjU1LjdTMTE1LjIgMCAyNTYuMyAwYzM0LjEgMCA2NyA2LjUgOTguNCAxOS41IDguNyAzLjggMTMgMTQuMSA5LjIgMjIuNy0zLjggOC43LTE0LjEgMTMtMjIuNyA5LjItMjctMTEuNC01NS43LTE2LjgtODUuNC0xNi44LTEyMi4yIDAtMjIxLjcgOTkuNS0yMjEuNyAyMjEuN1MxMzMuNiA0NzggMjU1LjggNDc4czIyMS43LTk5LjUgMjIxLjctMjIxLjdjMC0yNi00LjMtNTEuOS0xMy41LTc2LjItMy4yLTkuMiAxLjEtMTguOSAxMC4zLTIyLjIgOS4yLTMuMiAxOC45IDEuMSAyMi4yIDEwLjMgMTAuMyAyOC4xIDE1LjcgNTcuOCAxNS43IDg4LjEuMyAxNDEuMS0xMTQuOCAyNTUuNy0yNTUuOSAyNTUuNyIgc3R5bGU9ImZpbGw6IzRlNWU5ZSIvPjxwYXRoIGQ9Im0zNjguMiAyMjkuOC0zOS41IDQxLjYgMjIuMiA5Mi41aDQ5Ljd6TTM1MiAxMDcuNmwxNCAxMy41LTEwOS43IDExNi4yLTkzLjYtOTYuNy01NCAyMjMuM0gxNTlsMjkuNy0xMjMuOCA2Ny42IDc0IDE0NC45LTE1Ny45IDEzLjUgMTMuNiAxNC03Ny45eiIgc3R5bGU9ImZpbGw6I2ZkYjkzMyIvPjwvc3ZnPg==",
+      "nodes": [
+        {
+          "type": "mautic.api",
+          "label": "Mautic",
+          "description": "Manage contacts, companies, campaigns, emails, and segments in Mautic"
+        }
+      ],
+      "credentialTypes": [
+        "mautic.basic"
+      ]
+    },
+    {
       "name": "@zerodot/mcp",
       "label": "MCP Call Tool",
       "summary": "Call tools on an MCP server",
@@ -1392,6 +1958,29 @@
       ],
       "credentialTypes": [
         "medium.accessToken"
+      ]
+    },
+    {
+      "name": "@zerodot/meilisearch",
+      "label": "Meilisearch",
+      "summary": "Search and manage documents in Meilisearch",
+      "description": "Search and manage documents in Meilisearch.",
+      "version": "1.0.0",
+      "sdk": "^1.5",
+      "categories": [
+        "database"
+      ],
+      "icon": "Search01Icon",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbDpzcGFjZT0icHJlc2VydmUiIHZpZXdCb3g9IjAgMTA4LjQgNTEyIDI5NS4yIj48bGluZWFyR3JhZGllbnQgaWQ9ImEiIHgxPSI0ODguMTU3IiB4Mj0iLTIxLjA1NSIgeTE9IjQ2OS45MTciIHkyPSIxNzkuMDAxIiBncmFkaWVudFRyYW5zZm9ybT0ibWF0cml4KDEgMCAwIC0xIDAgNTE0KSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIG9mZnNldD0iMCIgc3R5bGU9InN0b3AtY29sb3I6I2ZmNWNhYSIvPjxzdG9wIG9mZnNldD0iMSIgc3R5bGU9InN0b3AtY29sb3I6I2ZmNGU2MiIvPjwvbGluZWFyR3JhZGllbnQ+PHBhdGggZD0ibTAgNDAzLjYgOTQuNi0yMzkuM2MxMy4zLTMzLjcgNDYuMi01NS45IDgyLjgtNTUuOWg1N2wtOTQuNiAyMzkuM2MtMTMuMyAzMy43LTQ2LjIgNTUuOS04Mi44IDU1Ljl6IiBzdHlsZT0iZmlsbDp1cmwoI2EpIi8+PGxpbmVhckdyYWRpZW50IGlkPSJiIiB4MT0iNTIyLjMwNSIgeDI9IjEzLjA5NCIgeTE9IjQxMC4xNDQiIHkyPSIxMTkuMjI4IiBncmFkaWVudFRyYW5zZm9ybT0ibWF0cml4KDEgMCAwIC0xIDAgNTE0KSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIG9mZnNldD0iMCIgc3R5bGU9InN0b3AtY29sb3I6I2ZmNWNhYSIvPjxzdG9wIG9mZnNldD0iMSIgc3R5bGU9InN0b3AtY29sb3I6I2ZmNGU2MiIvPjwvbGluZWFyR3JhZGllbnQ+PHBhdGggZD0ibTEzOC44IDQwMy42IDk0LjYtMjM5LjNjMTMuMy0zMy43IDQ2LjItNTUuOSA4Mi44LTU1LjloNTdsLTk0LjYgMjM5LjNjLTEzLjMgMzMuNy00Ni4yIDU1LjktODIuOCA1NS45eiIgc3R5bGU9ImZpbGw6dXJsKCNiKSIvPjxsaW5lYXJHcmFkaWVudCBpZD0iYyIgeDE9IjU1Ni40NTYiIHgyPSI0Ny4yNDQiIHkxPSIzNTAuMzY4IiB5Mj0iNTkuNDUyIiBncmFkaWVudFRyYW5zZm9ybT0ibWF0cml4KDEgMCAwIC0xIDAgNTE0KSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIG9mZnNldD0iMCIgc3R5bGU9InN0b3AtY29sb3I6I2ZmNWNhYSIvPjxzdG9wIG9mZnNldD0iMSIgc3R5bGU9InN0b3AtY29sb3I6I2ZmNGU2MiIvPjwvbGluZWFyR3JhZGllbnQ+PHBhdGggZD0ibTI3Ny42IDQwMy42IDk0LjYtMjM5LjNjMTMuMy0zMy43IDQ2LjItNTUuOSA4Mi44LTU1LjloNTdsLTk0LjYgMjM5LjNjLTEzLjMgMzMuNy00Ni4yIDU1LjktODIuOCA1NS45eiIgc3R5bGU9ImZpbGw6dXJsKCNjKSIvPjwvc3ZnPg==",
+      "nodes": [
+        {
+          "type": "meilisearch.api",
+          "label": "Meilisearch",
+          "description": "Search and manage documents in Meilisearch"
+        }
+      ],
+      "credentialTypes": [
+        "meilisearch.api"
       ]
     },
     {
@@ -1452,6 +2041,75 @@
       ]
     },
     {
+      "name": "@zerodot/microsoft-excel",
+      "label": "Microsoft Excel",
+      "summary": "Read and write Excel workbooks via Microsoft Graph",
+      "description": "Read and write data in Microsoft Excel workbooks via Microsoft Graph.",
+      "version": "1.0.0",
+      "sdk": "^1.5",
+      "categories": [
+        "productivity"
+      ],
+      "icon": "Table01Icon",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbDpzcGFjZT0icHJlc2VydmUiIGlkPSJMaXZlbGxvXzEiIHg9IjAiIHk9IjAiIHZlcnNpb249IjEuMSIgdmlld0JveD0iMCAxNy45IDUxMiA0NzYuMiI+PHN0eWxlPi5zdDJ7ZmlsbDojMTA3YzQxfS5zdDR7b3BhY2l0eTouMjtlbmFibGUtYmFja2dyb3VuZDpuZXd9PC9zdHlsZT48cGF0aCBkPSJtMzIxLjUgMjQ0LjEtMjAyLjQtMzUuN3YyNjMuOWMwIDEyLjEgOS44IDIxLjggMjEuOCAyMS44aDM0OS4zYzEyLjEgMCAyMS44LTkuOCAyMS44LTIxLjh2LTk3LjJ6IiBzdHlsZT0iZmlsbDojMTg1YzM3Ii8+PHBhdGggZD0iTTMyMS41IDE3LjlIMTQwLjljLTEyLjEgMC0yMS44IDkuOC0yMS44IDIxLjh2OTcuMkwzMjEuNSAyNTZsMTA3LjIgMzUuN0w1MTIgMjU2VjEzNi45eiIgc3R5bGU9ImZpbGw6IzIxYTM2NiIvPjxwYXRoIGQ9Ik0xMTkuMSAxMzYuOWgyMDIuNFYyNTZIMTE5LjF6IiBjbGFzcz0ic3QyIi8+PHBhdGggZD0iTTI2My45IDExMy4xSDExOS4xdjI5Ny43SDI2NGMxMiAwIDIxLjgtOS44IDIxLjgtMjEuOFYxMzVjLS4xLTEyLjEtOS44LTIxLjgtMjEuOS0yMS45IiBzdHlsZT0ib3BhY2l0eTouMSIvPjxwYXRoIGQ9Ik0yNTIgMTI1SDExOXYyOTcuN2gxMzNjMTIgMCAyMS44LTkuOCAyMS44LTIxLjh2LTI1NGMwLTEyLjEtOS43LTIxLjgtMjEuOC0yMS45IiBjbGFzcz0ic3Q0Ii8+PHBhdGggZD0iTTI1MiAxMjVIMTE5djI3My45aDEzM2MxMiAwIDIxLjgtOS44IDIxLjgtMjEuOFYxNDYuOGMwLTEyLTkuNy0yMS43LTIxLjgtMjEuOCIgY2xhc3M9InN0NCIvPjxwYXRoIGQ9Ik0yNDAuMSAxMjVoLTEyMXYyNzMuOWgxMjEuMWMxMiAwIDIxLjgtOS44IDIxLjgtMjEuOFYxNDYuOGMtLjEtMTItOS44LTIxLjctMjEuOS0yMS44IiBjbGFzcz0ic3Q0Ii8+PGxpbmVhckdyYWRpZW50IGlkPSJTVkdJRF8xXyIgeDE9IjQ1LjUwNyIgeDI9IjIxNi40NDciIHkxPSItMTIzMi4wMzEiIHkyPSItOTM1Ljk3IiBncmFkaWVudFRyYW5zZm9ybT0idHJhbnNsYXRlKDAgMTM0MCkiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBvZmZzZXQ9IjAiIHN0eWxlPSJzdG9wLWNvbG9yOiMxODg4NGYiLz48c3RvcCBvZmZzZXQ9Ii41IiBzdHlsZT0ic3RvcC1jb2xvcjojMTE3ZTQzIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdHlsZT0ic3RvcC1jb2xvcjojMGI2NjMxIi8+PC9saW5lYXJHcmFkaWVudD48cGF0aCBkPSJNMjEuOCAxMjVoMjE4LjNjMTIuMSAwIDIxLjggOS44IDIxLjggMjEuOHYyMTguM2MwIDEyLjEtOS44IDIxLjgtMjEuOCAyMS44SDIxLjhDOS44IDM4NyAwIDM3Ny4yIDAgMzY1LjJWMTQ2LjhjMC0xMiA5LjgtMjEuOCAyMS44LTIxLjgiIHN0eWxlPSJmaWxsOnVybCgjU1ZHSURfMV8pIi8+PHBhdGggZD0ibTY3LjYgMzI2LjkgNDUuOS03MS4xTDcxLjQgMTg1aDMzLjhsMjMgNDUuMmMyLjEgNC4zIDMuNiA3LjUgNC40IDkuNmguM2MxLjUtMy40IDMuMS02LjggNC44LTEwbDI0LjUtNDQuOGgzMS4xbC00My4xIDcwLjMgNDQuMiA3MS41aC0zMy4xbC0yNi41LTQ5LjdjLTEuMi0yLjEtMi4zLTQuMy0zLjItNi42aC0uNGMtLjggMi4zLTEuOCA0LjQtMy4xIDYuNGwtMjcuMyA0OS45eiIgc3R5bGU9ImZpbGw6I2ZmZiIvPjxwYXRoIGQ9Ik00OTAuMiAxNy45SDMyMS41VjEzN0g1MTJWMzkuN2MwLTEyLjEtOS44LTIxLjgtMjEuOC0yMS44IiBzdHlsZT0iZmlsbDojMzNjNDgxIi8+PHBhdGggZD0iTTMyMS41IDI1Nkg1MTJ2MTE5LjFIMzIxLjV6IiBjbGFzcz0ic3QyIi8+PC9zdmc+",
+      "nodes": [
+        {
+          "type": "microsoft_excel.api",
+          "label": "Microsoft Excel",
+          "description": "Read and write data in Microsoft Excel workbooks via Microsoft Graph"
+        }
+      ],
+      "credentialTypes": [
+        "microsoft_excel.oauth2"
+      ]
+    },
+    {
+      "name": "@zerodot/microsoft-outlook",
+      "label": "Microsoft Outlook",
+      "summary": "Send and manage Outlook mail via Microsoft Graph",
+      "description": "Send and manage email in Microsoft Outlook via Microsoft Graph.",
+      "version": "1.0.0",
+      "sdk": "^1.5",
+      "categories": [
+        "email"
+      ],
+      "icon": "Mail01Icon",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2ZXJzaW9uPSIxLjEiIHZpZXdCb3g9IjYwIDkwLjQgNTcwLjAyIDUzOS42NyI+CjxkZWZzPgo8bGluZWFyR3JhZGllbnQgaWQ9ImxpbmVhcjAiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIiB4MT0iOS45ODkwOCIgeTE9IjIyLjM2NDkwMSIgeDI9IjMwLjkzMjE5OSIgeTI9IjkuMzc0OTUiIGdyYWRpZW50VHJhbnNmb3JtPSJtYXRyaXgoMTUsMCwwLDE1LDAsMCkiPgo8c3RvcCBvZmZzZXQ9IjAiIHN0eWxlPSJzdG9wLWNvbG9yOnJnYigxMi41NDkwMiUsNjUuNDkwMTk2JSw5OC4wMzkyMTYlKTtzdG9wLW9wYWNpdHk6MTsiLz4KPHN0b3Agb2Zmc2V0PSIwLjQiIHN0eWxlPSJzdG9wLWNvbG9yOnJnYigyMy4xMzcyNTUlLDgzLjUyOTQxMiUsMTAwJSk7c3RvcC1vcGFjaXR5OjE7Ii8+CjxzdG9wIG9mZnNldD0iMSIgc3R5bGU9InN0b3AtY29sb3I6cmdiKDc2Ljg2Mjc0NSUsNjkuMDE5NjA4JSwxMDAlKTtzdG9wLW9wYWNpdHk6MTsiLz4KPC9saW5lYXJHcmFkaWVudD4KPGxpbmVhckdyYWRpZW50IGlkPSJsaW5lYXIxIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjE3LjE5NzIwMSIgeTE9IjI2Ljc5NDUiIHgyPSIyOC44NTYxOTkiIHkyPSI4LjEyNTc1IiBncmFkaWVudFRyYW5zZm9ybT0ibWF0cml4KDE1LDAsMCwxNSwwLDApIj4KPHN0b3Agb2Zmc2V0PSIwIiBzdHlsZT0ic3RvcC1jb2xvcjpyZ2IoOC42Mjc0NTElLDM1LjI5NDExOCUsODUuMDk4MDM5JSk7c3RvcC1vcGFjaXR5OjE7Ii8+CjxzdG9wIG9mZnNldD0iMC41MDA4IiBzdHlsZT0ic3RvcC1jb2xvcjpyZ2IoOS40MTE3NjUlLDUwLjE5NjA3OCUsODkuODAzOTIyJSk7c3RvcC1vcGFjaXR5OjE7Ii8+CjxzdG9wIG9mZnNldD0iMSIgc3R5bGU9InN0b3AtY29sb3I6cmdiKDUyLjE1Njg2MyUsNTIuOTQxMTc2JSwxMDAlKTtzdG9wLW9wYWNpdHk6MTsiLz4KPC9saW5lYXJHcmFkaWVudD4KPGxpbmVhckdyYWRpZW50IGlkPSJsaW5lYXIyIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjI1LjcwMDUiIHkxPSIyNy4wNDg0MDEiIHgyPSIxMi43NTYzIiB5Mj0iMTYuNTAxMzAxIiBncmFkaWVudFRyYW5zZm9ybT0ibWF0cml4KDE1LDAsMCwxNSwwLDApIj4KPHN0b3Agb2Zmc2V0PSIwLjIzNjk0NiIgc3R5bGU9InN0b3AtY29sb3I6cmdiKDI2LjY2NjY2NyUsNTQuMTE3NjQ3JSwxMDAlKTtzdG9wLW9wYWNpdHk6MDsiLz4KPHN0b3Agb2Zmc2V0PSIwLjc5MjExMyIgc3R5bGU9InN0b3AtY29sb3I6cmdiKDAlLDE5LjYwNzg0MyUsNjkuNDExNzY1JSk7c3RvcC1vcGFjaXR5OjAuMjsiLz4KPC9saW5lYXJHcmFkaWVudD4KPGxpbmVhckdyYWRpZW50IGlkPSJsaW5lYXIzIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjI0LjA1MzQiIHkxPSIzMS4xMDk5IiB4Mj0iNDQuNTA5OTk4IiB5Mj0iMTguMDE3NyIgZ3JhZGllbnRUcmFuc2Zvcm09Im1hdHJpeCgxNSwwLDAsMTUsMCwwKSI+CjxzdG9wIG9mZnNldD0iMCIgc3R5bGU9InN0b3AtY29sb3I6cmdiKDEwLjE5NjA3OCUsMjYuMjc0NTElLDY1LjA5ODAzOSUpO3N0b3Atb3BhY2l0eToxOyIvPgo8c3RvcCBvZmZzZXQ9IjAuNDkyMjY3IiBzdHlsZT0ic3RvcC1jb2xvcjpyZ2IoMTIuNTQ5MDIlLDMyLjE1Njg2MyUsNzkuNjA3ODQzJSk7c3RvcC1vcGFjaXR5OjE7Ii8+CjxzdG9wIG9mZnNldD0iMSIgc3R5bGU9InN0b3AtY29sb3I6cmdiKDM3LjI1NDkwMiUsMTIuNTQ5MDIlLDc5LjYwNzg0MyUpO3N0b3Atb3BhY2l0eToxOyIvPgo8L2xpbmVhckdyYWRpZW50Pgo8bGluZWFyR3JhZGllbnQgaWQ9ImxpbmVhcjQiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIiB4MT0iMjkuODI4MSIgeTE9IjMwLjMyNzI5OSIgeDI9IjE3LjM5NzQ5OSIgeTI9IjE5LjU3MDgwMSIgZ3JhZGllbnRUcmFuc2Zvcm09Im1hdHJpeCgxNSwwLDAsMTUsMCwwKSI+CjxzdG9wIG9mZnNldD0iMCIgc3R5bGU9InN0b3AtY29sb3I6cmdiKDAlLDI3LjA1ODgyNCUsNzIuNTQ5MDIlKTtzdG9wLW9wYWNpdHk6MDsiLz4KPHN0b3Agb2Zmc2V0PSIwLjY2OTg1OSIgc3R5bGU9InN0b3AtY29sb3I6cmdiKDUuMDk4MDM5JSwxMi4xNTY4NjMlLDQxLjE3NjQ3MSUpO3N0b3Atb3BhY2l0eTowLjI7Ii8+CjwvbGluZWFyR3JhZGllbnQ+CjxyYWRpYWxHcmFkaWVudCBpZD0icmFkaWFsMCIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIGN4PSIwIiBjeT0iMCIgZng9IjAiIGZ5PSIwIiByPSIxIiBncmFkaWVudFRyYW5zZm9ybT0ibWF0cml4KDAuMDAwMDAwMDAwMDAwMDI0ODAyLC00MDUuMDQwNTEyLDQzOC4zOTMwMDIsMC4wMDAwMDAwMDAwMDAwMjY4NDQsMzYwLjAyNzAwOCwxMDIuMjY4MjAyKSI+CjxzdG9wIG9mZnNldD0iMC41NjgxODIiIHN0eWxlPSJzdG9wLWNvbG9yOnJnYigxNS4yOTQxMTglLDM3LjI1NDkwMiUsOTQuMTE3NjQ3JSk7c3RvcC1vcGFjaXR5OjA7Ii8+CjxzdG9wIG9mZnNldD0iMC45OTI0MjQiIHN0eWxlPSJzdG9wLWNvbG9yOnJnYigwJSwxMi45NDExNzYlLDQ2LjY2NjY2NyUpO3N0b3Atb3BhY2l0eToxOyIvPgo8L3JhZGlhbEdyYWRpZW50Pgo8bGluZWFyR3JhZGllbnQgaWQ9ImxpbmVhcjUiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIiB4MT0iNDEuOTk4MDAxIiB5MT0iMjkuOTQzMSIgeDI9IjIzLjg1MTciIHkyPSIyOS45NDMxIiBncmFkaWVudFRyYW5zZm9ybT0ibWF0cml4KDE1LDAsMCwxNSwwLDApIj4KPHN0b3Agb2Zmc2V0PSIwIiBzdHlsZT0ic3RvcC1jb2xvcjpyZ2IoMzAuMTk2MDc4JSw3Ni44NjI3NDUlLDEwMCUpO3N0b3Atb3BhY2l0eToxOyIvPgo8c3RvcCBvZmZzZXQ9IjAuMTk2MTQ1IiBzdHlsZT0ic3RvcC1jb2xvcjpyZ2IoNS44ODIzNTMlLDY4LjYyNzQ1MSUsMTAwJSk7c3RvcC1vcGFjaXR5OjE7Ii8+CjwvbGluZWFyR3JhZGllbnQ+CjxyYWRpYWxHcmFkaWVudCBpZD0icmFkaWFsMSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIGN4PSIwIiBjeT0iMCIgZng9IjAiIGZ5PSIwIiByPSIxIiBncmFkaWVudFRyYW5zZm9ybT0ibWF0cml4KDEyMi43Mzk1OSwtMTIyLjczOTU5LDEyMi43Mzk1OSwxMjIuNzM5NTksNDIxLjM5MjAwMiw1NjguNjc1NTE4KSI+CjxzdG9wIG9mZnNldD0iMC4yNTk0NzciIHN0eWxlPSJzdG9wLWNvbG9yOnJnYigwJSwzNy42NDcwNTklLDgxLjk2MDc4NCUpO3N0b3Atb3BhY2l0eTowLjQ7Ii8+CjxzdG9wIG9mZnNldD0iMC45MDgxNjYiIHN0eWxlPSJzdG9wLWNvbG9yOnJnYigxLjE3NjQ3MSUsNTEuMzcyNTQ5JSw5NC41MDk4MDQlKTtzdG9wLW9wYWNpdHk6MDsiLz4KPC9yYWRpYWxHcmFkaWVudD4KPHJhZGlhbEdyYWRpZW50IGlkPSJyYWRpYWwyIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgY3g9IjAiIGN5PSIwIiBmeD0iMCIgZnk9IjAiIHI9IjEiIGdyYWRpZW50VHJhbnNmb3JtPSJtYXRyaXgoMzU3LjQwNzAyMiwtNDY4LjQ0NTkyNiw0MjMuNTk0NTY4LDMyMy4xODcwODUsMTU5LjQ3MTAwMiw2OTcuMDgwMDAyKSI+CjxzdG9wIG9mZnNldD0iMC43MzIzMTciIHN0eWxlPSJzdG9wLWNvbG9yOnJnYig5NS42ODYyNzUlLDY1LjQ5MDE5NiUsOTYuODYyNzQ1JSk7c3RvcC1vcGFjaXR5OjA7Ii8+CjxzdG9wIG9mZnNldD0iMSIgc3R5bGU9InN0b3AtY29sb3I6cmdiKDk1LjY4NjI3NSUsNjUuNDkwMTk2JSw5Ni44NjI3NDUlKTtzdG9wLW9wYWNpdHk6MC41MDE5NjE7Ii8+CjwvcmFkaWFsR3JhZGllbnQ+CjxyYWRpYWxHcmFkaWVudCBpZD0icmFkaWFsMyIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIGN4PSIwIiBjeT0iMCIgZng9IjAiIGZ5PSIwIiByPSIxIiBncmFkaWVudFRyYW5zZm9ybT0ibWF0cml4KC0xNzAuODYwODY4LDI1OS43MjU0MDYsLTY3NC4wMTgxMzMsLTQ0My40MDQxNTIsMjc4LjU2MjAxMiw0MTIuOTc4NTA2KSI+CjxzdG9wIG9mZnNldD0iMCIgc3R5bGU9InN0b3AtY29sb3I6cmdiKDI4LjYyNzQ1MSUsODcuMDU4ODI0JSwxMDAlKTtzdG9wLW9wYWNpdHk6MTsiLz4KPHN0b3Agb2Zmc2V0PSIwLjcyNDM0OSIgc3R5bGU9InN0b3AtY29sb3I6cmdiKDE2LjA3ODQzMSUsNzYuNDcwNTg4JSwxMDAlKTtzdG9wLW9wYWNpdHk6MTsiLz4KPC9yYWRpYWxHcmFkaWVudD4KPGxpbmVhckdyYWRpZW50IGlkPSJsaW5lYXI2IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjMuNDU3NTYiIHkxPSIzNy44NzIyOTkiIHgyPSIyMC45MjkxIiB5Mj0iMzcuODU5Njk5IiBncmFkaWVudFRyYW5zZm9ybT0ibWF0cml4KDE1LDAsMCwxNSwwLDApIj4KPHN0b3Agb2Zmc2V0PSIwLjIwNTg4MiIgc3R5bGU9InN0b3AtY29sb3I6cmdiKDQyLjM1Mjk0MSUsODcuODQzMTM3JSwxMDAlKTtzdG9wLW9wYWNpdHk6MTsiLz4KPHN0b3Agb2Zmc2V0PSIwLjUzNSIgc3R5bGU9InN0b3AtY29sb3I6cmdiKDMxLjM3MjU0OSUsODMuNTI5NDEyJSwxMDAlKTtzdG9wLW9wYWNpdHk6MDsiLz4KPC9saW5lYXJHcmFkaWVudD4KPHJhZGlhbEdyYWRpZW50IGlkPSJyYWRpYWw0IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgY3g9IjAiIGN5PSIwIiBmeD0iMCIgZnk9IjAiIHI9IjEiIGdyYWRpZW50VHJhbnNmb3JtPSJtYXRyaXgoMjE1Ljc2NzE5LDIzMC43NjkxMjUsLTIzMC43NjkxMjUsMjE1Ljc2NzE5LDU5LjE0MzY0OSwzNTQuMjMxMDA1KSI+CjxzdG9wIG9mZnNldD0iMC4wMzg4NzciIHN0eWxlPSJzdG9wLWNvbG9yOnJnYigwJSw1Ni44NjI3NDUlLDEwMCUpO3N0b3Atb3BhY2l0eToxOyIvPgo8c3RvcCBvZmZzZXQ9IjAuOTE5MTE5IiBzdHlsZT0ic3RvcC1jb2xvcjpyZ2IoOS40MTE3NjUlLDIzLjkyMTU2OSUsNjcuODQzMTM3JSk7c3RvcC1vcGFjaXR5OjE7Ii8+CjwvcmFkaWFsR3JhZGllbnQ+CjxyYWRpYWxHcmFkaWVudCBpZD0icmFkaWFsNSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIGN4PSIwIiBjeT0iMCIgZng9IjAiIGZ5PSIwIiByPSIxIiBncmFkaWVudFRyYW5zZm9ybT0ibWF0cml4KDAuMDAwMDAwMDAwMDAwMDEwMjg3LDE2Ny45OTk5OTcsLTE5My43ODIwMDUsMC4wMDAwMDAwMDAwMDAwMTE4NjYsMTgwLDQ5MS4xNTg1MDQpIj4KPHN0b3Agb2Zmc2V0PSIwLjU1Nzc5NiIgc3R5bGU9InN0b3AtY29sb3I6cmdiKDUuODgyMzUzJSw2NC43MDU4ODIlLDk2Ljg2Mjc0NSUpO3N0b3Atb3BhY2l0eTowOyIvPgo8c3RvcCBvZmZzZXQ9IjEiIHN0eWxlPSJzdG9wLWNvbG9yOnJnYig0NS40OTAxOTYlLDc3LjY0NzA1OSUsMTAwJSk7c3RvcC1vcGFjaXR5OjAuNTAxOTYxOyIvPgo8L3JhZGlhbEdyYWRpZW50Pgo8L2RlZnM+CjxnIGlkPSJzdXJmYWNlMSI+CjxwYXRoIHN0eWxlPSIgc3Ryb2tlOm5vbmU7ZmlsbC1ydWxlOm5vbnplcm87ZmlsbDp1cmwoI2xpbmVhcjApOyIgZD0iTSA0NjMuOTg0Mzc1IDE0MC4xNDQ1MzEgTCAxMTkuNjM2NzE5IDM1OC40MTQwNjIgTCA5MC4wMjM0MzggMzExLjY5NTMxMiBMIDkwLjAyMzQzOCAyNzEuNDM3NSBDIDkwLjAyMzQzOCAyNTYuNzgxMjUgOTcuNDQ1MzEyIDI0My4xMjEwOTQgMTA5Ljc0MjE4OCAyMzUuMTQ0NTMxIEwgMzA5LjkxMDE1NiAxMDUuMjU3ODEyIEMgMzQwLjQwNjI1IDg1LjQ2ODc1IDM3OS42ODc1IDg1LjQ2NDg0NCA0MTAuMTg3NSAxMDUuMjUgWiBNIDQ2My45ODQzNzUgMTQwLjE0NDUzMSAiLz4KPHBhdGggc3R5bGU9IiBzdHJva2U6bm9uZTtmaWxsLXJ1bGU6bm9uemVybztmaWxsOnVybCgjbGluZWFyMSk7IiBkPSJNIDQwNy4xMDE1NjIgMTAzLjMzOTg0NCBDIDQwOC4xMzY3MTkgMTAzLjk1MzEyNSA0MDkuMTY0MDYyIDEwNC41OTM3NSA0MTAuMTgzNTk0IDEwNS4yNTM5MDYgTCA1NjYuMzk4NDM4IDIwNi41ODU5MzggTCAxNzkuMDYyNSA0NTIuMTA1NDY5IEwgMTE5LjYyNSAzNTguMzM1OTM4IEwgNDAzLjg5NDUzMSAxNzcuODAwNzgxIEMgNDMwLjgyMDMxMiAxNjAuNjk5MjE5IDQzMiAxMjIuMjMwNDY5IDQwNy4xMDE1NjIgMTAzLjMzOTg0NCBaIE0gNDA3LjEwMTU2MiAxMDMuMzM5ODQ0ICIvPgo8cGF0aCBzdHlsZT0iIHN0cm9rZTpub25lO2ZpbGwtcnVsZTpub256ZXJvO2ZpbGw6dXJsKCNsaW5lYXIyKTsiIGQ9Ik0gNDA3LjEwMTU2MiAxMDMuMzM5ODQ0IEMgNDA4LjEzNjcxOSAxMDMuOTUzMTI1IDQwOS4xNjQwNjIgMTA0LjU5Mzc1IDQxMC4xODM1OTQgMTA1LjI1MzkwNiBMIDU2Ni4zOTg0MzggMjA2LjU4NTkzOCBMIDE3OS4wNjI1IDQ1Mi4xMDU0NjkgTCAxMTkuNjI1IDM1OC4zMzU5MzggTCA0MDMuODk0NTMxIDE3Ny44MDA3ODEgQyA0MzAuODIwMzEyIDE2MC42OTkyMTkgNDMyIDEyMi4yMzA0NjkgNDA3LjEwMTU2MiAxMDMuMzM5ODQ0IFogTSA0MDcuMTAxNTYyIDEwMy4zMzk4NDQgIi8+CjxwYXRoIHN0eWxlPSIgc3Ryb2tlOm5vbmU7ZmlsbC1ydWxlOm5vbnplcm87ZmlsbDp1cmwoI2xpbmVhcjMpOyIgZD0iTSAzMzMuNjAxNTYyIDQ5OC45ODgyODEgTCAxNzkuMDY2NDA2IDQ1Mi4xMDkzNzUgTCA1MDcuNjI4OTA2IDI0My44MzU5MzggQyA1MzUuMzAwNzgxIDIyNi4yOTY4NzUgNTM1LjIzMDQ2OSAxODUuODk4NDM4IDUwNy40OTYwOTQgMTY4LjQ1NzAzMSBMIDUwNi4wMTU2MjUgMTY3LjUyNzM0NCBMIDUxMC4yNzczNDQgMTcwLjE3NTc4MSBMIDYxMC4yNzM0MzggMjM1LjA0Mjk2OSBDIDYyMi41NzQyMTkgMjQzLjAxOTUzMSA2MjkuOTk2MDk0IDI1Ni42ODM1OTQgNjI5Ljk5NjA5NCAyNzEuMzQzNzUgTCA2MjkuOTk2MDk0IDMxMC4zMDQ2ODggWiBNIDMzMy42MDE1NjIgNDk4Ljk4ODI4MSAiLz4KPHBhdGggc3R5bGU9IiBzdHJva2U6bm9uZTtmaWxsLXJ1bGU6bm9uemVybztmaWxsOnVybCgjbGluZWFyNCk7IiBkPSJNIDMzMy42MDE1NjIgNDk4Ljk4ODI4MSBMIDE3OS4wNjY0MDYgNDUyLjEwOTM3NSBMIDUwNy42Mjg5MDYgMjQzLjgzNTkzOCBDIDUzNS4zMDA3ODEgMjI2LjI5Njg3NSA1MzUuMjMwNDY5IDE4NS44OTg0MzggNTA3LjQ5NjA5NCAxNjguNDU3MDMxIEwgNTA2LjAxNTYyNSAxNjcuNTI3MzQ0IEwgNTEwLjI3NzM0NCAxNzAuMTc1NzgxIEwgNjEwLjI3MzQzOCAyMzUuMDQyOTY5IEMgNjIyLjU3NDIxOSAyNDMuMDE5NTMxIDYyOS45OTYwOTQgMjU2LjY4MzU5NCA2MjkuOTk2MDk0IDI3MS4zNDM3NSBMIDYyOS45OTYwOTQgMzEwLjMwNDY4OCBaIE0gMzMzLjYwMTU2MiA0OTguOTg4MjgxICIvPgo8cGF0aCBzdHlsZT0iIHN0cm9rZTpub25lO2ZpbGwtcnVsZTpub256ZXJvO2ZpbGw6dXJsKCNyYWRpYWwwKTsiIGQ9Ik0gNDEwLjE4NzUgMTA1LjI1IEMgMzc5LjY4NzUgODUuNDY0ODQ0IDM0MC40MDYyNSA4NS40Njg3NSAzMDkuOTA2MjUgMTA1LjI1NzgxMiBMIDEwOS43NDIxODggMjM1LjE0NDUzMSBDIDk3LjQ0NTMxMiAyNDMuMTIxMDk0IDkwLjAyMzQzOCAyNTYuNzgxMjUgOTAuMDIzNDM4IDI3MS40Mzc1IEwgOTAuMDIzNDM4IDI3My40MDYyNSBDIDkwLjUwNzgxMiAyODguMTIxMDk0IDk4LjI1IDMwMS42Nzk2ODggMTEwLjc1NzgxMiAzMDkuNTY2NDA2IEwgMzU5LjY0NDUzMSA0NjYuNDc2NTYyIEwgNjA5LjE2MDE1NiAzMDkuODA0Njg4IEMgNjIyLjEyMTA5NCAzMDEuNjY3OTY5IDYyOS45ODQzNzUgMjg3LjQ0MTQwNiA2MjkuOTg0Mzc1IDI3Mi4xNDA2MjUgTCA2MjkuOTg0Mzc1IDMxMC4zMDg1OTQgTCA2MjkuOTkyMTg4IDI3MS4zNDM3NSBDIDYyOS45OTIxODggMjU2LjY4MzU5NCA2MjIuNTY2NDA2IDI0My4wMjM0MzggNjEwLjI2OTUzMSAyMzUuMDQyOTY5IFogTSA0MTAuMTg3NSAxMDUuMjUgIi8+CjxwYXRoIHN0eWxlPSIgc3Ryb2tlOm5vbmU7ZmlsbC1ydWxlOm5vbnplcm87ZmlsbDp1cmwoI2xpbmVhcjUpOyIgZD0iTSAzMTUuNzY5NTMxIDYzMC4wNTA3ODEgTCA1MzYuMjE4NzUgNjMwLjA1MDc4MSBDIDU4Ny45OTYwOTQgNjMwLjA1MDc4MSA2MjkuOTY4NzUgNTg4LjA3ODEyNSA2MjkuOTY4NzUgNTM2LjMwMDc4MSBMIDYyOS45Njg3NSAyNzIuMTQwNjI1IEMgNjI5Ljk2ODc1IDI4Ny40NDE0MDYgNjIyLjEwNTQ2OSAzMDEuNjY3OTY5IDYwOS4xNDg0MzggMzA5LjgwNDY4OCBMIDI4MS4yNDIxODggNTE1LjY5NTMxMiBDIDI2My41NTQ2ODggNTI2LjgwNDY4OCAyNTIuODIwMzEyIDU0Ni4yMjI2NTYgMjUyLjgyMDMxMiA1NjcuMTA5Mzc1IEMgMjUyLjgyNDIxOSA2MDEuODcxMDk0IDI4MS4wMDM5MDYgNjMwLjA1MDc4MSAzMTUuNzY5NTMxIDYzMC4wNTA3ODEgWiBNIDMxNS43Njk1MzEgNjMwLjA1MDc4MSAiLz4KPHBhdGggc3R5bGU9IiBzdHJva2U6bm9uZTtmaWxsLXJ1bGU6bm9uemVybztmaWxsOnVybCgjcmFkaWFsMSk7IiBkPSJNIDMxNS43Njk1MzEgNjMwLjA1MDc4MSBMIDUzNi4yMTg3NSA2MzAuMDUwNzgxIEMgNTg3Ljk5NjA5NCA2MzAuMDUwNzgxIDYyOS45Njg3NSA1ODguMDc4MTI1IDYyOS45Njg3NSA1MzYuMzAwNzgxIEwgNjI5Ljk2ODc1IDI3Mi4xNDA2MjUgQyA2MjkuOTY4NzUgMjg3LjQ0MTQwNiA2MjIuMTA1NDY5IDMwMS42Njc5NjkgNjA5LjE0ODQzOCAzMDkuODA0Njg4IEwgMjgxLjI0MjE4OCA1MTUuNjk1MzEyIEMgMjYzLjU1NDY4OCA1MjYuODA0Njg4IDI1Mi44MjAzMTIgNTQ2LjIyMjY1NiAyNTIuODIwMzEyIDU2Ny4xMDkzNzUgQyAyNTIuODI0MjE5IDYwMS44NzEwOTQgMjgxLjAwMzkwNiA2MzAuMDUwNzgxIDMxNS43Njk1MzEgNjMwLjA1MDc4MSBaIE0gMzE1Ljc2OTUzMSA2MzAuMDUwNzgxICIvPgo8cGF0aCBzdHlsZT0iIHN0cm9rZTpub25lO2ZpbGwtcnVsZTpub256ZXJvO2ZpbGw6dXJsKCNyYWRpYWwyKTsiIGQ9Ik0gMzE1Ljc2OTUzMSA2MzAuMDUwNzgxIEwgNTM2LjIxODc1IDYzMC4wNTA3ODEgQyA1ODcuOTk2MDk0IDYzMC4wNTA3ODEgNjI5Ljk2ODc1IDU4OC4wNzgxMjUgNjI5Ljk2ODc1IDUzNi4zMDA3ODEgTCA2MjkuOTY4NzUgMjcyLjE0MDYyNSBDIDYyOS45Njg3NSAyODcuNDQxNDA2IDYyMi4xMDU0NjkgMzAxLjY2Nzk2OSA2MDkuMTQ4NDM4IDMwOS44MDQ2ODggTCAyODEuMjQyMTg4IDUxNS42OTUzMTIgQyAyNjMuNTU0Njg4IDUyNi44MDQ2ODggMjUyLjgyMDMxMiA1NDYuMjIyNjU2IDI1Mi44MjAzMTIgNTY3LjEwOTM3NSBDIDI1Mi44MjQyMTkgNjAxLjg3MTA5NCAyODEuMDAzOTA2IDYzMC4wNTA3ODEgMzE1Ljc2OTUzMSA2MzAuMDUwNzgxIFogTSAzMTUuNzY5NTMxIDYzMC4wNTA3ODEgIi8+CjxwYXRoIHN0eWxlPSIgc3Ryb2tlOm5vbmU7ZmlsbC1ydWxlOm5vbnplcm87ZmlsbDp1cmwoI3JhZGlhbDMpOyIgZD0iTSA0MDUuNDAyMzQ0IDYzMC4wMzUxNTYgTCAxODMuNzM4MjgxIDYzMC4wMzUxNTYgQyAxMzEuOTYwOTM4IDYzMC4wMzUxNTYgODkuOTg4MjgxIDU4OC4wNjI1IDg5Ljk4ODI4MSA1MzYuMjg1MTU2IEwgODkuOTg4MjgxIDI3MS45NDUzMTIgQyA4OS45ODgyODEgMjg3LjIxODc1IDk3LjgyNDIxOSAzMDEuNDIxODc1IDExMC43NDIxODggMzA5LjU2NjQwNiBMIDQzOC4zMjQyMTkgNTE2LjA4NTkzOCBDIDQ1Ni4yNTc4MTIgNTI3LjM5MDYyNSA0NjcuMTMyODEyIDU0Ny4xMTMyODEgNDY3LjEzMjgxMiA1NjguMzEyNSBDIDQ2Ny4xMjg5MDYgNjAyLjQwMjM0NCA0MzkuNDkyMTg4IDYzMC4wMzUxNTYgNDA1LjQwMjM0NCA2MzAuMDM1MTU2IFogTSA0MDUuNDAyMzQ0IDYzMC4wMzUxNTYgIi8+CjxwYXRoIHN0eWxlPSIgc3Ryb2tlOm5vbmU7ZmlsbC1ydWxlOm5vbnplcm87ZmlsbDp1cmwoI2xpbmVhcjYpOyIgZD0iTSA0MDUuNDAyMzQ0IDYzMC4wMzUxNTYgTCAxODMuNzM4MjgxIDYzMC4wMzUxNTYgQyAxMzEuOTYwOTM4IDYzMC4wMzUxNTYgODkuOTg4MjgxIDU4OC4wNjI1IDg5Ljk4ODI4MSA1MzYuMjg1MTU2IEwgODkuOTg4MjgxIDI3MS45NDUzMTIgQyA4OS45ODgyODEgMjg3LjIxODc1IDk3LjgyNDIxOSAzMDEuNDIxODc1IDExMC43NDIxODggMzA5LjU2NjQwNiBMIDQzOC4zMjQyMTkgNTE2LjA4NTkzOCBDIDQ1Ni4yNTc4MTIgNTI3LjM5MDYyNSA0NjcuMTMyODEyIDU0Ny4xMTMyODEgNDY3LjEzMjgxMiA1NjguMzEyNSBDIDQ2Ny4xMjg5MDYgNjAyLjQwMjM0NCA0MzkuNDkyMTg4IDYzMC4wMzUxNTYgNDA1LjQwMjM0NCA2MzAuMDM1MTU2IFogTSA0MDUuNDAyMzQ0IDYzMC4wMzUxNTYgIi8+CjxwYXRoIHN0eWxlPSIgc3Ryb2tlOm5vbmU7ZmlsbC1ydWxlOm5vbnplcm87ZmlsbDp1cmwoI3JhZGlhbDQpOyIgZD0iTSAxMDguNzUgMzQ1IEwgMjUxLjI1IDM0NSBDIDI3OC4xNzU3ODEgMzQ1IDMwMCAzNjYuODI0MjE5IDMwMCAzOTMuNzUgTCAzMDAgNTM2LjI1IEMgMzAwIDU2My4xNzU3ODEgMjc4LjE3NTc4MSA1ODUgMjUxLjI1IDU4NSBMIDEwOC43NSA1ODUgQyA4MS44MjQyMTkgNTg1IDYwIDU2My4xNzU3ODEgNjAgNTM2LjI1IEwgNjAgMzkzLjc1IEMgNjAgMzY2LjgyNDIxOSA4MS44MjQyMTkgMzQ1IDEwOC43NSAzNDUgWiBNIDEwOC43NSAzNDUgIi8+CjxwYXRoIHN0eWxlPSIgc3Ryb2tlOm5vbmU7ZmlsbC1ydWxlOm5vbnplcm87ZmlsbDp1cmwoI3JhZGlhbDUpOyIgZD0iTSAxMDguNzUgMzQ1IEwgMjUxLjI1IDM0NSBDIDI3OC4xNzU3ODEgMzQ1IDMwMCAzNjYuODI0MjE5IDMwMCAzOTMuNzUgTCAzMDAgNTM2LjI1IEMgMzAwIDU2My4xNzU3ODEgMjc4LjE3NTc4MSA1ODUgMjUxLjI1IDU4NSBMIDEwOC43NSA1ODUgQyA4MS44MjQyMTkgNTg1IDYwIDU2My4xNzU3ODEgNjAgNTM2LjI1IEwgNjAgMzkzLjc1IEMgNjAgMzY2LjgyNDIxOSA4MS44MjQyMTkgMzQ1IDEwOC43NSAzNDUgWiBNIDEwOC43NSAzNDUgIi8+CjxwYXRoIHN0eWxlPSIgc3Ryb2tlOm5vbmU7ZmlsbC1ydWxlOm5vbnplcm87ZmlsbDpyZ2IoMTAwJSwxMDAlLDEwMCUpO2ZpbGwtb3BhY2l0eToxOyIgZD0iTSAxNzkuMzg2NzE5IDUzNCBDIDE1OS41MzkwNjIgNTM0IDE0My4yNSA1MjcuNzg5MDYyIDEzMC41MTE3MTkgNTE1LjM3NSBDIDExNy43NzM0MzggNTAyLjk2MDkzOCAxMTEuNDAyMzQ0IDQ4Ni43NTc4MTIgMTExLjQwMjM0NCA0NjYuNzY5NTMxIEMgMTExLjQwMjM0NCA0NDUuNjYwMTU2IDExNy44NjcxODggNDI4LjU4OTg0NCAxMzAuNzk2ODc1IDQxNS41NTA3ODEgQyAxNDMuNzMwNDY5IDQwMi41MTU2MjUgMTYwLjY2MDE1NiAzOTYgMTgxLjU5Mzc1IDM5NiBDIDIwMS4zNzUgMzk2IDIxNy40NzI2NTYgNDAyLjIzODI4MSAyMjkuODkwNjI1IDQxNC43MTQ4NDQgQyAyNDIuMzc1IDQyNy4xOTE0MDYgMjQ4LjYxNzE4OCA0NDMuNjQ0NTMxIDI0OC42MTcxODggNDY0LjA2NjQwNiBDIDI0OC42MTcxODggNDg1LjA1MDc4MSAyNDIuMTQ4NDM4IDUwMS45NjQ4NDQgMjI5LjIxODc1IDUxNC44MTY0MDYgQyAyMTYuMzUxNTYyIDUyNy42MDU0NjkgMTk5Ljc0MjE4OCA1MzQgMTc5LjM4NjcxOSA1MzQgWiBNIDE3OS45NjA5MzggNTA3LjY0ODQzOCBDIDE5MC43NzczNDQgNTA3LjY0ODQzOCAxOTkuNDg0Mzc1IDUwMy45NTMxMjUgMjA2LjA3ODEyNSA0OTYuNTY2NDA2IEMgMjEyLjY3MTg3NSA0ODkuMTc5Njg4IDIxNS45Njg3NSA0NzguOTAyMzQ0IDIxNS45Njg3NSA0NjUuNzQyMTg4IEMgMjE1Ljk2ODc1IDQ1Mi4wMjM0MzggMjEyLjc2NTYyNSA0NDEuMzQ3NjU2IDIwNi4zNjcxODggNDMzLjcxMDkzOCBDIDE5OS45NjQ4NDQgNDI2LjA3NDIxOSAxOTEuNDE3OTY5IDQyMi4yNTc4MTIgMTgwLjczMDQ2OSA0MjIuMjU3ODEyIEMgMTY5LjcxODc1IDQyMi4yNTc4MTIgMTYwLjg1MTU2MiA0MjYuMTk5MjE5IDE1NC4xMzI4MTIgNDM0LjA4MjAzMSBDIDE0Ny40MTAxNTYgNDQxLjkwNjI1IDE0NC4wNTA3ODEgNDUyLjI3MzQzOCAxNDQuMDUwNzgxIDQ2NS4xODM1OTQgQyAxNDQuMDUwNzgxIDQ3OC4yODUxNTYgMTQ3LjQxMDE1NiA0ODguNjUyMzQ0IDE1NC4xMzI4MTIgNDk2LjI4NTE1NiBDIDE2MC44NTE1NjIgNTAzLjg1OTM3NSAxNjkuNDYwOTM4IDUwNy42NDg0MzggMTc5Ljk2MDkzOCA1MDcuNjQ4NDM4IFogTSAxNzkuOTYwOTM4IDUwNy42NDg0MzggIi8+CjxwYXRoIHN0eWxlPSIgc3Ryb2tlOm5vbmU7ZmlsbC1ydWxlOm5vbnplcm87ZmlsbDpyZ2IoMTAwJSwxMDAlLDEwMCUpO2ZpbGwtb3BhY2l0eToxOyIgZD0iTSAxNzkuMzMyMDMxIDUzNS44NDc2NTYgQyAxNTkuNTYyNSA1MzUuODQ3NjU2IDE0My4zMzIwMzEgNTI5LjQ3MjY1NiAxMzAuNjQwNjI1IDUxNi43MTg3NSBDIDExNy45NTMxMjUgNTAzLjk2NDg0NCAxMTEuNjA1NDY5IDQ4Ny4zMjAzMTIgMTExLjYwNTQ2OSA0NjYuNzg5MDYyIEMgMTExLjYwNTQ2OSA0NDUuMTA1NDY5IDExOC4wNDY4NzUgNDI3LjU3MDMxMiAxMzAuOTI5Njg4IDQxNC4xNzk2ODggQyAxNDMuODEyNSA0MDAuNzg1MTU2IDE2MC42Nzk2ODggMzk0LjA4OTg0NCAxODEuNTMxMjUgMzk0LjA4OTg0NCBDIDIwMS4yMzQzNzUgMzk0LjA4OTg0NCAyMTcuMjczNDM4IDQwMC41IDIyOS42NDQ1MzEgNDEzLjMxNjQwNiBDIDI0Mi4wODIwMzEgNDI2LjEzNjcxOSAyNDguMjk2ODc1IDQ0My4wMzUxNTYgMjQ4LjI5Njg3NSA0NjQuMDE1NjI1IEMgMjQ4LjI5Njg3NSA0ODUuNTY2NDA2IDI0MS44NTU0NjkgNTAyLjk0NTMxMiAyMjguOTc2NTYyIDUxNi4xNDQ1MzEgQyAyMTYuMTU2MjUgNTI5LjI4MTI1IDE5OS42MDkzNzUgNTM1Ljg0NzY1NiAxNzkuMzMyMDMxIDUzNS44NDc2NTYgWiBNIDE3OS45MDIzNDQgNTA4Ljc4MTI1IEMgMTkwLjY3OTY4OCA1MDguNzgxMjUgMTk5LjM1NTQ2OSA1MDQuOTg0Mzc1IDIwNS45MjE4NzUgNDk3LjM5ODQzOCBDIDIxMi40OTIxODggNDg5LjgwODU5NCAyMTUuNzczNDM4IDQ3OS4yNTM5MDYgMjE1Ljc3MzQzOCA0NjUuNzM0Mzc1IEMgMjE1Ljc3MzQzOCA0NTEuNjQwNjI1IDIxMi41ODU5MzggNDQwLjY3NTc4MSAyMDYuMjEwOTM4IDQzMi44MzIwMzEgQyAxOTkuODMyMDMxIDQyNC45ODgyODEgMTkxLjMyMDMxMiA0MjEuMDY2NDA2IDE4MC42NzE4NzUgNDIxLjA2NjQwNiBDIDE2OS42OTkyMTkgNDIxLjA2NjQwNiAxNjAuODY3MTg4IDQyNS4xMTMyODEgMTU0LjE3MTg3NSA0MzMuMjE0ODQ0IEMgMTQ3LjQ3NjU2MiA0NDEuMjQ2MDk0IDE0NC4xMjg5MDYgNDUxLjg5ODQzOCAxNDQuMTI4OTA2IDQ2NS4xNjAxNTYgQyAxNDQuMTI4OTA2IDQ3OC42MTcxODggMTQ3LjQ3NjU2MiA0ODkuMjY1NjI1IDE1NC4xNzE4NzUgNDk3LjEwOTM3NSBDIDE2MC44NjcxODggNTA0Ljg5MDYyNSAxNjkuNDQ1MzEyIDUwOC43ODEyNSAxNzkuOTAyMzQ0IDUwOC43ODEyNSBaIE0gMTc5LjkwMjM0NCA1MDguNzgxMjUgIi8+CjwvZz4KPC9zdmc+",
+      "nodes": [
+        {
+          "type": "microsoft_outlook.api",
+          "label": "Microsoft Outlook",
+          "description": "Send and manage email in Microsoft Outlook via Microsoft Graph"
+        }
+      ],
+      "credentialTypes": [
+        "microsoft_outlook.oauth2"
+      ]
+    },
+    {
+      "name": "@zerodot/microsoft-teams",
+      "label": "Microsoft Teams",
+      "summary": "Send and read Teams messages via Microsoft Graph",
+      "description": "Send and read messages in Microsoft Teams via Microsoft Graph.",
+      "version": "1.0.0",
+      "sdk": "^1.5",
+      "categories": [
+        "communication"
+      ],
+      "icon": "Message01Icon",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGZpbGw9Im5vbmUiIHZpZXdCb3g9IjQgNCAzNiAzOCI+PHBhdGggZmlsbD0idXJsKCNhKSIgZD0iTTIxLjk5OTkgMjBoMTJjMy4zMTM3IDAgNiAyLjY4NjMgNiA2djEwYzAgMy4zMTM3LTIuNjg2MyA2LTYgNnMtNi0yLjY4NjMtNi02VjI2YzAtMy4zMTM3LTIuNjg2My02LTYtNiIvPjxwYXRoIGZpbGw9InVybCgjYikiIGQ9Ik03Ljk5OTg4IDI0YzAtMy4zMTM3IDIuNjg2MzItNiA2LjAwMDAyLTZoOGMzLjMxMzcgMCA2IDIuNjg2MyA2IDZ2MTJjMCAzLjMxMzcgMi42ODYzIDYgNiA2bC0xNi4wMDAxLS4wMDAxYy01LjUyMjggMC05Ljk5OTkyLTQuNDc3MS05Ljk5OTkyLTEweiIvPjxwYXRoIGZpbGw9InVybCgjYykiIGZpbGwtb3BhY2l0eT0iLjciIGQ9Ik03Ljk5OTg4IDI0YzAtMy4zMTM3IDIuNjg2MzItNiA2LjAwMDAyLTZoOGMzLjMxMzcgMCA2IDIuNjg2MyA2IDZ2MTJjMCAzLjMxMzcgMi42ODYzIDYgNiA2bC0xNi4wMDAxLS4wMDAxYy01LjUyMjggMC05Ljk5OTkyLTQuNDc3MS05Ljk5OTkyLTEweiIvPjxwYXRoIGZpbGw9InVybCgjZCkiIGZpbGwtb3BhY2l0eT0iLjciIGQ9Ik03Ljk5OTg4IDI0YzAtMy4zMTM3IDIuNjg2MzItNiA2LjAwMDAyLTZoOGMzLjMxMzcgMCA2IDIuNjg2MyA2IDZ2MTJjMCAzLjMxMzcgMi42ODYzIDYgNiA2bC0xNi4wMDAxLS4wMDAxYy01LjUyMjggMC05Ljk5OTkyLTQuNDc3MS05Ljk5OTkyLTEweiIvPjxwYXRoIGZpbGw9InVybCgjZSkiIGQ9Ik0zMi45OTk5IDE4YzIuNzYxNCAwIDUtMi4yMzg2IDUtNXMtMi4yMzg2LTUtNS01LTUgMi4yMzg2LTUgNSAyLjIzODYgNSA1IDUiLz48cGF0aCBmaWxsPSJ1cmwoI2YpIiBmaWxsLW9wYWNpdHk9Ii40NiIgZD0iTTMyLjk5OTkgMThjMi43NjE0IDAgNS0yLjIzODYgNS01cy0yLjIzODYtNS01LTUtNSAyLjIzODYtNSA1IDIuMjM4NiA1IDUgNSIvPjxwYXRoIGZpbGw9InVybCgjZykiIGZpbGwtb3BhY2l0eT0iLjQiIGQ9Ik0zMi45OTk5IDE4YzIuNzYxNCAwIDUtMi4yMzg2IDUtNXMtMi4yMzg2LTUtNS01LTUgMi4yMzg2LTUgNSAyLjIzODYgNSA1IDUiLz48cGF0aCBmaWxsPSJ1cmwoI2gpIiBkPSJNMTcuOTk5OSAxNmMzLjMxMzcgMCA2LTIuNjg2MyA2LTYgMC0zLjMxMzcxLTIuNjg2My02LTYtNnMtNiAyLjY4NjI5LTYgNmMwIDMuMzEzNyAyLjY4NjMgNiA2IDYiLz48cGF0aCBmaWxsPSJ1cmwoI2kpIiBmaWxsLW9wYWNpdHk9Ii42IiBkPSJNMTcuOTk5OSAxNmMzLjMxMzcgMCA2LTIuNjg2MyA2LTYgMC0zLjMxMzcxLTIuNjg2My02LTYtNnMtNiAyLjY4NjI5LTYgNmMwIDMuMzEzNyAyLjY4NjMgNiA2IDYiLz48cGF0aCBmaWxsPSJ1cmwoI2opIiBmaWxsLW9wYWNpdHk9Ii41IiBkPSJNMTcuOTk5OSAxNmMzLjMxMzcgMCA2LTIuNjg2MyA2LTYgMC0zLjMxMzcxLTIuNjg2My02LTYtNnMtNiAyLjY4NjI5LTYgNmMwIDMuMzEzNyAyLjY4NjMgNiA2IDYiLz48cmVjdCB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIHg9IjQiIHk9IjIzIiBmaWxsPSJ1cmwoI2spIiByeD0iMy4yNSIvPjxyZWN0IHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiIgeD0iNCIgeT0iMjMiIGZpbGw9InVybCgjbCkiIGZpbGwtb3BhY2l0eT0iLjciIHJ4PSIzLjI1Ii8+PHBhdGggZmlsbD0iI2ZmZiIgZD0iTTE1LjQ3OTIgMjguMTA1NGgtMi40NDcxdjcuNDY2aC0yLjA2NDh2LTcuNDY2SDguNTIwMTR2LTEuNjc2OGg2Ljk1OTA2eiIvPjxkZWZzPjxyYWRpYWxHcmFkaWVudCBpZD0iYSIgY3g9IjAiIGN5PSIwIiByPSIxIiBncmFkaWVudFRyYW5zZm9ybT0ibWF0cml4KDEzLjQ3ODQgMCAwIDMzLjI2OTQgMzkuNzk2NyAyMi4xNzM5KSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIHN0b3AtY29sb3I9IiNhOThhZmYiLz48c3RvcCBvZmZzZXQ9Ii4xNCIgc3RvcC1jb2xvcj0iIzhjNzVmZiIvPjxzdG9wIG9mZnNldD0iLjU2NSIgc3RvcC1jb2xvcj0iIzVmNTBlMiIvPjxzdG9wIG9mZnNldD0iLjkiIHN0b3AtY29sb3I9IiMzYzJjYjgiLz48L3JhZGlhbEdyYWRpZW50PjxyYWRpYWxHcmFkaWVudCBpZD0iYiIgY3g9IjAiIGN5PSIwIiByPSIxIiBncmFkaWVudFRyYW5zZm9ybT0icm90YXRlKDY4LjE1MzkgLTcuNzE1NjYwOTUgMTQuNzEzNTU4MzQpc2NhbGUoMzIuNzUyIDMzLjEyMzEpIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHN0b3Agc3RvcC1jb2xvcj0iIzg1YzJmZiIvPjxzdG9wIG9mZnNldD0iLjY5IiBzdG9wLWNvbG9yPSIjNzU4OGZmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNjQ1OWZlIi8+PC9yYWRpYWxHcmFkaWVudD48cmFkaWFsR3JhZGllbnQgaWQ9ImQiIGN4PSIwIiBjeT0iMCIgcj0iMSIgZ3JhZGllbnRUcmFuc2Zvcm09InJvdGF0ZSgxMTMuMzI2IDguMDkyODUyNTUgMTcuNjQ0NzQ1MDEpc2NhbGUoMTkuMjE4NiAxNS40MjczKSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIHN0b3AtY29sb3I9IiNiZDk2ZmYiLz48c3RvcCBvZmZzZXQ9Ii42ODY2ODUiIHN0b3AtY29sb3I9IiNiZDk2ZmYiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+PHJhZGlhbEdyYWRpZW50IGlkPSJlIiBjeD0iMCIgY3k9IjAiIHI9IjEiIGdyYWRpZW50VHJhbnNmb3JtPSJtYXRyaXgoMCAtMTAgMTIuNjIxNiAwIDMyLjk5OTkgMTEuNTcxNCkiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBvZmZzZXQ9Ii4yNjgyMDEiIHN0b3AtY29sb3I9IiM2ODY4ZjciLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMzOTIzYjEiLz48L3JhZGlhbEdyYWRpZW50PjxyYWRpYWxHcmFkaWVudCBpZD0iZiIgY3g9IjAiIGN5PSIwIiByPSIxIiBncmFkaWVudFRyYW5zZm9ybT0icm90YXRlKDQwLjA1MTYgLS4wMzA2ODE5NiA0NC44NzI5MDk1KXNjYWxlKDcuMTQ2MjkgMTAuMzM2MykiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBvZmZzZXQ9Ii4yNzA3MTEiIHN0b3AtY29sb3I9IiNhMWQzZmYiLz48c3RvcCBvZmZzZXQ9Ii44MTMzOTMiIHN0b3AtY29sb3I9IiNhMWQzZmYiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+PHJhZGlhbEdyYWRpZW50IGlkPSJnIiBjeD0iMCIgY3k9IjAiIHI9IjEiIGdyYWRpZW50VHJhbnNmb3JtPSJyb3RhdGUoLTQxLjY1ODEgMzIuMTE3OTk5MTggLTQzLjQxOTQ4NDIzKXNjYWxlKDguNTEyNzUgMjAuODgyNCkiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBzdG9wLWNvbG9yPSIjZTNhY2ZkIi8+PHN0b3Agb2Zmc2V0PSIuODE2MDQxIiBzdG9wLWNvbG9yPSIjOWZhMmZmIiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PjxyYWRpYWxHcmFkaWVudCBpZD0iaCIgY3g9IjAiIGN5PSIwIiByPSIxIiBncmFkaWVudFRyYW5zZm9ybT0ibWF0cml4KDAgLTEyIDE1LjE0NiAwIDE3Ljk5OTkgOC4yODU3MSkiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBvZmZzZXQ9Ii4yNjgyMDEiIHN0b3AtY29sb3I9IiM4MjgyZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMzOTIzYjEiLz48L3JhZGlhbEdyYWRpZW50PjxyYWRpYWxHcmFkaWVudCBpZD0iaSIgY3g9IjAiIGN5PSIwIiByPSIxIiBncmFkaWVudFRyYW5zZm9ybT0icm90YXRlKDQwLjA1MTYgLTMuMTU0NjUxNDcgMjEuNDE2NDE0NjYpc2NhbGUoOC41NzU1NCAxMi40MDM1KSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIG9mZnNldD0iLjI3MDcxMSIgc3RvcC1jb2xvcj0iI2ExZDNmZiIvPjxzdG9wIG9mZnNldD0iLjgxMzM5MyIgc3RvcC1jb2xvcj0iI2ExZDNmZiIgc3RvcC1vcGFjaXR5PSIwIi8+PC9yYWRpYWxHcmFkaWVudD48cmFkaWFsR3JhZGllbnQgaWQ9ImoiIGN4PSIwIiBjeT0iMCIgcj0iMSIgZ3JhZGllbnRUcmFuc2Zvcm09InJvdGF0ZSgtNDEuNjU4MSAyMC4zODE4MDM3NSAtMjYuNTE1NjYxNTgpc2NhbGUoMTAuMjE1MyAyNS4wNTg5KSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIHN0b3AtY29sb3I9IiNlM2FjZmQiLz48c3RvcCBvZmZzZXQ9Ii44MTYwNDEiIHN0b3AtY29sb3I9IiM5ZmEyZmYiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+PHJhZGlhbEdyYWRpZW50IGlkPSJrIiBjeD0iMCIgY3k9IjAiIHI9IjEiIGdyYWRpZW50VHJhbnNmb3JtPSJyb3RhdGUoNDUgLTI1Ljc2MzQ1NTk3IDE2LjMyODQyNzEyKXNjYWxlKDIyLjYyNzQpIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHN0b3Agb2Zmc2V0PSIuMDQ2ODc1IiBzdG9wLWNvbG9yPSIjNjg4ZWZmIi8+PHN0b3Agb2Zmc2V0PSIuOTQ2ODc1IiBzdG9wLWNvbG9yPSIjMjMwZjk0Ii8+PC9yYWRpYWxHcmFkaWVudD48cmFkaWFsR3JhZGllbnQgaWQ9ImwiIGN4PSIwIiBjeT0iMCIgcj0iMSIgZ3JhZGllbnRUcmFuc2Zvcm09Im1hdHJpeCgwIDExLjIgLTEzLjA3MDIgMCAxMiAzMi42KSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIG9mZnNldD0iLjU3MDY0NyIgc3RvcC1jb2xvcj0iIzY5NjVmNiIgc3RvcC1vcGFjaXR5PSIwIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjOGY4ZmZmIi8+PC9yYWRpYWxHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9ImMiIHgxPSIyMC41OTM2IiB4Mj0iMjAuNTkzNiIgeTE9IjE4IiB5Mj0iNDIiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBvZmZzZXQ9Ii44MDExNTkiIHN0b3AtY29sb3I9IiM2ODY0ZjYiIHN0b3Atb3BhY2l0eT0iMCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzUxNDlkZSIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjwvc3ZnPg==",
+      "nodes": [
+        {
+          "type": "microsoft_teams.api",
+          "label": "Microsoft Teams",
+          "description": "Send and read messages in Microsoft Teams via Microsoft Graph"
+        }
+      ],
+      "credentialTypes": [
+        "microsoft_teams.oauth2"
+      ]
+    },
+    {
       "name": "@zerodot/mongodb",
       "label": "MongoDB",
       "summary": "Documents in MongoDB",
@@ -1500,6 +2158,29 @@
       ],
       "credentialTypes": [
         "mqtt.connection"
+      ]
+    },
+    {
+      "name": "@zerodot/mssql",
+      "label": "MSSQL",
+      "summary": "Queries on Microsoft SQL Server",
+      "description": "Run SQL queries on a Microsoft SQL Server database.",
+      "version": "1.0.0",
+      "sdk": "^1.5",
+      "categories": [
+        "database"
+      ],
+      "icon": "Database01Icon",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbDpzcGFjZT0icHJlc2VydmUiIHZpZXdCb3g9IjAuMDMgMCA2MzMuMjcgNTExLjkiPjxsaW5lYXJHcmFkaWVudCBpZD0iYSIgeDE9IjYyLjIzIiB4Mj0iNjIuNDgzIiB5MT0iODEuODczIiB5Mj0iODEuODczIiBncmFkaWVudFRyYW5zZm9ybT0ic2NhbGUoMTE1Ljk0NjQgLTExNS45NDY0KXJvdGF0ZSgzMC41NzggMTg3LjA0IC02OS44MTcpIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHN0b3Agb2Zmc2V0PSIwIiBzdHlsZT0ic3RvcC1jb2xvcjojOTA5Y2E5Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdHlsZT0ic3RvcC1jb2xvcjojZWRlZGVlIi8+PC9saW5lYXJHcmFkaWVudD48cGF0aCBkPSJtNDI5LjMgMTYzLTY5LjkgMjIuOC02MC44IDI2LjktMTcgNC41Yy00LjMgNC4xLTguOSA4LjMtMTMuOCAxMi41LTUuNCA0LjctMTAuNCA4LjktMTQuMyAxMS45LTQuMyAzLjQtMTAuNiA5LjctMTMuOCAxMy43LTQuOCA2LTguNiAxMi40LTEwLjMgMTcuMy0yLjkgOC45LTEuNSAxNy45IDQuMSAyNi4yIDcuMiAxMC42IDIxLjUgMjEuNCAzOC4yIDI4LjcgOC41IDMuOCAyMi44IDguNiAzMy42IDExLjMgMTcuOSA0LjUgNTIuNiA5LjUgNzEuNyAxMC4yIDMuOS4yIDkgLjIgOS4zIDAgLjQtLjMgMy40LTUuOSA2LjgtMTMgMTEuNy0yMy45IDIwLjItNDYuNCAyNC44LTY1LjYgMi43LTExLjYgNC45LTI3LjEgNi4zLTQ1LjUuNC01LjEuNS0yMi4zLjItMjguMS0uNS05LjUtMS4zLTE3LjItMi42LTI0LjgtLjItMS4xLS4zLTIuMS0uMi0yLjIuMi0uMi44LS40IDkuNS0yLjl6bS0xNS45IDkuNGMuNiAwIDIuMyAxNi4yIDIuNyAyNi41LjEgMi4yLjEgMy42LS4xIDMuNi0uNCAwLTguOS01LTE1LTguOC01LjMtMy4zLTE1LjMtMTAtMTYuOS0xMS4zLS41LS40LS41LS40IDMuOS0xLjkgNy40LTIuNSAyNC44LTguMSAyNS40LTguMW0tMzUuNiAxMS43Yy41IDAgMS43LjcgNC42IDIuNSAxMC45IDYuOCAyNS43IDE1LjEgMzIgMTcuOCAyIC44IDIuMi41LTIuMyAzLjYtOS42IDYuNi0yMS42IDEzLTM2LjMgMTkuNS0yLjYgMS4yLTQuOCAyLjEtNC44IDIuMS0uMSAwIC4yLTEuMy42LTIuOSAzLjUtMTMuMiA1LjYtMjYuNSA1LjctMzcuMiAwLTUuMyAwLTUuMy41LTUuNC0uMiAwLS4xIDAgMCAwbS03LjQgMi44Yy4zLjMuMSAxMi4yLS4zIDE1LjQtMSA3LjctMi40IDE0LjktNC45IDIzLS42IDItMS4xIDMuNi0xLjIgMy43LS4yLjMtNy41LTYuOC05LjgtOS42LTQuMS00LjgtNy4zLTkuNS05LjctMTQuMi0xLjItMi40LTMuMS03LTMtNy4yLjgtLjUgMjguNy0xMS4zIDI4LjktMTEuMW0tMzQuNiAxMy42Yy4xIDAgLjEgMCAuMi4xcy41IDEgLjggMS45YzEuNyA0LjYgNS41IDExLjQgOC44IDE1LjcgMy42IDQuOCA4LjMgOS44IDEyLjIgMTMuMiAxLjMgMS4xIDIuNCAyLjEgMi42IDIuMi4zLjMuNC4zLTguMiAzLjUtMTAgMy44LTIwLjkgNy42LTMzLjQgMTEuNi0zIDEtNiAxLjktOC45IDIuOS0uNS4yLS4zLS4xIDEuMS0yLjMgNi4yLTkuNyAxNS42LTI4LjcgMjAuOS00Mi4xLjktMi4zIDEuOC00LjcgMi01LjIuMi0uNy41LTEgMS4yLTEuNC4yIDAgLjYtLjEuNy0uMW0tMTAuNSA0LjRjLjIuMS0yLjUgNS44LTUuMiAxMC45LTUuMSAxMC0xMC43IDE5LjgtMTguMiAzMS44LTEuMyAyLjEtMi41IDQtMi42IDQuMi0uMy40LS40LjMtMS4yLTEuNC0xLjgtMy41LTMuMy04LjEtNC4xLTEyLjMtLjgtNC4xLS42LTExLjMuMy0xNS44LjctMy4zLjYtMy4yIDIuMi00IDYuNy0zLjQgMjguNS0xMy42IDI4LjgtMTMuNG05MS4xIDMuN3YyLjJjMCAxMS44LTEuMyAyOC0zLjEgMzkuOC0uMyAyLjEtLjYgMy44LS42IDMuOHMtMS41LS40LTMuMy0xYy03LjktMi41LTE2LjUtNi4xLTI0LjMtMTAuNC01LjEtMi44LTEyLjYtNy40LTEyLjQtNy42LjEtLjEgMi4zLTEuMiA0LjktMi42IDEwLjQtNS40IDIwLjMtMTEuMiAyOC45LTE3IDMuMi0yLjIgOC4xLTUuNyA5LjEtNi42em0tMTMxLjEgMTUuNmMuMiAwIC4yLjQtLjIgMi4zLS4yIDEuNC0uNSAzLjktLjYgNS43LS40IDcuNy44IDEzLjQgNC43IDIxLjMgMS4xIDIuMiAxLjkgNCAxLjkgNC0uNC4zLTM1LjQgMTAuNi00Ni40IDEzLjYtMy4zLjktNi4xIDEuNy02LjMgMS43LS40LjEtLjQuMS0uMy0uOCAxLjItNy44IDcuMS0xNy45IDE1LjQtMjYuNSA1LjUtNS43IDkuOS05IDE3LjQtMTMuMyA1LjQtMy4xIDEzLjctNy43IDE0LjMtNy45IDAtLjEuMS0uMS4xLS4xbTgyLjUgMTQuOGMuMS0uMSAxLjMuNiAyLjkgMS41IDExLjMgNi42IDI3LjEgMTIuNiA0MC41IDE1LjhsMS4yLjMtMS43IDFjLTcgMy45LTMwLjEgMTMuNS01My44IDIyLjQtMy40IDEuMy02LjggMi41LTcuNSAyLjgtLjYuMy0xLjIuNC0xLjIuNCAwLS4xIDEtMS45IDIuMi00LjIgNi42LTEyLjQgMTMuMy0yNy40IDE2LjctMzcuOXptLTguNCAyLjdjLjEuMS0uNCAxLjItLjkgMi40LTQuNiAxMS4yLTEwLjYgMjMuMy0xOC4zIDM3bC0zLjYgNi4zYy0uMSAwLTEuNi0xLTMuNS0yLjEtMTEuMi02LjktMjEuMS0xNS4zLTI3LjYtMjMuNWwtMS0xLjIgNC44LTEuM2MxNy4yLTQuNyAzMS45LTkuOCA0Ni40LTE2IDItLjkgMy43LTEuNiAzLjctMS42bTUyLjIgMTguM3MuMSAwIDAgMGMuMSAxLjItMi42IDEyLjEtNC45IDIwLTEuOCA2LjYtMy40IDExLjgtNi4zIDIwLjktMS4zIDQtMi40IDcuMy0yLjQgNy4zLS4xIDAtLjQtLjEtLjctLjItMTUuNy0yLjktMjkuOC02LjgtNDMtMTIuMS0zLjctMS41LTktMy45LTkuMy00LjEtLjEtLjEgMy4xLTEuNiA3LjEtMy4zIDI0LjEtMTAuNSA0OS0yMi41IDU3LjYtMjcuNiAxLS42IDEuOC0uOSAxLjktLjltLTEyMC41IDQuMWMuMS4xLTYuNiA5LjgtMTYgMjIuOS0zLjMgNC42LTcuMSAxMC04LjUgMTJzLTMuNiA1LjItNC44IDcuMWwtMi4yIDMuNC0yLjQtMmMtMi44LTIuMy03LjctNy4zLTkuOC0xMC00LjUtNS43LTcuNi0xMS42LTguOC0xNy4xLS42LTIuNS0uNi0zLjgtLjEtNCAuOC0uMiAxNC45LTMuNSAyOC4xLTYuNiA3LjMtMS43IDE1LjktMy43IDE4LjktNC40czUuNS0xLjMgNS42LTEuM202LjcgMi42IDEuNyAxLjljNy42IDguNSAxNS40IDE0LjggMjQuOCAyMC4zIDEuNyAxIDMgMS44IDIuOSAxLjktLjQuMy0zMi43IDExLjctNDcuNiAxNi45LTguNCAzLTE1LjMgNS4zLTE1LjQgNS4zcy0uNS0uMy0xLjEtLjdsLTEtLjcgMS41LTIuMmM1LTcuMiAxMS4yLTE1LjEgMjQuOC0zMS41em00Mi4yIDMwLjJjLjEtLjEgMi40LjggNS4yIDEuOSA2LjkgMi42IDEyLjMgNC4yIDE5LjYgNi4xIDkgMi4zIDIyIDQuNSAyOS43IDUuMSAxLjIuMSAxLjguMiAxLjYuNC0uNC4yLTguMSAyLjgtMTMuOCA0LjYtOS4xIDIuOS0zNi44IDExLTU5LjUgMTcuNi00LjIgMS4yLTcuOCAyLjItOCAyLjMtLjUuMS0yLjMtLjQtMi4zLS42IDAtLjEgMS4zLTEuNyAyLjgtMy41IDcuNi05LjEgMTUuMi0xOS4yIDIxLjUtMjguOSAxLjctMi44IDMuMi01IDMuMi01bS05LjMuMmMuMS4xLTMuNyA2LjEtMTAuMyAxNi40LTIuOCA0LjQtNS45IDkuNC03IDExLjFzLTIuNiA0LjMtMy41IDUuOGwtMS41IDIuNy0uOC0uMmMtMS45LS41LTE1LjMtNS4yLTE4LjgtNi43LTQuNC0xLjctOC45LTMuOS0xMi4zLTUuNy00LjItMi4zLTkuNS01LjctOS4xLTUuOC4xLS4xIDcuMy0yIDE2LjEtNC40IDIzLjItNi4zIDM2LTkuOSA0NC40LTEyLjYgMS40LS4yIDIuOC0uNiAyLjgtLjZtNjUuOCAxNS41Yy4zLjUtOC4zIDI0LjMtMTEuNCAzMS44LS43IDEuNy0uOSAyLjEtMS4zIDIuMS0uOS0uMS0xMy4zLTEuOC0yMC45LTIuOS0xMy4yLTItMzUuMy01LjktNDAuOC03LjFsLTEuMy0uMyA3LjktMS44YzE2LjktMy44IDI1LjEtNS45IDMzLjMtOC40IDEwLjQtMy4yIDIwLjctNy4xIDMxLjEtMTIgMS43LS44IDMtMS40IDMuNC0xLjQiIHN0eWxlPSJmaWxsOnVybCgjYSkiLz48bGluZWFyR3JhZGllbnQgaWQ9ImIiIHgxPSI2MS40NCIgeDI9IjYxLjY5MyIgeTE9IjczLjE1MSIgeTI9IjczLjE1MSIgZ3JhZGllbnRUcmFuc2Zvcm09Im1hdHJpeCg4MC4zMTk2IDAgMCAtODAuMzE5NiAtNDY1My43MTcgNTkwOC41KSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIG9mZnNldD0iMCIgc3R5bGU9InN0b3AtY29sb3I6IzkzOWZhYiIvPjxzdG9wIG9mZnNldD0iMSIgc3R5bGU9InN0b3AtY29sb3I6I2RjZGVlMSIvPjwvbGluZWFyR3JhZGllbnQ+PHBhdGggZD0iTTM1Ny4yIDBjLTEuMi0uMi0xOS45IDYuNi0zMiAxMS41LTE2LjMgNi43LTI5IDEzLTM2LjggMTguNS0yLjkgMi4xLTYuNiA1LjctNy4xIDcuMS0uMi41LS4zIDEuMi0uMyAxLjhsNy4xIDYuN0wzMDUgNTFsNDAuMSA3LjIgNDUuOSA3LjkuNS00Yy0uMiAwLS4zLS4xLS40LS4xbC02LTEtMS4yLTIuMmMtNi4yLTExLTEzLjEtMjQuNi0xNy4xLTMzLjgtMy4xLTcuMS02LjEtMTUuNC03LjctMjEuMy0xLjItMy40LTEuMy0zLjYtMS45LTMuN20tLjggMi43Yy4xLjEuMyAxLjUuNSAzLjMuOSA3LjQgMi41IDE0LjUgNS4xIDIyLjMgMiA1LjggMiA1LjUtLjMgNC44LTUuNC0xLjUtMjkuNS01LjctNDctOC4xLTIuOC0uNC01LjItLjctNS4yLS44LS4yLS4yIDEyLjYtNi45IDE4LjMtOS42QzMzNSAxMS4zIDM1NC45IDMgMzU2LjQgMi43bS01MSAyMy43IDIuMS43YzExLjIgMy44IDM5LjQgOS4yIDU0LjkgMTAuNSAxLjcuMiAzLjIuMyAzLjMuMy4xLjEtMS40LjgtMy4zIDEuNy03LjUgMy44LTE1LjggOC40LTIxLjUgMTEuOS0xLjcgMS4xLTMuMiAxLjktMy40IDEuOXMtMS4zLS4yLTIuNS0uNGwtMi4xLS4zLTUuMy01LjJjLTkuMy05LTE2LjYtMTYtMTkuNC0xOC43em0tMi4xIDEuNiA3LjUgOS4zYzQuMSA1LjEgOC4yIDEwLjEgOS4xIDExLjMuOSAxLjEgMS42IDIgMS42IDIuMS0uMi4yLTEwLjgtMS45LTE2LjQtMy4yLTUuOC0xLjMtOC4xLTItMTEuNy0zLjFsLTIuOS0xdi0uN2MuMS0zLjUgNC41LTguOCAxMi4yLTE0LjJ6bTYzLjQgMTIuN2MuMiAwIC41LjUgMS4xIDEuOSAxLjggNCA3LjQgMTQuNiA4LjggMTYuNy40LjcgMS4yLjctNi4zLS41LTE3LjktMi45LTIzLjctMy45LTIzLjctNHMuNS0uNCAxLjItLjhjNS42LTMuMSAxMS4yLTcgMTYuMS0xMS4yIDEuMi0xIDIuMy0yIDIuNS0yLjF6IiBzdHlsZT0iZmlsbDp1cmwoI2IpIi8+PHJhZGlhbEdyYWRpZW50IGlkPSJjIiBjeD0iNjIuNTU1IiBjeT0iODIuMTQ1IiByPSIuMTQ2IiBncmFkaWVudFRyYW5zZm9ybT0ibWF0cml4KC0xNzcuNjc0OCAtMjYuNjg4NyAtNTMuOTc3MSAzNTUuMzQ5NCAxNTkzMi4xNDYgLTI3Mzk0LjMwNykiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBvZmZzZXQ9IjAiIHN0eWxlPSJzdG9wLWNvbG9yOiNlZTM1MmMiLz48c3RvcCBvZmZzZXQ9IjEiIHN0eWxlPSJzdG9wLWNvbG9yOiNhOTFkMjIiLz48L3JhZGlhbEdyYWRpZW50PjxwYXRoIGQ9Ik0yODEuNiAzNi40cy0xLjIgMS45LS4xIDQuNmMuNyAxLjcgMi43IDMuOCA1IDUuOSAwIDAgMjMuNSAyMi45IDI2LjQgMjYuMiAxMyAxNSAxOC43IDI5LjggMTkuMiA1MC4yLjMgMTMuMS0yLjIgMjQuNi04LjQgMzgtMTEgMjQtMzQuMiA1MC41LTcwIDc5LjlsNS4yLTEuN2MzLjQtMi41IDgtNS4yIDE4LjgtMTEuMiAyNC45LTEzLjYgNTIuOS0yNi4yIDg3LjMtMzkuMSA0OS41LTE4LjYgMTMwLjgtNDAuNCAxNzcuMS00Ny41bDQuOC0uNy0uNy0xLjJjLTQuMi02LjYtNy4xLTEwLjYtMTAuNi0xNS0xMC4xLTEyLjYtMjIuNS0yMi44LTM3LjUtMzEuMkM0NzcuNCA4MiA0NTAuNiA3MyA0MTYuNiA2Ni4zYy02LjQtMS4zLTIwLjUtMy43LTMxLjktNS40LTI0LjItMy44LTM5LjktNi4zLTU3LjEtOS4zLTYuMi0xLjEtMTUuNC0yLjYtMjEuNi00LTMuMi0uNy05LjMtMi4xLTE0LTMuOC0zLjctMS40LTkuMi0yLjktMTAuNC03LjRtMTMuNiAxMy4yYy4xLS4xLjkuMyAyIC42IDIgLjcgNC42IDEuNSA3LjcgMi4zIDIuMy42IDQuNiAxLjMgNyAxLjkgMy4yLjggNS44IDEuNSA1LjkgMS41LjQuNCA1LjcgMTcuNCA3LjUgMjQgLjcgMi41IDEuMiA0LjYgMS4yIDQuNi0uMS4xLS42LS44LTEuMy0yLjEtNi4yLTEwLjktMTYtMjEuOS0yNy4zLTMwLjgtMS42LTEtMi43LTEuOS0yLjctMm0yNiA3LjJjLjMgMCAxLjQuMiAyLjkuNSA5IDIgMjUuMSA1LjEgMzUuNCA2LjggMS43LjMgMy4xLjYgMy4xLjdzLS42LjUtMS40LjljLTEuNy45LTguOCA1LjEtMTEuMSA2LjctNS45IDMuOS0xMS4yIDguMS0xNSAxMS45LTEuNSAxLjUtMi45IDIuOC0yLjkgMi44cy0uMy0uOS0uNi0yYy0xLjktNy4zLTUuOS0xOC4yLTkuNS0yNS45LS40LTEuMi0uOS0yLjMtLjktMi40IDAgLjEgMCAwIDAgMG00NS44IDguOGMuMy4xLjggMS45IDEuOSA1LjkgMiA3LjcgMi45IDE2LjIgMi41IDI0LjItLjEgMi4yLS4yIDQuMy0uMyA0LjVsLS4yLjUtMi43LS45Yy01LjctMS44LTE0LjktNC41LTIyLjctNi43LTQuNS0xLjItOC4xLTIuMy04LjEtMi40IDAtLjMgNi42LTYuOSA5LjQtOS40IDUuMy00LjcgMTkuNy0xNS45IDIwLjItMTUuN20zLjcuNWMuMi0uMiAyMS45IDMuNiAzMS44IDUuNSA3LjMgMS40IDE4IDMuNiAxOC43IDMuOS4zLjEtLjguNy00LjMgMi4zLTE0IDYuMy0yNC4zIDExLjktMzQuNiAxOC44LTIuNyAxLjgtNSAzLjMtNSAzLjMtLjEgMC0uMS0xLjUtLjEtMy40IDAtMTAtMi0yMC4yLTUuNy0yOC44LS42LS44LS45LTEuNi0uOC0xLjZtNTYuMiAxMS4xYy4yLjItLjUgNC40LTEuMiA3LTEuOSA3LjktNyAxOS42LTEzLjMgMzAuNi0xLjEgMi0yLjEgMy41LTIuMiAzLjZzLTEuNS0uNy0zLjItMS43Yy02LjEtMy42LTEzLjEtNy0yMC43LTEwLjEtMi4xLS45LTQtMS42LTQtMS43LS40LS4zIDE2LjctMTEuNiAyNS42LTE3IDcuMS00LjUgMTguNy0xMC45IDE5LTEwLjdtNCAuNmMuNSAwIDEwLjEgMi42IDE1LjEgNC4xIDEyLjQgMy43IDI2LjcgOC45IDM2IDEzLjJsMy45IDEuNy0yLjcuNmMtMjIuNyA1LjItNDIuMiAxMS4zLTYwLjkgMTguOS0xLjUuNi0yLjkgMS4yLTMgMS4ycy40LTEuMiAxLjEtMi43YzUuNy0xMiA5LjMtMjQuNSAxMC4yLTM1LjIgMC0xIC4xLTEuOC4zLTEuOG0tOTUuOCAyMmMuMi0uMiA3LjUgMS42IDExLjUgMi43IDYgMS43IDE4LjggNiAxOC44IDYuMyAwIC4xLTEuNCAxLjMtMy4xIDIuNy02LjkgNS44LTEzLjYgMTEuOC0yMS42IDE5LjYtMi40IDIuMy00LjQgNC4xLTQuNSA0LjFzLS4yLS4zLS4xLS43YzEuMi04LjkgMS0yMC4zLS43LTMxLjktLjItMS41LS40LTIuNy0uMy0yLjhtMTU0LjQuMmMuMS4xLTMuNCA1LjYtNS42IDguNy0zLjIgNC41LTcuOCAxMC42LTE4LjMgMjMuOC01LjUgNy0xMS44IDE0LjktMTMuOCAxNy41LTIuMSAyLjYtMy45IDQuOS0zLjkgNC45LS4xIDAtLjctMS0xLjUtMi4xLTUuOS04LjktMTMtMTYuNy0yMS40LTIzLjYtMS42LTEuMy0zLjMtMi43LTMuOS0zLjItLjYtLjQtMS4xLS44LTEuMS0uOSAwLS4yIDktNCAxNS44LTYuOCAxMS45LTQuOSAyOC4yLTEwLjcgNDAuNC0xNC40IDYuNC0yLjEgMTMuMi00IDEzLjMtMy45bTQuMSAxYy4yLS4xIDEuNS42IDMgMS41IDEyLjggNy4zIDI1LjQgMTYuOCAzNS40IDI2LjUgMi44IDIuNyA5LjcgOS45IDkuNiAxMCAwIDAtMi40LjItNS4zLjQtMjIuMyAxLjctNTAuNyA2LjQtNzguMSAxMy0xLjkuNC0zLjUuOC0zLjYuOHMyLTIuMSA0LjUtNC41YzE2LjEtMTUuNSAyMy40LTI1LjMgMzIuMS00Mi43IDEuMi0yLjYgMi4zLTQuOCAyLjQtNXEtLjE1IDAgMCAwbS0xMTcuOCAxMi4xYy43LjIgNy42IDMuNCAxMi44IDYgNC44IDIuNCAxMS45IDYuMiAxMi4zIDYuNS4xLjEtMi41IDEuNC01LjYgMi45LTkuOSA1LTE4LjQgOS43LTI3LjMgMTUuMS0yLjUgMS41LTQuNyAyLjgtNC43IDIuOC0uMiAwLS4yLS4yIDEuMy0yLjggNC44LTguNyA4LjYtMTkgMTAuNy0yOS4xLjItLjkuNC0xLjQuNS0xLjRtLTYuOCAxLjJjLjIuMi0xLjYgNi43LTIuNyAxMC4yLTIuMiA2LjctNS44IDE1LjEtOS40IDIxLjUtLjggMS41LTIuMSAzLjYtMi44IDQuOWwtMS4zIDIuMS0zLTIuOWMtMy40LTMuMy02LjItNS40LTkuOC03LjItMS40LS43LTIuNS0xLjQtMi41LTEuNSAwLS40IDktOC42IDE2LTE0LjUgNC45LTQuMyAxNS4zLTEyLjcgMTUuNS0xMi42bTQyIDE3LjMgMi42IDEuN2M1LjkgMy45IDEyLjkgOSAxOC4yIDEzLjUgMyAyLjUgOC44IDcuNyAxMCA5bC42LjctNC4zIDEuMmMtMjQuMiA2LjctNDIuOSAxMi43LTY0LjggMjAuNy0yLjQuOS00LjUgMS42LTQuNyAxLjYtLjMgMC0uNi4zIDQuOS00LjggMTQtMTIuOCAyNi4zLTI3IDM1LjUtNDAuOHptLTExIDIuOGMuMS4xLTcuMSAxMC4zLTExLjUgMTYuMS01LjIgNi45LTE0LjQgMTguNC0yMC43IDI1LjktMi42IDMuMS00LjkgNS43LTUgNS44LS4yLjEtLjItLjctLjItMiAwLTYuNC0xLjYtMTMuMi00LjUtMTktMS4yLTIuNC0xLjQtMy0xLjItMy4zIDEtLjkgMTYuNC05LjcgMjYuMS0xNC45IDYuNS0zLjUgMTYuOC04LjcgMTctOC42bS02Ni45IDE2LjRjLjIgMCAxLjQuNiAyLjcgMS40IDMuNCAxLjggNi40IDMuOSA5LjEgNi4xLjEuMS0xLjMgMS4yLTMuMSAyLjUtNSAzLjYtMTIuNiA5LjQtMTcuMSAxMi45LTQuNyAzLjctNC44IDMuOC00LjMgMyAzLjUtNS4zIDUuMi04LjQgNy4xLTEyLjIgMS42LTMuNCAzLjMtNy41IDQuNC0xMSAuNi0xLjYgMS4xLTIuNyAxLjItMi43bTE3LjkgMTMuOWMuMy0uMS42LjQgMiAyLjUgMyA0LjUgNS4zIDEwLjUgNS45IDE1LjRsLjEgMS4xLTcuMiAyLjhjLTEzIDUtMjQuOSAxMC0zMyAxMy43LTIuMyAxLjEtNi4yIDMtOC44IDQuMi0yLjYgMS4zLTQuNyAyLjMtNC43IDIuMyAwLS4xIDEuNi0xLjMgMy42LTIuNyAxNS44LTExLjUgMjkuNS0yNC4xIDM5LjgtMzYuNiAxLjEtMS4zIDIuMS0yLjUgMi4yLTIuNnptLTguMiAyYy4yLjItNS44IDctOS45IDExLjItMTAuMiAxMC40LTIwLjMgMTguNi0zMi44IDI2LjUtMS42IDEtMyAxLjktMy4yIDItLjQuMi4xLS4zIDUuNi02LjMgMy41LTMuOCA2LjEtNi45IDkuMS0xMC44IDItMi42IDIuNC0zIDUuMy01IDcuNy01LjYgMjUuNi0xNy44IDI1LjktMTcuNiIgc3R5bGU9ImZpbGw6dXJsKCNjKSIvPjxwYXRoIGQ9Ik0xMTMuOCAzODUuNmMtMSAwLTIgLjEtMi45LjEtMTkuNyAxLTMzIDkuNy00MC43IDI2LjYtNi42IDE1LjMtNS45IDM1LjMuMSA1MC43IDcgMTUuMSAxOC4yIDIzIDM3IDI2IDQgLjcgNi42IDIuOCAxNC4zIDExLjhsOS41IDExLjFoMTcuMmwtMTEuNC0xMS41Yy02LjMtNi4zLTExLjQtMTEuOC0xMS40LTEyLjNzMi40LTEuNSA1LjMtMi40YzkuNi0yLjkgMTcuNy0xMC40IDIzLjMtMjEuOCA0LjUtOS4yIDUuMi0xMiA1LjgtMjMuNCAxLjctMzMuOS0xNi4yLTU1LjEtNDYuMS01NC45bTE1LjEgODguOGMtOC40IDQtMjAuNSA0LjktMjguNCAyLTguMi0zLTE2LjEtMTEuNS0xOS43LTIxLjItNC0xMC41LTMuNC0zMCAxLjEtMzguNyA3LjMtMTMuOSAxNi45LTIwLjMgMzEtMjAuMyAyMC45IDAgMzIuOCAxMi44IDM0LjMgMzYuOSAxLjMgMjAtNS40IDM1LjEtMTguMyA0MS4zbTI5Ni45LTU5LjhjLTcuMiAwLTEyLjcgMi45LTE2LjQgOC43bC0yLjkgNC42VjQxNkgzOTR2NzFoMTIuNXYtMjIuN2MwLTIwLjcuMy0yMy4yIDMuMi0yOC44IDQtNy44IDEwLjktMTEuNyAxNy41LTkuOGw0LjUgMS4zdi0xMi4zem0tNzMuMy0uNmMtMi40IDAtNSAuMy03LjYuOS0xNi43IDQuNC0yNi4xIDIwLjMtMjUuNSAzNi44IDAgMTMuOCAyLjcgMjAuNyA5LjMgMjcuOSAxMy42IDExLjIgMjUuOSAxMi4xIDQyLjUgNi4xIDIuOC0xLjIgNS45LTIuNiA1LjktMi42di0xMS4ybC01LjkgMy4xYy0xMy40IDUuOS0yMy42IDUuOS0zMS43LTEtNS4yLTUuMy03LjUtMTEuNi04LjUtMTguOGg1MC4zdi05LjZjMC0xOS42LTExLjctMzEuOS0yOC44LTMxLjZtLTIwLjMgMzEuMXMxLjktMTIuMiA4LjgtMTYuOWMzLjMtMi4zIDcuMS0zLjUgMTAuOS0zLjUgMy43IDAgNy41IDEuMiAxMC41IDMuNiA2LjMgNC45IDcuNCAxNi44IDcuNCAxNi44ek0zMS40IDQzMi4zYy0xMy41LTguMi0xOS41LTE0LjEtMTguOC0yMS4xIDIuMS0xOS4zIDI1LjktMTYuNiAzOS4xLTkuM2wuMS0xM3MtNy4zLTMuMi0xNy43LTMuM2MtMTYtLjItMjYuNCA1LTMxLjMgMTUuNy03LjEgMTUuOC0uOCAyNy43IDIyIDQxIDEyLjggNy41IDE4LjUgMTMuOSAxOC41IDIxIDAgMTQuNi0xNy42IDE5LjctMzUuNyAxMC41LTMuNy0xLjktNi45LTMuNC03LjEtMy40LS43IDQuMS0uMyAxNC0uMyAxNHM1LjYgMi4zIDEzLjkgNGMyMC43IDQuMSAzOS42LTUuNiA0MS40LTIxLjQgMS42LTE0LjgtMy44LTIyLjYtMjQuMS0zNC43bTUwNC44LTE4LjVjLTIuNCAwLTUgLjMtNy43LjktMTYuNyA0LjQtMjYuMSAyMC4zLTI1LjQgMzYuOCAwIDEzLjggMi43IDIwLjYgOS4zIDI3LjggMTMuNiAxMS4yIDI1LjkgMTIuMSA0Mi42IDYuMSAyLjgtMS4yIDUuOS0yLjYgNS45LTIuNnYtMTEuMmwtNS45IDMuMWMtMTMuNSA1LjgtMjMuNiA1LjgtMzEuNy0xLjEtNS4yLTUuMy03LjUtMTEuNS04LjUtMTguOEg1NjV2LTkuNmMuMS0xOS40LTExLjctMzEuNy0yOC44LTMxLjRtLTIwLjMgMzEuMXMxLjktMTIuMiA4LjgtMTdjMy4zLTIuMyA3LjEtMy41IDEwLjgtMy41czcuNSAxLjIgMTAuNSAzLjZjNi4zIDQuOSA3LjQgMTYuOSA3LjQgMTYuOXptLTIyOC43LTEyLjVjLTEzLjUtOC4yLTE5LjUtMTQuMS0xOC44LTIxLjEgMi4xLTE5LjMgMjUuOS0xNi42IDM5LjEtOS4zbC4xLTEzcy03LjMtMy4yLTE3LjctMy4zYy0xNi0uMi0yNi40IDUtMzEuMyAxNS43LTcuMSAxNS44LS43IDI3LjcgMjIgNDEgMTIuOCA3LjUgMTguNSAxMy44IDE4LjUgMjAuOSAwIDE0LjYtMTcuNiAxOS44LTM1LjcgMTAuNS0zLjctMS45LTYuOS0zLjQtNy4xLTMuNC0uNyA0LjEtLjMgMTQtLjMgMTRzNS41IDIuMyAxMy44IDRjMjAuOCA0LjEgMzkuNi01LjYgNDEuNC0yMS40IDEuNi0xNC42LTMuNy0yMi40LTI0LTM0LjZtMzIyLjQtMTcuOWMtNy4yIDAtMTIuOCAyLjktMTYuNCA4LjdsLTIuOSA0LjV2LTExLjhoLTEyLjV2NzFoMTIuNXYtMjIuN2MwLTIwLjcuMi0yMy4yIDMuMi0yOC44IDQtNy44IDEwLjktMTEuNyAxNy41LTkuOGw0LjUgMS4zdi0xMi4zek0xODggNDMydi00NS4yaC0xMi42VjQ4N2g1Mi45di0xMS44SDE4OHptMjkwLjkgMTQuMS0xMC40IDI3LTEwLTI3LjEtMTAuMS0zMC4xaC0xMi45YzguMyAyMy43IDE3LjQgNDcuNyAyNi42IDcxIDQgLjEgNy45IDAgMTEuOSAwbDE0LTM1LjIgMTQuMy0zNS45SDQ5MGMwIC4xLTUuNSAxNC40LTExLjEgMzAuM00yMTcgMzU5LjVjMiAwIDMuNy0uNiA1LjEtMnMyLjEtMyAyLjEtNS0uNy0zLjctMi4xLTUtMy0yLTUtMi0zLjcuNy01LjEgMmMtMS40IDEuNC0yIDMuMS0yIDUgMCAyIC43IDMuNyAyIDUgMS4zIDEuNCAyLjkgMiA1IDJtLTQuNS0xMS41YzEuMi0xLjIgMi43LTEuOCA0LjYtMS44IDEuOCAwIDMuMi42IDQuNSAxLjggMS4yIDEuMiAxLjkgMi43IDEuOSA0LjVzLS43IDMuMy0xLjkgNC41cS0xLjggMS44LTQuNSAxLjh0LTQuNS0xLjhjLTEuMi0xLjItMS45LTIuNy0xLjktNC41cTAtMi43IDEuOC00LjVtMyA1LjFoLjhjLjYgMCAxLjEuNiAxLjYgMS42bDEgMi4yaDEuNWwtMS4yLTIuNGMtLjUtMS0xLTEuNS0xLjUtMS43LjctLjIgMS4zLS40IDEuNy0uOS40LS40LjYtMSAuNi0xLjYgMC0uNy0uMi0xLjMtLjctMS43LS42LS41LTEuNC0uNy0yLjYtLjdoLTIuNnY5LjFoMS4zdi0zLjh6bTAtNC4yaDEuMWMuOCAwIDEuNC4yIDEuNy40cy40LjYuNCAxLjFjMCAxLS43IDEuNS0xLjkgMS41aC0xLjR6TTcuNyAzNTIuM2MwLTMuMi0uMS01LjUtLjItNi45aC4xYy4zIDEuNi43IDIuOSAxIDMuN2wxMi4xIDI3aDJsMTIuMS0yNy4yYy4zLS43LjctMS45IDEuMS0zLjRoLjFxLS4zIDQuMDUtLjMgNi45djIzLjhoNC4xdi0zNS40aC01LjJsLTExLjEgMjQuNmMtLjQgMS0xIDIuNC0xLjcgNC40aC0uMmMtLjItMS0uOC0yLjQtMS42LTQuMkw5LjIgMzQwLjdIMy43djM1LjRoNHptNDEuMi4xaDMuNnYyMmgtMy42em0xLjgtOC4xYy43IDAgMS40LS4zIDEuOS0uNy41LS41LjgtMS4xLjgtMS45IDAtLjctLjItMS40LS44LTEuOS0uNS0uNS0xLjEtLjctMS45LS43LS43IDAtMS40LjMtMS45LjctLjUuNS0uOCAxLjEtLjggMS45cy4zIDEuNC44IDEuOSAxLjEuNyAxLjkuN20yNy4yIDMwLjZWMzcxYy0yIDEuNS00LjEgMi4yLTYuMiAyLjItMi42IDAtNC43LS45LTYuMy0yLjYtMS41LTEuNy0yLjMtNC0yLjMtNyAwLTMuMS44LTUuNSAyLjUtNy40cTIuNC0yLjcgNi4zLTIuN2MyLjEgMCA0LjEuNyA2IDJ2LTQuMWMtMS43LS45LTMuNi0xLjMtNS44LTEuMy00LjEgMC03LjIgMS4zLTkuNiAzLjgtMi4zIDIuNS0zLjUgNS45LTMuNSAxMCAwIDMuNyAxIDYuNyAzLjIgOS4xIDIuMyAyLjQgNS4yIDMuNiA4LjggMy42IDIuNyAwIDQuOS0uNSA2LjktMS43bTEwLjItMTEuN2MwLTIuOS43LTUuMyAxLjktNi45IDEuMS0xLjUgMi41LTIuMiA0LjEtMi4yIDEuNCAwIDIuNC4zIDMuMS44di00LjJxLS45LS4zLTIuNC0uM2MtMS41IDAtMi44LjUtMy45IDEuNC0xLjIgMS0yLjIgMi40LTIuNyA0LjNIODh2LTUuMmgtNHYyNS4zaDR6bTIzLjIgMTMuNGMzLjggMCA2LjktMS4yIDkuMi0zLjcgMi4zLTIuNCAzLjQtNS43IDMuNC05LjcgMC00LjEtMS03LjMtMy4yLTkuNi0yLjEtMi4zLTUtMy41LTguOC0zLjVzLTYuOSAxLjEtOS4yIDMuM2MtMi40IDIuNC0zLjcgNS44LTMuNyAxMC4yIDAgMy44IDEgNyAzLjIgOS4zIDIuMyAyLjUgNS4zIDMuNyA5LjEgMy43bS01LjctMjAuNWMxLjUtMS42IDMuNi0yLjQgNi4xLTIuNHEzLjkgMCA2IDIuNGMxLjUgMS43IDIuMiA0LjEgMi4yIDcuNCAwIDMuMS0uNyA1LjUtMiA3LjEtMS40IDEuNy0zLjQgMi42LTYuMSAyLjYtMi42IDAtNC42LS45LTYuMi0yLjYtMS41LTEuNy0yLjMtNC4xLTIuMy03LjEtLjEtMy4xLjctNS43IDIuMy03LjRtMzYgMTguM2MxLjUtMS40IDIuNC0zLjEgMi40LTUuMiAwLTEuOS0uNy0zLjQtMS45LTQuNi0xLTEtMi41LTEuOS00LjctMi44LTItLjgtMy4yLTEuNS0zLjgtMi4xcy0xLTEuNS0xLTIuNmMwLTEgLjQtMS45IDEuMi0yLjVzMS45LTEgMy4zLTFjMi4yIDAgNC4xLjYgNS44IDEuOHYtNC4xcS0yLjQtMS4yLTUuNC0xLjJjLTIuNiAwLTQuOC43LTYuNCAyLjEtMS43IDEuNC0yLjUgMy4yLTIuNSA1LjMgMCAxLjkuNiAzLjQgMS42IDQuNS45IDEgMi40IDIgNC41IDIuOCAyIC45IDMuNCAxLjcgNC4xIDIuMy43LjcgMSAxLjUgMSAyLjRxMCAzLjYtNC44IDMuNi0zLjYgMC02LjYtMi40djQuNGMxLjggMS4xIDMuOSAxLjUgNi4yIDEuNSAzIDAgNS40LS43IDctMi4ybTE5LjMtMjQuM2MtMy44IDAtNi45IDEuMS05LjIgMy4zLTIuNCAyLjQtMy43IDUuOC0zLjcgMTAuMiAwIDMuOCAxLjEgNyAzLjIgOS4zIDIuMyAyLjQgNS4zIDMuNyA5LjEgMy43IDMuOSAwIDYuOS0xLjIgOS4yLTMuNyAyLjMtMi40IDMuNC01LjcgMy40LTkuNyAwLTQuMS0xLjEtNy4zLTMuMi05LjZzLTUuMS0zLjUtOC44LTMuNW03LjkgMTMuM2MwIDMuMS0uNyA1LjUtMiA3LjEtMS40IDEuNy0zLjQgMi42LTYuMSAyLjYtMi42IDAtNC42LS45LTYuMi0yLjYtMS41LTEuNy0yLjMtNC4xLTIuMy03LjFxMC00Ljk1IDIuNC03LjVjMS41LTEuNiAzLjYtMi40IDYuMS0yLjRxMy43NSAwIDYgMi40YzEuMyAxLjkgMi4xIDQuMyAyLjEgNy41bTEwLjkgMTIuN2g0di0yMS45aDUuOXYtMy40aC01Ljl2LTMuOWMwLTMuNSAxLjQtNS4zIDQuMi01LjMgMSAwIDEuOS4yIDIuNy43di0zLjdjLS43LS4zLTEuNy0uNC0yLjktLjQtMi4yIDAtNCAuNy01LjQgMi0xLjcgMS42LTIuNiAzLjctMi42IDYuNnY0LjFoLTQuM3YzLjRoNC4zem0xNi42LTYuOWMwIDQuOSAyLjIgNy41IDYuNiA3LjUgMS42IDAgMi44LS4zIDMuOC0uOHYtMy41Yy0uNy42LTEuNi44LTIuNi44LTEuNCAwLTIuMy0uMy0yLjktMS4xLS42LS43LS45LTItLjktMy42di0xNC4zaDYuNHYtMy40aC02LjR2LTcuNWMtMS40LjUtMi44LjktNC4xIDEuM3Y2LjFoLTQuNHYzLjRoNC40em00MzQuOCA0Ni42Yy0xLjQtMS4zLTMtMi01LTJzLTMuNy43LTUuMSAyYy0xLjQgMS40LTIgMy4xLTIgNSAwIDIgLjcgMy43IDIgNSAxLjQgMS4zIDMuMSAyIDUuMSAyczMuNy0uNyA1LjEtMmMxLjQtMS40IDIuMS0zIDIuMS01LS4xLTIuMS0uOC0zLjctMi4yLTVtLS42IDkuNXEtMS44IDEuOC00LjUgMS44Yy0xLjggMC0zLjItLjYtNC41LTEuOGE2LjQyIDYuNDIgMCAwIDEtMS45LTQuNmMwLTEuOC42LTMuMiAxLjgtNC41cTEuOC0xLjggNC41LTEuOGMxLjggMCAzLjIuNiA0LjUgMS44IDEuMiAxLjIgMS45IDIuNyAxLjkgNC41IDAgMS45LS41IDMuNC0xLjggNC42bS0zLjctNC4xYy43LS4yIDEuMy0uNSAxLjctLjlzLjYtMSAuNi0xLjZjMC0uNy0uMi0xLjMtLjctMS43LS42LS41LTEuNS0uNy0yLjYtLjdoLTIuNnY5LjFoMS4zdi0zLjhoLjhjLjYgMCAxLjEuNiAxLjYgMS42bDEgMi4yaDEuNWwtMS4yLTIuNGMtLjQtMS4yLS45LTEuNy0xLjQtMS44bS0uOS0uOGgtMS40di0zLjFoMS4xYy44IDAgMS40LjEgMS43LjQuMy4yLjQuNi40IDEuMS4xIDEuMS0uNiAxLjYtMS44IDEuNm0tMjI2LTcwLjdoMS4xdi05LjFoM3YtMS4xaC03LjF2MS4xaDN6bTYuOS02LjhjMC0uOSAwLTEuNi0uMS0yIC4xLjUuMi44LjMgMWwzLjUgNy44aC42bDMuNS03LjljLjEtLjIuMi0uNi4zLTEtLjEuOC0uMSAxLjUtLjEgMnY2LjloMS4ydi0xMC4yaC0xLjVsLTMuMiA3Yy0uMS4zLS4zLjctLjUgMS4zaC0uMWMtLjEtLjMtLjItLjctLjUtMS4ybC0zLjItNy4xaC0xLjZ2MTAuMmgxLjF6IiBzdHlsZT0iZmlsbDojMjMxZjFmIi8+PC9zdmc+",
+      "nodes": [
+        {
+          "type": "mssql.database",
+          "label": "MSSQL",
+          "description": "Get, add and update data in Microsoft SQL Server"
+        }
+      ],
+      "credentialTypes": [
+        "mssql"
       ]
     },
     {
@@ -1607,6 +2288,29 @@
       ]
     },
     {
+      "name": "@zerodot/onedrive",
+      "label": "OneDrive",
+      "summary": "Manage files and folders in OneDrive",
+      "description": "Manage files and folders in OneDrive via Microsoft Graph.",
+      "version": "1.0.0",
+      "sdk": "^1.5",
+      "categories": [
+        "files"
+      ],
+      "icon": "CloudIcon",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2ZXJzaW9uPSIxLjEiIHZpZXdCb3g9IjM1Ljk4IDEzOS4yIDY0OC4wMyA0MzAuODUiPgo8ZGVmcz4KPHJhZGlhbEdyYWRpZW50IGlkPSJyYWRpYWwwIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgY3g9IjAiIGN5PSIwIiBmeD0iMCIgZnk9IjAiIHI9IjEiIGdyYWRpZW50VHJhbnNmb3JtPSJtYXRyaXgoMTMwLjg2NDgxNCwxNTYuODA0ODY0LC0yNjAuMDg5OTk0LDIxNy4wNjM2MDMsNDguNjY5NjAyLDIyOC43NjY0OTQpIj4KPHN0b3Agb2Zmc2V0PSIwIiBzdHlsZT0ic3RvcC1jb2xvcjpyZ2IoMjguMjM1Mjk0JSw1OC4wMzkyMTYlLDk5LjYwNzg0MyUpO3N0b3Atb3BhY2l0eToxOyIvPgo8c3RvcCBvZmZzZXQ9IjAuNjk1MDcyIiBzdHlsZT0ic3RvcC1jb2xvcjpyZ2IoMy41Mjk0MTIlLDIwLjM5MjE1NyUsNzAuMTk2MDc4JSk7c3RvcC1vcGFjaXR5OjE7Ii8+CjwvcmFkaWFsR3JhZGllbnQ+CjxyYWRpYWxHcmFkaWVudCBpZD0icmFkaWFsMSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIGN4PSIwIiBjeT0iMCIgZng9IjAiIGZ5PSIwIiByPSIxIiBncmFkaWVudFRyYW5zZm9ybT0ibWF0cml4KC01NzUuMjg5NjY4LDY2My41OTQwMDMsLTQ5MS43Mjg0ODgsLTQyNi4yOTQyNjcsNTk2Ljk1NjUwMSwtNi4zODAyMzUpIj4KPHN0b3Agb2Zmc2V0PSIwLjE2NTMyNyIgc3R5bGU9InN0b3AtY29sb3I6cmdiKDEzLjcyNTQ5JSw3NS4yOTQxMTglLDk5LjYwNzg0MyUpO3N0b3Atb3BhY2l0eToxOyIvPgo8c3RvcCBvZmZzZXQ9IjAuNTM0IiBzdHlsZT0ic3RvcC1jb2xvcjpyZ2IoMTAuOTgwMzkyJSw1Ni44NjI3NDUlLDEwMCUpO3N0b3Atb3BhY2l0eToxOyIvPgo8L3JhZGlhbEdyYWRpZW50Pgo8cmFkaWFsR3JhZGllbnQgaWQ9InJhZGlhbDIiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIiBjeD0iMCIgY3k9IjAiIGZ4PSIwIiBmeT0iMCIgcj0iMSIgZ3JhZGllbnRUcmFuc2Zvcm09Im1hdHJpeCgtMTM2Ljc1MzM4MywtMTE0LjgwNjY5OCwyNjIuODE2OTM1LC0zMTMuMDU3NTYyLDE4MS4xOTY5OTUsMjQwLjM5NTk5NCkiPgo8c3RvcCBvZmZzZXQ9IjAiIHN0eWxlPSJzdG9wLWNvbG9yOnJnYigxMDAlLDEwMCUsMTAwJSk7c3RvcC1vcGFjaXR5OjAuNDsiLz4KPHN0b3Agb2Zmc2V0PSIwLjY2MDUyOCIgc3R5bGU9InN0b3AtY29sb3I6cmdiKDY3Ljg0MzEzNyUsNzUuMjk0MTE4JSwxMDAlKTtzdG9wLW9wYWNpdHk6MDsiLz4KPC9yYWRpYWxHcmFkaWVudD4KPHJhZGlhbEdyYWRpZW50IGlkPSJyYWRpYWwzIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgY3g9IjAiIGN5PSIwIiBmeD0iMCIgZnk9IjAiIHI9IjEiIGdyYWRpZW50VHJhbnNmb3JtPSJtYXRyaXgoLTE1My42Mzg0MjgsLTEzMC4wMDAwNjMsMTk3LjQzMzAxNCwtMjMzLjMzMjk0OCwzNzUuMzUzOTk0LDQ1MS40MzU0OSkiPgo8c3RvcCBvZmZzZXQ9IjAiIHN0eWxlPSJzdG9wLWNvbG9yOnJnYigxLjE3NjQ3MSUsMjIuNzQ1MDk4JSw4MCUpO3N0b3Atb3BhY2l0eToxOyIvPgo8c3RvcCBvZmZzZXQ9IjEiIHN0eWxlPSJzdG9wLWNvbG9yOnJnYigyMS4xNzY0NzElLDU1LjY4NjI3NSUsMTAwJSk7c3RvcC1vcGFjaXR5OjA7Ii8+CjwvcmFkaWFsR3JhZGllbnQ+CjxyYWRpYWxHcmFkaWVudCBpZD0icmFkaWFsNCIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIGN4PSIwIiBjeT0iMCIgZng9IjAiIGZ5PSIwIiByPSIxIiBncmFkaWVudFRyYW5zZm9ybT0ibWF0cml4KDE3NS41ODU4OTksNDA1LjE5ODAyNiwtNDM3LjQzNDUyMiwxODkuNTU1MDU1LDE2OS4zNzg0OTUsMTI1LjU4OTI5NCkiPgo8c3RvcCBvZmZzZXQ9IjAuNTkyNjE4IiBzdHlsZT0ic3RvcC1jb2xvcjpyZ2IoMjAuMzkyMTU3JSwzOS4yMTU2ODYlLDg5LjAxOTYwOCUpO3N0b3Atb3BhY2l0eTowOyIvPgo8c3RvcCBvZmZzZXQ9IjEiIHN0eWxlPSJzdG9wLWNvbG9yOnJnYigxLjE3NjQ3MSUsMjIuNzQ1MDk4JSw4MCUpO3N0b3Atb3BhY2l0eTowLjY7Ii8+CjwvcmFkaWFsR3JhZGllbnQ+CjxyYWRpYWxHcmFkaWVudCBpZD0icmFkaWFsNSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIGN4PSIwIiBjeT0iMCIgZng9IjAiIGZ5PSIwIiByPSIxIiBncmFkaWVudFRyYW5zZm9ybT0ibWF0cml4KC00NTkuMzI5NDkxLDQ1OS4zMjk0OTEsLTcxOS42MTQ0NTUsLTcxOS42MTQ0NTUsNTg5Ljg3NjQ5OSwzOS40ODQ2NDkpIj4KPHN0b3Agb2Zmc2V0PSIwIiBzdHlsZT0ic3RvcC1jb2xvcjpyZ2IoMjkuNDExNzY1JSw5OS4yMTU2ODYlLDkwLjk4MDM5MiUpO3N0b3Atb3BhY2l0eTowLjg5ODAzOTsiLz4KPHN0b3Agb2Zmc2V0PSIwLjU0MzkzNyIgc3R5bGU9InN0b3AtY29sb3I6cmdiKDI5LjQxMTc2NSUsOTkuMjE1Njg2JSw5MC45ODAzOTIlKTtzdG9wLW9wYWNpdHk6MDsiLz4KPC9yYWRpYWxHcmFkaWVudD4KPGxpbmVhckdyYWRpZW50IGlkPSJsaW5lYXIwIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjI5Ljk5OTcwMSIgeTE9IjM3Ljk4MjMiIHgyPSIyOS45OTk3MDEiIHkyPSIxOC4zOTgxOTkiIGdyYWRpZW50VHJhbnNmb3JtPSJtYXRyaXgoMTUsMCwwLDE1LDAsMCkiPgo8c3RvcCBvZmZzZXQ9IjAiIHN0eWxlPSJzdG9wLWNvbG9yOnJnYigwJSw1Mi41NDkwMiUsMTAwJSk7c3RvcC1vcGFjaXR5OjE7Ii8+CjxzdG9wIG9mZnNldD0iMC40OSIgc3R5bGU9InN0b3AtY29sb3I6cmdiKDAlLDczLjMzMzMzMyUsMTAwJSk7c3RvcC1vcGFjaXR5OjE7Ii8+CjwvbGluZWFyR3JhZGllbnQ+CjxyYWRpYWxHcmFkaWVudCBpZD0icmFkaWFsNiIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIGN4PSIwIiBjeT0iMCIgZng9IjAiIGZ5PSIwIiByPSIxIiBncmFkaWVudFRyYW5zZm9ybT0ibWF0cml4KDI3My42MjIxMDgsMTA4LjUxMzY4NCwtMjA1LjQ4ODQyOCw1MTguMTQ4MjYxLDI5Ni40ODg0OTUsMzA3LjQ0MTQ5MikiPgo8c3RvcCBvZmZzZXQ9IjAiIHN0eWxlPSJzdG9wLWNvbG9yOnJnYigxMDAlLDEwMCUsMTAwJSk7c3RvcC1vcGFjaXR5OjAuNDsiLz4KPHN0b3Agb2Zmc2V0PSIwLjc4NTI2MiIgc3R5bGU9InN0b3AtY29sb3I6cmdiKDEwMCUsMTAwJSwxMDAlKTtzdG9wLW9wYWNpdHk6MDsiLz4KPC9yYWRpYWxHcmFkaWVudD4KPHJhZGlhbEdyYWRpZW50IGlkPSJyYWRpYWw3IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgY3g9IjAiIGN5PSIwIiBmeD0iMCIgZnk9IjAiIHI9IjEiIGdyYWRpZW50VHJhbnNmb3JtPSJtYXRyaXgoLTMwNS42ODM5MDksMjYzLjQ1OTIyMywtMjY0LjM1MjMyNCwtMzA2LjcyMDE0Nyw2NzQuODQ1NTA1LDI0OS4zNzgwMDQpIj4KPHN0b3Agb2Zmc2V0PSIwIiBzdHlsZT0ic3RvcC1jb2xvcjpyZ2IoMjkuNDExNzY1JSw5OS4yMTU2ODYlLDkwLjk4MDM5MiUpO3N0b3Atb3BhY2l0eTowLjg5ODAzOTsiLz4KPHN0b3Agb2Zmc2V0PSIwLjU4NDcyNCIgc3R5bGU9InN0b3AtY29sb3I6cmdiKDI5LjQxMTc2NSUsOTkuMjE1Njg2JSw5MC45ODAzOTIlKTtzdG9wLW9wYWNpdHk6MDsiLz4KPC9yYWRpYWxHcmFkaWVudD4KPC9kZWZzPgo8ZyBpZD0ic3VyZmFjZTEiPgo8cGF0aCBzdHlsZT0iIHN0cm9rZTpub25lO2ZpbGwtcnVsZTpub256ZXJvO2ZpbGw6dXJsKCNyYWRpYWwwKTsiIGQ9Ik0gMjE1LjA3ODEyNSAyMDUuMDg5ODQ0IEMgMTE2LjAxMTcxOSAyMDUuMDkzNzUgNDEuOTU3MDMxIDI4Ni4xODc1IDM2LjM4MjgxMiAzNzYuNTI3MzQ0IEMgMzkuODM1OTM4IDM5NS45OTIxODggNTEuMTc1NzgxIDQzNC40Mjk2ODggNjguOTQxNDA2IDQzMi40NTcwMzEgQyA5MS4xNDQ1MzEgNDI5Ljk4ODI4MSAxNDcuMDY2NDA2IDQzMi40NTcwMzEgMTk0Ljc2NTYyNSAzNDYuMTA1NDY5IEMgMjI5LjYwOTM3NSAyODMuMDI3MzQ0IDMwMS4yODUxNTYgMjA1LjA4NTkzOCAyMTUuMDc4MTI1IDIwNS4wODk4NDQgWiBNIDIxNS4wNzgxMjUgMjA1LjA4OTg0NCAiLz4KPHBhdGggc3R5bGU9IiBzdHJva2U6bm9uZTtmaWxsLXJ1bGU6bm9uemVybztmaWxsOnVybCgjcmFkaWFsMSk7IiBkPSJNIDE5Mi4xNzE4NzUgMjM4LjgxMjUgQyAxNTguODcxMDk0IDI5MS41MzUxNTYgMTE0LjA0Mjk2OSAzNjcuMDg1OTM4IDk4LjkxNDA2MiAzOTAuODU5Mzc1IEMgODAuOTI5Njg4IDQxOS4xMjEwOTQgMzMuMzA0Njg4IDQwNy4xMTMyODEgMzcuMjUgMzY2LjYwOTM3NSBDIDM2Ljg2MzI4MSAzNjkuODk0NTMxIDM2LjU2MjUgMzczLjIxMDkzOCAzNi4zNTU0NjkgMzc2LjU0Njg3NSBDIDI5Ljg0Mzc1IDQ4MS45MzM1OTQgMTEzLjM5ODQzOCA1NjkuNDUzMTI1IDIxNy4zNzUgNTY5LjQ1MzEyNSBDIDMzMS45Njg3NSA1NjkuNDUzMTI1IDYwNS4yNjk1MzEgNDI2LjY3MTg3NSA1NzcuNjA5Mzc1IDI4My42MDkzNzUgQyA1NDguNDU3MDMxIDE5OS41MTk1MzEgNDY2LjUyMzQzOCAxMzkuMjAzMTI1IDM3My42NjQwNjIgMTM5LjIwMzEyNSBDIDI4MC44MDg1OTQgMTM5LjIwMzEyNSAyMjEuMjk2ODc1IDE5Mi42OTkyMTkgMTkyLjE3MTg3NSAyMzguODEyNSBaIE0gMTkyLjE3MTg3NSAyMzguODEyNSAiLz4KPHBhdGggc3R5bGU9IiBzdHJva2U6bm9uZTtmaWxsLXJ1bGU6bm9uemVybztmaWxsOnVybCgjcmFkaWFsMik7IiBkPSJNIDE5Mi4xNzE4NzUgMjM4LjgxMjUgQyAxNTguODcxMDk0IDI5MS41MzUxNTYgMTE0LjA0Mjk2OSAzNjcuMDg1OTM4IDk4LjkxNDA2MiAzOTAuODU5Mzc1IEMgODAuOTI5Njg4IDQxOS4xMjEwOTQgMzMuMzA0Njg4IDQwNy4xMTMyODEgMzcuMjUgMzY2LjYwOTM3NSBDIDM2Ljg2MzI4MSAzNjkuODk0NTMxIDM2LjU2MjUgMzczLjIxMDkzOCAzNi4zNTU0NjkgMzc2LjU0Njg3NSBDIDI5Ljg0Mzc1IDQ4MS45MzM1OTQgMTEzLjM5ODQzOCA1NjkuNDUzMTI1IDIxNy4zNzUgNTY5LjQ1MzEyNSBDIDMzMS45Njg3NSA1NjkuNDUzMTI1IDYwNS4yNjk1MzEgNDI2LjY3MTg3NSA1NzcuNjA5Mzc1IDI4My42MDkzNzUgQyA1NDguNDU3MDMxIDE5OS41MTk1MzEgNDY2LjUyMzQzOCAxMzkuMjAzMTI1IDM3My42NjQwNjIgMTM5LjIwMzEyNSBDIDI4MC44MDg1OTQgMTM5LjIwMzEyNSAyMjEuMjk2ODc1IDE5Mi42OTkyMTkgMTkyLjE3MTg3NSAyMzguODEyNSBaIE0gMTkyLjE3MTg3NSAyMzguODEyNSAiLz4KPHBhdGggc3R5bGU9IiBzdHJva2U6bm9uZTtmaWxsLXJ1bGU6bm9uemVybztmaWxsOnVybCgjcmFkaWFsMyk7IiBkPSJNIDE5Mi4xNzE4NzUgMjM4LjgxMjUgQyAxNTguODcxMDk0IDI5MS41MzUxNTYgMTE0LjA0Mjk2OSAzNjcuMDg1OTM4IDk4LjkxNDA2MiAzOTAuODU5Mzc1IEMgODAuOTI5Njg4IDQxOS4xMjEwOTQgMzMuMzA0Njg4IDQwNy4xMTMyODEgMzcuMjUgMzY2LjYwOTM3NSBDIDM2Ljg2MzI4MSAzNjkuODk0NTMxIDM2LjU2MjUgMzczLjIxMDkzOCAzNi4zNTU0NjkgMzc2LjU0Njg3NSBDIDI5Ljg0Mzc1IDQ4MS45MzM1OTQgMTEzLjM5ODQzOCA1NjkuNDUzMTI1IDIxNy4zNzUgNTY5LjQ1MzEyNSBDIDMzMS45Njg3NSA1NjkuNDUzMTI1IDYwNS4yNjk1MzEgNDI2LjY3MTg3NSA1NzcuNjA5Mzc1IDI4My42MDkzNzUgQyA1NDguNDU3MDMxIDE5OS41MTk1MzEgNDY2LjUyMzQzOCAxMzkuMjAzMTI1IDM3My42NjQwNjIgMTM5LjIwMzEyNSBDIDI4MC44MDg1OTQgMTM5LjIwMzEyNSAyMjEuMjk2ODc1IDE5Mi42OTkyMTkgMTkyLjE3MTg3NSAyMzguODEyNSBaIE0gMTkyLjE3MTg3NSAyMzguODEyNSAiLz4KPHBhdGggc3R5bGU9IiBzdHJva2U6bm9uZTtmaWxsLXJ1bGU6bm9uemVybztmaWxsOnVybCgjcmFkaWFsNCk7IiBkPSJNIDE5Mi4xNzE4NzUgMjM4LjgxMjUgQyAxNTguODcxMDk0IDI5MS41MzUxNTYgMTE0LjA0Mjk2OSAzNjcuMDg1OTM4IDk4LjkxNDA2MiAzOTAuODU5Mzc1IEMgODAuOTI5Njg4IDQxOS4xMjEwOTQgMzMuMzA0Njg4IDQwNy4xMTMyODEgMzcuMjUgMzY2LjYwOTM3NSBDIDM2Ljg2MzI4MSAzNjkuODk0NTMxIDM2LjU2MjUgMzczLjIxMDkzOCAzNi4zNTU0NjkgMzc2LjU0Njg3NSBDIDI5Ljg0Mzc1IDQ4MS45MzM1OTQgMTEzLjM5ODQzOCA1NjkuNDUzMTI1IDIxNy4zNzUgNTY5LjQ1MzEyNSBDIDMzMS45Njg3NSA1NjkuNDUzMTI1IDYwNS4yNjk1MzEgNDI2LjY3MTg3NSA1NzcuNjA5Mzc1IDI4My42MDkzNzUgQyA1NDguNDU3MDMxIDE5OS41MTk1MzEgNDY2LjUyMzQzOCAxMzkuMjAzMTI1IDM3My42NjQwNjIgMTM5LjIwMzEyNSBDIDI4MC44MDg1OTQgMTM5LjIwMzEyNSAyMjEuMjk2ODc1IDE5Mi42OTkyMTkgMTkyLjE3MTg3NSAyMzguODEyNSBaIE0gMTkyLjE3MTg3NSAyMzguODEyNSAiLz4KPHBhdGggc3R5bGU9IiBzdHJva2U6bm9uZTtmaWxsLXJ1bGU6bm9uemVybztmaWxsOnVybCgjcmFkaWFsNSk7IiBkPSJNIDE5Mi4xNzE4NzUgMjM4LjgxMjUgQyAxNTguODcxMDk0IDI5MS41MzUxNTYgMTE0LjA0Mjk2OSAzNjcuMDg1OTM4IDk4LjkxNDA2MiAzOTAuODU5Mzc1IEMgODAuOTI5Njg4IDQxOS4xMjEwOTQgMzMuMzA0Njg4IDQwNy4xMTMyODEgMzcuMjUgMzY2LjYwOTM3NSBDIDM2Ljg2MzI4MSAzNjkuODk0NTMxIDM2LjU2MjUgMzczLjIxMDkzOCAzNi4zNTU0NjkgMzc2LjU0Njg3NSBDIDI5Ljg0Mzc1IDQ4MS45MzM1OTQgMTEzLjM5ODQzOCA1NjkuNDUzMTI1IDIxNy4zNzUgNTY5LjQ1MzEyNSBDIDMzMS45Njg3NSA1NjkuNDUzMTI1IDYwNS4yNjk1MzEgNDI2LjY3MTg3NSA1NzcuNjA5Mzc1IDI4My42MDkzNzUgQyA1NDguNDU3MDMxIDE5OS41MTk1MzEgNDY2LjUyMzQzOCAxMzkuMjAzMTI1IDM3My42NjQwNjIgMTM5LjIwMzEyNSBDIDI4MC44MDg1OTQgMTM5LjIwMzEyNSAyMjEuMjk2ODc1IDE5Mi42OTkyMTkgMTkyLjE3MTg3NSAyMzguODEyNSBaIE0gMTkyLjE3MTg3NSAyMzguODEyNSAiLz4KPHBhdGggc3R5bGU9IiBzdHJva2U6bm9uZTtmaWxsLXJ1bGU6bm9uemVybztmaWxsOnVybCgjbGluZWFyMCk7IiBkPSJNIDIxNS42OTkyMTkgNTY5LjQ5NjA5NCBDIDIxNS42OTkyMTkgNTY5LjQ5NjA5NCA0ODkuMzIwMzEyIDU3MC4wMzUxNTYgNTM1LjczNDM3NSA1NzAuMDM1MTU2IEMgNjE5Ljk2MDkzOCA1NzAuMDM1MTU2IDY4NCA1MDEuMjczNDM4IDY4NCA0MjEuMDMxMjUgQyA2ODQgMzQwLjc4OTA2MiA2MTguNjcxODc1IDI3Mi40NDUzMTIgNTM1LjczNDM3NSAyNzIuNDQ1MzEyIEMgNDUyLjc5Mjk2OSAyNzIuNDQ1MzEyIDQwNS4wMjczNDQgMzM0LjQ5MjE4OCAzNjkuMTUyMzQ0IDQwMi4yMjY1NjIgQyAzMjcuMTE3MTg4IDQ4MS41OTM3NSAyNzMuNDg4MjgxIDU2OC41NDY4NzUgMjE1LjY5OTIxOSA1NjkuNDk2MDk0IFogTSAyMTUuNjk5MjE5IDU2OS40OTYwOTQgIi8+CjxwYXRoIHN0eWxlPSIgc3Ryb2tlOm5vbmU7ZmlsbC1ydWxlOm5vbnplcm87ZmlsbDp1cmwoI3JhZGlhbDYpOyIgZD0iTSAyMTUuNjk5MjE5IDU2OS40OTYwOTQgQyAyMTUuNjk5MjE5IDU2OS40OTYwOTQgNDg5LjMyMDMxMiA1NzAuMDM1MTU2IDUzNS43MzQzNzUgNTcwLjAzNTE1NiBDIDYxOS45NjA5MzggNTcwLjAzNTE1NiA2ODQgNTAxLjI3MzQzOCA2ODQgNDIxLjAzMTI1IEMgNjg0IDM0MC43ODkwNjIgNjE4LjY3MTg3NSAyNzIuNDQ1MzEyIDUzNS43MzQzNzUgMjcyLjQ0NTMxMiBDIDQ1Mi43OTI5NjkgMjcyLjQ0NTMxMiA0MDUuMDI3MzQ0IDMzNC40OTIxODggMzY5LjE1MjM0NCA0MDIuMjI2NTYyIEMgMzI3LjExNzE4OCA0ODEuNTkzNzUgMjczLjQ4ODI4MSA1NjguNTQ2ODc1IDIxNS42OTkyMTkgNTY5LjQ5NjA5NCBaIE0gMjE1LjY5OTIxOSA1NjkuNDk2MDk0ICIvPgo8cGF0aCBzdHlsZT0iIHN0cm9rZTpub25lO2ZpbGwtcnVsZTpub256ZXJvO2ZpbGw6dXJsKCNyYWRpYWw3KTsiIGQ9Ik0gMjE1LjY5OTIxOSA1NjkuNDk2MDk0IEMgMjE1LjY5OTIxOSA1NjkuNDk2MDk0IDQ4OS4zMjAzMTIgNTcwLjAzNTE1NiA1MzUuNzM0Mzc1IDU3MC4wMzUxNTYgQyA2MTkuOTYwOTM4IDU3MC4wMzUxNTYgNjg0IDUwMS4yNzM0MzggNjg0IDQyMS4wMzEyNSBDIDY4NCAzNDAuNzg5MDYyIDYxOC42NzE4NzUgMjcyLjQ0NTMxMiA1MzUuNzM0Mzc1IDI3Mi40NDUzMTIgQyA0NTIuNzkyOTY5IDI3Mi40NDUzMTIgNDA1LjAyNzM0NCAzMzQuNDkyMTg4IDM2OS4xNTIzNDQgNDAyLjIyNjU2MiBDIDMyNy4xMTcxODggNDgxLjU5Mzc1IDI3My40ODgyODEgNTY4LjU0Njg3NSAyMTUuNjk5MjE5IDU2OS40OTYwOTQgWiBNIDIxNS42OTkyMTkgNTY5LjQ5NjA5NCAiLz4KPC9nPgo8L3N2Zz4=",
+      "nodes": [
+        {
+          "type": "onedrive.api",
+          "label": "OneDrive",
+          "description": "Manage files and folders in OneDrive"
+        }
+      ],
+      "credentialTypes": [
+        "onedrive.oauth2"
+      ]
+    },
+    {
       "name": "@zerodot/openweather",
       "label": "OpenWeather",
       "summary": "Current weather, forecasts, and geocoding",
@@ -1630,6 +2334,29 @@
       ]
     },
     {
+      "name": "@zerodot/paypal",
+      "label": "PayPal",
+      "summary": "Create orders, invoices, and payouts in PayPal",
+      "description": "Create orders, invoices, and payouts in PayPal.",
+      "version": "1.0.0",
+      "sdk": "^1.5",
+      "categories": [
+        "commerce"
+      ],
+      "icon": "CreditCardIcon",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjcuOCA1IDMyLjIgMzgiPjxwYXRoIGZpbGw9IiMwM2E5ZjQiIGQ9Ik0zNi44MTcgMTQuNjU0Yy40NjQtMi45NTYtLjAwMy00Ljk2Ny0xLjYwMi02Ljc4OUMzMy40NTUgNS44NTkgMzAuMjc1IDUgMjYuMjA2IDVoLTExLjgxYTEuNjkgMS42OSAwIDAgMC0xLjY2OSAxLjQyNkw3LjgwOSAzNy42MTJhMS4wMTQgMS4wMTQgMCAwIDAgMS4wMDEgMS4xNzJoNy4yOTFsLS41MDMgMy4xOTFBLjg4Ny44ODcgMCAwIDAgMTYuNDc0IDQzaDYuMTQ2Yy43MjggMCAxLjM0Ny0uNTI5IDEuNDYtMS4yNDhsLjA2LS4zMTIgMS4xNTgtNy4zNDIuMDc1LS40MDZhMS40OCAxLjQ4IDAgMCAxIDEuNDYtMS4yNDhoLjkxOWM1Ljk1NCAwIDEwLjYxNi0yLjQxOSAxMS45NzgtOS40MTUuNTY5LTIuOTIzLjI3NS01LjM2My0xLjIzLTcuMDc4YTUuOSA1LjkgMCAwIDAtMS42ODMtMS4yOTciLz48cGF0aCBmaWxsPSIjMzk0OWFiIiBkPSJNMzYuODE3IDE0LjY1NGMuNDY0LTIuOTU2LS4wMDMtNC45NjctMS42MDItNi43ODlDMzMuNDU1IDUuODU5IDMwLjI3NSA1IDI2LjIwNiA1aC0xMS44MWExLjY5IDEuNjkgMCAwIDAtMS42NjkgMS40MjZMNy44MDkgMzcuNjEyYTEuMDE0IDEuMDE0IDAgMCAwIDEuMDAxIDEuMTcyaDcuMjkxbDEuODMyLTExLjYxNC0uMDU3LjM2NGExLjY4NSAxLjY4NSAwIDAgMSAxLjY2My0xLjQyN2gzLjQ2NmM2LjgwNiAwIDEyLjEzNS0yLjc2NSAxMy42OTItMTAuNzYxcS4wNjgtLjM1NC4xMi0uNjkyIi8+PHBhdGggZmlsbD0iIzFhMjM3ZSIgZD0iTTE3Ljg5OCAyNy41MzRhMS42ODUgMS42ODUgMCAwIDEgMS42NjMtMS40MjdoMy40NjZjMTEuODc4IDAgMTMuMTg0LTguNTIgMTMuODEzLTExLjQ1My0uMzkzLS4yMDgtMi4yMjctMS4yMDktNi4xOTktMS4yMDloLTkuMjU4Yy0uMjI3IDAtMS4xNzMuMTA1LTEuNDYgMS4yNDh6Ii8+PC9zdmc+",
+      "nodes": [
+        {
+          "type": "paypal.api",
+          "label": "PayPal",
+          "description": "Create orders, invoices, and payouts in PayPal"
+        }
+      ],
+      "credentialTypes": [
+        "paypal.app"
+      ]
+    },
+    {
       "name": "@zerodot/pdf",
       "label": "PDF",
       "summary": "Create, read, merge, split, and rotate PDF files",
@@ -1649,6 +2376,29 @@
         }
       ],
       "credentialTypes": []
+    },
+    {
+      "name": "@zerodot/penpot",
+      "label": "Penpot",
+      "summary": "Manage teams, projects, and files in Penpot",
+      "description": "Manage teams, projects, and files in Penpot.",
+      "version": "1.0.0",
+      "sdk": "^1.5",
+      "categories": [
+        "productivity"
+      ],
+      "icon": "PenTool01Icon",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbDpzcGFjZT0icHJlc2VydmUiIHZpZXdCb3g9IjYyLjIgMCAzODcuNyA1MTIiPjxwYXRoIGQ9Im0xNjMuMyAwLTUzLjggNzUuOHY0Mi45TDYyLjYgMTQxbC0uNC0uMnYyNzkuNmwxODIuNyA4Ni4zTDI1NiA1MTJsMTEuMi01LjMgMTgyLjctODYuM1YxNDAuOGwtLjMuMi00Ni45LTIyLjNWNzUuOGwtMS42LTIuM0wzNDguOCAwIDI5NSA3NS44di4xbC0zOS4yLTU1LjItMzguOSA1NC44LTEuNC0yem05LjUgNDQgMjAuOCAyOS4zaC02MC43bDIwLjYtMjl6bTE4NS41IDAgMjAuOCAyOS4zaC02MC43bDIwLjYtMjl6bS05MyAyMC44IDIwLjggMjkuM2gtNjAuN2wyMC42LTI5ek0xMjcuMiA4OC4ySDE1NnY5Ni45bC0yOC44LTEzLjZ6bTQzLjYgMGgyOC42djExNy40bC0yOC42LTEzLjV6bTE0MS45IDBoMjguOFYxOTJsLTI4LjggMTMuNnptNDMuNSAwaDI4LjZ2ODMuM0wzNTYuMiAxODV6bS0xMzYuNiAyMC43aDI4Ljh2MTE5LjlsLTI4LjgtMTMuNnptNDMuNiAwaDI4LjZ2MTA2LjVsLTI4LjYgMTMuNXptMTM5LjQgMzEuOCAyNS4zIDEwLjQtMjUuMyAxMnptLTI5My4yLjF2MjIuM2wtMjUuMy0xMnpNODQuNSAxNzZsMTYwLjMgNzUuN1Y0ODJMODQuNSA0MDYuM3ptMzQzIDB2MjMwLjNMMjY3LjIgNDgyVjI1MS44eiIvPjwvc3ZnPg==",
+      "nodes": [
+        {
+          "type": "penpot.api",
+          "label": "Penpot",
+          "description": "Manage teams, projects, and files in Penpot"
+        }
+      ],
+      "credentialTypes": [
+        "penpot.api"
+      ]
     },
     {
       "name": "@zerodot/pihole",
@@ -1694,6 +2444,29 @@
       ],
       "credentialTypes": [
         "pinterest.accessToken"
+      ]
+    },
+    {
+      "name": "@zerodot/pipedrive",
+      "label": "Pipedrive",
+      "summary": "Manage deals and contacts in Pipedrive",
+      "description": "Manage deals, persons, organizations, activities, notes, and leads in Pipedrive.",
+      "version": "1.0.0",
+      "sdk": "^1.5",
+      "categories": [
+        "crm"
+      ],
+      "icon": "ChartIncreaseIcon",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwMTc3MzciLz4KICA8cGF0aCBkPSJNMjIgMThoMTEuNWM3LjE4IDAgMTIgNC4yNiAxMiAxMC41UzQwLjY4IDM5IDMzLjUgMzlIMjh2N2gtNlYxOFptNiA1LjV2MTBoNWMzLjU5IDAgNi0xLjgyIDYtNXMtMi40MS01LTYtNWgtNVoiIGZpbGw9IiNGRkZGRkYiLz4KPC9zdmc+Cg==",
+      "nodes": [
+        {
+          "type": "pipedrive.api",
+          "label": "Pipedrive",
+          "description": "Manage deals, persons, organizations, activities, notes, and leads in Pipedrive"
+        }
+      ],
+      "credentialTypes": [
+        "pipedrive.apiToken"
       ]
     },
     {
@@ -1856,6 +2629,52 @@
       ]
     },
     {
+      "name": "@zerodot/pushover",
+      "label": "Pushover",
+      "summary": "Send push notifications with Pushover",
+      "description": "Send push notifications with Pushover.",
+      "version": "1.0.0",
+      "sdk": "^1.5",
+      "categories": [
+        "communication"
+      ],
+      "icon": "Notification03Icon",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbDpzcGFjZT0icHJlc2VydmUiIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48Y2lyY2xlIGN4PSIyNTYiIGN5PSIyNTYiIHI9IjI1NiIgc3R5bGU9ImZpbGwtcnVsZTpldmVub2RkO2NsaXAtcnVsZTpldmVub2RkO2ZpbGw6IzI0OWRmMSIvPjxwYXRoIGQ9Im0yNDAuNyAxNDcuMiA2NC4yLTguNS02Mi41IDE0MS4xYzExLS44IDIxLjgtNC42IDMyLjMtMTEuMiAxMC42LTYuNiAyMC4zLTE0LjkgMjkuMi0yNC45czE2LjUtMjEuMSAyMy0zMy40IDExLjEtMjQuMyAxMy45LTM2LjFjMS43LTcuMyAyLjUtMTQuNCAyLjMtMjEuMS0uMS02LjgtMS45LTEyLjctNS4zLTE3LjctMy40LTUuMS04LjUtOS4yLTE1LjQtMTIuM3MtMTYuMy00LjYtMjguMS00LjZjLTEzLjggMC0yNy40IDIuMy00MC44IDYuOHMtMjUuOCAxMS4xLTM3LjIgMTkuNy0yMS4zIDE5LjMtMjkuOCAzMi4xLTE0LjUgMjcuNC0xOC4yIDQzLjdjLTEuNCA1LjQtMi4zIDkuNi0yLjUgMTIuOS0uMyAzLjItLjQgNS45LS4yIDggLjEgMi4xLjQgMy43LjggNC45LjQgMS4xLjggMi4zIDEuMSAzLjRxLTIxLjYgMC0zMS41LTguN2MtNi42LTUuOC04LjItMTUuOC00LjktMzAuMiAzLjQtMTQuOSAxMS4xLTI5LjIgMjMtNDIuNyAxMi0xMy41IDI2LjItMjUuNCA0Mi43LTM1LjdzMzQuNS0xOC40IDU0LjEtMjQuNSAzOC43LTkuMSA1Ny4zLTkuMWMxNi4zIDAgMzAuMSAyLjMgNDEuMiA3czE5LjggMTAuOCAyNiAxOC40IDEwLjEgMTYuNSAxMS42IDI2LjZjMS42IDEwLjEgMS4xIDIwLjctMS41IDMxLjctMy4xIDEzLjItOC45IDI2LjYtMTcuNSAzOS45LTguNiAxMy40LTE5LjQgMjUuNS0zMi4zIDM2LjMtMTMgMTAuOC0yNy44IDE5LjYtNDQuNiAyNi40cy0zNC42IDEwLjEtNTMuNCAxMC4xaC0yLjFMMTgyIDQxNS45aC02MC44eiIgc3R5bGU9ImZpbGw6I2ZmZiIvPjwvc3ZnPg==",
+      "nodes": [
+        {
+          "type": "pushover.api",
+          "label": "Pushover",
+          "description": "Send push notifications and check emergency receipts with Pushover"
+        }
+      ],
+      "credentialTypes": [
+        "pushover.api"
+      ]
+    },
+    {
+      "name": "@zerodot/razorpay",
+      "label": "Razorpay",
+      "summary": "Manage payments and invoices in Razorpay",
+      "description": "Manage payments, orders, refunds, customers, and invoices in Razorpay.",
+      "version": "1.0.0",
+      "sdk": "^1.5",
+      "categories": [
+        "commerce"
+      ],
+      "icon": "CreditCard01Icon",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwQzI0NTEiLz4KICA8dGV4dCB4PSIzMiIgeT0iMzYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0id2hpdGUiPlJaUDwvdGV4dD4KPC9zdmc+Cg==",
+      "nodes": [
+        {
+          "type": "razorpay.api",
+          "label": "Razorpay",
+          "description": "Manage payments, orders, refunds, customers, and invoices in Razorpay"
+        }
+      ],
+      "credentialTypes": [
+        "razorpay.apiKey"
+      ]
+    },
+    {
       "name": "@zerodot/reddit",
       "label": "Reddit",
       "summary": "Posts, search, subreddits, and profiles on Reddit",
@@ -1932,6 +2751,52 @@
       ],
       "credentialTypes": [
         "s3"
+      ]
+    },
+    {
+      "name": "@zerodot/salesforce",
+      "label": "Salesforce",
+      "summary": "Create and manage records in Salesforce",
+      "description": "Create and manage records in Salesforce.",
+      "version": "1.0.0",
+      "sdk": "^1.5",
+      "categories": [
+        "crm"
+      ],
+      "icon": "CloudIcon",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxLjQzZW0iIGhlaWdodD0iMWVtIiB2aWV3Qm94PSIwIDAgMjU2IDE4MCI+PHBhdGggZmlsbD0iIzAwYTFlMCIgZD0iTTEwNi41NTMgMTkuNjUxYzguMjQ4LTguNTk0IDE5LjczMS0xMy45MjQgMzIuNDMtMTMuOTI0YzE2Ljg4MyAwIDMxLjYxMiA5LjQxNCAzOS40NTUgMjMuMzg5YTU0LjUgNTQuNSAwIDAgMSAyMi4zLTQuNzRjMzAuNDQ5IDAgNTUuMTM0IDI0LjkgNTUuMTM0IDU1LjYxNWMwIDMwLjcxOS0yNC42ODUgNTUuNjItNTUuMTM0IDU1LjYyYTU0LjcgNTQuNyAwIDAgMS0xMC44Ni0xLjA4M2MtNi45MDggMTIuMzIxLTIwLjA3IDIwLjY0NS0zNS4xNzggMjAuNjQ1YTQwLjEgNDAuMSAwIDAgMS0xNy42MzItNC4wNThjLTcuMDAyIDE2LjQ3LTIzLjMxNiAyOC4wMTktNDIuMzMgMjguMDE5Yy0xOS44IDAtMzYuNjc0LTEyLjUyOS00My4xNTItMzAuMWMtMi44My42MDItNS43NjMuOTE1LTguNzcyLjkxNWMtMjMuNTc0IDAtNDIuNjg2LTE5LjMwOC00Mi42ODYtNDMuMTNhNDMuMiA0My4yIDAgMCAxIDIxLjM0NS0zNy4zNmE0OS40IDQ5LjQgMCAwIDEtNC4wODgtMTkuNzI3QzE3LjM4NSAyMi4zMzYgMzkuNjI2LjEyOCA2Ny4wNi4xMjhjMTYuMTA2IDAgMzAuNDIgNy42NTggMzkuNDk0IDE5LjUyMyIvPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0zNy4xNyA5Mi45NTZjLS4xNi40MTkuMDU4LjUwNi4xMS41OGMuNDguMzQ5Ljk2OC42IDEuNDYuODhjMi42MDkgMS4zODUgNS4wNzEgMS43OSA3LjY0NyAxLjc5YzUuMjQ2IDAgOC41MDMtMi43OSA4LjUwMy03LjI4M3YtLjA4N2MwLTQuMTUzLTMuNjc2LTUuNjYyLTcuMTI2LTYuNzVsLS40NDgtLjE0N2MtMi42MDEtLjg0NS00Ljg0NS0xLjU3My00Ljg0NS0zLjI4NnYtLjA5YzAtMS40NjUgMS4zMTEtMi41NDQgMy4zNDQtMi41NDRjMi4yNTkgMCA0Ljk0Ljc1IDYuNjY3IDEuNzA1YzAgMCAuNTA2LjMyOC42OTItLjE2NGMuMTAyLS4yNjIuOTc2LTIuNjE1IDEuMDY4LTIuODdjLjA5OC0uMjc3LS4wNzctLjQ4MS0uMjU1LS41OWMtMS45NzEtMS4yLTQuNjk2LTIuMDE5LTcuNTE2LTIuMDE5bC0uNTI1LjAwNGMtNC44MDEgMC04LjE1MyAyLjktOC4xNTMgNy4wNTd2LjA4N2MwIDQuMzgzIDMuNjk4IDUuODAzIDcuMTYyIDYuNzk0bC41NTguMTcyYzIuNTI0Ljc3NSA0LjcgMS40NDIgNC43IDMuMjJ2LjA4N2MwIDEuNjI1LTEuNDE0IDIuODM1LTMuNjk1IDIuODM1Yy0uODg1IDAtMy43MDgtLjAxOC02Ljc1OC0xLjk0NmMtLjM2OC0uMjE1LS41ODMtLjM3MS0uODY3LS41NDJjLS4xNS0uMDk1LS41MjQtLjI2LS42ODguMjM2em03Ni44IDBjLS4xNi40MTkuMDU4LjUwNi4xMS41OGMuNDguMzQ5Ljk2OC42IDEuNDYuODhjMi42MDggMS4zODUgNS4wNzEgMS43OSA3LjY0NyAxLjc5YzUuMjQ2IDAgOC41MDMtMi43OSA4LjUwMy03LjI4M3YtLjA4N2MwLTQuMTUzLTMuNjc2LTUuNjYyLTcuMTI2LTYuNzVsLS40NDgtLjE0N2MtMi42MDEtLjg0NS00Ljg0Ni0xLjU3My00Ljg0Ni0zLjI4NnYtLjA5YzAtMS40NjUgMS4zMTItMi41NDQgMy4zNDUtMi41NDRjMi4yNTkgMCA0Ljk0Ljc1IDYuNjY3IDEuNzA1YzAgMCAuNTA2LjMyOC42OTItLjE2NGMuMTAyLS4yNjIuOTc2LTIuNjE1IDEuMDY3LTIuODdjLjA5OS0uMjc3LS4wNzYtLjQ4MS0uMjU1LS41OWMtMS45Ny0xLjItNC42OTYtMi4wMTktNy41MTUtMi4wMTlsLS41MjUuMDA0Yy00LjgwMiAwLTguMTUzIDIuOS04LjE1MyA3LjA1N3YuMDg3YzAgNC4zODMgMy42OTcgNS44MDMgNy4xNjIgNi43OTRsLjU1Ny4xNzJjMi41MjUuNzc1IDQuNzA0IDEuNDQyIDQuNzA0IDMuMjJ2LjA4N2MwIDEuNjI1LTEuNDE4IDIuODM1LTMuNjk4IDIuODM1YTEyLjQgMTIuNCAwIDAgMS02Ljc1OC0xLjk0NmMtLjM2OC0uMjE1LS41ODctLjM2NC0uODYzLS41NDJjLS4wOTUtLjA2Mi0uNTQtLjIzNC0uNjkzLjIzNnptNTIuNDI5LTguNzk5YzAgMi41NC0uNDc0IDQuNTQtMS40MDYgNS45NTNjLS45MjIgMS40LTIuMzE3IDIuMDgtNC4yNjMgMi4wOGMtMS45NDkgMC0zLjMzNy0uNjc3LTQuMjQ0LTIuMDhjLS45MTgtMS40MS0xLjM4NC0zLjQxMy0xLjM4NC01Ljk1M2MwLTIuNTM1LjQ2Ni00LjUzMiAxLjM4NC01LjkzYy45MDctMS4zODUgMi4yOTUtMi4wNTkgNC4yNDQtMi4wNTljMS45NDYgMCAzLjM0LjY3NCA0LjI2NiAyLjA1OGMuOTMgMS40IDEuNDAzIDMuMzk2IDEuNDAzIDUuOTMxbTQuMzc5LTQuNzA3Yy0uNDMtMS40NTMtMS4xLTIuNzM1LTEuOTkzLTMuODAzYy0uODkzLTEuMDcxLTIuMDIyLTEuOTMtMy4zNjMtMi41NTdjLTEuMzM3LS42MjMtMi45MTgtLjk0LTQuNjkyLS45NGMtMS43NzggMC0zLjM1OS4zMTctNC42OTYuOTRjLTEuMzQuNjI2LTIuNDcgMS40ODYtMy4zNjYgMi41NTdjLS44ODkgMS4wNzEtMS41NiAyLjM1NC0xLjk5MyAzLjgwM2MtLjQyNiAxLjQ0Ny0uNjQgMy4wMjgtLjY0IDQuNzA3YzAgMS42OC4yMTQgMy4yNjUuNjQgNC43MDdjLjQzNCAxLjQ1IDEuMSAyLjczMiAxLjk5NyAzLjgwNGE5LjQgOS40IDAgMCAwIDMuMzYyIDIuNTM1YzEuMzQuNjA5IDIuOTE4LjkxOCA0LjY5Ni45MThjMS43NzQgMCAzLjM1Mi0uMzEgNC42OTItLjkxOGE5LjQgOS40IDAgMCAwIDMuMzYzLTIuNTM1Yy44OTMtMS4wNjggMS41NjMtMi4zNSAxLjk5My0zLjgwNGMuNDMtMS40NDYuNjQ1LTMuMDMuNjQ1LTQuNzA3YzAtMS42NzUtLjIxNS0zLjI2LS42NDUtNC43MDdtMzUuOTU5IDEyLjA2M2MtLjE0NS0uNDI2LS41NTctLjI2Ni0uNTU3LS4yNjZjLS42MzcuMjQ0LTEuMzE1LjQ3LTIuMDM2LjU4M2ExNiAxNiAwIDAgMS0yLjQwMS4xNzFjLTIuMTIgMC0zLjgwNC0uNjMtNS4wMS0xLjg3NmMtMS4yMDktMS4yNDYtMS44ODctMy4yNi0xLjg4LTUuOTg2Yy4wMDgtMi40OC42MDYtNC4zNDYgMS42OC01Ljc2N2MxLjA2OC0xLjQxMyAyLjY5Mi0yLjEzOCA0Ljg2LTIuMTM4YzEuODA3IDAgMy4xODQuMjA3IDQuNjI3LjY2M2MwIDAgLjM0Ni4xNS41MS0uMzAzYy4zODItMS4wNjMuNjY3LTEuODI1IDEuMDc1LTIuOTk0Yy4xMTYtLjMzMi0uMTY4LS40NzQtLjI3LS41MTRjLS41NjgtLjIyMi0xLjkwOS0uNTgzLTIuOTIyLS43MzZjLS45NDctLjE0NS0yLjA1NC0uMjIyLTMuMjg2LS4yMjJjLTEuODQgMC0zLjQ3OS4zMTMtNC44ODIuOTRjLTEuMzk5LjYyMy0yLjU4NiAxLjQ4My0zLjUyNiAyLjU1NHMtMS42NTQgMi4zNTMtMi4xMzEgMy44MDNjLS40NzQgMS40NDYtLjcxNCAzLjAzNS0uNzE0IDQuNzE0YzAgMy42MzIuOTggNi41NjkgMi45MTQgOC43MThjMS45MzggMi4xNTcgNC44NSAzLjI1MyA4LjY0NSAzLjI1M2MyLjI0NCAwIDQuNTQ3LS40NTUgNi4yLTEuMTA3YzAgMCAuMzE4LS4xNTMuMTgtLjUyMXptNy42NjMtOS43ODhjLjIwNy0xLjQxLjU5Ny0yLjU4MyAxLjE5OC0zLjQ5N2MuOTA3LTEuMzg4IDIuMjkxLTIuMTUgNC4yMzctMi4xNWMxLjk0NSAwIDMuMjMxLjc2NSA0LjE1MyAyLjE1Yy42MTIuOTE0Ljg3OCAyLjEzOC45ODMgMy40OTd6bTE0Ljc0My0zLjFjLS4zNzItMS40MDMtMS4yOTQtMi44Mi0xLjg5OC0zLjQ2OGMtLjk1NS0xLjAyOC0xLjg4Ny0xLjc0Ni0yLjgxMy0yLjE0NmExMC44IDEwLjggMCAwIDAtNC4yNDgtLjg2Yy0xLjg1IDAtMy41My4zMS00Ljg5Mi45NWMtMS4zNjYuNjQyLTIuNTE0IDEuNTE2LTMuNDE0IDIuNjA2Yy0uOSAxLjA4NS0xLjU3NyAyLjM3OS0yLjAwNyAzLjg0N2MtLjQzNCAxLjQ2LS42NTIgMy4wNTMtLjY1MiA0LjczMmMwIDEuNzA5LjIyNiAzLjMuNjc0IDQuNzMyYy40NTEgMS40NDMgMS4xNzMgMi43MTUgMi4xNSAzLjc2N2MuOTcyIDEuMDYgMi4yMjUgMS44OTEgMy43MjYgMi40N2MxLjQ5LjU3NiAzLjMuODc1IDUuMzguODcxYzQuMjgxLS4wMTUgNi41MzctLjk2OSA3LjQ2NS0xLjQ4M2MuMTY0LS4wOS4zMjEtLjI1MS4xMjQtLjcxbC0uOTY5LTIuNzE0Yy0uMTQ1LS40MDUtLjU1Ny0uMjU1LS41NTctLjI1NWMtMS4wNi4zOTMtMi41NjggMS4xLTYuMDg0IDEuMDkzYy0yLjI5OS0uMDA0LTQuMDA0LS42ODItNS4wNzEtMS43NDJjLTEuMDk3LTEuMDg1LTEuNjMyLTIuNjgtMS43MjctNC45MzJsMTQuODI0LjAxNHMuMzktLjAwNy40My0uMzg2Yy4wMTQtLjE2LjUxLTMuMDQ2LS40NDEtNi4zODZtLTEzMy40NiAzLjFjLjIxMS0xLjQxLjU5Ny0yLjU4MyAxLjE5OS0zLjQ5N2MuOTA3LTEuMzg4IDIuMjkxLTIuMTUgNC4yMzYtMi4xNWMxLjk0NiAwIDMuMjMyLjc2NSA0LjE1NyAyLjE1Yy42MDkuOTE0Ljg3NSAyLjEzOC45OCAzLjQ5N3ptMTQuNzQtMy4xYy0uMzcyLTEuNDAzLTEuMjktMi44Mi0xLjg5NS0zLjQ2OGMtLjk1NC0xLjAyOC0xLjg4Ny0xLjc0Ni0yLjgxMi0yLjE0NmExMC44IDEwLjggMCAwIDAtNC4yNDgtLjg2Yy0xLjg0NyAwLTMuNTMuMzEtNC44OTIuOTVjLTEuMzY3LjY0Mi0yLjUxNCAxLjUxNi0zLjQxNCAyLjYwNmMtLjkgMS4wODUtMS41NzcgMi4zNzktMi4wMDcgMy44NDdjLS40MyAxLjQ2LS42NTIgMy4wNTMtLjY1MiA0LjczMmMwIDEuNzA5LjIyNSAzLjMuNjc0IDQuNzMyYy40NTEgMS40NDMgMS4xNzMgMi43MTUgMi4xNDkgMy43NjdjLjk3MyAxLjA2IDIuMjI2IDEuODkxIDMuNzI3IDIuNDdjMS40OS41NzYgMy4zLjg3NSA1LjM4Ljg3MWM0LjI4MS0uMDE1IDYuNTM2LS45NjkgNy40NjUtMS40ODNjLjE2NC0uMDkuMzItLjI1MS4xMjQtLjcxbC0uOTY1LTIuNzE0Yy0uMTUtLjQwNS0uNTYxLS4yNTUtLjU2MS0uMjU1Yy0xLjA2LjM5My0yLjU2NSAxLjEtNi4wODggMS4wOTNjLTIuMjk1LS4wMDQtNC0uNjgyLTUuMDY3LTEuNzQyYy0xLjA5Ny0xLjA4NS0xLjYzMy0yLjY4LTEuNzI3LTQuOTMybDE0LjgyMy4wMTRzLjM5LS4wMDcuNDMtLjM4NmMuMDE1LS4xNi41MS0zLjA0Ni0uNDQ0LTYuMzg2TTYzLjY0MiA5MS40MzFjLS41OC0uNDYyLS42Ni0uNTc5LS44NTYtLjg3OGMtLjI5Mi0uNDU1LS40NDEtMS4xMDQtLjQ0MS0xLjkyN2MwLTEuMzA0LjQzLTIuMjQgMS4zMjItMi44N2MtLjAxLjAwMyAxLjI3NS0xLjExMiA0LjMtMS4wNzJjMi4xMjMuMDMgNC4wMjEuMzQzIDQuMDIxLjM0M3Y2Ljc0aC4wMDRzLTEuODg0LjQwNC00LjAwNC41MzFjLTMuMDE3LjE4Mi00LjM1Ny0uODctNC4zNDYtLjg2N201Ljg5OC0xMC40MTVjLS42MDEtLjA0NC0xLjM4LS4wNy0yLjMxMy0uMDdjLTEuMjcyIDAtMi41LjE2LTMuNjUuNDdhOS41IDkuNSAwIDAgMC0zLjA5NyAxLjQzNmE3LjE1IDcuMTUgMCAwIDAtMi4xNSAyLjQ0NGMtLjUyNC45NzctLjc5IDIuMTI4LS43OSAzLjQxN2MwIDEuMzEyLjIyNSAyLjQ1Mi42NzcgMy4zODVhNi4xIDYuMSAwIDAgMCAxLjkzNSAyLjMxN2MuODIzLjYwMSAxLjg0IDEuMDQyIDMuMDIgMS4zMDhjMS4xNjIuMjY2IDIuNDguNCAzLjkyMy40YzEuNTIgMCAzLjAzNS0uMTIzIDQuNTAzLS4zNzVhOTQgOTQgMCAwIDAgMy43MzQtLjcyMWMuNDkyLS4xMTcgMS4wMzktLjI2NiAxLjAzOS0uMjY2Yy4zNjgtLjA5MS4zMzgtLjQ4NS4zMzgtLjQ4NWwtLjAwNy0xMy41NTVjMC0yLjk3My0uNzk0LTUuMTc3LTIuMzU3LTYuNTQzYy0xLjU1NS0xLjM2My0zLjg0Ny0yLjA1MS02LjgwOS0yLjA1MWMtMS4xMSAwLTIuOS4xNTMtMy45Ny4zNjhjMCAwLTMuMjQuNjI2LTQuNTczIDEuNjY4YzAgMC0uMjkxLjE4Mi0uMTMxLjU5bDEuMDUgMi44MmMuMTMuMzY0LjQ4NC4yNC40ODQuMjRzLjExMy0uMDQzLjI0NC0uMTJjMi44NTItMS41NTIgNi40NTktMS41MDQgNi40NTktMS41MDRjMS42MDMgMCAyLjgzNC4zMiAzLjY2NS45NThjLjgwOS42MTkgMS4yMiAxLjU1NSAxLjIyIDMuNTN2LjYyNmMtMS4yNzUtLjE4Mi0yLjQ0NC0uMjg3LTIuNDQ0LS4yODdtMTE5LjU2LTcuNjM5YS40LjQgMCAwIDAtLjIyMy0uNTMyYy0uMjUxLS4wOTgtMS41MTItLjM2NC0yLjQ4NS0uNDI2Yy0xLjg2MS0uMTEzLTIuODk2LjItMy44MjEuNjE2Yy0uOTE4LjQxNS0xLjkzOCAxLjA4NS0yLjUwNyAxLjg0N3YtMS44MDRjMC0uMjUxLS4xNzgtLjQ1MS0uNDI2LS40NTFoLTMuOGMtLjI0NyAwLS40MjYuMi0uNDI2LjQ1MXYyMi4xMWMwIC4yNDguMjA0LjQ1Mi40NTIuNDUyaDMuODk0YS40NS40NSAwIDAgMCAuNDQ4LS40NTJWODQuMTQyYzAtMS40ODIuMTY0LTIuOTYyLjQ5Mi0zLjg5Yy4zMi0uOTE5Ljc1OC0xLjY1NCAxLjI5Ny0yLjE4M2E0LjU1IDQuNTUgMCAwIDEgMS44MzMtMS4xYy42ODgtLjIxMSAxLjQ1LS4yOCAxLjk4OS0uMjhjLjc3NiAwIDEuNjI4LjIgMS42MjguMmMuMjg0LjAzMy40NDUtLjE0Mi41NC0uNGMuMjU0LS42NzguOTc2LTIuNzA4IDEuMTE0LTMuMTEyIi8+PHBhdGggZmlsbD0iI2ZmZiIgZD0iTTE1Mi41NDQgNjMuMTNhMTMgMTMgMCAwIDAtMS40NjUtLjM1YTExLjYgMTEuNiAwIDAgMC0yLjAxNC0uMTUyYy0yLjY4MiAwLTQuNzk1Ljc1Ny02LjI3NyAyLjI1MWMtMS40NzYgMS40ODYtMi40NzggMy43NDktMi45OCA2LjcyNWwtLjE4MyAxLjAwMmgtMy4zNjZzLS40MDgtLjAxNS0uNDk1LjQzbC0uNTUgMy4wODZjLS4wNC4yOTEuMDg3LjQ3Ny40OC40NzdoMy4yNzZsLTMuMzIzIDE4LjU1Yy0uMjU4IDEuNDk0LS41NTcgMi43MjItLjg4OSAzLjY1NGMtLjMyNC45MTgtLjY0IDEuNjA3LTEuMDM0IDIuMTFjLS4zOC40OC0uNzM2LjgzOC0xLjM1NiAxLjA0NWMtLjUxLjE3Mi0xLjEuMjUyLTEuNzQ1LjI1MmMtLjM1NyAwLS44MzQtLjA1OS0xLjE4Ny0uMTMxYTMuNSAzLjUgMCAwIDEtLjgwMi0uMjZzLS4zODItLjE0NS0uNTM1LjIzOGMtLjEyLjMxNy0uOTk1IDIuNzE3LTEuMSAzLjAxM2MtLjEwMi4yOTUuMDQzLjUyNC4yMjkuNTkzYy40MzcuMTUzLjc2MS4yNTUgMS4zNTUuMzk3Yy44MjQuMTk0IDEuNTIuMjA0IDIuMTcyLjIwNGMxLjM2MiAwIDIuNjA4LS4xOTMgMy42MzktLjU2NGMxLjAzNS0uMzc1IDEuOTM4LTEuMDI4IDIuNzQtMS45MWMuODYzLS45NTQgMS40MDYtMS45NTIgMS45MjMtMy4zMThjLjUxNC0xLjM0OC45NTUtMy4wMjQgMS4zMDQtNC45NzZsMy4zNDEtMTguODk3aDQuODgycy40MTEuMDE0LjQ5NS0uNDM0bC41NTQtMy4wODJjLjAzNi0uMjk1LS4wODctLjQ3Ny0uNDg1LS40NzdoLTQuNzRjLjAyNi0uMTA2LjI0MS0xLjc3NC43ODQtMy4zNDRjLjIzMy0uNjY3LjY3LTEuMjEgMS4wMzgtMS41ODFhMy4xIDMuMSAwIDAgMSAxLjI0My0uNzczYy40Ny0uMTUzIDEuMDA1LS4yMjYgMS41OTItLjIyNmMuNDQ0IDAgLjg4NS4wNTEgMS4yMTYuMTJjLjQ2LjA5OS42MzguMTUuNzU4LjE4NmMuNDg1LjE0Ni41NS4wMDQuNjQ1LS4yM2wxLjEzMy0zLjExYy4xMTctLjMzNS0uMTcxLS40NzgtLjI3My0uNTE4TTg2LjMyMiA5NS4xOWMwIC4yNDctLjE3OS40NDgtLjQyNi40NDhoLTMuOTMxYy0uMjQ4IDAtLjQyMy0uMi0uNDIzLS40NDhWNjMuNTUzYzAtLjI0Ny4xNzUtLjQ0OC40MjMtLjQ0OGgzLjkzYy4yNDggMCAuNDI3LjIuNDI3LjQ0OHoiLz48L3N2Zz4=",
+      "nodes": [
+        {
+          "type": "salesforce.api",
+          "label": "Salesforce",
+          "description": "Create and manage records in Salesforce"
+        }
+      ],
+      "credentialTypes": [
+        "salesforce.oauth2"
+      ]
+    },
+    {
+      "name": "@zerodot/sendgrid",
+      "label": "SendGrid",
+      "summary": "Send email and manage SendGrid marketing resources",
+      "description": "Send emails and manage contacts, lists, templates, and stats in SendGrid.",
+      "version": "1.0.0",
+      "sdk": "^1.5",
+      "categories": [
+        "email"
+      ],
+      "icon": "Mail01Icon",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbDpzcGFjZT0icHJlc2VydmUiIGlkPSJMYXllcl8xIiB4PSIwIiB5PSIwIiB2ZXJzaW9uPSIxLjEiIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48c3R5bGU+LnN0MXtmaWxsOiMzZjcyYWJ9PC9zdHlsZT48cGF0aCBkPSJNNTEyIDB2MzQxLjNIMzQxLjNWNTEySDBWMTcwLjdoMTcwLjdWMHoiIHN0eWxlPSJmaWxsOiM5ZGQ2ZTMiLz48cGF0aCBkPSJNMCA1MTJoMTcwLjdWMzQxLjNIMHoiIGNsYXNzPSJzdDEiLz48cGF0aCBkPSJNMzQxLjMgMzQxLjNINTEyVjE3MC43SDM0MS4zek0xNzAuNyAxNzAuN2gxNzAuNlYwSDE3MC43eiIgc3R5bGU9ImZpbGw6IzAwYTlkMSIvPjxwYXRoIGQ9Ik0xNzAuNyAzNDEuM2gxNzAuNlYxNzAuN0gxNzAuN3oiIHN0eWxlPSJmaWxsOiMyMTkxYzQiLz48cGF0aCBkPSJNMzQxLjMgMTcwLjdINTEyVjBIMzQxLjN6IiBjbGFzcz0ic3QxIi8+PC9zdmc+",
+      "nodes": [
+        {
+          "type": "sendgrid.api",
+          "label": "SendGrid",
+          "description": "Send emails and manage SendGrid contacts, lists, templates, and global stats"
+        }
+      ],
+      "credentialTypes": [
+        "sendgrid.apiKey"
       ]
     },
     {
@@ -2129,6 +2994,29 @@
       "credentialTypes": []
     },
     {
+      "name": "@zerodot/sql",
+      "label": "SQL",
+      "summary": "Run parameterized SQL queries on Postgres or MySQL",
+      "description": "Run parameterized SQL queries against Postgres or MySQL databases from a single generic SQL node.",
+      "version": "1.0.0",
+      "sdk": "^1.5",
+      "categories": [
+        "database"
+      ],
+      "icon": "Database01Icon",
+      "iconUrl": "data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNUI3RkE2IiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KICA8ZWxsaXBzZSBjeD0iMTIiIGN5PSI1IiByeD0iNyIgcnk9IjMiLz4KICA8cGF0aCBkPSJNNSA1djZjMCAxLjY2IDMuMTMgMyA3IDNzNy0xLjM0IDctM1Y1Ii8+CiAgPHBhdGggZD0iTTUgMTF2NmMwIDEuNjYgMy4xMyAzIDcgM3M3LTEuMzQgNy0zdi02Ii8+Cjwvc3ZnPg==",
+      "nodes": [
+        {
+          "type": "sql.query",
+          "label": "SQL",
+          "description": "Run parameterized SQL queries on Postgres or MySQL databases"
+        }
+      ],
+      "credentialTypes": [
+        "sql.connection"
+      ]
+    },
+    {
       "name": "@zerodot/ssh",
       "label": "SSH, FTP and SFTP",
       "summary": "Remote commands and file transfer",
@@ -2241,6 +3129,27 @@
       "credentialTypes": [
         "stripe.account"
       ]
+    },
+    {
+      "name": "@zerodot/substack",
+      "label": "Substack",
+      "summary": "Read publication metadata and posts from Substack",
+      "description": "Read publication metadata and posts from Substack via RSS.",
+      "version": "1.0.0",
+      "sdk": "^1.5",
+      "categories": [
+        "marketing"
+      ],
+      "icon": "News01Icon",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiNGRjY3MTkiLz4KICA8dGV4dCB4PSIzMiIgeT0iMzYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0id2hpdGUiPlNTPC90ZXh0Pgo8L3N2Zz4K",
+      "nodes": [
+        {
+          "type": "substack.api",
+          "label": "Substack",
+          "description": "Read publication metadata and recent posts from Substack via public RSS feeds"
+        }
+      ],
+      "credentialTypes": []
     },
     {
       "name": "@zerodot/supabase",
@@ -2388,6 +3297,29 @@
       ],
       "credentialTypes": [
         "telegram.bot"
+      ]
+    },
+    {
+      "name": "@zerodot/todoist",
+      "label": "Todoist",
+      "summary": "Manage tasks and projects in Todoist",
+      "description": "Create and manage tasks, projects, sections, labels, and comments in Todoist.",
+      "version": "1.0.0",
+      "sdk": "^1.5",
+      "categories": [
+        "productivity"
+      ],
+      "icon": "CheckmarkCircle02Icon",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iODAwIiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJ4TWlkWU1pZCIgdmlld0JveD0iMCAwIDI1NiAyNTYiPjxwYXRoIGZpbGw9IiNFNDQzMzIiIGQ9Ik0yMjQuMDAyIDBIMzEuOTk4QzE0LjM1OC4wNC4wNjEgMTQuMzM3IDAgMzJ2MTkyYzAgMTcuNiAxNC4zOTcgMzIgMzEuOTk4IDMyaDE5Mi4wMDRjMTcuNiAwIDMxLjk5OC0xNC40IDMxLjk5OC0zMlYzMmMwLTE3LjYtMTQuMzk3LTMyLTMxLjk5OC0zMiIvPjxwYXRoIGZpbGw9IiNGRkYiIGQ9Ik01NC4xMzMgMTIwLjgwMmM0LjQ2My0yLjYwNiAxMDAuMzQzLTU4LjMyNSAxMDIuNTM1LTU5LjYxNiAyLjE5Mi0xLjI3NSAyLjMxMS01LjE5Ni0uMTYtNi42MTUtMi40NTQtMS40MS03LjExNy00LjA4OS04Ljg0Ni01LjExN2E4LjAzIDguMDMgMCAwIDAtNy45MDcuMDk2Yy0xLjIyNy43MTctODMuMTUxIDQ4LjI5OS04NS44ODUgNDkuODYtMy4yOTIgMS44ODItNy4zMzMgMS45MTQtMTAuNiAwTDAgNzQuMDE5djIxLjU4M2MxMC41MiA2LjIgMzYuNzE4IDIxLjU5OSA0My4wNjIgMjUuMjI1IDMuNzg2IDIuMTUyIDcuNDEzIDIuMTA1IDExLjA3OS0uMDI0Ii8+PHBhdGggZmlsbD0iI0ZGRiIgZD0iTTU0LjEzMyAxNjEuNjFjNC40NjMtMi42MDcgMTAwLjM0My01OC4zMjYgMTAyLjUzNS01OS42MTcgMi4xOTItMS4yNzUgMi4zMTEtNS4xOTYtLjE2LTYuNjE1LTIuNDU0LTEuNDEtNy4xMTctNC4wODktOC44NDYtNS4xMTdhOC4wMyA4LjAzIDAgMCAwLTcuOTA3LjA5NmMtMS4yMjcuNzE3LTgzLjE1MSA0OC4yOTgtODUuODg1IDQ5Ljg2LTMuMjkyIDEuODgyLTcuMzMzIDEuOTEzLTEwLjYgMEwwIDExNC44MjZ2MjEuNTgzYzEwLjUyIDYuMiAzNi43MTggMjEuNTk5IDQzLjA2MiAyNS4yMjUgMy43ODYgMi4xNTIgNy40MTMgMi4xMDQgMTEuMDc5LS4wMjQiLz48cGF0aCBmaWxsPSIjRkZGIiBkPSJNNTQuMTMzIDIwNC45NjdjNC40NjMtMi42MDcgMTAwLjM0My01OC4zMjYgMTAyLjUzNS01OS42MTcgMi4xOTItMS4yNzUgMi4zMTEtNS4xOTYtLjE2LTYuNjE1LTIuNDU0LTEuNDEtNy4xMTctNC4wODgtOC44NDYtNS4xMTdhOC4wMyA4LjAzIDAgMCAwLTcuOTA3LjA5NmMtMS4yMjcuNzE3LTgzLjE1MSA0OC4yOTktODUuODg1IDQ5Ljg2LTMuMjkyIDEuODgyLTcuMzMzIDEuOTE0LTEwLjYgMEwwIDE1OC4xODN2MjEuNTgzYzEwLjUyIDYuMiAzNi43MTggMjEuNiA0My4wNjIgMjUuMjI1IDMuNzg2IDIuMTUyIDcuNDEzIDIuMTA1IDExLjA3OS0uMDIzIi8+PC9zdmc+",
+      "nodes": [
+        {
+          "type": "todoist.api",
+          "label": "Todoist",
+          "description": "Create and manage tasks, projects, sections, labels, and comments in Todoist"
+        }
+      ],
+      "credentialTypes": [
+        "todoist.apiToken"
       ]
     },
     {
@@ -2634,6 +3566,52 @@
       ],
       "credentialTypes": [
         "youtube.accessToken"
+      ]
+    },
+    {
+      "name": "@zerodot/zendesk",
+      "label": "Zendesk",
+      "summary": "Manage tickets, users, and organizations in Zendesk",
+      "description": "Create and manage tickets, users, and organizations in Zendesk.",
+      "version": "1.0.0",
+      "sdk": "^1.5",
+      "categories": [
+        "support"
+      ],
+      "icon": "Ticket01Icon",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNTAwIiBoZWlnaHQ9IjE4OTUiIHZpZXdCb3g9IjAgMCAxMzkzIDEwNTUuNzciPjxwYXRoIGZpbGw9IiMwMzM2M2QiIGQ9Ik02NDMuNTEgMjc4Ljc0djc3N0gwem0wLTI3OC43NGMwIDE3Ny41Ny0xNDMuODQgMzIxLjQxLTMyMS40MSAzMjEuNDFTMCAxNzcuNTcgMCAwem0xMDYgMTA1NS43N2MwLTE3Ny41NyAxNDMuODQtMzIxLjQxIDMyMS40MS0zMjEuNDFzMzIxLjQxIDE0My44NCAzMjEuNDEgMzIxLjQxem0wLTI3OC43NFYwSDEzOTN6Ii8+PC9zdmc+",
+      "nodes": [
+        {
+          "type": "zendesk.api",
+          "label": "Zendesk",
+          "description": "Create and manage tickets, users, and organizations in Zendesk"
+        }
+      ],
+      "credentialTypes": [
+        "zendesk.apiToken"
+      ]
+    },
+    {
+      "name": "@zerodot/zoho-crm",
+      "label": "Zoho CRM",
+      "summary": "Manage leads, contacts, accounts, and deals in Zoho CRM",
+      "description": "Manage leads, contacts, accounts, and deals in Zoho CRM.",
+      "version": "1.0.0",
+      "sdk": "^1.7",
+      "categories": [
+        "crm"
+      ],
+      "icon": "UserGroupIcon",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB2ZXJzaW9uPSIxLjEiIHZpZXdCb3g9IjAgMCAxMDI0IDQ1MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KCTxwYXRoIGQ9Im00NTguMSAzNTNjLTcuNyAwLTE1LjUtMS42LTIzLTQuOWwtMTYwLTcxLjNjLTI4LjYtMTIuNy00MS41LTQ2LjQtMjguOC03NWw3MS4zLTE2MGMxMi43LTI4LjYgNDYuNC00MS41IDc1LTI4LjhsMTYwIDcxLjNjMjguNiAxMi43IDQxLjUgNDYuNCAyOC44IDc1bC03MS4zIDE2MGMtOS41IDIxLjItMzAuMyAzMy43LTUyIDMzLjd6bS05LjctMzQuOWMxMi4xIDUuNCAyNi4zLTAuMSAzMS43LTEyLjFsNzEuMy0xNjBjNS40LTEyLjEtMC4xLTI2LjMtMTIuMS0zMS43bC0xNjAuMS03MS4zYy0xMi4xLTUuNC0yNi4zIDAuMS0zMS43IDEyLjFsLTcxLjMgMTYwYy01LjQgMTIuMSAwLjEgMjYuMyAxMi4xIDMxLjd6IiBmaWxsPSIjMDg5OTQ5Ii8+Cgk8cGF0aCBkPSJtOTYwIDM1My4xaC0xNzUuMmMtMzEuMyAwLTU2LjgtMjUuNS01Ni44LTU2Ljh2LTE3NS4yYzAtMzEuMyAyNS41LTU2LjggNTYuOC01Ni44aDE3NS4yYzMxLjMgMCA1Ni44IDI1LjUgNTYuOCA1Ni44djE3NS4yYzAgMzEuMy0yNS41IDU2LjgtNTYuOCA1Ni44em0tMTc1LjItMjU2Yy0xMy4yIDAtMjQgMTAuOC0yNCAyNHYxNzUuMmMwIDEzLjIgMTAuOCAyNCAyNCAyNGgxNzUuMmMxMy4yIDAgMjQtMTAuOCAyNC0yNHYtMTc1LjJjMC0xMy4yLTEwLjgtMjQtMjQtMjR6IiBmaWxsPSIjZjliMjFkIi8+Cgk8cGF0aCBkPSJtMzAzLjkgMTUzLjItMjMuNiA1Mi44Yy0wLjMgMC42LTAuNiAxLjEtMC45IDEuNmw5LjIgNTYuOGMyLjEgMTMuMS02LjggMjUuNC0xOS44IDI3LjVsLTE3MyAyOGMtNi4zIDEtMTIuNy0wLjUtMTcuOS00LjJzLTguNi05LjMtOS42LTE1LjZsLTI4LTE3M2MtMS02LjMgMC41LTEyLjcgNC4yLTE3LjlzOS4zLTguNiAxNS42LTkuNmwxNzMtMjhjMS4zLTAuMiAyLjYtMC4zIDMuOC0wLjMgMTEuNSAwIDIxLjggOC40IDIzLjcgMjAuMmw5LjMgNTcuMiAyNC40LTU0LjctMS4zLTcuN2MtNS0zMC45LTM0LjItNTItNjUuMS00N2wtMTczIDI4Yy0xNC45IDIuMy0yOC4xIDEwLjQtMzYuOSAyMi43LTguOSAxMi4zLTEyLjQgMjcuMy0xMCA0Mi4zbDI4IDE3M2MyLjQgMTUgMTAuNSAyOC4xIDIyLjggMzcgOS43IDcuMSAyMS4yIDEwLjcgMzMuMSAxMC43IDMgMCA2LjEtMC4yIDkuMi0wLjdsMTczLTI4YzMwLjktNSA1Mi0zNC4yIDQ3LTY1LjF6IiBmaWxsPSIjZTQyNTI3Ii8+Cgk8cGF0aCBkPSJtNTExLjQgMjM1LjggMjUuNC01Ni45LTcuMi01Mi45Yy0wLjktNi4zIDAuOC0xMi42IDQuNy0xNy43czkuNS04LjQgMTUuOS05LjJsMTczLjYtMjMuNmMxLjEtMC4xIDIuMi0wLjIgMy4zLTAuMiA1LjIgMCAxMC4yIDEuNyAxNC41IDQuOSAwLjggMC42IDEuNSAxLjMgMi4yIDEuOSA3LjctOC4xIDE3LjgtMTMuOSAyOS4xLTE2LjQtMy4yLTQuNC03LTguMy0xMS41LTExLjctMTIuMS05LjItMjctMTMuMS00Mi0xMS4xbC0xNzMuOCAyMy42Yy0xNSAyLTI4LjQgOS44LTM3LjUgMjEuOS05LjIgMTIuMS0xMy4xIDI3LTExLjEgNDJ6IiBmaWxsPSIjMjI2ZGI0Ii8+Cgk8cGF0aCBkPSJtODA2LjggMjY1LjEtMjIuOC0xNjhjLTEyLjggMC40LTIzLjEgMTEtMjMuMSAyMy45djQ5LjNsMTMuNSA5OS4yYzAuOSA2LjMtMC44IDEyLjYtNC43IDE3LjdzLTkuNSA4LjQtMTUuOSA5LjJsLTE3My42IDIzLjZjLTYuMyAwLjktMTIuNi0wLjgtMTcuNy00LjdzLTguNC05LjUtOS4yLTE1LjlsLTgtNTguOS0yNS40IDU2LjkgMC45IDYuNGMyIDE1IDkuOCAyOC40IDIxLjkgMzcuNSAxMCA3LjYgMjEuOSAxMS42IDM0LjMgMTEuNiAyLjYgMCA1LjItMC4yIDcuOC0wLjVsMTczLjQtMjMuNGMxNS0yIDI4LjQtOS44IDM3LjUtMjEuOSA5LjItMTIuMSAxMy4xLTI3IDExLjEtNDJ6IiBmaWxsPSIjMjI2ZGI0Ii8+Cgk8cGF0aCBkPSJtNjU1LjQgNDE1LjZjMC0xNSAxMS0yNS44IDI2LTI1LjggMTUuNSAwIDI2IDEwLjYgMjYgMjUuOSAwIDE1LjUtMTAuNyAyNi4yLTI2LjIgMjYuMi0xNS42IDAtMjUuOC0xMC43LTI1LjgtMjYuM3ptNDAgMC4yYzAtOS4xLTQuNC0xNi45LTE0LjMtMTYuOS0xMCAwLTEzLjggOC4xLTEzLjggMTcuMyAwIDguNyA0LjcgMTYuNyAxNC4zIDE2LjcgOS45LTAuMSAxMy44LTguNiAxMy44LTE3LjF6bS0xNTAuOS0yNS4yaDcuNGMxLjEgMCAyIDAuOSAyIDJ2MTguNmgyMXYtMTguNmMwLTEuMSAwLjktMiAyLTJoNy40YzEuMSAwIDIgMC45IDIgMnY0Ni41YzAgMS4xLTAuOSAyLTIgMmgtNy4zYy0xLjEgMC0yLTAuOS0yLTJ2LTE4LjhoLTIxdjE4LjhjMCAxLjEtMC45IDItMiAyaC03LjRjLTEuMSAwLTItMC45LTItMnYtNDYuNWMtMC4xLTEuMSAwLjgtMiAxLjktMnptLTEyMy4xIDI1YzAtMTUgMTEtMjUuOCAyNi0yNS44IDE1LjUgMCAyNiAxMC42IDI2IDI1LjkgMCAxNS41LTEwLjcgMjYuMi0yNi4yIDI2LjItMTUuNiAwLTI1LjgtMTAuNy0yNS44LTI2LjN6bTQwLjEgMC4yYzAtOS4xLTQuNC0xNi45LTE0LjMtMTYuOS0xMCAwLTEzLjggOC4xLTEzLjggMTcuMyAwIDguNyA0LjcgMTYuNyAxNC4zIDE2LjcgOS45LTAuMSAxMy44LTguNiAxMy44LTE3LjF6bS0xNDQuNSAyMC40IDI0LjgtMzYuNmgtMjAuNGMtMS4xIDAtMi0wLjktMi0ydi00LjljMC0xLjEgMC45LTIgMi0yaDMzLjVjMS4xIDAgMiAwLjkgMiAydjEuOWMwIDAuNC0wLjEgMC44LTAuMyAxLjFsLTI0LjMgMzYuNmgyMS44YzEuMSAwIDIgMC45IDIgMnY0LjljMCAxLjEtMC45IDItMiAyaC0zNS40Yy0xLjEgMC0yLTAuOS0yLTJ2LTEuOGMtMC4xLTAuNSAwLjEtMC45IDAuMy0xLjJ6Ii8+Cjwvc3ZnPgo=",
+      "nodes": [
+        {
+          "type": "zoho-crm.api",
+          "label": "Zoho CRM",
+          "description": "Manage leads, contacts, accounts, and deals in Zoho CRM"
+        }
+      ],
+      "credentialTypes": [
+        "zoho-crm.oauth2"
       ]
     }
   ]
