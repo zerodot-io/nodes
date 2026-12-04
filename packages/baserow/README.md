@@ -21,4 +21,3 @@ Create a **Baserow Database Token** credential with:
 - Row List supports `page`/`size` pagination. Enable **Return All** to fetch every page until `next` is `null` or **Limit** is reached.
 - Set **User Field Names** to send and receive human-readable field names instead of `field_<id>` keys.
 - Delete returns `{ "success": true }` when Baserow responds with `204 No Content`.
-
