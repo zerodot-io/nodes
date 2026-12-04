@@ -1,8 +1,9 @@
 {
   "name": "@zerodot/mailchimp",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Manage Mailchimp audience members, tags, groups, and campaigns, and start a workflow when someone subscribes, unsubscribes, changes a profile, or a campaign is sent. Use it for newsletters and list sync.",
   "license": "AGPL-3.0-only",
+  "homepage": "https://github.com/zerodot-io/nodes/tree/main/packages/mailchimp",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/zerodot-io/nodes.git",

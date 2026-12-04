@@ -9,6 +9,7 @@ import {
 } from "@zerodot/node-sdk";
 import type { ConnectionOptions } from "mysql2/promise";
 import { z } from "zod";
+import { bindQuery, type SqlPlaceholder } from "./bind-query";
 import { MYSQL_ICON } from "./icon";
 import {
   addOrderBy,
@@ -79,10 +80,30 @@ export async function loadMysql() {
 /** The part of a connection that the node uses. A test can fake it. */
 export type MysqlRunner = {
   query(sql: string, values: unknown[]): Promise<[unknown, unknown]>;
+  escape(value: unknown): string;
+  escapeId(value: string): string;
   beginTransaction(): Promise<void>;
   commit(): Promise<void>;
   rollback(): Promise<void>;
 };
+
+/** Put the escaped values at their places. The driver escapes each value. */
+function fillPlaceholders(
+  connection: MysqlRunner,
+  query: string,
+  values: unknown[],
+  placeholders: SqlPlaceholder[],
+): string {
+  let sql = "";
+  let last = 0;
+  for (const [index, { at, length, identifier }] of placeholders.entries()) {
+    const value = values[index];
+    sql += query.slice(last, at);
+    sql += identifier ? connection.escapeId(String(value)) : connection.escape(value);
+    last = at + length;
+  }
+  return sql + query.slice(last);
+}
 
 type Batching = "transaction" | "independently";
 
@@ -110,9 +131,13 @@ export async function runQueries(
   let failed = 0;
   try {
     if (batching === "transaction") await connection.beginTransaction();
-    for (const [index, { query, values }] of queries.entries()) {
+    for (const [index, { query, values, placeholders }] of queries.entries()) {
       failed = index;
-      const [result] = await connection.query(query, values);
+      // With expressions, the node places the values. The driver's own search for `?` marks
+      // reads comments and double quotes differently.
+      const [result] = placeholders
+        ? await connection.query(fillPlaceholders(connection, query, values, placeholders), [])
+        : await connection.query(query, values);
       rows.push(...rowsOf(result));
     }
     if (batching === "transaction") await connection.commit();
@@ -374,13 +399,9 @@ export function buildQueries(
     return items.map((_, i) =>
       build(i, () => {
         const itemScope = scopeOf(i);
-        const rendered = resolveTemplate(cfg.query, itemScope);
-        return {
-          query: typeof rendered === "string" ? rendered : String(rendered ?? ""),
-          values: queryParameterValues(cfg.queryReplacement, (expression) =>
-            resolveTemplate(expression, itemScope),
-          ),
-        };
+        const evaluate = (expression: string) => resolveTemplate(expression, itemScope);
+        const parameters = queryParameterValues(cfg.queryReplacement, evaluate);
+        return bindQuery(cfg.query, parameters, evaluate, "mysql");
       }),
     );
   }

@@ -392,6 +392,14 @@ describe("intercom network calls", () => {
     assert.deepEqual(bodyOf(calls[0]), { role: "user", email: "a@b.com" });
   });
 
+  it("fails when a 2xx answer is not JSON", async () => {
+    mockFetch([{ status: 200, text: "<html>ok</html>" }]);
+    await assert.rejects(
+      run({ resource: "contact", operation: "get", id: "ct1" }),
+      /answer is not JSON/,
+    );
+  });
+
   it("returns success for an empty answer", async () => {
     mockFetch([{ status: 204 }]);
     const result = await run({ resource: "contact", operation: "get", id: "ct1" });

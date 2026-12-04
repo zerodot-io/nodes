@@ -28,7 +28,13 @@ export function immichAccess(
   if (typeof apiKey !== "string" || apiKey.trim() === "") {
     throw new Error('The credential has no "apiKey"');
   }
-  return { baseUrl: baseUrl.trim().replace(/\/+$/, ""), apiKey: apiKey.trim() };
+  // A final /api is the API address that Immich tools use. The node adds it itself.
+  const base = baseUrl
+    .trim()
+    .replace(/[?#].*$/, "")
+    .replace(/\/+$/, "")
+    .replace(/\/api$/i, "");
+  return { baseUrl: base, apiKey: apiKey.trim() };
 }
 
 /** An error from Immich. The message never includes the API key. */
@@ -82,7 +88,9 @@ export function buildUrl(
   path: string,
   query: ImmichRequest["query"] = {},
 ): string {
-  const url = new URL(path, baseUrl);
+  const base = baseUrl.endsWith("/") ? baseUrl : `${baseUrl}/`;
+  const relative = path.startsWith("/") ? path.slice(1) : path;
+  const url = new URL(relative, base);
   for (const [key, value] of Object.entries(query)) {
     if (value === undefined || value === "") continue;
     url.searchParams.set(key, String(value));
@@ -112,9 +120,11 @@ export async function callImmich(
 
   const text = await response.text();
   let answer: unknown = null;
+  let parsed = text === "";
   if (text !== "") {
     try {
       answer = JSON.parse(text);
+      parsed = true;
     } catch {
       answer = null;
     }
@@ -122,6 +132,12 @@ export async function callImmich(
 
   if (!response.ok) {
     throw immichErrorOf(`${request.method} ${request.path}`, response.status, answer);
+  }
+  if (!parsed) {
+    throw new ImmichError(
+      `Immich ${request.method} ${request.path} returned a response that is not JSON (${response.status})`,
+      response.status,
+    );
   }
 
   if (typeof answer === "object" && answer !== null && !Array.isArray(answer)) {

@@ -1,8 +1,9 @@
 {
   "name": "@zerodot/pinterest",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Create pins, manage boards, and read profile data on Pinterest. Use it to publish pins, list boards, and fetch account information.",
   "license": "AGPL-3.0-only",
+  "homepage": "https://github.com/zerodot-io/nodes/tree/main/packages/pinterest",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/zerodot-io/nodes.git",

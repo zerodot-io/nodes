@@ -63,6 +63,23 @@ export function parseHeaders(value: unknown): Record<string, string> {
   return headers;
 }
 
+/**
+ * Merge header maps. Header names are case-insensitive: a later name replaces an
+ * earlier one that differs only in case, so one value is sent per header.
+ */
+export function mergeHeaders(...maps: Record<string, string>[]): Record<string, string> {
+  const merged: Record<string, string> = {};
+  for (const map of maps) {
+    for (const [name, value] of Object.entries(map)) {
+      for (const existing of Object.keys(merged)) {
+        if (existing.toLowerCase() === name.toLowerCase()) delete merged[existing];
+      }
+      merged[name] = value;
+    }
+  }
+  return merged;
+}
+
 /** The endpoint and headers from a credential. */
 export function graphqlAccess(
   credential: Pick<ResolvedCredential, "type" | "data"> | null,
@@ -89,11 +106,12 @@ export function graphqlAccess(
 
   const headers = parseHeaders(credential.data.headers);
   const bearerToken = credential.data.bearerToken;
-  if (typeof bearerToken === "string" && bearerToken.trim() !== "") {
-    headers.authorization = `Bearer ${bearerToken.trim()}`;
-  }
+  const bearer: Record<string, string> =
+    typeof bearerToken === "string" && bearerToken.trim() !== ""
+      ? { authorization: `Bearer ${bearerToken.trim()}` }
+      : {};
 
-  return { endpoint: url.toString(), headers };
+  return { endpoint: url.toString(), headers: mergeHeaders(headers, bearer) };
 }
 
 const HINTS: Record<number, string> = {
@@ -164,12 +182,14 @@ export async function callGraphql(
 
   const response = await fetch(access.endpoint, {
     method: "POST",
-    headers: {
-      accept: "application/json",
-      "content-type": "application/json",
-      "user-agent": "zerodot",
-      ...access.headers,
-    },
+    headers: mergeHeaders(
+      {
+        accept: "application/json",
+        "content-type": "application/json",
+        "user-agent": "zerodot",
+      },
+      access.headers,
+    ),
     body: JSON.stringify(body),
     redirect: "error",
     signal: AbortSignal.any([options.signal, AbortSignal.timeout(options.timeoutMs)]),

@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { afterEach, describe, it, mock } from "node:test";
 import type { NodeDefinition } from "@zerodot/node-sdk";
-import { callImmich, IMMICH_CREDENTIAL, immichAccess, immichErrorOf } from "./api";
+import { buildUrl, callImmich, IMMICH_CREDENTIAL, immichAccess, immichErrorOf } from "./api";
 import { immichConfig } from "./config";
 import { immichCredential } from "./credential";
 import { credentialTypes, nodes } from "./index";
@@ -291,11 +291,41 @@ describe("immich network calls", () => {
   });
 });
 
+describe("immich URLs and answers", () => {
+  it("keeps a sub-path in the base URL", () => {
+    assert.equal(
+      buildUrl("https://host.example.com/immich", "/api/albums", { size: 2 }),
+      "https://host.example.com/immich/api/albums?size=2",
+    );
+    assert.equal(
+      buildUrl("https://host.example.com/immich/", "/api/users/me"),
+      "https://host.example.com/immich/api/users/me",
+    );
+  });
+
+  it("fails for a 2xx answer that is not JSON", async () => {
+    mockFetch([{ status: 200, text: "<html>proxy login</html>" }]);
+    await assert.rejects(
+      callImmich(access, { method: "GET", path: "/api/albums" }, options),
+      /returned a response that is not JSON \(200\)/,
+    );
+  });
+});
+
 describe("immich error helper", () => {
   it("formats errors without leaking secrets", () => {
     const error = immichErrorOf("GET /api/users/me", 403, { message: "Forbidden" });
     assert.match(error.message, /Forbidden/);
     assert.doesNotMatch(error.message, /immich-secret-key/);
     assert.equal(error.status, 403);
+  });
+});
+
+describe("immich pasted addresses", () => {
+  it("removes a final /api", () => {
+    const base = (baseUrl: string) =>
+      immichAccess({ type: IMMICH_CREDENTIAL, data: { baseUrl, apiKey: "k" } }).baseUrl;
+    assert.equal(base("https://photos.example.com/api/"), "https://photos.example.com");
+    assert.equal(base("https://host.example.com/immich/api"), "https://host.example.com/immich");
   });
 });

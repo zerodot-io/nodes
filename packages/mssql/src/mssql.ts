@@ -2,6 +2,7 @@
 import { defineNode, type ResolvedCredential, resolveTemplate, toItems } from "@zerodot/node-sdk";
 import type { IResult, config as MssqlConfig } from "mssql";
 import { z } from "zod";
+import { bindQuery } from "./bind-query";
 import { MSSQL_ICON } from "./icon";
 import { queryParameterValues, type Row } from "./sql-common";
 
@@ -197,13 +198,9 @@ export function buildQueries(
   return items.map((item, i) => {
     try {
       const itemScope = { ...scope, $item: item, $json: item, $index: i };
-      const rendered = resolveTemplate(cfg.query, itemScope);
-      return {
-        query: typeof rendered === "string" ? rendered : String(rendered ?? ""),
-        values: queryParameterValues(cfg.queryReplacement, (expression) =>
-          resolveTemplate(expression, itemScope),
-        ),
-      };
+      const evaluate = (expression: string) => resolveTemplate(expression, itemScope);
+      const values = queryParameterValues(cfg.queryReplacement, evaluate);
+      return bindQuery(cfg.query, values, evaluate);
     } catch (error) {
       if (!(error instanceof Error) || items.length <= 1) throw error;
       throw new Error(`${error.message} (item ${i})`, { cause: error });

@@ -59,6 +59,15 @@ const run = async (config: Record<string, unknown>, cred: Cred | null = credenti
 afterEach(() => mock.restoreAll());
 
 describe("karakeep config", () => {
+  it("ignores a saved tagId that is no longer a field", () => {
+    const parsed = karakeepConfig.parse({
+      resource: "bookmark",
+      operation: "list",
+      tagId: "t1",
+    });
+    assert.equal("tagId" in parsed, false);
+  });
+
   it("checks that the operation belongs to the resource", () => {
     assert.equal(
       karakeepConfig.safeParse({ resource: "bookmark", operation: "unknown" }).success,
@@ -390,6 +399,48 @@ describe("karakeep network calls", () => {
       port: "out",
       data: { bookmarks: [{ id: "b1" }], nextCursor: "c2" },
     });
+  });
+
+  it("reads every page when Return All is off and Limit is empty", async () => {
+    const calls = mockFetch([
+      { body: { bookmarks: [{ id: "b1" }], nextCursor: "c2" } },
+      { body: { bookmarks: [{ id: "b2" }], nextCursor: null } },
+    ]);
+    const result = await run({ resource: "bookmark", operation: "list", returnAll: false });
+
+    assert.equal(calls.length, 2);
+    assert.deepEqual(result, {
+      port: "out",
+      data: { bookmarks: [{ id: "b1" }, { id: "b2" }], nextCursor: null },
+    });
+  });
+
+  it("asks only for the missing items after a short page, so none is skipped", async () => {
+    const calls = mockFetch([
+      { body: { bookmarks: [{ id: "b1" }], nextCursor: "c2" } },
+      { body: { bookmarks: [{ id: "b2" }], nextCursor: "c3" } },
+    ]);
+    const result = await run({
+      resource: "bookmark",
+      operation: "list",
+      returnAll: false,
+      limit: 2,
+    });
+
+    assert.equal(calls.length, 2);
+    assert.equal(urlOf(calls[1]).searchParams.get("limit"), "1");
+    assert.deepEqual(result, {
+      port: "out",
+      data: { bookmarks: [{ id: "b1" }, { id: "b2" }], nextCursor: "c3" },
+    });
+  });
+
+  it("fails when a 2xx answer is not JSON", async () => {
+    mockFetch([{ status: 200, text: "<html>ok</html>" }]);
+    await assert.rejects(
+      run({ resource: "bookmark", operation: "get", bookmarkId: "b1" }),
+      /not JSON/,
+    );
   });
 
   it("lists tags with cursor pagination", async () => {

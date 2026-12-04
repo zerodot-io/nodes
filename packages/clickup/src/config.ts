@@ -74,7 +74,10 @@ export const clickupConfig = z
       .string()
       .optional()
       .meta({
-        ...on(["task", "list"], "create", "getMany", "get"),
+        showWhen: [
+          { resource: ["task"], operation: ["create", "getMany"] },
+          { resource: ["list"], operation: ["get"] },
+        ],
         title: "List ID",
         description: "The ID of the list",
         requiredWhenShown: true,
@@ -86,7 +89,10 @@ export const clickupConfig = z
         ...on(["list", "folder"], "getAll"),
         title: "Space ID",
         description: "The ID of the space. For List Get All, used when no folder ID is provided",
-        requiredWhenShown: true,
+        requiredWhen: [
+          { resource: ["folder"], operation: ["getAll"] },
+          { resource: ["list"], folderId: [{ _cnd: { exists: false } }, ""] },
+        ],
       }),
     folderId: z
       .string()
@@ -177,7 +183,8 @@ export const clickupConfig = z
       .meta({
         ...on("task", "getMany"),
         title: "Limit",
-        description: "Maximum number of tasks to return",
+        description:
+          "Maximum number of tasks to return from the page. ClickUp returns 100 per page",
       }),
     timeoutMs: z.number().int().min(1).max(300_000).default(30_000),
   })

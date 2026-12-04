@@ -24,6 +24,11 @@ const on = (resources: Resource | Resource[], ...operations: string[]) => ({
   },
 });
 
+/** Show a field for each pair of a resource and its operations. */
+const onEach = (...rules: [Resource, ...string[]][]) => ({
+  showWhen: rules.map(([resource, ...operation]) => ({ resource: [resource], operation })),
+});
+
 const onList = () => ({
   showWhen: {
     resource: ["team", "channel", "channelMessage", "chat", "chatMessage"],
@@ -84,7 +89,7 @@ export const teamsConfig = z
       .string()
       .optional()
       .meta({
-        ...on(["channel", "channelMessage"], "get", "send", "reply", "list"),
+        ...onEach(["channel", "get"], ["channelMessage", "send", "reply", "list"]),
         title: "Channel ID",
         description: "The ID of the channel",
         requiredWhenShown: true,

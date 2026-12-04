@@ -1,8 +1,9 @@
 {
   "name": "@zerodot/buffer",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Create, schedule, edit, and delete posts, manage ideas, tags, notes, and content items, and read channels and metrics in Buffer.",
   "license": "AGPL-3.0-only",
+  "homepage": "https://github.com/zerodot-io/nodes/tree/main/packages/buffer",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/zerodot-io/nodes.git",

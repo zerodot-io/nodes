@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { afterEach, describe, it, mock } from "node:test";
 import type { NodeDefinition } from "@zerodot/node-sdk";
-import { callNtfy, NTFY_CREDENTIAL, ntfyAccess, ntfyErrorOf } from "./api";
+import { buildUrl, callNtfy, NTFY_CREDENTIAL, ntfyAccess, ntfyErrorOf } from "./api";
 import { ntfyConfig } from "./config";
 import { ntfyCredential } from "./credential";
 import { credentialTypes, nodes } from "./index";
@@ -282,5 +282,18 @@ describe("ntfy error helper", () => {
     assert.match(error.message, /forbidden/);
     assert.doesNotMatch(error.message, /ntfy-secret-token/);
     assert.equal(error.status, 403);
+  });
+});
+
+describe("ntfy URLs", () => {
+  it("keeps a sub-path in the base URL", () => {
+    assert.equal(
+      buildUrl("https://ntfy.example.com/push", "/json"),
+      "https://ntfy.example.com/push/json",
+    );
+    assert.equal(
+      buildUrl("https://ntfy.example.com/push/", "/json"),
+      "https://ntfy.example.com/push/json",
+    );
   });
 });

@@ -63,10 +63,23 @@ describe("brevo config", () => {
         operation: "send",
         sender: { email: "from@example.com" },
         to: [{ email: "to@example.com" }],
+        subject: "Hello",
         htmlContent: "<p>Hello</p>",
       }).success,
       true,
     );
+  });
+
+  it("requires a subject unless a template is set", () => {
+    const base = {
+      resource: "transactionalEmail",
+      operation: "send",
+      sender: { email: "from@example.com" },
+      to: [{ email: "to@example.com" }],
+      htmlContent: "<p>Hello</p>",
+    };
+    assert.equal(brevoConfig.safeParse(base).success, false);
+    assert.equal(brevoConfig.safeParse({ ...base, templateId: 3 }).success, true);
   });
 
   it("requires sender, recipient, and content for transactionalEmail.send", () => {
@@ -85,6 +98,7 @@ describe("brevo config", () => {
         operation: "send",
         sender: { email: "from@example.com" },
         to: [{ email: "to@example.com" }],
+        subject: "Hello",
         htmlContent: "<p>Hello</p>",
       }).success,
       true,

@@ -64,6 +64,11 @@ describe("bitly config", () => {
     );
     assert.equal(
       bitlyConfig.safeParse({ resource: "bitlink", operation: "getMany" }).success,
+      false,
+    );
+    assert.equal(
+      bitlyConfig.safeParse({ resource: "bitlink", operation: "create", longUrl: "https://a.test" })
+        .success,
       true,
     );
   });
@@ -208,6 +213,26 @@ describe("bitly requests", () => {
     });
   });
 
+  it("marks Long URL and Group GUID as required only where needed", () => {
+    const required = (field: "longUrl" | "groupGuid") =>
+      (bitlyConfig.shape[field].meta() as { requiredWhen?: unknown }).requiredWhen;
+    assert.deepEqual(required("longUrl"), { resource: ["bitlink"], operation: ["create"] });
+    assert.deepEqual(required("groupGuid"), { resource: ["bitlink"], operation: ["getMany"] });
+  });
+
+  it("removes a scheme from the bitlink", () => {
+    assert.equal(
+      buildRequest(
+        bitlyConfig.parse({
+          resource: "bitlink",
+          operation: "get",
+          bitlink: "https://bit.ly/abc123",
+        }),
+      ).path,
+      "/v4/bitlinks/bit.ly/abc123",
+    );
+  });
+
   it("encodes bitlink path segments but preserves the slash", () => {
     const request = buildRequest(
       bitlyConfig.parse({ resource: "bitlink", operation: "get", bitlink: "bit.ly/a b" }),
@@ -226,7 +251,7 @@ describe("bitly requests", () => {
     );
     assert.throws(
       () => buildRequest(bitlyConfig.parse({ resource: "bitlink", operation: "getMany" })),
-      /needs "groupGuid"/,
+      /Bitlink list needs a group GUID/,
     );
   });
 

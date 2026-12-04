@@ -1,8 +1,9 @@
 {
   "name": "@zerodot/mysql",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Run SQL queries on a MySQL database, or insert, update, select, and delete rows. Use it to read and write the data of your app in MySQL.",
   "license": "AGPL-3.0-only",
+  "homepage": "https://github.com/zerodot-io/nodes/tree/main/packages/mysql",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/zerodot-io/nodes.git",

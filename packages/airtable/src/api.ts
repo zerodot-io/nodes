@@ -229,25 +229,27 @@ export async function callAirtableListPage(
 
 /**
  * A list. Follows `offset` until it has `limit` records, or all records when `limit` is null.
+ * `pageSize` is the records asked for per request, up to 100.
  */
 export async function callAirtableList(
   access: AirtableAccess,
   request: AirtableRequest,
   limit: number | null,
   options: CallOptions,
+  pageSize: number = PAGE_SIZE,
 ): Promise<unknown[]> {
   const wanted = Math.min(limit ?? MAX_ITEMS, MAX_ITEMS);
   const items: unknown[] = [];
   let offset: string | undefined;
   while (items.length < wanted) {
-    const pageSize = Math.min(PAGE_SIZE, wanted - items.length);
+    const size = Math.min(pageSize, PAGE_SIZE, wanted - items.length);
     const page = await callAirtableListPage(
       access,
       {
         ...request,
         query: {
           ...request.query,
-          pageSize,
+          pageSize: size,
           ...(offset ? { offset } : {}),
         },
       },

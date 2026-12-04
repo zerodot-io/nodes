@@ -270,6 +270,40 @@ describe("crisp requests", () => {
     });
   });
 
+  it("needs an email and a nickname to create a people profile", () => {
+    assert.throws(
+      () =>
+        buildRequest(
+          access,
+          crispConfig.parse({ resource: "people", operation: "createProfile", nickname: "Alice" }),
+        ),
+      /needs "email"/,
+    );
+    assert.throws(
+      () =>
+        buildRequest(
+          access,
+          crispConfig.parse({
+            resource: "people",
+            operation: "createProfile",
+            email: "a@example.com",
+          }),
+        ),
+      /needs "nickname"/,
+    );
+  });
+
+  it("needs an email or a nickname to update a people profile", () => {
+    assert.throws(
+      () =>
+        buildRequest(
+          access,
+          crispConfig.parse({ resource: "people", operation: "updateProfile", peopleId: "p1" }),
+        ),
+      /needs "email" or "nickname"/,
+    );
+  });
+
   it("updates a people profile", () => {
     const request = buildRequest(
       access,

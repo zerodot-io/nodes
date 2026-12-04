@@ -210,9 +210,16 @@ async function send(access: JiraAccess, url: URL, request: JiraRequest, options:
       throw new Error(jiraErrorMessage(response.status, body));
     }
 
-    const data =
-      response.status === 204 ? null : ((await response.json().catch(() => null)) as unknown);
-    return data;
+    if (response.status === 204) return null;
+    const bodyText = await response.text();
+    if (bodyText.trim() === "") return null;
+    try {
+      return JSON.parse(bodyText) as unknown;
+    } catch {
+      throw new Error(
+        `Jira request failed (${response.status}): the answer is not JSON. Check the Jira site and URL.`,
+      );
+    }
   }
 
   throw new Error("Jira request failed (429): rate limited.");
@@ -247,6 +254,13 @@ const asRecord = (value: unknown): Record<string, unknown> | null =>
     ? (value as Record<string, unknown>)
     : null;
 
+/** The page size to ask for: the user's Max Results, at most PER_PAGE, and no more than still wanted. */
+const pageSizeFor = (request: JiraRequest, remaining: number): number => {
+  const userPage = Number(request.query?.maxResults);
+  const cap = Number.isFinite(userPage) && userPage >= 1 ? Math.min(userPage, PER_PAGE) : PER_PAGE;
+  return Math.min(cap, remaining);
+};
+
 /** Classic startAt/maxResults pagination. */
 export async function callJiraList(
   access: JiraAccess,
@@ -260,7 +274,7 @@ export async function callJiraList(
   if (!Number.isFinite(startAt) || startAt < 0) startAt = 0;
 
   while (items.length < wanted) {
-    const pageSize = Math.min(PER_PAGE, wanted - items.length);
+    const pageSize = pageSizeFor(request, wanted - items.length);
     const data = (await send(
       access,
       urlFor(access, {
@@ -311,7 +325,7 @@ export async function callJiraTokenList(
   let nextPageToken = text(request.query?.nextPageToken);
 
   while (items.length < wanted) {
-    const pageSize = Math.min(PER_PAGE, wanted - items.length);
+    const pageSize = pageSizeFor(request, wanted - items.length);
     const data = (await send(
       access,
       urlFor(access, {

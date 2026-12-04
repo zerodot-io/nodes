@@ -103,11 +103,20 @@ export const createFolderRequest = (
   action: "create the folder",
 });
 
+/** The largest file that one simple upload takes, 250 MB. Larger files need an upload session. */
+export const SIMPLE_UPLOAD_MAX_BYTES = 250 * 1024 * 1024;
+
 export const uploadRequest = (
   parentId: string | undefined,
   name: string,
   bytes: Uint8Array,
 ): GraphRequest => {
+  if (bytes.byteLength > SIMPLE_UPLOAD_MAX_BYTES) {
+    const megabytes = (bytes.byteLength / (1024 * 1024)).toFixed(1);
+    throw new Error(
+      `The file is ${megabytes} MB. One upload takes at most 250 MB, and this node does not create upload sessions for larger files`,
+    );
+  }
   const parent = parseParentId(parentId);
   const encodedName = name
     .split("/")

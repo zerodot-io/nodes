@@ -19,6 +19,7 @@ export const OAUTH2_SCOPES = [
   "ZohoCRM.modules.contacts.ALL",
   "ZohoCRM.modules.accounts.ALL",
   "ZohoCRM.modules.deals.ALL",
+  "ZohoCRM.users.READ",
 ];
 
 const OAUTH2_TOKEN_FIELDS = [

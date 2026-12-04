@@ -123,6 +123,9 @@ async function readBody(response: Response): Promise<unknown> {
   try {
     return JSON.parse(body);
   } catch {
+    if (response.ok) {
+      throw new IntercomError(`Intercom ${response.status} answer is not JSON`, response.status);
+    }
     return null;
   }
 }

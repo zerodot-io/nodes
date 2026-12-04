@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { credentialTypes, nodes } from "./index";
 import {
+  bindQuery,
   buildQuery,
   type MysqlRunner,
   mysqlOptions,
@@ -168,6 +169,29 @@ describe("mysqlOptions", () => {
     });
     assert.equal(options, "mysql://u:p@h:3306/db");
   });
+
+  it("keeps the SSL settings with a connectionString", () => {
+    const options = mysqlOptions({
+      type: SQL_CREDENTIAL_TYPE,
+      data: { driver: "mysql", connectionString: "mysql://u:p@h:3306/db", ssl: "require" },
+    });
+    assert.deepEqual(options, {
+      uri: "mysql://u:p@h:3306/db",
+      ssl: { rejectUnauthorized: true },
+    });
+    const insecure = mysqlOptions({
+      type: SQL_CREDENTIAL_TYPE,
+      data: {
+        driver: "mysql",
+        connectionString: "mysql://u:p@h:3306/db",
+        allowUnauthorizedCerts: "true",
+      },
+    });
+    assert.deepEqual(insecure, {
+      uri: "mysql://u:p@h:3306/db",
+      ssl: { rejectUnauthorized: false },
+    });
+  });
 });
 
 describe("queryParameterValues", () => {
@@ -191,13 +215,64 @@ describe("queryParameterValues", () => {
 
 describe("buildQuery", () => {
   it("resolves query templates and parameter expressions", () => {
-    const query = buildQuery("SELECT * FROM users WHERE id = $1", "={{ $json.id }}", {
-      $json: { id: 42 },
-      $item: { id: 42 },
-      $index: 0,
-    });
+    const query = buildQuery(
+      "SELECT * FROM users WHERE id = $1",
+      "={{ $json.id }}",
+      { $json: { id: 42 }, $item: { id: 42 }, $index: 0 },
+      "postgres",
+    );
     assert.equal(query.query, "SELECT * FROM users WHERE id = $1");
     assert.deepEqual(query.values, [42]);
+  });
+
+  it("binds an expression in the query text instead of writing it into the SQL", () => {
+    const query = buildQuery(
+      "SELECT * FROM users WHERE name = {{ $json.name }}",
+      undefined,
+      { $json: { name: "x' OR '1'='1" } },
+      "postgres",
+    );
+    assert.equal(query.query, "SELECT * FROM users WHERE name = $1");
+    assert.deepEqual(query.values, ["x' OR '1'='1"]);
+  });
+
+  it("numbers Postgres expression values after the Query Parameters", () => {
+    const query = bindQuery(
+      "SELECT $1, {{ $json.a }}, {{ $json.ids }}",
+      ["first"],
+      (expression) => (expression.includes("ids") ? [5, 6] : "second"),
+      "postgres",
+    );
+    assert.equal(query.query, "SELECT $1, $2, $3, $4");
+    assert.deepEqual(query.values, ["first", "second", 5, 6]);
+  });
+
+  it("uses MySQL ? marks in order with the Query Parameters", () => {
+    const query = bindQuery(
+      "SELECT ? , {{ $json.a }}, ? FROM t WHERE id IN ({{ $json.ids }})",
+      ["p1", "p2"],
+      (expression) => (expression.includes("ids") ? [7, 8] : "x"),
+      "mysql",
+    );
+    assert.equal(query.query, "SELECT ? , ?, ? FROM t WHERE id IN (?, ?)");
+    assert.deepEqual(query.values, ["p1", "x", "p2", 7, 8]);
+  });
+
+  it("gives NULL for an empty array and refuses an expression inside quotes", () => {
+    assert.equal(bindQuery("SELECT {{ $json.a }}", [], () => [], "mysql").query, "SELECT NULL");
+    assert.throws(
+      () => bindQuery("SELECT '{{ $json.a }}'", [], () => "x", "postgres"),
+      /cannot be inside quotes/,
+    );
+  });
+});
+
+describe("stringToArray blanks", () => {
+  it("drops empty entries between commas", () => {
+    assert.deepEqual(
+      queryParameterValues("a, , b", () => undefined),
+      ["a", "b"],
+    );
   });
 });
 
@@ -225,6 +300,8 @@ describe("runMysqlQuery", () => {
         if (query.startsWith("SELECT")) return [[{ id: 1 }], []];
         return [{ affectedRows: 1, insertId: 0 }, []];
       },
+      escape: String,
+      escapeId: String,
     };
 
     const rows = await runMysqlQuery(runner, { query: "SELECT 1", values: [] });
@@ -247,5 +324,66 @@ describe("sql node", () => {
     assert.equal(cfg.operation, "executeQuery");
     assert.equal(cfg.timeoutMs, 30_000);
     assert.equal(node.actions?.length, 1);
+  });
+});
+
+describe("bindQuery lexing", () => {
+  const value = () => "v";
+
+  it("leaves comments alone and keeps MySQL values in place", () => {
+    const bound = bindQuery(
+      "-- why? {{ $json.a }}\n# it's ?\n/* ? */ SELECT ?, {{ $json.a }}",
+      ["p"],
+      value,
+      "mysql",
+    );
+    assert.equal(bound.query, "-- why? {{ $json.a }}\n# it's ?\n/* ? */ SELECT ?, ?");
+    assert.deepEqual(bound.values, ["p", "v"]);
+    assert.equal(bound.placeholders?.length, 2);
+  });
+
+  it("reads backslash escapes in MySQL strings", () => {
+    const bound = bindQuery("SELECT 'it\\'s ?', {{ $json.a }}", [], value, "mysql");
+    assert.equal(bound.query, "SELECT 'it\\'s ?', ?");
+    assert.throws(
+      () => bindQuery("SELECT 'it\\'s {{ $json.a }}'", [], value, "mysql"),
+      /inside quotes/,
+    );
+  });
+
+  it("reads Postgres comments, dollar quotes, E strings and ? operators", () => {
+    const text =
+      "-- don't\n/* a /* b */ ' */ SELECT $$it's$$, E'x\\'y', 'a\\', data ?| array['k'], ";
+    const bound = bindQuery(`${text}{{ $json.a }}`, [], value, "postgres");
+    assert.equal(bound.query, `${text}$1`);
+    for (const quoted of ["$$ {{ $json.a }} $$", "$f$ {{ $json.a }} $f$", "'{{ $json.a }}"]) {
+      assert.throws(() => bindQuery(`SELECT ${quoted}`, [], value, "postgres"), /inside quotes/);
+    }
+  });
+
+  it("uses the value as the SQL when the whole query is one expression", () => {
+    const bound = bindQuery(" {{ $json.sql }} ", ["p"], () => "SELECT $1", "postgres");
+    assert.deepEqual(bound, { query: "SELECT $1", values: ["p"] });
+    assert.throws(() => bindQuery("{{ $json.sql }}", [], () => null, "mysql"), /SQL text/);
+  });
+
+  it("escapes MySQL values at their own places", async () => {
+    const sent: unknown[] = [];
+    const runner: MysqlRunner = {
+      query: async (sql, values) => {
+        sent.push(sql, values);
+        return [[], undefined];
+      },
+      escape: (input) => `<${String(input)}>`,
+      escapeId: (input) => `[${input}]`,
+    };
+    const query = bindQuery(
+      `SELECT "it's ?", ?? FROM t WHERE a LIKE 'x?' AND b = {{ $json.a }}`,
+      ["col"],
+      value,
+      "mysql",
+    );
+    await runMysqlQuery(runner, query);
+    assert.deepEqual(sent, [`SELECT "it's ?", [col] FROM t WHERE a LIKE 'x?' AND b = <v>`, []]);
   });
 });

@@ -10,8 +10,10 @@ import {
   buildCreateContainer,
   buildCreateThreadsContainer,
   buildFacebookPublish,
+  buildInstagramCarouselItem,
   buildPublishContainer,
   buildQuota,
+  buildThreadsCarouselItem,
 } from "./request";
 import { checkMetaWebhook, metaSignature, triggerConfig, verifyMetaRequest } from "./trigger";
 
@@ -141,20 +143,32 @@ describe("meta requests", () => {
     );
   });
 
-  it("builds a carousel with children", () => {
-    const request = build({
-      resource: "instagram",
-      operation: "publish",
-      instagramUserId: "1",
-      instagramMediaType: "carousel",
-      childrenUrls: "https://a/1.jpg, https://b/2.jpg",
-      caption: "Round",
-    });
-    assert.equal(request.params.media_type, "CAROUSEL_ALBUM");
-    assert.equal(request.params.children, "https://a/1.jpg,https://b/2.jpg");
+  it("builds a carousel that lists the IDs of its child containers", () => {
+    assert.throws(() =>
+      build({
+        resource: "instagram",
+        operation: "publish",
+        instagramUserId: "1",
+        instagramMediaType: "carousel",
+        childrenUrls: "https://a/1.jpg, https://b/2.jpg",
+        caption: "Round",
+      }),
+    );
+    const withChildren = buildCreateContainer(
+      metaConfig.parse({
+        resource: "instagram",
+        operation: "publish",
+        instagramUserId: "1",
+        instagramMediaType: "carousel",
+        childrenUrls: "https://a/1.jpg, https://b/2.jpg",
+      }),
+      ["17001", "17002"],
+    );
+    assert.equal(withChildren.params.media_type, "CAROUSEL");
+    assert.equal(withChildren.params.children, "17001,17002");
   });
 
-  it("rejects a carousel with one item", () => {
+  it("rejects a carousel without two child containers", () => {
     assert.throws(() =>
       build({
         resource: "instagram",
@@ -164,6 +178,74 @@ describe("meta requests", () => {
         childrenUrls: "https://a/1.jpg",
       }),
     );
+  });
+
+  it("builds an Instagram carousel item for an image and for a video", () => {
+    const c = metaConfig.parse({
+      resource: "instagram",
+      operation: "publish",
+      instagramUserId: "17841400000000",
+      instagramMediaType: "carousel",
+    });
+    const image = buildInstagramCarouselItem(c, "https://a/1.jpg");
+    assert.equal(image.path, "/17841400000000/media");
+    assert.equal(image.params.is_carousel_item, true);
+    assert.equal(image.params.image_url, "https://a/1.jpg");
+    assert.equal(image.params.video_url, undefined);
+    const video = buildInstagramCarouselItem(c, "https://a/clip.mp4?x=1");
+    assert.equal(video.params.media_type, "VIDEO");
+    assert.equal(video.params.video_url, "https://a/clip.mp4?x=1");
+  });
+
+  it("sends video_url for a story video", () => {
+    const request = build({
+      resource: "instagram",
+      operation: "publish",
+      instagramUserId: "1",
+      instagramMediaType: "story",
+      mediaUrl: "https://example.com/story.mp4",
+    });
+    assert.equal(request.params.media_type, "STORIES");
+    assert.equal(request.params.video_url, "https://example.com/story.mp4");
+    assert.equal(request.params.image_url, undefined);
+  });
+
+  it("builds Threads carousel items and a carousel with child IDs", () => {
+    const c = metaConfig.parse({
+      resource: "threads",
+      operation: "publish",
+      threadsUserId: "123",
+      threadsMediaType: "carousel",
+      childrenUrls: "https://a/1.jpg, https://a/2.mp4",
+    });
+    const image = buildThreadsCarouselItem(c, "https://a/1.jpg");
+    assert.equal(image.path, "/123/threads");
+    assert.equal(image.params.media_type, "IMAGE");
+    assert.equal(image.params.is_carousel_item, true);
+    const video = buildThreadsCarouselItem(c, "https://a/2.mp4");
+    assert.equal(video.params.media_type, "VIDEO");
+    assert.equal(video.params.video_url, "https://a/2.mp4");
+    const parent = buildCreateThreadsContainer(c, ["9001", "9002"]);
+    assert.equal(parent.params.media_type, "CAROUSEL");
+    assert.equal(parent.params.children, "9001,9002");
+    assert.throws(() => buildCreateThreadsContainer(c, ["9001"]));
+  });
+
+  it("shows the fields of Create Container and the Threads user ID of Publish Container", () => {
+    const shown = (key: string, resource: string, operation: string) => {
+      const meta = (
+        metaConfig.shape[key as keyof typeof metaConfig.shape] as {
+          meta: () => { showWhen?: { resource: string[]; operation: string[] }[] };
+        }
+      ).meta();
+      return (meta.showWhen ?? []).some(
+        (rule) => rule.resource.includes(resource) && rule.operation.includes(operation),
+      );
+    };
+    assert.equal(shown("mediaUrl", "instagram", "createContainer"), true);
+    assert.equal(shown("instagramMediaType", "instagram", "createContainer"), true);
+    assert.equal(shown("threadsUserId", "threads", "publishContainer"), true);
+    assert.equal(shown("caption", "facebook", "publish"), true);
   });
 
   it("builds a Threads text container", () => {
@@ -371,6 +453,51 @@ describe("meta node", () => {
     assert.deepEqual(result, { port: "out", data: { containerId: "t-container", id: "t-post" } });
     assert.match(callOf(calls, 1).url, /graph\.threads\.net/);
     assert.equal(bodyOf(callOf(calls, 1)).creation_id, "t-container");
+  });
+
+  it("waits for a video item before it creates the carousel", async () => {
+    const calls = mockFetch([
+      { body: { id: "image-1" } },
+      { body: { id: "video-1" } },
+      { body: { id: "video-1", status_code: "FINISHED" } },
+      { body: { id: "parent" } },
+    ]);
+    const result = await run({
+      resource: "instagram",
+      operation: "createContainer",
+      instagramUserId: "1",
+      instagramMediaType: "carousel",
+      childrenUrls: "https://a/1.jpg, https://a/2.mp4",
+    });
+    assert.deepEqual(result, { port: "out", data: { id: "parent" } });
+    assert.equal(calls.length, 4);
+    assert.match(callOf(calls, 2).url, /\/video-1\?/);
+    assert.equal(bodyOf(callOf(calls, 3)).media_type, "CAROUSEL");
+    assert.equal(bodyOf(callOf(calls, 3)).children, "image-1,video-1");
+  });
+
+  it("publishes a Threads carousel with text and the Threads status fields", async () => {
+    const calls = mockFetch([
+      { body: { id: "i1" } },
+      { body: { id: "i2" } },
+      { body: { id: "parent" } },
+      { body: { id: "parent", status: "FINISHED" } },
+      { body: { id: "post" } },
+    ]);
+    await run({
+      resource: "threads",
+      operation: "publish",
+      threadsUserId: "123",
+      threadsMediaType: "carousel",
+      childrenUrls: "https://a/1.jpg, https://a/2.jpg",
+      text: "Round",
+    });
+    assert.equal(calls.length, 5);
+    assert.equal(bodyOf(callOf(calls, 2)).text, "Round");
+    assert.equal(
+      new URL(callOf(calls, 3).url).searchParams.get("fields"),
+      "id,status,error_message",
+    );
   });
 
   it("gets the quota", async () => {

@@ -1,8 +1,9 @@
 {
   "name": "@zerodot/todoist",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Create and manage tasks, projects, sections, labels, and comments in Todoist.",
   "license": "AGPL-3.0-only",
+  "homepage": "https://github.com/zerodot-io/nodes/tree/main/packages/todoist",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/zerodot-io/nodes.git",

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import type { CredentialTypeDefinition } from "@zerodot/node-sdk";
 import { z } from "zod";
-import { login, PIHOLE_CREDENTIAL, piholeAccess } from "./api";
+import { login, logout, PIHOLE_CREDENTIAL, piholeAccess } from "./api";
 import { PIHOLE_ICON } from "./icon";
 
 const TIMEOUT_MS = 10_000;
@@ -26,6 +26,8 @@ export const piholeCredential: CredentialTypeDefinition = {
   iconUrl: PIHOLE_ICON,
   async test(credential) {
     const access = piholeAccess(credential);
-    await login(access, { signal: AbortSignal.timeout(TIMEOUT_MS), timeoutMs: TIMEOUT_MS });
+    const options = { signal: AbortSignal.timeout(TIMEOUT_MS), timeoutMs: TIMEOUT_MS };
+    const session = await login(access, options);
+    await logout(access, session, options);
   },
 };

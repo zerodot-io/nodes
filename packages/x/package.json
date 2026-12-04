@@ -1,8 +1,9 @@
 {
   "name": "@zerodot/x",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Post, search, and manage content on X (formerly Twitter). Use it to publish posts, read timelines, search posts, and interact with users.",
   "license": "AGPL-3.0-only",
+  "homepage": "https://github.com/zerodot-io/nodes/tree/main/packages/x",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/zerodot-io/nodes.git",

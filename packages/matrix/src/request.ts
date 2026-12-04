@@ -61,12 +61,15 @@ export function buildRequest(config: MatrixConfig): MatrixRequest {
     case "room.getState": {
       const room = id(config.roomId, "roomId", op);
       const eventType = optionalString(config.stateEventType);
+      const stateKey = optionalString(config.stateKey);
       if (eventType) {
-        const stateKey = optionalString(config.stateKey) ?? "";
         return {
           method: "GET",
-          path: `/_matrix/client/v3/rooms/${room}/state/${encodeURIComponent(eventType)}/${encodeURIComponent(stateKey)}`,
+          path: `/_matrix/client/v3/rooms/${room}/state/${encodeURIComponent(eventType)}/${encodeURIComponent(stateKey ?? "")}`,
         };
+      }
+      if (stateKey !== undefined) {
+        throw new Error(`Matrix ${op} needs "stateEventType" when "stateKey" is set`);
       }
       return {
         method: "GET",

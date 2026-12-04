@@ -1,8 +1,9 @@
 {
   "name": "@zerodot/supabase",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Query and manage rows in Supabase tables. Use it to read, create, update, and delete data through the Supabase REST API.",
   "license": "AGPL-3.0-only",
+  "homepage": "https://github.com/zerodot-io/nodes/tree/main/packages/supabase",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/zerodot-io/nodes.git",

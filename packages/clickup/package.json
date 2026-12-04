@@ -1,8 +1,9 @@
 {
   "name": "@zerodot/clickup",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Create and manage tasks, lists, folders, and spaces in ClickUp. Use it to work with ClickUp tasks and organize work across your workspace.",
   "license": "AGPL-3.0-only",
+  "homepage": "https://github.com/zerodot-io/nodes/tree/main/packages/clickup",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/zerodot-io/nodes.git",

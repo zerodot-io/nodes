@@ -41,7 +41,8 @@ export function smtpOptions(
   const secure = data.secure !== "false";
   const options: SMTPTransport.Options = {
     host,
-    port: text(data.port) ? Number(data.port) : 465,
+    // 465 for implicit TLS. 587 for STARTTLS, which is used when Secure is off.
+    port: text(data.port) ? Number(data.port) : secure ? 465 : 587,
     secure,
   };
   if (!secure) options.ignoreTLS = data.disableStartTls === "true";

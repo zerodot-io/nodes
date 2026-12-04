@@ -396,6 +396,19 @@ describe("message.sendAndWait", () => {
   });
 });
 
+describe("media labels and trigger text", () => {
+  it("labels the mediaUrlGet operation as Get URL", () => {
+    const labels = whatsappConfig.shape.operation.meta()?.labels as Record<string, string>;
+    assert.equal(labels.mediaUrlGet, "Get URL");
+  });
+
+  it("does not say that a second trigger replaces the first", () => {
+    const description = String(triggerConfig.shape.updates.meta()?.description);
+    assert.doesNotMatch(description, /replaces/);
+    assert.match(description, /activation fails/);
+  });
+});
+
 describe("media", () => {
   it("builds the upload, get, and delete calls", () => {
     assert.deepEqual(buildMediaUpload(cfg({ resource: "media", operation: "mediaUpload" })), {

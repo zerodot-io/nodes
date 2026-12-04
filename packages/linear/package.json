@@ -1,11 +1,12 @@
 {
   "name": "@zerodot/linear",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Work with issues, comments, projects, teams, and cycles in Linear, and start a workflow on an event, such as a new issue or comment. Use it to automate your product work.",
   "license": "AGPL-3.0-only",
+  "homepage": "https://github.com/zerodot-io/nodes/tree/main/packages/linear",
   "repository": {
     "type": "git",
-    "url": "git+https://linear.com/zerodot-io/nodes.git",
+    "url": "git+https://github.com/zerodot-io/nodes.git",
     "directory": "packages/linear"
   },
   "keywords": [

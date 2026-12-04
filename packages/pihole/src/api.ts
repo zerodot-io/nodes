@@ -32,7 +32,12 @@ export function parseServerUrl(raw: unknown): string {
   if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
     throw new Error('"baseUrl" must start with http:// or https://');
   }
-  return value.replace(/\/+$/, "");
+  // People paste the address of the web interface (/admin) or of the API (/api). Neither is a
+  // part of the base address. Any other path is a sub-path of a proxy, and is kept.
+  return value
+    .replace(/[?#].*$/, "")
+    .replace(/\/+$/, "")
+    .replace(/\/(?:admin(?:\/.*)?|api)$/i, "");
 }
 
 /** The connection settings from a Pi-hole credential. */
@@ -108,7 +113,9 @@ export function buildUrl(
   path: string,
   query: PiholeRequest["query"] = {},
 ): string {
-  const url = new URL(path, baseUrl);
+  const base = baseUrl.endsWith("/") ? baseUrl : `${baseUrl}/`;
+  const relative = path.startsWith("/") ? path.slice(1) : path;
+  const url = new URL(relative, base);
   for (const [key, value] of Object.entries(query)) {
     if (value === undefined || value === "") continue;
     url.searchParams.set(key, String(value));
@@ -162,6 +169,32 @@ export async function login(access: PiholeAccess, options: CallOptions): Promise
   return { sid: sid.trim(), csrf: typeof csrf === "string" ? csrf : null };
 }
 
+const LOGOUT_TIMEOUT_MS = 5000;
+
+/** Ends a session with DELETE /api/auth. Errors are ignored, because the session expires on its own. */
+export async function logout(
+  access: PiholeAccess,
+  session: PiholeSession,
+  options: CallOptions,
+): Promise<void> {
+  try {
+    const response = await fetch(buildUrl(access.baseUrl, "/api/auth"), {
+      method: "DELETE",
+      headers: {
+        accept: "application/json",
+        "user-agent": "zerodot",
+        "X-FTL-SID": session.sid,
+      },
+      redirect: "error",
+      // Not the signal of the run: the session must end also after a timeout or an abort.
+      signal: AbortSignal.timeout(Math.min(options.timeoutMs, LOGOUT_TIMEOUT_MS)),
+    });
+    await response.text();
+  } catch {
+    // Ignored on purpose: the call result is already known.
+  }
+}
+
 /** One authenticated call. Returns the JSON object, or `null` when the answer has no body. */
 export async function callPiHole(
   access: PiholeAccess,
@@ -169,27 +202,31 @@ export async function callPiHole(
   options: CallOptions,
 ): Promise<Record<string, unknown> | null> {
   const session = await login(access, options);
-  const hasBody = request.body !== undefined;
-  const response = await fetch(buildUrl(access.baseUrl, request.path, request.query), {
-    method: request.method,
-    headers: {
-      accept: "application/json",
-      "user-agent": "zerodot",
-      "X-FTL-SID": session.sid,
-      ...(hasBody ? { "content-type": "application/json" } : {}),
-    },
-    ...(hasBody ? { body: JSON.stringify(request.body) } : {}),
-    redirect: "error",
-    signal: requestSignal(options),
-  });
+  try {
+    const hasBody = request.body !== undefined;
+    const response = await fetch(buildUrl(access.baseUrl, request.path, request.query), {
+      method: request.method,
+      headers: {
+        accept: "application/json",
+        "user-agent": "zerodot",
+        "X-FTL-SID": session.sid,
+        ...(hasBody ? { "content-type": "application/json" } : {}),
+      },
+      ...(hasBody ? { body: JSON.stringify(request.body) } : {}),
+      redirect: "error",
+      signal: requestSignal(options),
+    });
 
-  const answer = await readBody(response);
-  if (!response.ok) {
-    throw piholeErrorOf(`${request.method} ${request.path}`, response.status, answer);
-  }
+    const answer = await readBody(response);
+    if (!response.ok) {
+      throw piholeErrorOf(`${request.method} ${request.path}`, response.status, answer);
+    }
 
-  if (typeof answer === "object" && answer !== null && !Array.isArray(answer)) {
-    return answer as Record<string, unknown>;
+    if (typeof answer === "object" && answer !== null && !Array.isArray(answer)) {
+      return answer as Record<string, unknown>;
+    }
+    return answer === null ? null : { value: answer };
+  } finally {
+    await logout(access, session, options);
   }
-  return answer === null ? null : { value: answer };
 }

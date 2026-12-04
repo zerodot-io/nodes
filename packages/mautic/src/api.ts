@@ -209,13 +209,13 @@ export function extractItems(answer: Record<string, unknown> | null, key: string
   return [];
 }
 
-/** The total count from a list response, or the item count when missing. */
-export function extractTotal(answer: Record<string, unknown> | null, items: unknown[]): number {
+/** The total count from a list response, or undefined when the answer has none. */
+export function extractTotal(answer: Record<string, unknown> | null): number | undefined {
   const raw = answer?.total;
   if (typeof raw === "number" && Number.isFinite(raw)) return raw;
   if (typeof raw === "string" && raw.trim() !== "") {
     const parsed = Number(raw);
     if (Number.isFinite(parsed)) return parsed;
   }
-  return items.length;
+  return undefined;
 }

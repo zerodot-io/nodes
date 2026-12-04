@@ -1,8 +1,9 @@
 {
   "name": "@zerodot/mastodon",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Post statuses, read timelines, search, and manage your Mastodon account. Use it to publish updates, interact with posts, and work with any Mastodon-compatible instance.",
   "license": "AGPL-3.0-only",
+  "homepage": "https://github.com/zerodot-io/nodes/tree/main/packages/mastodon",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/zerodot-io/nodes.git",

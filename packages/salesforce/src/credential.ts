@@ -3,6 +3,7 @@ import type { CredentialTypeDefinition, OAuth2Config, ResolvedCredential } from 
 import { z } from "zod";
 import {
   callSalesforce,
+  DEFAULT_API_VERSION,
   resolveInstanceUrl,
   SALESFORCE_OAUTH2_CREDENTIAL,
   salesforceToken,
@@ -20,7 +21,6 @@ const OAUTH2_TOKEN_FIELDS = [
   "expiresAt",
   "tokenType",
   "grantedScope",
-  "instanceUrl",
 ] as const;
 
 /** Salesforce OAuth2 endpoints depend on the environment. */
@@ -42,13 +42,13 @@ async function check(credential: ResolvedCredential): Promise<void> {
   const access = {
     token: await salesforceToken(credential, options),
     instanceUrl: resolveInstanceUrl(credential),
-    apiVersion: "60.0",
+    apiVersion: DEFAULT_API_VERSION,
   };
   await callSalesforce(
     access,
     {
       method: "GET",
-      path: "/services/data/v60.0/limits",
+      path: `/services/data/v${DEFAULT_API_VERSION}/limits`,
       action: "check the credential",
     },
     options,
@@ -75,7 +75,7 @@ export const salesforceOAuth2Credential: CredentialTypeDefinition = {
     instanceUrl: z.string().optional().meta({
       title: "Instance URL",
       description:
-        "Your Salesforce instance URL, for example https://mydomain.my.salesforce.com. Set automatically after connecting when available",
+        "Your Salesforce instance URL, for example https://mydomain.my.salesforce.com. Required for every call",
       placeholder: "https://mydomain.my.salesforce.com",
     }),
     accessToken: z.string().min(1).optional(),

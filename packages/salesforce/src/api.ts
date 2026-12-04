@@ -28,8 +28,14 @@ const text = (value: unknown): string | undefined =>
 const isObject = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value);
 
-/** Trim a trailing slash so URL joins are predictable. */
+const MISSING_INSTANCE_URL =
+  'Salesforce needs an "instanceUrl". Set the Instance URL field of the credential';
+
+/** Trim a trailing slash so URL joins are predictable. The token is only sent over https. */
 function normalizeInstanceUrl(value: string): string {
+  if (!/^https:\/\//i.test(value)) {
+    throw new Error('The Salesforce "instanceUrl" must start with https://');
+  }
   return value.replace(/\/+$/, "");
 }
 
@@ -39,18 +45,14 @@ export function resolveInstanceUrl(
 ): string {
   const data = credential?.data;
   if (!isObject(data)) {
-    throw new Error(
-      'Salesforce needs an "instanceUrl". Connect the credential again or set the Instance URL field',
-    );
+    throw new Error(MISSING_INSTANCE_URL);
   }
   const instanceUrl =
     text(data.instanceUrl) ??
     text(data.instance_url) ??
     text((data as Record<string, unknown>).instanceURL);
   if (!instanceUrl) {
-    throw new Error(
-      'Salesforce needs an "instanceUrl". Connect the credential again or set the Instance URL field',
-    );
+    throw new Error(MISSING_INSTANCE_URL);
   }
   return normalizeInstanceUrl(instanceUrl);
 }

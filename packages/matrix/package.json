@@ -1,8 +1,9 @@
 {
   "name": "@zerodot/matrix",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Send messages and manage rooms in Matrix. Use it to send messages, send room events, read room state, and join or leave rooms on a Matrix homeserver.",
   "license": "AGPL-3.0-only",
+  "homepage": "https://github.com/zerodot-io/nodes/tree/main/packages/matrix",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/zerodot-io/nodes.git",

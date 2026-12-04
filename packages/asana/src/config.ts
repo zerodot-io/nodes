@@ -97,12 +97,13 @@ export const asanaConfig = z
       .string()
       .optional()
       .meta({
-        showWhen: {
-          resource: ["task", "project"],
-          operation: ["getMany", "get", "update"],
-        },
+        showWhen: [
+          { resource: ["task"], operation: ["getMany"] },
+          { resource: ["project"], operation: ["get", "update"] },
+        ],
         title: "Project ID",
-        description: "For a project: the project GID. For task list: return tasks in this project",
+        description:
+          "For a project: the project GID. For task list: return tasks in this project. If set, Assignee is ignored",
       }),
     userId: z
       .string()
@@ -139,7 +140,8 @@ export const asanaConfig = z
           operation: ["create", "update", "getMany"],
         },
         title: "Assignee",
-        description: 'The user GID to assign, or "me". For task list, use with a workspace',
+        description:
+          'The user GID to assign, or "me". For task list, use with a workspace. Ignored when Project ID is set',
       }),
     completed: z
       .boolean()

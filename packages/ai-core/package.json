@@ -4,6 +4,7 @@
   "private": true,
   "description": "The shared code of @zerodot/ai and @zerodot/ai-agent: provider access, credentials, model lists, and the chat and embedding models. It is not published. tsdown bundles it into each package.",
   "license": "AGPL-3.0-only",
+  "homepage": "https://github.com/zerodot-io/nodes/tree/main/packages/ai-core",
   "type": "module",
   "exports": {
     ".": "./src/index.ts"

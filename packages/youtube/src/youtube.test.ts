@@ -342,3 +342,28 @@ describe("youtube error helper", () => {
     assert.equal(error.status, 403);
   });
 });
+
+describe("youtube field visibility", () => {
+  const rulesOf = (key: "channelId" | "maxResults" | "pageToken") => {
+    const meta = youtubeConfig.shape[key].meta() as {
+      showWhen?: { resource: string[]; operation: string[] }[];
+    };
+    return meta.showWhen ?? [];
+  };
+  const shownFor = (key: "channelId" | "maxResults" | "pageToken", resource: string, op: string) =>
+    rulesOf(key).some((rule) => rule.resource.includes(resource) && rule.operation.includes(op));
+
+  it("hides Channel ID from playlist get, which does not use it", () => {
+    assert.equal(shownFor("channelId", "playlist", "get"), false);
+    assert.equal(shownFor("channelId", "playlist", "listByChannel"), true);
+    assert.equal(shownFor("channelId", "channel", "get"), true);
+  });
+
+  it("shows Max Results and Page Token for playlist list by channel", () => {
+    for (const key of ["maxResults", "pageToken"] as const) {
+      assert.equal(shownFor(key, "playlist", "listByChannel"), true);
+      assert.equal(shownFor(key, "search", "list"), true);
+      assert.equal(shownFor(key, "playlist", "get"), false);
+    }
+  });
+});

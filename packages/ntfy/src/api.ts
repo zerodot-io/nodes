@@ -77,7 +77,9 @@ export function buildUrl(
   path: string,
   query: NtfyRequest["query"] = {},
 ): string {
-  const url = new URL(path, serverUrl);
+  const base = serverUrl.endsWith("/") ? serverUrl : `${serverUrl}/`;
+  const relative = path.startsWith("/") ? path.slice(1) : path;
+  const url = new URL(relative, base);
   for (const [key, value] of Object.entries(query)) {
     if (value === undefined || value === "") continue;
     url.searchParams.set(key, String(value));

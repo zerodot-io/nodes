@@ -69,7 +69,7 @@ export const bitlyConfig = z
         ...on("bitlink", "create", "update"),
         title: "Long URL",
         description: "The destination URL. Required when creating a bitlink",
-        requiredWhenShown: true,
+        requiredWhen: { resource: ["bitlink"], operation: ["create"] },
       }),
     domain: z
       .string()
@@ -77,7 +77,8 @@ export const bitlyConfig = z
       .meta({
         ...on("bitlink", "create"),
         title: "Domain",
-        description: 'The short domain, defaults to "bit.ly"',
+        description:
+          "The short domain. Leave empty to let Bitly use its default, bit.ly. A custom domain must be attached to your Bitly account",
       }),
     groupGuid: z
       .string()
@@ -85,8 +86,9 @@ export const bitlyConfig = z
       .meta({
         ...on("bitlink", "create", "getMany"),
         title: "Group GUID",
-        description: "The Bitly group GUID. Required when listing bitlinks by group",
-        requiredWhenShown: true,
+        description:
+          "The Bitly group GUID. Required when listing bitlinks by group. Optional when creating a bitlink",
+        requiredWhen: { resource: ["bitlink"], operation: ["getMany"] },
       }),
     title: z
       .string()
@@ -194,6 +196,17 @@ export const bitlyConfig = z
         code: "custom",
         path: ["longUrl"],
         message: "Bitlink create needs a long URL",
+      });
+    }
+    if (
+      config.resource === "bitlink" &&
+      config.operation === "getMany" &&
+      !config.groupGuid?.trim()
+    ) {
+      context.addIssue({
+        code: "custom",
+        path: ["groupGuid"],
+        message: "Bitlink list needs a group GUID",
       });
     }
   });

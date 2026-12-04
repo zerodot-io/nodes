@@ -189,6 +189,35 @@ describe("pipedrive requests", () => {
     });
   });
 
+  it("shows the limit for search and rejects a search limit above 100", () => {
+    const shape = pipedriveConfig.shape as unknown as Record<string, { meta(): unknown }>;
+    const meta = shape.limit?.meta() as { showWhen?: unknown } | undefined;
+    assert.match(JSON.stringify(meta?.showWhen), /"operation":\["search"\]/);
+    assert.throws(
+      () =>
+        buildRequest(
+          pipedriveConfig.parse({
+            resource: "deal",
+            operation: "search",
+            term: "acme",
+            limit: 101,
+          }),
+        ),
+      /allows "limit" up to 100/,
+    );
+  });
+
+  it("requires title, name, subject and content only when creating", () => {
+    const shape = pipedriveConfig.shape as unknown as Record<string, { meta(): unknown }>;
+    for (const key of ["title", "name", "subject", "content"]) {
+      const meta = shape[key]?.meta() as
+        | { requiredWhenShown?: boolean; requiredWhen?: unknown }
+        | undefined;
+      assert.equal(meta?.requiredWhenShown, undefined, key);
+      assert.match(JSON.stringify(meta?.requiredWhen), /"operation":\["create"\]/, key);
+    }
+  });
+
   it("creates and updates notes with v1 endpoints", () => {
     const create = buildRequest(
       pipedriveConfig.parse({

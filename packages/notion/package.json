@@ -1,8 +1,9 @@
 {
   "name": "@zerodot/notion",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Search a Notion workspace. Read and write pages, databases, and blocks. Use it to keep notes, tasks, and records the same in other tools.",
   "license": "AGPL-3.0-only",
+  "homepage": "https://github.com/zerodot-io/nodes/tree/main/packages/notion",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/zerodot-io/nodes.git",

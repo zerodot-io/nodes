@@ -63,7 +63,7 @@ export function buildRequest(config: CloudflareConfig): CloudflareRequest {
       if (config.ttl !== undefined) body.ttl = config.ttl;
       if (config.proxied !== undefined) body.proxied = config.proxied;
       return {
-        method: "PUT",
+        method: "PATCH",
         path: `/zones/${id(config.zoneId, "zoneId", op)}/dns_records/${id(config.recordId, "recordId", op)}`,
         body,
       };

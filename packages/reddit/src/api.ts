@@ -91,7 +91,13 @@ function detailOf(answer: unknown): string | undefined {
   return undefined;
 }
 
-/** The error for an answer with an error status. */
+/** True when the answer has a `json.errors` list that is not empty. */
+function hasJsonErrors(answer: unknown): boolean {
+  const errors = (answer as { json?: { errors?: unknown } } | null)?.json?.errors;
+  return Array.isArray(errors) && errors.length > 0;
+}
+
+/** The error for a failed answer. */
 export function redditErrorOf(label: string, status: number, answer: unknown): RedditError {
   const parts = [`Reddit ${label} failed (${status})`];
   const detail = detailOf(answer);
@@ -149,7 +155,8 @@ export async function callReddit(
     }
   }
 
-  if (!response.ok) {
+  // With `api_type=json`, Reddit can answer 200 and list the failures in `json.errors`.
+  if (!response.ok || hasJsonErrors(answer)) {
     throw redditErrorOf(`${request.method} ${request.path}`, response.status, answer);
   }
 

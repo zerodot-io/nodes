@@ -223,15 +223,6 @@ export const jiraConfig = z
         ui: "code",
         requiredWhenShown: true,
       }),
-    commentId: z
-      .string()
-      .optional()
-      .meta({
-        ...on("issueComment", "getAll"),
-        title: "Comment ID",
-        description: "Reserved for future use",
-      }),
-
     accountId: z
       .string()
       .optional()

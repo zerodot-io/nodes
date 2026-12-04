@@ -1,8 +1,9 @@
 {
   "name": "@zerodot/supermemory",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Add documents, search memories and chunks, fetch user profiles, forget memories, keep persistent AI Agent memory, and give Supermemory tools to an AI Agent.",
   "license": "AGPL-3.0-only",
+  "homepage": "https://github.com/zerodot-io/nodes/tree/main/packages/supermemory",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/zerodot-io/nodes.git",

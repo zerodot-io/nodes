@@ -11,7 +11,7 @@ import {
   OUTLOOK_OAUTH2_CREDENTIAL,
 } from "./api";
 import { outlookConfig } from "./config";
-import { outlookOAuth2Credential } from "./credential";
+import { outlookOAuth2, outlookOAuth2Credential } from "./credential";
 import { credentialTypes, nodes } from "./index";
 import { buildRequest, parseRecipients } from "./request";
 
@@ -112,10 +112,43 @@ describe("outlook config", () => {
 
 describe("outlook credential", () => {
   it("has Microsoft OAuth2 preset and scopes", () => {
-    const oauth2 = outlookOAuth2Credential.oauth2;
-    assert.ok(oauth2 && typeof oauth2 === "object");
+    const oauth2 = outlookOAuth2({});
     assert.deepEqual(oauth2.scopes, GRAPH_SCOPE);
     assert.equal(oauth2.authentication, "body");
+  });
+
+  it("signs in and refreshes with the tenant of the credential", () => {
+    const oauth2 = outlookOAuth2({ tenant: "contoso.com" });
+    assert.equal(
+      oauth2.authUrl,
+      "https://login.microsoftonline.com/contoso.com/oauth2/v2.0/authorize",
+    );
+    assert.equal(
+      oauth2.tokenUrl,
+      "https://login.microsoftonline.com/contoso.com/oauth2/v2.0/token",
+    );
+    assert.equal(
+      outlookOAuth2({}).tokenUrl,
+      "https://login.microsoftonline.com/common/oauth2/v2.0/token",
+    );
+  });
+
+  it("shows the message ID only where a message is read, replied to, or a draft is sent", () => {
+    const shown = (key: "messageId" | "to" | "subject" | "body") => {
+      const meta = outlookConfig.shape[key].meta() as { showWhen?: unknown } | undefined;
+      return JSON.stringify(meta?.showWhen);
+    };
+    const messageId = shown("messageId");
+    const to = JSON.parse(shown("to")) as { resource: string[]; operation: string[] }[];
+    assert.deepEqual(to, [
+      { resource: ["message"], operation: ["send"] },
+      { resource: ["draft"], operation: ["create"] },
+    ]);
+    const id = JSON.parse(messageId) as { resource: string[]; operation: string[] }[];
+    assert.deepEqual(id, [
+      { resource: ["message"], operation: ["get", "reply"] },
+      { resource: ["draft"], operation: ["send"] },
+    ]);
   });
 
   it("tests the credential with the me endpoint", async () => {

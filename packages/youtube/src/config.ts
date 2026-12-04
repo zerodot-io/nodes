@@ -22,6 +22,11 @@ const on = (resources: Resource | Resource[], ...operations: string[]) => ({
   },
 });
 
+/** Show a field for each pair of a resource and its operations. */
+const onEach = (...rules: [Resource, ...string[]][]) => ({
+  showWhen: rules.map(([resource, ...operation]) => ({ resource: [resource], operation })),
+});
+
 export const youtubeConfig = z
   .object({
     resource: z
@@ -69,7 +74,7 @@ export const youtubeConfig = z
       .string()
       .optional()
       .meta({
-        ...on(["channel", "playlist"], "get", "listByChannel"),
+        ...onEach(["channel", "get"], ["playlist", "listByChannel"]),
         title: "Channel ID",
         description:
           "The YouTube channel ID. Required for channel get and playlist list by channel",
@@ -112,7 +117,7 @@ export const youtubeConfig = z
       .max(50)
       .default(10)
       .meta({
-        ...on(["search", "playlist"], "list"),
+        ...onEach(["search", "list"], ["playlist", "listByChannel"]),
         title: "Max Results",
         description: "Number of results per page (1-50)",
       }),
@@ -120,7 +125,7 @@ export const youtubeConfig = z
       .string()
       .optional()
       .meta({
-        ...on(["search", "playlist"], "list"),
+        ...onEach(["search", "list"], ["playlist", "listByChannel"]),
         title: "Page Token",
         description: "Pagination token from a previous response",
       }),

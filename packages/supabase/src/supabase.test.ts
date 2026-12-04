@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { afterEach, describe, it, mock } from "node:test";
 import type { NodeDefinition } from "@zerodot/node-sdk";
-import { SUPABASE_CREDENTIAL, supabaseAccess, supabaseErrorOf } from "./api";
+import { buildUrl, SUPABASE_CREDENTIAL, supabaseAccess, supabaseErrorOf } from "./api";
 import { supabaseConfig } from "./config";
 import { supabaseCredential } from "./credential";
 import { credentialTypes, nodes } from "./index";
@@ -168,6 +168,40 @@ describe("supabase requests", () => {
     );
     assert.equal(del.method, "DELETE");
     assert.equal(del.filter, "id=eq.1");
+  });
+
+  it("requires a filter for update and delete", () => {
+    for (const operation of ["update", "delete"]) {
+      for (const filters of [undefined, "", "?", "&", "select=id", "order=id.asc&limit=1"]) {
+        assert.throws(
+          () =>
+            buildRequest(
+              supabaseConfig.parse({
+                resource: "row",
+                operation,
+                table: "users",
+                filters,
+                data: '{"name":"Grace"}',
+              }),
+            ),
+          /needs "filters"/,
+        );
+      }
+    }
+  });
+
+  it("cuts a pasted REST endpoint, query, and hash from the project URL", () => {
+    const access = (projectUrl: string) =>
+      supabaseAccess({ type: SUPABASE_CREDENTIAL, data: { projectUrl, apiKey: "k" } }).projectUrl;
+    assert.equal(access("https://p.supabase.co/rest/v1/"), "https://p.supabase.co");
+    assert.equal(access("https://example.com/supabase/?a=1#b"), "https://example.com/supabase");
+  });
+
+  it("keeps a sub-path in the project URL", () => {
+    assert.equal(
+      buildUrl("https://example.com/supabase", "users", { select: "*" }),
+      "https://example.com/supabase/rest/v1/users?select=*",
+    );
   });
 
   it("fails for missing required fields", () => {

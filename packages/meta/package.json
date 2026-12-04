@@ -1,8 +1,9 @@
 {
   "name": "@zerodot/meta",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Publish reels, photos, carousels, page posts, and threads with the Meta Graph API, check publishing quotas, and start a workflow on Meta webhooks, including Facebook Lead Ads. Use it for Instagram, Facebook Pages, and Threads.",
   "license": "AGPL-3.0-only",
+  "homepage": "https://github.com/zerodot-io/nodes/tree/main/packages/meta",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/zerodot-io/nodes.git",

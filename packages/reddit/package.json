@@ -1,8 +1,9 @@
 {
   "name": "@zerodot/reddit",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Create posts, search content, and read subreddits and profiles on Reddit. Use it to publish posts, find discussions, and fetch Reddit data.",
   "license": "AGPL-3.0-only",
+  "homepage": "https://github.com/zerodot-io/nodes/tree/main/packages/reddit",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/zerodot-io/nodes.git",

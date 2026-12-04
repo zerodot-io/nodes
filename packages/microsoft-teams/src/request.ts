@@ -30,15 +30,15 @@ export function buildRequest(config: TeamsConfig): GraphRequest {
     case "team.listJoined":
       return {
         method: "GET",
+        // Graph does not take OData query parameters here. The limit is applied to the result.
         path: "/me/joinedTeams",
-        query: { $top: config.top },
         action: "list joined teams",
       };
     case "channel.list":
       return {
         method: "GET",
+        // Graph takes only $filter and $select here. The limit is applied to the result.
         path: `/teams/${id(config.teamId, "teamId", op)}/channels`,
-        query: { $top: config.top },
         action: "list channels",
       };
     case "channel.get":

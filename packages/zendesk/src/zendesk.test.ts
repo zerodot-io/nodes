@@ -418,6 +418,60 @@ describe("zendesk network calls", () => {
     assert.equal(urlOf(calls[0]).searchParams.get("query"), "type:ticket status:open");
   });
 
+  it("reads users and organizations from their search answers", async () => {
+    mockFetch([{ body: { users: [{ id: 1 }], next_page: null } }]);
+    const users = await run({ resource: "user", operation: "search", query: "ada" });
+    assert.deepEqual(users, { port: "out", data: { results: [{ id: 1 }] } });
+
+    mockFetch([{ body: { organizations: [{ id: 2 }], next_page: null } }]);
+    const orgs = await run({ resource: "organization", operation: "search", query: "acme" });
+    assert.deepEqual(orgs, { port: "out", data: { results: [{ id: 2 }] } });
+  });
+
+  it("does not send the auth header to a next page URL on another host", async () => {
+    const calls = mockFetch([
+      {
+        body: {
+          results: [{ id: 1 }],
+          next_page: "https://evil.example.com/api/v2/search.json?page=2",
+        },
+      },
+    ]);
+    await assert.rejects(
+      collectSearch(
+        access,
+        { method: "GET", path: "/api/v2/search.json", query: { query: "status:open" } },
+        "results",
+        options,
+        null,
+      ),
+      /another host/,
+    );
+    assert.equal(calls.length, 1);
+  });
+
+  it("retries a 429 on a next page URL", async () => {
+    const calls = mockFetch([
+      {
+        body: {
+          results: [{ id: 1 }],
+          next_page: "https://acme.zendesk.com/api/v2/search.json?page=2",
+        },
+      },
+      { status: 429, body: { error: "Rate limited" }, headers: { "retry-after": "0" } },
+      { body: { results: [{ id: 2 }], next_page: null } },
+    ]);
+    const items = await collectSearch(
+      access,
+      { method: "GET", path: "/api/v2/search.json", query: { query: "status:open" } },
+      "results",
+      options,
+      null,
+    );
+    assert.deepEqual(items, [{ id: 1 }, { id: 2 }]);
+    assert.equal(calls.length, 3);
+  });
+
   it("retries a small 429", async () => {
     const calls = mockFetch([
       { status: 429, body: { error: "Rate limited" }, headers: { "retry-after": "0" } },
@@ -525,5 +579,18 @@ describe("zendesk helpers", () => {
       null,
     );
     assert.deepEqual(items, [{ id: 1 }, { id: 2 }]);
+  });
+});
+
+describe("zendesk required fields", () => {
+  it("marks subject, comment body, and name as required for create only", () => {
+    for (const key of ["subject", "commentBody", "name"] as const) {
+      const meta = zendeskConfig.shape[key].meta() as {
+        requiredWhen?: unknown;
+        requiredWhenShown?: boolean;
+      };
+      assert.deepEqual(meta.requiredWhen, { operation: ["create"] });
+      assert.equal(meta.requiredWhenShown, undefined);
+    }
   });
 });

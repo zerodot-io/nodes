@@ -184,9 +184,30 @@ describe("microsoft teams requests", () => {
     assert.deepEqual(request, {
       method: "GET",
       path: "/me/joinedTeams",
-      query: { $top: 50 },
       action: "list joined teams",
     });
+  });
+
+  it("does not send $top to joined teams or channel list", () => {
+    const channels = buildRequest(
+      teamsConfig.parse({ resource: "channel", operation: "list", teamId: "t1" }),
+    );
+    assert.equal(channels.query, undefined);
+    assert.equal(channels.path, "/teams/t1/channels");
+  });
+
+  it("does not ask for a channel ID on channel list", () => {
+    const shown = teamsConfig.shape.channelId.meta() as {
+      showWhen?: { resource: string[]; operation: string[] }[];
+    };
+    const forList = (shown.showWhen ?? []).some(
+      (rule) => rule.resource.includes("channel") && rule.operation.includes("list"),
+    );
+    assert.equal(forList, false);
+    assert.equal(
+      teamsConfig.safeParse({ resource: "channel", operation: "list", teamId: "t1" }).success,
+      true,
+    );
   });
 
   it("builds channel requests and encodes IDs", () => {

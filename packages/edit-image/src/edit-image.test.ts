@@ -66,6 +66,42 @@ describe("Edit Image", () => {
     assert.equal(file.mimeType, "image/jpeg");
   });
 
+  it("keeps AVIF input as AVIF and uses the quality", async () => {
+    const { default: sharp } = await import("sharp");
+    const bytes = await sharp({
+      create: { width: 40, height: 20, channels: 3, background: { r: 1, g: 2, b: 3 } },
+    })
+      .avif()
+      .toBuffer();
+    const input = {
+      binary: {
+        data: { data: bytes.toString("base64"), mimeType: "image/avif", fileName: "a.avif" },
+      },
+    };
+    const kept = await run({ operation: "resize", width: 20 }, input);
+    const file = (kept.data as { binary: { data: { fileName: string; mimeType: string } } }).binary
+      .data;
+    assert.equal(file.fileName, "a.avif");
+    assert.equal(file.mimeType, "image/avif");
+    assert.deepEqual(await info(kept.data), { width: 20, height: 10, format: "heif" });
+  });
+
+  it("writes PNG with a PNG name for SVG input kept as is", async () => {
+    const svg = Buffer.from(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="40" height="20"><rect width="40" height="20" fill="red"/></svg>',
+    ).toString("base64");
+    const out = await run(
+      { operation: "resize", width: 20 },
+      { binary: { data: { data: svg, mimeType: "image/svg+xml", fileName: "a.svg" } } },
+    );
+    const file = (
+      out.data as { binary: { data: { fileName: string; mimeType: string; data: string } } }
+    ).binary.data;
+    assert.equal(file.fileName, "a.png");
+    assert.equal(file.mimeType, "image/png");
+    assert.deepEqual(await info(out.data), { width: 20, height: 10, format: "png" });
+  });
+
   it("refuses bad input", async () => {
     const input = await png(40, 20);
     await assert.rejects(

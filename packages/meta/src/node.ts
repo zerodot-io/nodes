@@ -16,10 +16,14 @@ import {
   buildCreateThreadsContainer,
   buildFacebookPublish,
   buildInstagramAccount,
+  buildInstagramCarouselItem,
   buildPageInfo,
   buildPublishContainer,
   buildQuota,
+  buildThreadsCarouselItem,
   buildThreadsProfile,
+  carouselUrls,
+  isVideoUrl,
 } from "./request";
 
 /** How long one Graph call of the publish flow may take, at most. */
@@ -45,6 +49,48 @@ const waitOptionsOf = (c: MetaConfig, signal: AbortSignal) => ({
   maxWaitMs: Math.min(c.maxWaitMs, MAX_WAIT_MS),
   intervalMs: c.pollIntervalMs,
 });
+
+type CallOptions = { signal: AbortSignal; timeoutMs: number };
+
+/**
+ * The child containers of a carousel: one per item URL, in order. Their IDs go to the parent
+ * container. Meta processes a video after the call, so the node waits for each video item.
+ */
+async function createCarouselChildren(
+  access: MetaAccess,
+  c: MetaConfig,
+  options: CallOptions,
+  platform: "Instagram" | "Threads",
+): Promise<string[]> {
+  const videos: string[] = [];
+  const ids: string[] = [];
+  for (const url of carouselUrls(c, platform)) {
+    const request =
+      platform === "Threads"
+        ? buildThreadsCarouselItem(c, url)
+        : buildInstagramCarouselItem(c, url);
+    const id = idOf(await callGraph(access, request, options));
+    ids.push(id);
+    if (isVideoUrl(url)) videos.push(id);
+  }
+  for (const id of videos) {
+    await waitUntilFinished(access, buildContainerStatus(c, id), waitOptionsOf(c, options.signal));
+  }
+  return ids;
+}
+
+/** The Instagram media container of a post. A carousel creates its child containers first. */
+async function createInstagramContainer(
+  access: MetaAccess,
+  c: MetaConfig,
+  options: CallOptions,
+): Promise<string> {
+  const children =
+    c.instagramMediaType === "carousel"
+      ? await createCarouselChildren(access, c, options, "Instagram")
+      : [];
+  return idOf(await callGraph(access, buildCreateContainer(c, children), options));
+}
 
 /** The status fields of a container answer, without the ID. */
 const statusData = (id: string, raw: Record<string, unknown>) => {
@@ -125,7 +171,7 @@ export default defineNode({
       switch (c.operation) {
         case "publish": {
           // Create the container, wait until Meta has the media, and publish it.
-          const container = idOf(await callGraph(access, buildCreateContainer(c), options));
+          const container = await createInstagramContainer(access, c, options);
           await waitUntilFinished(
             access,
             buildContainerStatus(c, container),
@@ -137,7 +183,7 @@ export default defineNode({
         case "createContainer":
           return {
             port: "out",
-            data: { id: idOf(await callGraph(access, buildCreateContainer(c), options)) },
+            data: { id: await createInstagramContainer(access, c, options) },
           };
         case "checkContainer":
           return {
@@ -190,7 +236,13 @@ export default defineNode({
       switch (c.operation) {
         case "publish": {
           // Text and image publish right away, but a video or carousel is ready only after a wait.
-          const container = idOf(await callGraph(access, buildCreateThreadsContainer(c), options));
+          const children =
+            c.threadsMediaType === "carousel"
+              ? await createCarouselChildren(access, c, options, "Threads")
+              : [];
+          const container = idOf(
+            await callGraph(access, buildCreateThreadsContainer(c, children), options),
+          );
           if (c.threadsMediaType === "video" || c.threadsMediaType === "carousel") {
             await waitUntilFinished(
               access,

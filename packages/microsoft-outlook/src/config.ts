@@ -22,6 +22,22 @@ const on = (resources: Resource | Resource[], ...operations: string[]) => ({
   },
 });
 
+/** Show a field for each pair of a resource and its operations. */
+const onEach = (...rules: [Resource, ...string[]][]) => ({
+  showWhen: rules.map(([resource, ...operation]) => ({ resource: [resource], operation })),
+});
+
+/** The operations that take a message ID: read, reply, and send a draft. */
+const BY_ID = [
+  ["message", "get", "reply"],
+  ["draft", "send"],
+] as [Resource, ...string[]][];
+/** The operations that build a new message: send it, or create a draft. */
+const NEW_MESSAGE = [
+  ["message", "send"],
+  ["draft", "create"],
+] as [Resource, ...string[]][];
+
 export const outlookConfig = z
   .object({
     resource: z
@@ -62,7 +78,7 @@ export const outlookConfig = z
       .string()
       .optional()
       .meta({
-        ...on(["message", "draft"], "get", "reply", "send"),
+        ...onEach(...BY_ID),
         title: "Message ID",
         description: "The Microsoft Graph message ID",
         requiredWhenShown: true,
@@ -80,7 +96,7 @@ export const outlookConfig = z
       .string()
       .optional()
       .meta({
-        ...on(["message", "draft"], "send", "create"),
+        ...onEach(...NEW_MESSAGE),
         title: "To",
         description: "Recipient email addresses, separated by commas",
         requiredWhenShown: true,
@@ -89,7 +105,7 @@ export const outlookConfig = z
       .string()
       .optional()
       .meta({
-        ...on(["message", "draft"], "send", "create"),
+        ...onEach(...NEW_MESSAGE),
         title: "CC",
         description: "CC email addresses, separated by commas",
       }),
@@ -97,7 +113,7 @@ export const outlookConfig = z
       .string()
       .optional()
       .meta({
-        ...on(["message", "draft"], "send", "create"),
+        ...onEach(...NEW_MESSAGE),
         title: "BCC",
         description: "BCC email addresses, separated by commas",
       }),
@@ -105,7 +121,7 @@ export const outlookConfig = z
       .string()
       .optional()
       .meta({
-        ...on(["message", "draft"], "send", "create"),
+        ...onEach(...NEW_MESSAGE),
         title: "Subject",
         description: "The message subject",
         requiredWhenShown: true,
@@ -114,7 +130,7 @@ export const outlookConfig = z
       .enum(BODY_TYPES)
       .default("text")
       .meta({
-        ...on(["message", "draft"], "get", "send", "create"),
+        ...onEach(["message", "get", "send"], ["draft", "create"]),
         title: "Body Type",
         description: "The message body format",
         labels: {
@@ -130,7 +146,7 @@ export const outlookConfig = z
       .string()
       .optional()
       .meta({
-        ...on(["message", "draft"], "send", "create"),
+        ...onEach(...NEW_MESSAGE),
         title: "Body",
         description: "The message body content",
       }),

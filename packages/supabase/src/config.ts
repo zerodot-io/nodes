@@ -65,7 +65,7 @@ export const supabaseConfig = z
         ...on("row", "getMany", "get", "update", "delete"),
         title: "Filters",
         description:
-          'PostgREST filters as query parameters, such as "id=eq.1" or "status=eq.active&age=gt.18"',
+          'PostgREST filters as query parameters, such as "id=eq.1" or "status=eq.active&age=gt.18". Required for Update and Delete',
       }),
     limit: z
       .number()

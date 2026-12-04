@@ -1,8 +1,9 @@
 {
   "name": "@zerodot/gitea",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Work with issues and repositories in Gitea. Use it to create, read, and list issues and repositories on a Gitea instance.",
   "license": "AGPL-3.0-only",
+  "homepage": "https://github.com/zerodot-io/nodes/tree/main/packages/gitea",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/zerodot-io/nodes.git",

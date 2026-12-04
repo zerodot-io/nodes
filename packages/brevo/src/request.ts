@@ -133,6 +133,9 @@ export function buildRequest(c: BrevoConfig): BrevoRequest {
         replyTo: recipientOf(c.replyTo),
         tags: c.tags.length > 0 ? c.tags : undefined,
       });
+      if (!body.templateId && !body.subject) {
+        throw new Error(`Brevo ${op} needs "subject" when there is no "templateId"`);
+      }
       if (!body.templateId && !body.htmlContent && !body.textContent) {
         throw new Error(`Brevo ${op} needs "templateId", "htmlContent", or "textContent"`);
       }

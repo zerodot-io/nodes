@@ -52,7 +52,7 @@ export const redditConfig = z
         },
         hints: {
           create: "Create a post",
-          get: "Get one post or subreddit by name or ID",
+          get: "Get one post by ID, or a subreddit by name",
           list: "Search posts",
           getMe: "Get the authenticated user",
         },

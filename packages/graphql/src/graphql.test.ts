@@ -115,6 +115,35 @@ describe("graphql credential and access", () => {
     assert.equal(result.headers["X-Custom"], "1");
   });
 
+  it("lets the bearer token replace a custom Authorization header of any case", () => {
+    const result = graphqlAccess({
+      type: GRAPHQL_CREDENTIAL,
+      data: {
+        endpoint: "https://api.example.com/graphql",
+        bearerToken: "secret-token",
+        headers: '{"Authorization":"Token custom"}',
+      },
+    });
+    assert.deepEqual(result.headers, { authorization: "Bearer secret-token" });
+  });
+
+  it("sends one value per header name, whatever the case", async () => {
+    const calls = mockFetch([{ body: { data: {} } }]);
+    await callGraphql(
+      {
+        endpoint: "https://api.example.com/graphql",
+        headers: { Authorization: "Token custom", "Content-Type": "application/graphql" },
+      },
+      { query: "{ a }" },
+      { signal, timeoutMs: 5_000 },
+    );
+    const sent = headersOf(calls[0]);
+    const names = Object.keys(sent).map((name) => name.toLowerCase());
+    assert.equal(new Set(names).size, names.length);
+    assert.equal(sent.Authorization, "Token custom");
+    assert.equal(sent["Content-Type"], "application/graphql");
+  });
+
   it("rejects invalid headers JSON", () => {
     assert.throws(() => parseHeaders("{"), /must be valid JSON/);
     assert.throws(() => parseHeaders("[]"), /must be a JSON object/);

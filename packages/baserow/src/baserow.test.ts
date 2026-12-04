@@ -7,7 +7,9 @@ import {
   BaserowError,
   baserowAccess,
   baserowErrorOf,
+  buildUrl,
   callBaserow,
+  parseServerUrl,
 } from "./api";
 import { baserowConfig } from "./config";
 import { baserowCredential } from "./credential";
@@ -266,6 +268,23 @@ describe("baserow requests", () => {
         path: "/api/database/rows/table/7/9/",
         query: { send_webhook_events: true },
       },
+    );
+  });
+});
+
+describe("baserow URL", () => {
+  it("drops a trailing /api, a query, and a hash from the server URL", () => {
+    assert.equal(parseServerUrl("https://api.baserow.io/api/"), "https://api.baserow.io");
+    assert.equal(
+      parseServerUrl("https://example.com/baserow/?a=1#b"),
+      "https://example.com/baserow",
+    );
+  });
+
+  it("keeps a sub-path in the server URL", () => {
+    assert.equal(
+      buildUrl("https://example.com/baserow", "/api/database/tables/all-tables/"),
+      "https://example.com/baserow/api/database/tables/all-tables/",
     );
   });
 });

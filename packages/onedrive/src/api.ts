@@ -66,7 +66,12 @@ export function graphError(status: number, answer: unknown, action: string): Err
 }
 
 export function urlOf(request: Pick<GraphRequest, "path" | "query">): string {
-  const base = /^https?:\/\//.test(request.path) ? request.path : `${GRAPH_API}${request.path}`;
+  const absolute = /^https?:\/\//.test(request.path);
+  // The token is sent with every call, so a full URL must stay on the Graph host.
+  if (absolute && new URL(request.path).origin !== new URL(GRAPH_API).origin) {
+    throw new Error("The link is not a Microsoft Graph address, so the call was not sent");
+  }
+  const base = absolute ? request.path : `${GRAPH_API}${request.path}`;
   const url = new URL(base);
   for (const [key, value] of Object.entries(request.query ?? {})) {
     if (value !== undefined && value !== "") url.searchParams.set(key, value);

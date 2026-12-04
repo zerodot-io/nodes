@@ -214,23 +214,29 @@ function asObject(answer: unknown): Record<string, unknown> | null {
   return null;
 }
 
-/** One call. Returns the JSON object, or `null` when the answer has no body. */
-export async function callZendesk(
+/**
+ * Sends one request to a full URL and returns the parsed answer. A 429 with a Retry-After of
+ * 10 seconds or less is retried once. Every request that goes through here uses the retry.
+ */
+async function send(
   access: ZendeskAccess,
-  request: ZendeskRequest,
+  url: string,
+  method: ZendeskRequest["method"],
+  body: ZendeskRequest["body"],
   options: CallOptions,
-): Promise<Record<string, unknown> | null> {
-  const hasBody = request.body !== undefined;
+  label: string,
+): Promise<unknown> {
+  const hasBody = body !== undefined;
   for (let attempt = 0; attempt < 2; attempt += 1) {
-    const response = await fetch(buildUrl(access, request.path, request.query), {
-      method: request.method,
+    const response = await fetch(url, {
+      method,
       headers: {
         authorization: authHeader(access),
         accept: "application/json",
         "user-agent": "zerodot",
         ...(hasBody ? { "content-type": "application/json" } : {}),
       },
-      ...(hasBody ? { body: JSON.stringify(request.body) } : {}),
+      ...(hasBody ? { body: JSON.stringify(body) } : {}),
       redirect: "error",
       signal: AbortSignal.any([options.signal, AbortSignal.timeout(options.timeoutMs)]),
     });
@@ -248,20 +254,56 @@ export async function callZendesk(
         await sleep(retryAfter * 1000, options.signal);
         continue;
       }
-      throw zendeskErrorOf(
-        `${request.method} ${request.path}`,
-        response.status,
-        answer,
-        retryAfter,
-      );
+      throw zendeskErrorOf(label, response.status, answer, retryAfter);
     }
 
-    const object = asObject(answer);
-    if (object) return object;
-    return answer === null ? null : { value: answer };
+    return answer;
   }
 
-  throw new ZendeskError(`Zendesk ${request.method} ${request.path} failed (429)`, 429);
+  throw new ZendeskError(`Zendesk ${label} failed (429)`, 429);
+}
+
+/** One call. Returns the JSON object, or `null` when the answer has no body. */
+export async function callZendesk(
+  access: ZendeskAccess,
+  request: ZendeskRequest,
+  options: CallOptions,
+): Promise<Record<string, unknown> | null> {
+  const answer = await send(
+    access,
+    buildUrl(access, request.path, request.query),
+    request.method,
+    request.body,
+    options,
+    `${request.method} ${request.path}`,
+  );
+  const object = asObject(answer);
+  if (object) return object;
+  return answer === null ? null : { value: answer };
+}
+
+/**
+ * A next-page URL from Zendesk is used only when it is https on this account's subdomain.
+ * The auth header is never sent to another host.
+ */
+function accountUrl(access: ZendeskAccess, value: string): string {
+  let parsed: URL;
+  try {
+    parsed = new URL(value);
+  } catch {
+    throw new ZendeskError("Zendesk returned a next page URL that is not valid", 200);
+  }
+  if (
+    parsed.protocol !== "https:" ||
+    parsed.hostname !== `${access.subdomain}.zendesk.com` ||
+    parsed.port !== ""
+  ) {
+    throw new ZendeskError(
+      "Zendesk returned a next page URL for another host. The node did not follow it",
+      200,
+    );
+  }
+  return parsed.toString();
 }
 
 async function sleep(ms: number, signal: AbortSignal): Promise<void> {
@@ -375,21 +417,14 @@ async function readPageFromUrl(
   key: string,
   options: CallOptions,
 ): Promise<ZendeskPage> {
-  const response = await fetch(url, {
-    method: "GET",
-    headers: {
-      authorization: authHeader(access),
-      accept: "application/json",
-      "user-agent": "zerodot",
-    },
-    redirect: "error",
-    signal: AbortSignal.any([options.signal, AbortSignal.timeout(options.timeoutMs)]),
-  });
-  const answer = await parseAnswer(response);
-  if (!response.ok) {
-    const retryAfter = retryAfterOf(response.headers.get("retry-after"));
-    throw zendeskErrorOf("GET next page", response.status, answer, retryAfter);
-  }
+  const answer = await send(
+    access,
+    accountUrl(access, url),
+    "GET",
+    undefined,
+    options,
+    "GET next page",
+  );
   const object = asObject(answer) ?? {};
   const items = object[key];
   if (!Array.isArray(items)) {
@@ -427,21 +462,14 @@ export async function collectSearch(
   });
 
   while (next && items.length < wanted) {
-    const response = await fetch(next, {
-      method: "GET",
-      headers: {
-        authorization: authHeader(access),
-        accept: "application/json",
-        "user-agent": "zerodot",
-      },
-      redirect: "error",
-      signal: AbortSignal.any([options.signal, AbortSignal.timeout(options.timeoutMs)]),
-    });
-    const answer = await parseAnswer(response);
-    if (!response.ok) {
-      const retryAfter = retryAfterOf(response.headers.get("retry-after"));
-      throw zendeskErrorOf(`GET ${request.path}`, response.status, answer, retryAfter);
-    }
+    const answer = await send(
+      access,
+      accountUrl(access, next),
+      "GET",
+      undefined,
+      options,
+      `GET ${request.path}`,
+    );
     const object = asObject(answer) ?? {};
     const results = object[key];
     if (!Array.isArray(results)) {

@@ -28,7 +28,13 @@ export function syncthingAccess(
   if (typeof apiKey !== "string" || apiKey.trim() === "") {
     throw new Error('The credential has no "apiKey"');
   }
-  return { baseUrl: baseUrl.trim().replace(/\/+$/, ""), apiKey: apiKey.trim() };
+  // The address of the web GUI can end in "/#" or similar. A final /rest is added by the node.
+  const base = baseUrl
+    .trim()
+    .replace(/[?#].*$/, "")
+    .replace(/\/+$/, "")
+    .replace(/\/rest$/i, "");
+  return { baseUrl: base, apiKey: apiKey.trim() };
 }
 
 /** An error from Syncthing. The message never includes the API key. */
@@ -43,7 +49,7 @@ export class SyncthingError extends Error {
 }
 
 const HINTS: Record<number, string> = {
-  401: "Syncthing did not accept the API key. Check the key in Syncthing Settings > General",
+  401: "Syncthing did not accept the API key. Check the key in Syncthing Actions > Settings",
   403: "Syncthing denied this action. Check the API key permissions",
   404: "Syncthing could not find the requested resource. Check the ID and instance URL",
   429: "Syncthing rate limit reached. Try again later",
@@ -76,7 +82,9 @@ export function buildUrl(
   path: string,
   query: SyncthingRequest["query"] = {},
 ): string {
-  const url = new URL(path, baseUrl);
+  const base = baseUrl.endsWith("/") ? baseUrl : `${baseUrl}/`;
+  const relative = path.startsWith("/") ? path.slice(1) : path;
+  const url = new URL(relative, base);
   for (const [key, value] of Object.entries(query)) {
     if (value === undefined || value === "") continue;
     url.searchParams.set(key, String(value));

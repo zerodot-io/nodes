@@ -4,6 +4,7 @@ import { afterEach, describe, it, mock } from "node:test";
 import type { NodeDefinition } from "@zerodot/node-sdk";
 import {
   callFirecrawl,
+  callFirecrawlUrl,
   FIRECRAWL_CREDENTIAL,
   firecrawlAccess,
   firecrawlErrorOf,
@@ -453,6 +454,20 @@ describe("firecrawl network calls", () => {
 });
 
 describe("firecrawl helpers", () => {
+  it("does not repeat the base URL sub-path on a next page URL", async () => {
+    const proxied = { apiKey: "k", baseUrl: "https://example.com/firecrawl" };
+    const calls = mockFetch([{ body: { data: [] } }, { body: { data: [] } }]);
+    await callFirecrawlUrl(proxied, "https://example.com/firecrawl/v2/crawl/c1?skip=1", options);
+    await callFirecrawlUrl(proxied, "https://example.com/v2/crawl/c1?skip=2", options);
+    assert.deepEqual(
+      calls.map((call) => call.url),
+      [
+        "https://example.com/firecrawl/v2/crawl/c1?skip=1",
+        "https://example.com/firecrawl/v2/crawl/c1?skip=2",
+      ],
+    );
+  });
+
   it("formats errors without leaking secrets", () => {
     const error = firecrawlErrorOf("GET /v2/team/queue-status", 403, {
       success: false,

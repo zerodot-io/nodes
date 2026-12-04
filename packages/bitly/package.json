@@ -1,8 +1,9 @@
 {
   "name": "@zerodot/bitly",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Create and manage Bitly short links, list bitlinks by group, and view click summaries.",
   "license": "AGPL-3.0-only",
+  "homepage": "https://github.com/zerodot-io/nodes/tree/main/packages/bitly",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/zerodot-io/nodes.git",

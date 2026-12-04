@@ -8,6 +8,7 @@ import {
 } from "@zerodot/node-sdk";
 import type { Options, PostgresType, Sql } from "postgres";
 import { z } from "zod";
+import { bindQuery } from "./bind-query";
 import { POSTGRES_ICON } from "./icon";
 import {
   addReturning,
@@ -583,11 +584,9 @@ async function buildQueries(
       queries.push(
         await at(i, () => {
           const itemScope = scopeOf(i);
-          const rendered = resolveTemplate(cfg.query, itemScope);
-          const values = queryParameterValues(cfg.queryReplacement, (expression) =>
-            resolveTemplate(expression, itemScope),
-          );
-          const query = typeof rendered === "string" ? rendered : String(rendered ?? "");
+          const evaluate = (expression: string) => resolveTemplate(expression, itemScope);
+          const parameters = queryParameterValues(cfg.queryReplacement, evaluate);
+          const { query, values } = bindQuery(cfg.query, parameters, evaluate, "postgres");
           return !cfg.queryReplacement || cfg.treatQueryParametersInSingleQuotesAsText
             ? bindQuotedParameters(query, values)
             : { query, values };

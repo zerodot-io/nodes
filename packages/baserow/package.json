@@ -1,8 +1,9 @@
 {
   "name": "@zerodot/baserow",
-  "version": "1.0.0",
-  "description": "Create and manage rows, tables, and fields in Baserow.",
+  "version": "1.0.1",
+  "description": "Create, read, update, and delete rows in Baserow, and list tables and fields.",
   "license": "AGPL-3.0-only",
+  "homepage": "https://github.com/zerodot-io/nodes/tree/main/packages/baserow",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/zerodot-io/nodes.git",
@@ -24,7 +25,7 @@
   "zerodot": {
     "sdk": "^1.5",
     "label": "Baserow",
-    "summary": "Manage rows and tables in Baserow",
+    "summary": "Manage rows, and list tables and fields in Baserow",
     "categories": [
       "database"
     ]

@@ -1,8 +1,9 @@
 {
   "name": "@zerodot/pdf",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Work with PDF files: create a file from text, read the text and page count, merge files, pick pages, split a file, and rotate pages. Use it to prepare or read documents in a workflow.",
   "license": "AGPL-3.0-only",
+  "homepage": "https://github.com/zerodot-io/nodes/tree/main/packages/pdf",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/zerodot-io/nodes.git",

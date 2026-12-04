@@ -8,7 +8,7 @@ export type CloudflareAccess = { apiToken: string };
 export type CallOptions = { signal: AbortSignal; timeoutMs: number };
 
 export type CloudflareRequest = {
-  method: "GET" | "POST" | "PUT" | "DELETE";
+  method: "GET" | "POST" | "PATCH" | "DELETE";
   /** Path after /client/v4, for example `/zones`. */
   path: string;
   query?: Record<string, string | number | boolean | undefined>;

@@ -1,8 +1,9 @@
 {
   "name": "@zerodot/woocommerce",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Manage WooCommerce customers, orders, and products, and start a workflow when a coupon, customer, order, or product is created, updated, or deleted. Use it for store sync and order automation.",
   "license": "AGPL-3.0-only",
+  "homepage": "https://github.com/zerodot-io/nodes/tree/main/packages/woocommerce",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/zerodot-io/nodes.git",

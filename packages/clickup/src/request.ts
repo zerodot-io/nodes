@@ -83,7 +83,6 @@ export function buildRequest(config: ClickUpConfig): ClickUpRequest {
         path: `/api/v2/list/${id(config.listId, "listId", op)}`,
       };
     case "list.getAll": {
-      const spaceId = id(config.spaceId, "spaceId", op);
       const folderId = optionalString(config.folderId);
       if (folderId) {
         return {
@@ -93,7 +92,7 @@ export function buildRequest(config: ClickUpConfig): ClickUpRequest {
       }
       return {
         method: "GET",
-        path: `/api/v2/space/${spaceId}/list`,
+        path: `/api/v2/space/${id(config.spaceId, "spaceId", op)}/list`,
       };
     }
     case "space.getAll":

@@ -211,6 +211,21 @@ describe("matrix requests", () => {
     });
   });
 
+  it("rejects a state key without a state event type", () => {
+    assert.throws(
+      () =>
+        buildRequest(
+          matrixConfig.parse({
+            resource: "room",
+            operation: "getState",
+            roomId: "!room:example.com",
+            stateKey: "abc",
+          }),
+        ),
+      /needs "stateEventType" when "stateKey" is set/,
+    );
+  });
+
   it("builds join, leave, and list joined requests", () => {
     assert.deepEqual(
       buildRequest(

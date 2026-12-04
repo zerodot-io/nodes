@@ -426,6 +426,31 @@ describe("airtable network calls", () => {
     assert.equal(calls.length, 1);
   });
 
+  it("uses pageSize and maxRecords when returnAll is true", async () => {
+    const calls = mockFetch([
+      { body: { records: [{ id: "rec1" }, { id: "rec2" }], offset: "itr123" } },
+      { body: { records: [{ id: "rec3" }] } },
+    ]);
+    const result = await run({
+      resource: "record",
+      operation: "list",
+      baseId: "app123",
+      tableIdOrName: "Tasks",
+      returnAll: true,
+      limit: 5000,
+      pageSize: 2,
+      maxRecords: 3,
+    });
+    assert.deepEqual(result, {
+      port: "out",
+      data: { records: [{ id: "rec1" }, { id: "rec2" }, { id: "rec3" }] },
+    });
+    assert.equal(calls.length, 2);
+    assert.equal(urlOf(calls[0]).searchParams.get("pageSize"), "2");
+    assert.equal(urlOf(calls[1]).searchParams.get("pageSize"), "1");
+    assert.equal(urlOf(calls[1]).searchParams.get("maxRecords"), null);
+  });
+
   it("retries on 429 with Retry-After", async () => {
     const calls = mockFetch([
       {

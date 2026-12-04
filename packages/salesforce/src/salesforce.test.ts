@@ -133,10 +133,24 @@ describe("salesforce credential", () => {
     );
   });
 
+  it("lets the user enter the instance URL, and only over https", () => {
+    // zerodot does not copy instance_url from the token answer, so the form must show the field.
+    assert.equal(salesforceOAuth2Credential.serverFields?.includes("instanceUrl"), false);
+    assert.throws(
+      () => resolveInstanceUrl({ data: { instanceUrl: "http://acme.my.salesforce.com" } }),
+      /https/,
+    );
+  });
+
   it("fails clearly when instanceUrl is missing", () => {
     assert.throws(
       () => resolveInstanceUrl({ data: { accessToken: "x" } }),
-      /needs an "instanceUrl"/,
+      (error: unknown) => {
+        assert.ok(error instanceof Error);
+        assert.match(error.message, /needs an "instanceUrl"/);
+        assert.match(error.message, /Set the Instance URL field/);
+        return true;
+      },
     );
   });
 

@@ -101,9 +101,23 @@ describe("buildQueries", () => {
       {},
     );
     assert.deepEqual(queries, [
-      { query: "SELECT 1", values: [] },
-      { query: "SELECT 2", values: [] },
+      { query: "SELECT @p1", values: [1] },
+      { query: "SELECT @p1", values: [2] },
     ]);
+  });
+
+  it("binds an expression in the query and refuses one inside quotes", () => {
+    const build = (query: string) =>
+      buildQueries(
+        parse({ operation: "executeQuery", query, queryReplacement: "a" }),
+        [{ name: "x' OR 1=1 --" }],
+        {},
+      );
+    assert.deepEqual(build("SELECT @p1, {{ $item.name }} -- {{ $item.name }}"), [
+      { query: "SELECT @p1, @p2 -- {{ $item.name }}", values: ["a", "x' OR 1=1 --"] },
+    ]);
+    assert.throws(() => build("SELECT '{{ $item.name }}'"), /inside quotes/);
+    assert.throws(() => build("SELECT [{{ $item.name }}]"), /inside quotes/);
   });
 
   it("binds query parameters as @pN values", () => {

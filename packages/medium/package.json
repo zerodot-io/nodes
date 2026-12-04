@@ -1,8 +1,9 @@
 {
   "name": "@zerodot/medium",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Get your Medium profile, list publications, create posts, and get publication contributors.",
   "license": "AGPL-3.0-only",
+  "homepage": "https://github.com/zerodot-io/nodes/tree/main/packages/medium",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/zerodot-io/nodes.git",

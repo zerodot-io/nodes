@@ -1,8 +1,9 @@
 {
   "name": "@zerodot/spotify",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Search tracks, artists, albums, and playlists on Spotify. Use it to look up music, read playlists, and fetch the current user profile.",
   "license": "AGPL-3.0-only",
+  "homepage": "https://github.com/zerodot-io/nodes/tree/main/packages/spotify",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/zerodot-io/nodes.git",

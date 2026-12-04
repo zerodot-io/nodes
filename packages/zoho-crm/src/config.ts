@@ -116,7 +116,7 @@ export const zohoCrmConfig = z
         }),
         title: "Fields",
         description:
-          "Comma-separated Zoho API field names to return. Required by Zoho for list requests",
+          "Comma-separated Zoho API field names to return. If empty, the node uses the default fields of the module",
       }),
     record: recordFields.default({}).meta({
       ...on({

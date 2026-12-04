@@ -86,19 +86,25 @@ export default defineNode({
       const pageSize = config.returnAll ? 30 : Math.max(1, config.limit);
       const items: unknown[] = [];
       let start = 0;
+      let previous: string | undefined;
 
       while (true) {
         const answer = await callMautic(access, buildListRequest(config, start, pageSize), options);
         const page = extractItems(answer, plural);
+        const total = extractTotal(answer);
+        // Without a total, a repeated page means that Mautic ignores `start`. Stop there.
+        const seen = JSON.stringify(page);
+        if (total === undefined && seen === previous) break;
+        previous = seen;
         items.push(...page);
 
         if (!config.returnAll && items.length >= config.limit) {
           return { port: "out", data: items.slice(0, config.limit) };
         }
 
-        const total = extractTotal(answer, page);
         start += page.length;
-        if (page.length === 0 || start >= total) break;
+        // Without a total, read until Mautic returns an empty page.
+        if (page.length === 0 || (total !== undefined && start >= total)) break;
         if (!config.returnAll) break;
       }
 

@@ -1,8 +1,9 @@
 {
   "name": "@zerodot/gotify",
-  "version": "1.0.0",
-  "description": "Send messages, manage applications, and read clients in Gotify. Use it to publish notifications and inspect your Gotify server.",
+  "version": "1.0.1",
+  "description": "Send, read, and delete messages, and list applications in Gotify. Use it to publish notifications and inspect your Gotify server.",
   "license": "AGPL-3.0-only",
+  "homepage": "https://github.com/zerodot-io/nodes/tree/main/packages/gotify",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/zerodot-io/nodes.git",
@@ -24,7 +25,7 @@
   "zerodot": {
     "sdk": "^1.5",
     "label": "Gotify",
-    "summary": "Messages, applications, and clients in Gotify",
+    "summary": "Messages and applications in Gotify",
     "categories": [
       "communication"
     ]

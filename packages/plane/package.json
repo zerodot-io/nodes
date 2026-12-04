@@ -1,8 +1,9 @@
 {
   "name": "@zerodot/plane",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Create and manage projects and work items in Plane. Use it to work with Plane projects and issues across your workspaces.",
   "license": "AGPL-3.0-only",
+  "homepage": "https://github.com/zerodot-io/nodes/tree/main/packages/plane",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/zerodot-io/nodes.git",

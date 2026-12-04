@@ -22,7 +22,7 @@ function asRowList(value: unknown): RowListResponse {
 export default defineNode({
   type: "baserow.api",
   label: "Baserow",
-  description: "Create and manage rows, tables, and fields in Baserow",
+  description: "Create, read, update, and delete rows in Baserow, and list tables and fields",
   category: "integration",
   app: "Baserow",
   actions: [

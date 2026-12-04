@@ -1,8 +1,9 @@
 {
   "name": "@zerodot/wordpress",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Manage WordPress posts, pages, users, categories, tags, comments, media, plugins, reusable blocks, menus, themes, and settings through the REST API. Use it to publish and sync site content.",
   "license": "AGPL-3.0-only",
+  "homepage": "https://github.com/zerodot-io/nodes/tree/main/packages/wordpress",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/zerodot-io/nodes.git",

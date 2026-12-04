@@ -89,6 +89,10 @@ describe("gotify config", () => {
       ["gotify.credential"],
     );
   });
+
+  it("describes only the operations that exist", () => {
+    assert.doesNotMatch(nodes[0]?.description ?? "", /manage applications|clients/);
+  });
 });
 
 describe("gotify credential", () => {

@@ -26,6 +26,12 @@ const base = {
 };
 
 describe("smtpOptions", () => {
+  it("uses port 587 when Secure is off and no port is set", () => {
+    const options = smtpOptions({ type: "smtp", data: { host: "mail.x.io", secure: "false" } });
+    assert.equal(options.port, 587);
+    assert.equal(options.secure, false);
+  });
+
   it("uses port 465 and SSL by default", () => {
     const options = smtpOptions({ type: "smtp", data: { host: "mail.x.io" } });
     assert.equal(options.port, 465);

@@ -1,8 +1,9 @@
 {
   "name": "@zerodot/contentful",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Read and manage Contentful entries, assets, content types, locales, tags, environments, and webhooks with the Delivery, Preview, and Management APIs, and start a workflow on a content event.",
   "license": "AGPL-3.0-only",
+  "homepage": "https://github.com/zerodot-io/nodes/tree/main/packages/contentful",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/zerodot-io/nodes.git",

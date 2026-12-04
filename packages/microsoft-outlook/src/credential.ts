@@ -6,15 +6,23 @@ import { OUTLOOK_ICON } from "./icon";
 
 const TIMEOUT_MS = 10_000;
 
-/** Microsoft sign-in. `offline_access` gives a refresh token. */
-export const MICROSOFT_OAUTH2: OAuth2Config = {
-  authUrl: "https://login.microsoftonline.com/common/oauth2/v2.0/authorize",
-  tokenUrl: "https://login.microsoftonline.com/common/oauth2/v2.0/token",
-  scopes: GRAPH_SCOPE,
-  authQuery: { response_mode: "query", prompt: "consent" },
-  authentication: "body",
-  pkce: true,
+const tenantOf = (data: Record<string, unknown>): string => {
+  const tenant = typeof data.tenant === "string" ? data.tenant.trim() : "";
+  return tenant || "common";
 };
+
+/** Microsoft sign-in for the tenant in the credential. `offline_access` gives a refresh token. */
+export function outlookOAuth2(data: Record<string, unknown>): OAuth2Config {
+  const tenant = encodeURIComponent(tenantOf(data));
+  return {
+    authUrl: `https://login.microsoftonline.com/${tenant}/oauth2/v2.0/authorize`,
+    tokenUrl: `https://login.microsoftonline.com/${tenant}/oauth2/v2.0/token`,
+    scopes: GRAPH_SCOPE,
+    authQuery: { response_mode: "query", prompt: "consent" },
+    authentication: "body",
+    pkce: true,
+  };
+}
 
 /** Fields that only the server writes, after the user connects the account. */
 const OAUTH2_TOKEN_FIELDS = [
@@ -67,7 +75,7 @@ export const outlookOAuth2Credential: CredentialTypeDefinition = {
   }),
   secretFields: ["clientSecret", "accessToken", "refreshToken"],
   serverFields: [...OAUTH2_TOKEN_FIELDS],
-  oauth2: MICROSOFT_OAUTH2,
+  oauth2: outlookOAuth2,
   icon: "Mail01Icon",
   iconUrl: OUTLOOK_ICON,
   test: check,

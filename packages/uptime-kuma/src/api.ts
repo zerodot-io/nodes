@@ -22,7 +22,13 @@ export function ukAccess(credential: Pick<ResolvedCredential, "type" | "data"> |
   if (typeof baseUrl !== "string" || baseUrl.trim() === "") {
     throw new Error('The credential has no "baseUrl"');
   }
-  const base = baseUrl.trim().replace(/\/+$/, "");
+  // People paste the address of the dashboard or of a status page. Neither is a part of the
+  // base address. Any other path is a sub-path of a proxy, and is kept.
+  const base = baseUrl
+    .trim()
+    .replace(/[?#].*$/, "")
+    .replace(/\/+$/, "")
+    .replace(/\/(?:dashboard(?:\/\d+)?|status\/[^/]+)$/i, "");
   if (!/^https?:\/\//i.test(base)) {
     throw new Error('The "baseUrl" must start with http:// or https://');
   }
@@ -69,7 +75,9 @@ export function ukErrorOf(label: string, status: number, answer: unknown): UKErr
 
 /** The full URL, with query values. Empty values are left out. */
 export function buildUrl(baseUrl: string, path: string, query: UKRequest["query"] = {}): string {
-  const url = new URL(path, baseUrl);
+  const base = baseUrl.endsWith("/") ? baseUrl : `${baseUrl}/`;
+  const relative = path.startsWith("/") ? path.slice(1) : path;
+  const url = new URL(relative, base);
   for (const [key, value] of Object.entries(query)) {
     if (value === undefined || value === "") continue;
     url.searchParams.set(key, String(value));

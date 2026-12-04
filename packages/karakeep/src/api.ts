@@ -117,6 +117,12 @@ export async function callKarakeep(
     try {
       answer = JSON.parse(text);
     } catch {
+      if (response.ok) {
+        throw new KarakeepError(
+          `Karakeep ${request.method} ${request.path} returned a response that is not JSON`,
+          response.status,
+        );
+      }
       answer = null;
     }
   }
@@ -152,7 +158,10 @@ export function readCursorPage<T>(answer: unknown, listKey: string, label: strin
   return { items: items as T[], nextCursor: typeof next === "string" ? next : null };
 }
 
-/** Collect cursor pages until nextCursor is null or the limit is reached. */
+/**
+ * Read cursor pages until nextCursor is null. Without returnAll, stop at the limit. Each request
+ * asks only for the items that are still necessary, so nextCursor skips no item.
+ */
 export async function collectCursorPages<T>(
   access: KarakeepAccess,
   request: KarakeepRequest,
@@ -165,17 +174,17 @@ export async function collectCursorPages<T>(
   const max = options.returnAll ? undefined : options.limit;
 
   for (;;) {
+    const limit = max === undefined ? request.query?.limit : max - items.length;
     const answer = await callKarakeep(
       access,
-      { ...request, query: { ...request.query, cursor } },
+      { ...request, query: { ...request.query, limit, cursor } },
       options,
     );
     const page = readCursorPage<T>(answer, listKey, label);
     items.push(...page.items);
 
-    if (!page.nextCursor) return { items, nextCursor: null };
-    if (max !== undefined && items.length >= max) {
-      return { items: items.slice(0, max), nextCursor: page.nextCursor };
+    if (!page.nextCursor || (max !== undefined && items.length >= max)) {
+      return { items, nextCursor: page.nextCursor };
     }
 
     cursor = page.nextCursor;

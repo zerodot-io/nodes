@@ -14,6 +14,8 @@ export type GiteaRequest = {
   body?: Record<string, unknown>;
 };
 
+const BASE_URL_HINT = "Check that the Base URL ends with /api/v1";
+
 /** The base URL and access token from a credential. */
 export function giteaAccess(
   credential: Pick<ResolvedCredential, "type" | "data"> | null,
@@ -116,12 +118,22 @@ export async function callGitea(
     try {
       answer = JSON.parse(text);
     } catch {
+      if (response.ok) {
+        throw new GiteaError(
+          `Gitea ${request.method} ${request.path} returned a response that is not JSON. ${BASE_URL_HINT}`,
+          response.status,
+        );
+      }
       answer = null;
     }
   }
 
   if (!response.ok) {
-    throw giteaErrorOf(`${request.method} ${request.path}`, response.status, answer);
+    const error = giteaErrorOf(`${request.method} ${request.path}`, response.status, answer);
+    if (response.status === 404 && !access.baseUrl.endsWith("/api/v1")) {
+      throw new GiteaError(`${error.message}. ${BASE_URL_HINT}`, response.status);
+    }
+    throw error;
   }
 
   return answer;

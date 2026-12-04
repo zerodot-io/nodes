@@ -156,6 +156,16 @@ const config = z.object({
 
 const EXTENSION: Record<string, string> = { jpeg: "jpg", png: "png", webp: "webp", avif: "avif" };
 
+/**
+ * The format for Keep. sharp reads AVIF as `heif` with AV1 compression, so that is mapped back to
+ * AVIF. Other HEIF and SVG inputs give undefined, and the output is PNG.
+ */
+function keptFormat(meta: { format?: string; compression?: string }): string | undefined {
+  if (meta.format === "heif") return meta.compression === "av1" ? "avif" : undefined;
+  if (meta.format === "svg") return undefined;
+  return meta.format;
+}
+
 export default defineNode({
   type: "file.edit_image",
   label: "Edit Image",
@@ -217,7 +227,10 @@ export default defineNode({
         break;
       case "crop":
         if (!cfg.width || !cfg.height) throw new Error("Add a width and a height");
-        if (cfg.left + cfg.width > (meta.width ?? 0) || cfg.top + cfg.height > (meta.height ?? 0)) {
+        if (meta.width === undefined || meta.height === undefined) {
+          throw new Error("The image size is unknown, so the crop area cannot be checked");
+        }
+        if (cfg.left + cfg.width > meta.width || cfg.top + cfg.height > meta.height) {
           throw new Error(
             `The crop area is outside the image (${meta.width}x${meta.height} pixels)`,
           );
@@ -242,13 +255,13 @@ export default defineNode({
         if (cfg.format === "keep") throw new Error("Pick a format");
         break;
     }
-    const format = cfg.format === "keep" ? meta.format : cfg.format;
+    const format = cfg.format === "keep" ? keptFormat(meta) : cfg.format;
+    const name = format ?? "png";
     if (format === "jpeg") image = image.jpeg({ quality: cfg.quality });
     else if (format === "webp") image = image.webp({ quality: cfg.quality });
     else if (format === "avif") image = image.avif({ quality: cfg.quality });
-    else if (format === "png") image = image.png();
+    else if (format === undefined || format === "png") image = image.png();
     const bytes = await image.toBuffer();
-    const name = format ?? "png";
     const stem = (file.fileName ?? "image").replace(/\.[^.]+$/, "");
     return {
       port: "out",

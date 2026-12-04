@@ -12,9 +12,9 @@ const need = (value: string | undefined, name: string, operation: string): strin
 const id = (value: string | undefined, name: string, operation: string): string =>
   encodeURIComponent(need(value, name, operation));
 
-/** A bitlink ID is domain/hash and the slash is part of the path. */
+/** A bitlink ID is domain/hash and the slash is part of the path. A scheme such as https:// is removed. */
 const bitlinkId = (value: string | undefined, operation: string): string => {
-  const trimmed = need(value, "bitlink", operation);
+  const trimmed = need(value, "bitlink", operation).replace(/^[a-z][a-z0-9+.-]*:\/\//i, "");
   const parts = trimmed.split("/").filter(Boolean);
   if (parts.length < 2) {
     throw new Error(`Bitly ${operation} needs "bitlink" in domain/hash format`);

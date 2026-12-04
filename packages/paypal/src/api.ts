@@ -194,6 +194,7 @@ async function requestOnce(
   call: PayPalCall,
   options: CallOptions,
   forceToken: boolean,
+  requestId: string | undefined,
 ): Promise<{ response: Response; answer: PayPalAnswer | null }> {
   const token = await getAccessToken(access, options, forceToken);
   const hasBody = call.body !== undefined;
@@ -203,7 +204,7 @@ async function requestOnce(
       authorization: `Bearer ${token}`,
       accept: "application/json",
       ...(hasBody ? { "content-type": "application/json" } : {}),
-      ...(call.requestId && call.method === "POST" ? { "paypal-request-id": randomUUID() } : {}),
+      ...(requestId !== undefined ? { "paypal-request-id": requestId } : {}),
     },
     ...(hasBody ? { body: JSON.stringify(call.body) } : {}),
     redirect: "error",
@@ -219,10 +220,12 @@ export async function callPaypal(
   options: CallOptions,
 ): Promise<Record<string, unknown>> {
   const label = `${call.method} ${call.path}`;
-  let { response, answer } = await requestOnce(access, call, options, false);
+  // One ID for the call. The retry after 401 sends the same ID, so PayPal can match the two.
+  const requestId = call.requestId && call.method === "POST" ? randomUUID() : undefined;
+  let { response, answer } = await requestOnce(access, call, options, false, requestId);
   if (response.status === 401) {
     tokens.delete(tokenKey(access));
-    ({ response, answer } = await requestOnce(access, call, options, true));
+    ({ response, answer } = await requestOnce(access, call, options, true, requestId));
   }
   if (!response.ok) throw paypalErrorOf(label, response.status, answer);
   if (typeof answer === "object" && answer !== null && !Array.isArray(answer)) {

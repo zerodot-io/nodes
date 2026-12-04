@@ -247,6 +247,27 @@ describe("paypal api", () => {
     assert.ok((requestId?.length ?? 0) > 10);
   });
 
+  it("sends the same PayPal-Request-Id on the retry after 401", async () => {
+    const calls = mockFetch([
+      { body: { access_token: "tok_old", expires_in: 3600 } },
+      { status: 401, body: { name: "AUTHENTICATION_FAILURE" } },
+      { body: { access_token: "tok_new", expires_in: 3600 } },
+      { body: { id: "ORDER1" } },
+    ]);
+    const access = paypalAccess(credential);
+
+    await callPaypal(
+      access,
+      { method: "POST", path: "/v2/checkout/orders/ORDER1/capture", requestId: true },
+      options,
+    );
+
+    assert.equal(calls.length, 4);
+    const first = headerOf(calls[1], "paypal-request-id");
+    assert.equal(typeof first, "string");
+    assert.equal(headerOf(calls[3], "paypal-request-id"), first);
+  });
+
   it("formats errors without secrets", async () => {
     mockFetch([
       { body: { access_token: "tok_1", expires_in: 3600 } },

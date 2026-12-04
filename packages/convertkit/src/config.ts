@@ -118,8 +118,12 @@ export const convertkitConfig = z
       .string()
       .optional()
       .meta({
-        ...on({ subscriber: ["create"], tag: ["tagSubscriber"], form: ["addSubscriber"] }),
-        description: "The email address of the subscriber",
+        ...on({
+          subscriber: ["create", "update"],
+          tag: ["tagSubscriber"],
+          form: ["addSubscriber"],
+        }),
+        description: "The email address of the subscriber. Required for Update",
       }),
     firstName: z
       .string()
@@ -270,7 +274,15 @@ export const convertkitConfig = z
       .partial()
       .default({})
       .meta({ showWhen: { resource: ["subscriber"], operation: ["getAll"] }, title: "Filters" }),
-    returnAll: z.boolean().default(false).meta(isList),
+    returnAll: z
+      .boolean()
+      .default(false)
+      .meta({
+        ...isList,
+        title: "Return All",
+        description:
+          "Read every item. The node stops at 5000 items in one run and does not warn when there are more",
+      }),
     limit: z
       .number()
       .int()

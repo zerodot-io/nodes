@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
+import { bindQuery } from "./bind-query";
 import { credentialTypes, nodes } from "./index";
 import { postgresOptions } from "./postgres";
 import { installStatements, listenNames, removeStatements, toListenItem } from "./postgres-listen";
@@ -313,5 +314,21 @@ describe("trigger.postgres_listen", () => {
     assert.equal(definition?.category, "trigger");
     assert.equal(typeof definition?.listen, "function");
     assert.equal(definition?.poll, undefined);
+  });
+});
+
+describe("expressions in Query", () => {
+  const bind = (query: string) => bindQuery(query, ["a"], () => "x' OR 1=1 --", "postgres");
+
+  it("binds the value after the Query Parameters", () => {
+    assert.deepEqual(bind("SELECT $1, {{ v }} -- {{ v }}"), {
+      query: "SELECT $1, $2 -- {{ v }}",
+      values: ["a", "x' OR 1=1 --"],
+    });
+  });
+
+  it("refuses an expression inside quotes or dollar quotes", () => {
+    assert.throws(() => bind("SELECT '{{ v }}'"), /inside quotes/);
+    assert.throws(() => bind("SELECT $$ {{ v }} $$"), /inside quotes/);
   });
 });

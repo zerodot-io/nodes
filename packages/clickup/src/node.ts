@@ -41,6 +41,16 @@ export default defineNode({
     const access = clickupAccess(credential);
     const request = buildRequest(config);
     const data = await callClickUp(access, request, { signal, timeoutMs: config.timeoutMs });
+    if (
+      config.resource === "task" &&
+      config.operation === "getMany" &&
+      config.limit !== undefined
+    ) {
+      // ClickUp has no limit parameter. It returns a page of 100 tasks. Keep the first `limit`.
+      if (data && Array.isArray(data.tasks)) {
+        return { port: "out", data: { ...data, tasks: data.tasks.slice(0, config.limit) } };
+      }
+    }
     return { port: "out", data: data ?? { success: true } };
   },
 });

@@ -1,8 +1,9 @@
 {
   "name": "@zerodot/bluesky",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Create posts, reply, search, and manage your profile on Bluesky. Use it to publish updates, read timelines, and interact with the AT Protocol network.",
   "license": "AGPL-3.0-only",
+  "homepage": "https://github.com/zerodot-io/nodes/tree/main/packages/bluesky",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/zerodot-io/nodes.git",

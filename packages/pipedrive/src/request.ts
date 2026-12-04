@@ -14,6 +14,12 @@ const need = (value: string | number | undefined, name: string, operation: strin
   return trimmed;
 };
 
+/** Pipedrive search returns at most 100 items per request. */
+const searchLimit = (value: number, operation: string): number => {
+  if (value > 100) throw new Error(`Pipedrive ${operation} allows "limit" up to 100`);
+  return value;
+};
+
 /** An ID goes in a path. It is encoded so it cannot change the path. */
 const idPath = (value: string | number | undefined, operation: string): string =>
   encodeURIComponent(need(value, "id", operation));
@@ -165,7 +171,7 @@ export function buildRequest(config: PipedriveConfig): PipedriveRequest {
       return {
         method: "GET",
         path: "/api/v2/deals/search",
-        query: { term: need(config.term, "term", op), limit: config.limit },
+        query: { term: need(config.term, "term", op), limit: searchLimit(config.limit, op) },
       };
 
     case "person.create":
@@ -186,7 +192,7 @@ export function buildRequest(config: PipedriveConfig): PipedriveRequest {
       return {
         method: "GET",
         path: "/api/v2/persons/search",
-        query: { term: need(config.term, "term", op), limit: config.limit },
+        query: { term: need(config.term, "term", op), limit: searchLimit(config.limit, op) },
       };
 
     case "organization.create":
@@ -207,7 +213,7 @@ export function buildRequest(config: PipedriveConfig): PipedriveRequest {
       return {
         method: "GET",
         path: "/api/v2/organizations/search",
-        query: { term: need(config.term, "term", op), limit: config.limit },
+        query: { term: need(config.term, "term", op), limit: searchLimit(config.limit, op) },
       };
 
     case "activity.create":
@@ -258,7 +264,7 @@ export function buildRequest(config: PipedriveConfig): PipedriveRequest {
       return {
         method: "GET",
         path: "/api/v2/leads/search",
-        query: { term: need(config.term, "term", op), limit: config.limit },
+        query: { term: need(config.term, "term", op), limit: searchLimit(config.limit, op) },
       };
   }
 

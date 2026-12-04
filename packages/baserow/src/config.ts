@@ -113,7 +113,8 @@ export const baserowConfig = z
       .meta({
         ...on("row", "list"),
         title: "Size",
-        description: "Number of rows per page (default 100, max 200)",
+        description:
+          "Number of rows per page, up to 200. Empty uses the Baserow default. With Return All, empty uses 200",
       }),
     search: z
       .string()

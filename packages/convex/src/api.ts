@@ -58,7 +58,9 @@ export function normalizeDeploymentUrl(raw: unknown): string {
   if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
     throw new Error('The Convex credential "deploymentUrl" must use http or https');
   }
-  return parsed.toString().replace(/\/+$/, "");
+  // A query or hash is dropped. A pasted trailing `/api` is dropped too: the node adds it.
+  const path = parsed.pathname.replace(/\/+$/, "").replace(/\/api$/, "");
+  return `${parsed.origin}${path}`;
 }
 
 /** The deployment URL and auth settings from a credential. */
@@ -139,7 +141,7 @@ export async function callConvex(
     throw new Error("Convex function path is required");
   }
 
-  const url = new URL(`/api/${kind}`, access.deploymentUrl);
+  const url = `${access.deploymentUrl}/api/${kind}`;
   const headers: Record<string, string> = {
     accept: "application/json",
     "content-type": "application/json",

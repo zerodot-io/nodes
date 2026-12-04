@@ -1,7 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { buildQueries, normalizeValue, queryParameterValues, replaceEmptyStrings } from "./duckdb";
+import {
+  bindQuery,
+  buildQueries,
+  normalizeValue,
+  queryParameterValues,
+  replaceEmptyStrings,
+} from "./duckdb";
 import { credentialTypes, nodes } from "./index";
 
 const parse = (value: Record<string, unknown>) => {
@@ -108,5 +114,108 @@ describe("duckdb node and credential", () => {
       connection.disconnectSync();
       instance.closeSync();
     }
+  });
+});
+
+describe("queryParameterValues blanks", () => {
+  it("drops empty entries between commas before trimming", () => {
+    assert.deepEqual(
+      queryParameterValues("a, , b", () => undefined),
+      ["a", "b"],
+    );
+  });
+});
+
+describe("bindQuery", () => {
+  const scope: Record<string, unknown> = { name: "x' OR '1'='1" };
+  const evaluate = (expression: string) => (expression.includes("name") ? scope.name : undefined);
+
+  it("binds an expression in the query text instead of writing it into the SQL", () => {
+    const bound = bindQuery("SELECT * FROM t WHERE name = {{ $json.name }}", [], evaluate);
+    assert.equal(bound.query, "SELECT * FROM t WHERE name = ?");
+    assert.deepEqual(bound.values, ["x' OR '1'='1"]);
+  });
+
+  it("keeps ? marks and expressions in order", () => {
+    const bound = bindQuery("SELECT ? , {{ $json.name }}, ?", ["a", "b"], evaluate);
+    assert.equal(bound.query, "SELECT ? , ?, ?");
+    assert.deepEqual(bound.values, ["a", "x' OR '1'='1", "b"]);
+  });
+
+  it("gives one mark for each element of an array, and NULL for an empty array", () => {
+    const bound = bindQuery("SELECT * FROM t WHERE id IN ({{ $json.ids }})", [], () => [1, 2]);
+    assert.equal(bound.query, "SELECT * FROM t WHERE id IN (?, ?)");
+    assert.deepEqual(bound.values, [1, 2]);
+    const empty = bindQuery("SELECT {{ $json.ids }}", [], () => []);
+    assert.equal(empty.query, "SELECT NULL");
+    assert.deepEqual(empty.values, []);
+  });
+
+  it("refuses an expression inside quotes", () => {
+    assert.throws(
+      () => bindQuery("SELECT '{{ $json.name }}'", [], evaluate),
+      /cannot be inside quotes/,
+    );
+  });
+
+  it("leaves ? marks inside quotes alone", () => {
+    const bound = bindQuery("SELECT '?' AS q, ? AS v", ["a"], evaluate);
+    assert.equal(bound.query, "SELECT '?' AS q, ? AS v");
+    assert.deepEqual(bound.values, ["a"]);
+  });
+
+  it("keeps extra parameters at the end so DuckDB reports the mismatch", () => {
+    const bound = bindQuery("SELECT 1", ["a"], evaluate);
+    assert.deepEqual(bound.values, ["a"]);
+  });
+});
+
+describe("normalizeValue with DuckDB values", () => {
+  it("turns DuckDB types into JSON-friendly values", async () => {
+    const { DuckDBInstance } = await import("@duckdb/node-api");
+    const instance = await DuckDBInstance.create(":memory:");
+    const connection = await instance.connect();
+    try {
+      const result = await connection.runAndReadAll(
+        "SELECT DATE '2024-01-02' AS d, TIMESTAMP '2024-01-02 03:04:05' AS t, CAST(1.5 AS DECIMAL(5,2)) AS dec, [1, 2] AS l, {'x': 1} AS s, '\\x01'::BLOB AS b, 7::UBIGINT AS big",
+      );
+      const row = normalizeValue(result.getRowObjects()[0]);
+      assert.deepEqual(row, {
+        d: "2024-01-02",
+        t: "2024-01-02 03:04:05",
+        dec: "1.50",
+        l: [1, 2],
+        s: { x: 1 },
+        b: Buffer.from([1]).toString("base64"),
+        big: "7",
+      });
+    } finally {
+      connection.disconnectSync();
+      instance.closeSync();
+    }
+  });
+});
+
+describe("bindQuery lexing", () => {
+  const value = () => "v";
+
+  it("does not count marks or expressions in comments and dollar quotes", () => {
+    const text = "-- why? {{ $json.a }}\n/* a /* ? */ ' */ SELECT $$it's ?$$, E'x\\'?', ?, ";
+    const bound = bindQuery(`${text}{{ $json.a }}`, ["p"], value);
+    assert.equal(bound.query, `${text}?`);
+    assert.deepEqual(bound.values, ["p", "v"]);
+    assert.throws(() => bindQuery("SELECT $$ {{ $json.a }} $$", [], value), /inside quotes/);
+  });
+
+  it("numbers expressions after the parameters when the query uses $1", () => {
+    const bound = bindQuery("SELECT {{ $json.a }}, $1", ["p"], value);
+    assert.equal(bound.query, "SELECT $2, $1");
+    assert.deepEqual(bound.values, ["p", "v"]);
+  });
+
+  it("uses the value as the SQL when the whole query is one expression", () => {
+    const bound = bindQuery("{{ $json.sql }}", [], () => "SELECT 1");
+    assert.deepEqual(bound, { query: "SELECT 1", values: [] });
+    assert.throws(() => bindQuery("{{ $json.sql }}", [], () => undefined), /SQL text/);
   });
 });
