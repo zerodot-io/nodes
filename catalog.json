@@ -68,14 +68,14 @@
       "label": "ActiveCampaign",
       "summary": "Manage contacts, deals, accounts, tags, and lists in ActiveCampaign",
       "description": "Manage contacts, deals, accounts, tags, and lists in ActiveCampaign.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "^1.5",
       "categories": [
         "crm",
         "marketing"
       ],
       "icon": "UserGroupIcon",
-      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwMDRDRkYiLz4KICA8dGV4dCB4PSIzMiIgeT0iMzYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0id2hpdGUiPkFDPC90ZXh0Pgo8L3N2Zz4K",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZwpkYXRhLW1hcms9ImFjdGl2ZWNhbXBhaWduLWEiIHdpZHRoPSIxMDQiIGhlaWdodD0iODIiIHZpZXdCb3g9IjAgMCAxMDQgODIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxwYXRoCmQ9Ik00OC42NTE2IDQwLjg2MDRINTQuMDc4NEM1Ni4yNTMxIDQwLjg2MDQgNTguMzM5MSA0MS43MjM4IDU5Ljg4MDQgNDMuMjYxMUM2MS40MTc3IDQ0Ljc5ODMgNjIuMjgxMSA0Ni44ODQzIDYyLjI4MTEgNDkuMDYzMVY3My41MThDNjIuMjgxMSA3OC4wNDkxIDY1Ljk1MjggODEuNzIwNyA3MC40ODM4IDgxLjcyMDdIOTQuOTM4N0M5OS40Njk4IDgxLjcyMDcgMTAzLjE0MSA3OC4wNDkxIDEwMy4xNDEgNzMuNTE4VjQ5LjA2MzFDMTAzLjE0MSA0NC41MzIgOTkuNDY5OCA0MC44NjA0IDk0LjkzODcgNDAuODYwNEg3MC40ODM4QzY4LjMwOTEgNDAuODYwNCA2Ni4yMjMxIDM5Ljk5NjkgNjQuNjgxOCAzOC40NTk3QzYzLjE0NDUgMzYuOTIyNCA2Mi4yODExIDM0LjgzNjQgNjIuMjgxMSAzMi42NTc2VjguMjAyNzRDNjIuMjgxMSAzLjY3MTY2IDU4LjYwOTQgMCA1NC4wNzg0IDBIMjcuMjg3M0MyMy42ODAyIDAgMjAuMzcxNyAyLjAwMTI2IDE4LjcwMTMgNS4xOTY4MkwzLjk2NjIgMzMuMzU5N0MxLjM5MiAzOC4yOTAyIDAuMDQwMzQ4IDQzLjc2NTQgMC4wMzIyNzg0IDQ5LjMyOTRMMCA3My41MjJDMCA3OC4wNTMxIDMuNjcxNjYgODEuNzI0OCA4LjIwMjc0IDgxLjcyNDhIMzIuNjU3NkMzNy4xODg3IDgxLjcyNDggNDAuODYwNCA3OC4wNTMxIDQwLjg2MDQgNzMuNTIyTDQwLjg5MjcgNDguNjA3MkM0MC44OTY3IDQ0LjMzMDMgNDQuMzcwNiA0MC44NjQ0IDQ4LjY0NzUgNDAuODY0NEw0OC42NTE2IDQwLjg2MDRaIiBmaWxsPSJ1cmwoI3BhaW50MF9saW5lYXJfMjU5OV8yMCkiLz4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudAppZD0icGFpbnQwX2xpbmVhcl8yNTk5XzIwIiB4MT0iMy43OTIyMyIgeTE9IjEyLjY3MzYiIHgyPSIxMDIuMzU0IiB5Mj0iMjIuMjY2NSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgo8c3RvcApzdG9wLWNvbG9yPSIjMTZBQ0UzIi8+CjxzdG9wCm9mZnNldD0iMC40NjE1MzgiIHN0b3AtY29sb3I9IiM2RDVBRkMiLz4KPHN0b3AKb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRkY3MkZDIi8+CjwvbGluZWFyR3JhZGllbnQ+CjwvZGVmcz4KPC9zdmc+",
       "nodes": [
         {
           "type": "activecampaign.api",
@@ -92,7 +92,7 @@
       "label": "AI",
       "summary": "Text, images, audio, and embeddings from many AI providers",
       "description": "Generate text, embeddings, images, and audio with OpenAI, Anthropic, Google Gemini, Mistral, Groq, xAI, DeepSeek, OpenRouter, Ollama, Azure OpenAI, Amazon Bedrock, Google Vertex AI, or any OpenAI-compatible endpoint, in one node. Use it to add AI steps to a workflow.",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "sdk": "^1.2",
       "categories": [
         "ai"
@@ -127,7 +127,7 @@
       "label": "AI Agent",
       "summary": "An AI agent with ports for a chat model, memory, and tools",
       "description": "An AI agent with ports for a chat model, memory, and tools. Chat models of OpenAI, Anthropic, Google Gemini, Mistral, Groq, xAI, DeepSeek, OpenRouter, Ollama, Azure OpenAI, Amazon Bedrock, Google Vertex AI, or any OpenAI-compatible endpoint, memory in zerodot or in a data table, and other workflows, MCP servers, and vector stores as tools. Embedding models, text splitters, a data loader, and a Cohere reranker for vector stores.",
-      "version": "0.5.0",
+      "version": "0.5.1",
       "sdk": "^1.5",
       "categories": [
         "ai"
@@ -328,7 +328,7 @@
       "label": "Airtable",
       "summary": "Create and manage records in Airtable bases",
       "description": "Work with Airtable records. List, get, create, update, and delete records in your bases.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "^1.5",
       "categories": [
         "productivity"
@@ -351,7 +351,7 @@
       "label": "Apify",
       "summary": "Actors, tasks, runs, datasets, records, and run events",
       "description": "Run Apify Actors and tasks, get runs, dataset items, and key-value store records, fetch web pages, and start a workflow when a run of an Actor or task ends. Use it for web scraping and data extraction.",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "sdk": "^1.7",
       "categories": [
         "developer"
@@ -380,7 +380,7 @@
       "label": "Asana",
       "summary": "Create and manage tasks and projects in Asana",
       "description": "Create and manage tasks and projects in Asana.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "^1.5",
       "categories": [
         "productivity"
@@ -402,9 +402,9 @@
     {
       "name": "@zerodot/baserow",
       "label": "Baserow",
-      "summary": "Manage rows and tables in Baserow",
-      "description": "Create and manage rows, tables, and fields in Baserow.",
-      "version": "1.0.0",
+      "summary": "Manage rows, and list tables and fields in Baserow",
+      "description": "Create, read, update, and delete rows in Baserow, and list tables and fields.",
+      "version": "1.0.1",
       "sdk": "^1.5",
       "categories": [
         "database"
@@ -415,7 +415,7 @@
         {
           "type": "baserow.api",
           "label": "Baserow",
-          "description": "Create and manage rows, tables, and fields in Baserow"
+          "description": "Create, read, update, and delete rows in Baserow, and list tables and fields"
         }
       ],
       "credentialTypes": [
@@ -427,7 +427,7 @@
       "label": "beehiiv",
       "summary": "Subscribers, posts, segments, automations, and webhook events",
       "description": "Manage beehiiv subscriptions, posts, segments, custom fields, automations, and tiers, and start a workflow on a subscription or post event. Use it to grow and sync a newsletter audience.",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "sdk": "^1.2",
       "categories": [
         "email",
@@ -456,7 +456,7 @@
       "label": "Bitly",
       "summary": "Create, manage, and measure Bitly short links",
       "description": "Create and manage Bitly short links, list bitlinks by group, and view click summaries.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "^1.5",
       "categories": [
         "marketing"
@@ -479,7 +479,7 @@
       "label": "Bitwarden",
       "summary": "Collections, members, groups, and events in Bitwarden",
       "description": "Manage collections, members, groups, and organization events in Bitwarden. Use it to work with the Bitwarden Public API for organization administration.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "^1.5",
       "categories": [
         "developer"
@@ -502,7 +502,7 @@
       "label": "Bluesky",
       "summary": "Posts, profiles, search, and timelines on Bluesky",
       "description": "Create posts, reply, search, and manage your profile on Bluesky. Use it to publish updates, read timelines, and interact with the AT Protocol network.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "^1.5",
       "categories": [
         "social"
@@ -525,7 +525,7 @@
       "label": "Brevo",
       "summary": "Manage contacts and send transactional emails in Brevo",
       "description": "Manage contacts and send transactional emails in Brevo.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "^1.5",
       "categories": [
         "marketing",
@@ -549,7 +549,7 @@
       "label": "Buffer",
       "summary": "Posts, scheduling, ideas, tags, and channels with Buffer",
       "description": "Create, schedule, edit, and delete posts, manage ideas, tags, notes, and content items, and read channels and metrics in Buffer.",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "sdk": "^1.5",
       "categories": [
         "social",
@@ -573,7 +573,7 @@
       "label": "ClickHouse",
       "summary": "Run queries and explore databases and tables in ClickHouse",
       "description": "Query ClickHouse databases over the HTTP interface. Use it to execute SQL queries and explore databases and tables.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "^1.5",
       "categories": [
         "database"
@@ -596,7 +596,7 @@
       "label": "ClickUp",
       "summary": "Tasks, lists, folders, and spaces in ClickUp",
       "description": "Create and manage tasks, lists, folders, and spaces in ClickUp. Use it to work with ClickUp tasks and organize work across your workspace.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "^1.5",
       "categories": [
         "productivity"
@@ -619,7 +619,7 @@
       "label": "Cloudflare",
       "summary": "Zones and DNS records in Cloudflare",
       "description": "Manage Cloudflare zones and DNS records. Use it to list zones, inspect DNS records, and create, update, or delete records.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "^1.5",
       "categories": [
         "developer"
@@ -642,13 +642,13 @@
       "label": "Cloudinary",
       "summary": "Upload and manage assets in Cloudinary",
       "description": "Upload and manage assets in Cloudinary.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "^1.5",
       "categories": [
         "media"
       ],
       "icon": "CloudUploadIcon",
-      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMzNDQ4QzUiLz4KICA8dGV4dCB4PSIzMiIgeT0iMzYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0id2hpdGUiPkNMRDwvdGV4dD4KPC9zdmc+Cg==",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbDpzcGFjZT0icHJlc2VydmUiIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cGF0aCBkPSJNNDE1LjMgMjA3LjdDMzkyLjggMTM3LjEgMzI3LjUgODkgMjUzLjQgODguNWMtNjIuMi0uNC0xMTkuNSAzMy43LTE0OSA4OC41QzM1LjUgMTg5LjMtMTAuMyAyNTUuMiAyIDMyNC4xYzcuMyA0MC44IDM0LjEgNzUuNSA3MS44IDkyLjhsMy4yIDEuNGguMnYtMzZjLTQ0LjUtMjcuMy01OC40LTg1LjUtMzEuMS0xMzAgMTUuMy0yNSA0MS40LTQxLjQgNzAuNS00NC41bDguOS0uOSAzLjktOGMyMi42LTQ3LjkgNzEtNzguNCAxMjQtNzguMiA2My42LjQgMTE4LjggNDQuMiAxMzMuOCAxMDZsMy4xIDEyLjFINDAzYzQyLjcuOSA3Ni44IDM1LjYgNzcgNzguMyAwIDI5LjktMTcuMyA1NC40LTQ2LjcgNjYuOHYzNC4ybDIuMS0uN2M0Ny4zLTE1LjYgNzYuNi01NCA3Ni42LTEwMC40LS40LTU1LjUtNDEuNy0xMDIuMS05Ni43LTEwOS4zTTE5MS4yIDQxNC4xbDcgN2MuNS42LjUgMS40IDAgMi0uMy4yLS42LjQtLjkuNGgtNTUuNmMtMTQuMSAwLTI1LjQtMTEuNC0yNS40LTI1LjRWMjkwLjJjMC0uOC0uNi0xLjQtMS40LTEuNEgxMDNjLS44IDAtMS40LS42LTEuNC0xLjQgMC0uNC4xLS43LjQtMWw0Ny4yLTQ3LjJjLjUtLjYgMS40LS42IDIgMGw0Ny4xIDQ3LjJjLjUuNi41IDEuNCAwIDItLjMuMi0uNi40LS45LjRoLTEyYy0uOCAwLTEuNC42LTEuNCAxLjR2MTA2Yy0uMiA2LjcgMi41IDEzLjIgNy4yIDE3LjltMTA0LjIgMCA3LjEgN2MuNS42LjUgMS40IDAgMi0uMy4zLS42LjQtMSAuNEgyNDZjLTE0LjEgMC0yNS40LTExLjQtMjUuNC0yNS40di04MC42YzAtLjgtLjYtMS40LTEuNC0xLjRoLTEyYy0uOCAwLTEuNC0uNy0xLjQtMS40IDAtLjQuMS0uNy40LS45bDQ3LjEtNDcuMWMuNS0uNiAxLjQtLjYgMiAwbDQ3LjIgNDdjLjUuNi41IDEuNCAwIDItLjMuMy0uNi40LTEgLjRoLTEyYy0uOCAwLTEuNC43LTEuNCAxLjR2NzguOGMtLjEgNi42IDIuNiAxMy4xIDcuMyAxNy44bTEwNC4zIDAgNyA3Yy41LjYuNSAxLjQgMCAyLS4zLjItLjYuNC0uOS40aC01NS42Yy0xNC4xIDAtMjUuNC0xMS40LTI1LjQtMjUuNHYtNTMuNmMwLS44LS42LTEuNC0xLjQtMS40aC0xMS45Yy0uOCAwLTEuNC0uNi0xLjQtMS40IDAtLjQuMi0uOC40LTFsNDcuMi00Ny4xYy41LS41IDEuNC0uNiAxLjkgMGw0Ny4yIDQ3LjFjLjYuNS42IDEuNC4xIDItLjMuMy0uNi40LTEgLjRoLTEyLjFjLS44IDAtMS40LjYtMS40IDEuNHY1MS43Yy0uMiA2LjcgMi41IDEzLjIgNy4zIDE3LjkiIHN0eWxlPSJmaWxsOiMzNDQ4YzUiLz48L3N2Zz4=",
       "nodes": [
         {
           "type": "cloudinary.asset",
@@ -665,7 +665,7 @@
       "label": "Contentful",
       "summary": "Entries, assets, content types, and webhook events from the Delivery, Preview, and Management APIs",
       "description": "Read and manage Contentful entries, assets, content types, locales, tags, environments, and webhooks with the Delivery, Preview, and Management APIs, and start a workflow on a content event.",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "sdk": "^1.2",
       "categories": [
         "cms"
@@ -694,7 +694,7 @@
       "label": "ConvertKit",
       "summary": "Manage subscribers, tags, forms, and broadcasts in Kit",
       "description": "Manage subscribers, tags, forms, and broadcasts in Kit.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "^1.5",
       "categories": [
         "marketing",
@@ -718,7 +718,7 @@
       "label": "Convex",
       "summary": "Run Convex functions",
       "description": "Run queries, mutations, and actions in Convex.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "^1.5",
       "categories": [
         "database"
@@ -741,7 +741,7 @@
       "label": "Crisp",
       "summary": "Manage conversations, messages, and people in Crisp",
       "description": "Manage conversations, messages, and people in Crisp.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "^1.5",
       "categories": [
         "support"
@@ -764,7 +764,7 @@
       "label": "DataForSEO",
       "summary": "SERP, keywords, backlinks, on-page, labs, business, app, merchant, content, and AI data",
       "description": "Use the DataForSEO API for SERP results, keyword data, backlinks, on-page audits, domain analytics, business data, app data, merchant data, content analysis, content generation, and AI optimization. Use it for SEO research and reports.",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "sdk": "^1.2",
       "categories": [
         "marketing",
@@ -848,7 +848,7 @@
       "label": "Discord",
       "summary": "Bot messages, webhooks, and slash commands",
       "description": "Send, edit, and react to messages, manage channels, members, and roles with a Discord bot, post with a webhook, and start a workflow on a slash command or a button click. Use it to build Discord bots, alerts, and moderation flows.",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "sdk": "^1.2",
       "categories": [
         "communication"
@@ -877,7 +877,7 @@
       "label": "Discourse",
       "summary": "Topics, posts, and users in Discourse",
       "description": "Create and manage topics, posts, and users in Discourse. Use it to work with Discourse discussions through the REST API.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "^1.5",
       "categories": [
         "communication"
@@ -900,7 +900,7 @@
       "label": "Drip",
       "summary": "Manage subscribers, tags, events, campaigns, and workflows in Drip",
       "description": "Manage subscribers, tags, events, campaigns, and workflows in Drip.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "^1.2",
       "categories": [
         "marketing",
@@ -924,7 +924,7 @@
       "label": "Dropbox",
       "summary": "Manage files and folders in Dropbox",
       "description": "Manage files and folders in Dropbox.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "^1.5",
       "categories": [
         "files"
@@ -947,13 +947,13 @@
       "label": "DuckDB",
       "summary": "Queries and rows in DuckDB",
       "description": "Run SQL queries on DuckDB.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "sdk": "^1.5",
       "categories": [
         "database"
       ],
       "icon": "Database01Icon",
-      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiNGRkYwMDAiLz4KICA8dGV4dCB4PSIzMiIgeT0iMzYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzExMTExMSI+RERCPC90ZXh0Pgo8L3N2Zz4K",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjRkZGMDAwIiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+RHVja0RCPC90aXRsZT48cGF0aCBkPSJNMTIgMEM1LjM2MyAwIDAgNS4zNjMgMCAxMnM1LjM2MyAxMiAxMiAxMiAxMi01LjM2MyAxMi0xMlMxOC42MzcgMCAxMiAwek05LjUwMiA3LjAzYTQuOTc0IDQuOTc0IDAgMCAxIDQuOTcgNC45NyA0Ljk3NCA0Ljk3NCAwIDAgMS00Ljk3IDQuOTdBNC45NzQgNC45NzQgMCAwIDEgNC41MzIgMTJhNC45NzQgNC45NzQgMCAwIDEgNC45Ny00Ljk3em02LjU2MyAzLjE4M2gyLjM1MWMuOTggMCAxLjc4Ny43ODIgMS43ODcgMS43NjJzLS44MDcgMS43ODktMS43ODcgMS43ODloLTIuMzUxdi0zLjU1MXoiLz48L3N2Zz4=",
       "nodes": [
         {
           "type": "duckdb.database",
@@ -970,7 +970,7 @@
       "label": "Edit Image",
       "summary": "Resize, crop, rotate, and convert images",
       "description": "Change an image: get its size, resize, crop, rotate, blur, make it gray, or convert it to JPEG, PNG, WebP, or AVIF. Use it to prepare images before you upload or send them.",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "sdk": "^1.1",
       "categories": [
         "media",
@@ -991,7 +991,7 @@
       "label": "Elasticsearch",
       "summary": "Index and search documents in Elasticsearch",
       "description": "Index, search, and manage documents in Elasticsearch.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "^1.5",
       "categories": [
         "database"
@@ -1014,7 +1014,7 @@
       "label": "ElevenLabs",
       "summary": "Generate speech and manage voices in ElevenLabs",
       "description": "Generate speech and manage voices in ElevenLabs.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "^1.5",
       "categories": [
         "ai"
@@ -1037,7 +1037,7 @@
       "label": "Email",
       "summary": "Send email and react to new mail",
       "description": "Send email through an SMTP server, and start a workflow when a new email arrives in an IMAP mailbox. Use it for notifications and reports, or to react to incoming mail.",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "sdk": "^1.1",
       "categories": [
         "email"
@@ -1065,7 +1065,7 @@
       "label": "FeedbackJar",
       "summary": "Posts, comments, votes, and webhook triggers",
       "description": "Manage feedback posts, comments, votes, boards, and tags in FeedbackJar, and start a workflow when a post or comment changes. Use it to move user feedback into your other tools.",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "sdk": "^1.2",
       "categories": [
         "productivity"
@@ -1093,7 +1093,7 @@
       "label": "Firecrawl",
       "summary": "Scrape, crawl, map, and search the web with Firecrawl",
       "description": "Scrape, crawl, map, and search the web with Firecrawl.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "^1.5",
       "categories": [
         "ai",
@@ -1117,7 +1117,7 @@
       "label": "Freshdesk",
       "summary": "Manage tickets, contacts, and companies in Freshdesk",
       "description": "Manage tickets, contacts, and companies in Freshdesk.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "^1.7",
       "categories": [
         "support"
@@ -1140,7 +1140,7 @@
       "label": "Ghost",
       "summary": "Posts, pages, members, newsletters, content, and webhook events",
       "description": "Manage Ghost posts, pages, tags, tiers, newsletters, offers, members, images, and webhooks with the Admin API, read published content with the Content API, and start a workflow on a Ghost webhook event.",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "sdk": "^1.2",
       "categories": [
         "cms",
@@ -1170,7 +1170,7 @@
       "label": "Gitea",
       "summary": "Issues and repositories in Gitea",
       "description": "Work with issues and repositories in Gitea. Use it to create, read, and list issues and repositories on a Gitea instance.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "^1.5",
       "categories": [
         "developer"
@@ -1193,7 +1193,7 @@
       "label": "GitHub",
       "summary": "Issues, repos, files, and webhook triggers",
       "description": "Work with issues, repositories, files, and releases on GitHub, and start a workflow on an event in a repository, such as a push or a new issue. Use it to automate your development work.",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "sdk": "^1.1",
       "categories": [
         "developer"
@@ -1222,7 +1222,7 @@
       "label": "GitLab",
       "summary": "Issues, merge requests, projects, and branches in GitLab",
       "description": "Work with issues, merge requests, projects, and branches in GitLab. Use it to create, read, update, and comment on work items.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "^1.5",
       "categories": [
         "developer"
@@ -1245,7 +1245,7 @@
       "label": "Gmail",
       "summary": "Send, read, and label emails in Gmail",
       "description": "Send, reply to, and draft emails in Gmail. Read, search, label, trash, and delete messages and threads, with attachments as binary data. A trigger starts a run for each new email that matches a query. Connect with Google sign-in or a service account.",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "sdk": "^1.2",
       "categories": [
         "email"
@@ -1274,7 +1274,7 @@
       "label": "Google Analytics",
       "summary": "Get reports and user activity",
       "description": "Get reports and user activity from Google Analytics. Connect with Google sign-in.",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "sdk": "^1.7",
       "categories": [
         "analytics"
@@ -1297,7 +1297,7 @@
       "label": "Google Calendar",
       "summary": "Events, availability, and new-event triggers",
       "description": "Create, read, update, and delete events in Google Calendar. List calendars, quick add an event, check free and busy times, and start a workflow on new or changed events. Connect with Google sign-in or a service account.",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "sdk": "^1.2",
       "categories": [
         "productivity"
@@ -1326,7 +1326,7 @@
       "label": "Google Docs",
       "summary": "Create and edit Google Docs documents",
       "description": "Create and edit Google Docs documents. Get documents, insert text, replace text, and run batch updates.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "^1.5",
       "categories": [
         "productivity"
@@ -1350,7 +1350,7 @@
       "label": "Google Drive",
       "summary": "Find, upload, download, and share files",
       "description": "Find, upload, download, copy, move, delete, and share files and folders in Google Drive. Start a workflow when a file is new or changed. Connect with Google sign-in or a service account.",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "sdk": "^1.2",
       "categories": [
         "files",
@@ -1380,7 +1380,7 @@
       "label": "Google Sheets",
       "summary": "Read and write rows in spreadsheets",
       "description": "Read, append, update, and delete rows in Google Sheets, with a header row that maps each row to an object. Create spreadsheets and tabs, and clear ranges. Connect with Google sign-in or a service account.",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "sdk": "^1.2",
       "categories": [
         "productivity"
@@ -1402,9 +1402,9 @@
     {
       "name": "@zerodot/gotify",
       "label": "Gotify",
-      "summary": "Messages, applications, and clients in Gotify",
-      "description": "Send messages, manage applications, and read clients in Gotify. Use it to publish notifications and inspect your Gotify server.",
-      "version": "1.0.0",
+      "summary": "Messages and applications in Gotify",
+      "description": "Send, read, and delete messages, and list applications in Gotify. Use it to publish notifications and inspect your Gotify server.",
+      "version": "1.0.1",
       "sdk": "^1.5",
       "categories": [
         "communication"
@@ -1415,7 +1415,7 @@
         {
           "type": "gotify.api",
           "label": "Gotify",
-          "description": "Send messages, manage applications, and read clients in Gotify"
+          "description": "Send, read, and delete messages, and list applications in Gotify"
         }
       ],
       "credentialTypes": [
@@ -1427,7 +1427,7 @@
       "label": "Grafana",
       "summary": "Manage dashboards, folders, datasources, and annotations in Grafana",
       "description": "Manage dashboards, folders, datasources, and annotations in Grafana.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "^1.5",
       "categories": [
         "developer",
@@ -1451,7 +1451,7 @@
       "label": "GraphQL",
       "summary": "Execute queries and mutations against GraphQL endpoints",
       "description": "Execute GraphQL queries and mutations against any GraphQL HTTP endpoint. Use it to read or write data from GraphQL APIs with configurable endpoint, auth, variables, and operation name.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "^1.5",
       "categories": [
         "developer"
@@ -1474,7 +1474,7 @@
       "label": "Gupshup",
       "summary": "Send WhatsApp messages and manage templates in Gupshup",
       "description": "Send WhatsApp messages and manage templates in Gupshup.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "^1.5",
       "categories": [
         "communication"
@@ -1497,7 +1497,7 @@
       "label": "Higgsfield",
       "summary": "AI image and video generation",
       "description": "Make images and videos with the Higgsfield API: run any Higgsfield model, wait for the result or check it later, and cancel or delete a request. Use it for AI video, ads, and image steps in a workflow.",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "sdk": "^1.2",
       "categories": [
         "ai",
@@ -1521,7 +1521,7 @@
       "label": "Home Assistant",
       "summary": "States, services, events, and templates in Home Assistant",
       "description": "Control and query Home Assistant. Use it to get states, call services, fire events, and render templates.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "^1.5",
       "categories": [
         "developer"
@@ -1544,7 +1544,7 @@
       "label": "Hootsuite",
       "summary": "Schedule posts, upload media, and manage teams in Hootsuite",
       "description": "Schedule and manage social media posts, upload media, and read profiles, teams, and members in Hootsuite. Use it to automate your social publishing.",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "sdk": "^1.2",
       "categories": [
         "social",
@@ -1568,7 +1568,7 @@
       "label": "HubSpot",
       "summary": "Contacts, companies, deals, tickets, engagements, lists, and app webhook events",
       "description": "Manage HubSpot contacts, companies, deals, tickets, engagements, and contact lists, and start a workflow when a HubSpot app webhook event happens. Use it for CRM sync and sales automation.",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "sdk": "^1.7",
       "categories": [
         "crm",
@@ -1599,7 +1599,7 @@
       "label": "Immich",
       "summary": "Assets, albums, and users in Immich",
       "description": "Manage assets, albums, and users in Immich. Use it to search assets, list albums, and interact with your Immich instance.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "^1.5",
       "categories": [
         "media"
@@ -1622,13 +1622,13 @@
       "label": "Intercom",
       "summary": "Manage contacts, conversations, and notes in Intercom",
       "description": "Manage contacts, conversations, and notes in Intercom.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "^1.5",
       "categories": [
         "support"
       ],
       "icon": "BubbleChatIcon",
-      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxRjhERUQiLz4KICA8dGV4dCB4PSIzMiIgeT0iMzYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0id2hpdGUiPklDPC90ZXh0Pgo8L3N2Zz4K",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjNkFGREVGIiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+SW50ZXJjb208L3RpdGxlPjxwYXRoIGQ9Ik0yMSAwSDNDMS4zNDMgMCAwIDEuMzQzIDAgM3YxOGMwIDEuNjU4IDEuMzQzIDMgMyAzaDE4YzEuNjU4IDAgMy0xLjM0MiAzLTNWM2MwLTEuNjU3LTEuMzQyLTMtMy0zem0tNS44MDEgNC4zOTljMC0uNDQuMzYtLjguODAyLS44LjQ0IDAgLjguMzYuOC44djEwLjY4OGMwIC40NDItLjM2LjgwMS0uOC44MDEtLjQ0MyAwLS44MDItLjM1OS0uODAyLS44MDFWNC4zOTl6TTExLjIgMy45OTRjMC0uNDQuMzU3LS43OTkuOC0uNzk5cy44LjM1OS44Ljc5OXYxMS42MDJjMCAuNDQtLjM1Ny44LS44LjhzLS44LS4zNi0uOC0uOFYzLjk5NHptLTQgLjQwNWMwLS40NC4zNTktLjguNzk5LS44LjQ0MyAwIC44MDIuMzYuODAyLjh2MTAuNjg4YzAgLjQ0Mi0uMzYuODAxLS44MDIuODAxLS40NCAwLS43OTktLjM1OS0uNzk5LS44MDFWNC4zOTl6TTMuMTk5IDZjMC0uNDQyLjM2LS44LjgwMi0uOC40NCAwIC43OTkuMzU4Ljc5OS44djcuMTk1YzAgLjQ0MS0uMzU5LjgtLjc5OS44LS40NDMgMC0uODAyLS4zNi0uODAyLS44VjZ6TTIwLjUyIDE4LjIwMmMtLjEyMy4xMDUtMy4wODYgMi41OTMtOC41MiAyLjU5My01LjQzMyAwLTguMzk3LTIuNDg2LTguNTIxLTIuNTkzLS4zMzUtLjI4OC0uMzc1LS43OTItLjA4Ni0xLjEyOC4yODUtLjMzNC43OS0uMzc1IDEuMTI1LS4wOS4wNDcuMDQxIDIuNjkzIDIuMjExIDcuNDgxIDIuMjExIDQuODQ4IDAgNy40NTYtMi4xODYgNy40NzktMi4yMDcuMzM0LS4yODkuODM5LS4yNSAxLjEyOC4wODYuMjg5LjMzNi4yNS44NC0uMDg2IDEuMTI4em0uMjgxLTUuMDA3YzAgLjQ0MS0uMzYuOC0uODAxLjgtLjQ0MSAwLS44MDEtLjM2LS44MDEtLjhWNmMwLS40NDIuMzYxLS44LjgwMS0uOC40NDEgMCAuODAxLjM1Ny44MDEuOHY3LjE5NXoiLz48L3N2Zz4=",
       "nodes": [
         {
           "type": "intercom.api",
@@ -1645,7 +1645,7 @@
       "label": "Jira",
       "summary": "Manage issues and projects in Jira Cloud",
       "description": "Create and manage issues, projects, comments, and users in Jira Cloud.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "^1.5",
       "categories": [
         "productivity"
@@ -1669,7 +1669,7 @@
       "label": "Karakeep",
       "summary": "Save and organize bookmarks in Karakeep",
       "description": "Save and organize bookmarks in Karakeep.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "^1.5",
       "categories": [
         "productivity"
@@ -1692,7 +1692,7 @@
       "label": "Klaviyo",
       "summary": "Manage profiles, lists, events, and campaigns in Klaviyo",
       "description": "Manage profiles, lists, events, and campaigns in Klaviyo.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "^1.2",
       "categories": [
         "marketing",
@@ -1716,7 +1716,7 @@
       "label": "Linear",
       "summary": "Issues, comments, projects, and webhook triggers",
       "description": "Work with issues, comments, projects, teams, and cycles in Linear, and start a workflow on an event, such as a new issue or comment. Use it to automate your product work.",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "sdk": "^1.1",
       "categories": [
         "productivity",
@@ -1746,7 +1746,7 @@
       "label": "LinkedIn",
       "summary": "Posts and profile on LinkedIn",
       "description": "Create posts, read profile info, and manage content on LinkedIn. Use it to publish updates and fetch the authenticated member profile.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "^1.5",
       "categories": [
         "social"
@@ -1769,7 +1769,7 @@
       "label": "MailCheap",
       "summary": "Newsletters, contacts, segments, automations, and images",
       "description": "Write, schedule, and send newsletters, manage contacts, segments, authors, automations, images, and sender domains, and read campaign reports with MailCheap. Use it to run a newsletter from a workflow.",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "sdk": "^1.2",
       "categories": [
         "email",
@@ -1793,7 +1793,7 @@
       "label": "Mailchimp",
       "summary": "Members, tags, groups, campaigns, and audience events",
       "description": "Manage Mailchimp audience members, tags, groups, and campaigns, and start a workflow when someone subscribes, unsubscribes, changes a profile, or a campaign is sent. Use it for newsletters and list sync.",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "sdk": "^1.2",
       "categories": [
         "email",
@@ -1822,7 +1822,7 @@
       "label": "Mailgun",
       "summary": "Send email and get delivery events",
       "description": "Send emails with Mailgun, with text, HTML, attachments, tags, tracking, templates, and scheduled delivery, and start a workflow on a Mailgun event such as delivered, opened, clicked, or failed. Use it for transactional and bulk email.",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "sdk": "^1.2",
       "categories": [
         "email",
@@ -1851,7 +1851,7 @@
       "label": "Mastodon",
       "summary": "Posts, timelines, search, and interactions on Mastodon",
       "description": "Post statuses, read timelines, search, and manage your Mastodon account. Use it to publish updates, interact with posts, and work with any Mastodon-compatible instance.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "^1.5",
       "categories": [
         "social"
@@ -1874,7 +1874,7 @@
       "label": "Matrix",
       "summary": "Messages and rooms in Matrix",
       "description": "Send messages and manage rooms in Matrix. Use it to send messages, send room events, read room state, and join or leave rooms on a Matrix homeserver.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "^1.5",
       "categories": [
         "communication"
@@ -1897,7 +1897,7 @@
       "label": "Mautic",
       "summary": "Manage contacts, companies, campaigns, emails, and segments in Mautic",
       "description": "Manage contacts, companies, campaigns, emails, and segments in Mautic.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "^1.5",
       "categories": [
         "marketing"
@@ -1920,7 +1920,7 @@
       "label": "MCP Call Tool",
       "summary": "Call tools on an MCP server",
       "description": "Call a tool on an MCP server over Streamable HTTP, and use the result in your workflow. Use it to connect to any service that has an MCP server.",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "sdk": "^1.2",
       "categories": [
         "ai",
@@ -1942,7 +1942,7 @@
       "label": "Medium",
       "summary": "Profile, publications, and posts on Medium",
       "description": "Get your Medium profile, list publications, create posts, and get publication contributors.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "^1.5",
       "categories": [
         "social"
@@ -1965,7 +1965,7 @@
       "label": "Meilisearch",
       "summary": "Search and manage documents in Meilisearch",
       "description": "Search and manage documents in Meilisearch.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "^1.5",
       "categories": [
         "database"
@@ -1988,7 +1988,7 @@
       "label": "Mem0",
       "summary": "Long-term memory for AI agents via Mem0",
       "description": "Add, search, list, update, and delete long-term memories with Mem0, keep persistent AI Agent memory, and give Mem0 tools to an AI Agent. Supports Mem0 Cloud and self-hosted OSS servers.",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "sdk": "^1.5",
       "categories": [
         "ai"
@@ -2016,7 +2016,7 @@
       "label": "Meta",
       "summary": "Publish to Instagram, Facebook Pages, and Threads",
       "description": "Publish reels, photos, carousels, page posts, and threads with the Meta Graph API, check publishing quotas, and start a workflow on Meta webhooks, including Facebook Lead Ads. Use it for Instagram, Facebook Pages, and Threads.",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "sdk": "^1.2",
       "categories": [
         "social",
@@ -2045,7 +2045,7 @@
       "label": "Microsoft Excel",
       "summary": "Read and write Excel workbooks via Microsoft Graph",
       "description": "Read and write data in Microsoft Excel workbooks via Microsoft Graph.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "^1.5",
       "categories": [
         "productivity"
@@ -2068,7 +2068,7 @@
       "label": "Microsoft Outlook",
       "summary": "Send and manage Outlook mail via Microsoft Graph",
       "description": "Send and manage email in Microsoft Outlook via Microsoft Graph.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "^1.5",
       "categories": [
         "email"
@@ -2091,7 +2091,7 @@
       "label": "Microsoft Teams",
       "summary": "Send and read Teams messages via Microsoft Graph",
       "description": "Send and read messages in Microsoft Teams via Microsoft Graph.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "^1.5",
       "categories": [
         "communication"
@@ -2114,7 +2114,7 @@
       "label": "MongoDB",
       "summary": "Documents in MongoDB",
       "description": "Find, insert, update, delete, and aggregate documents in a MongoDB collection. Use it to read and write the data of your app in MongoDB.",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "sdk": "^1.1",
       "categories": [
         "database"
@@ -2137,7 +2137,7 @@
       "label": "MQTT",
       "summary": "Publish and subscribe to MQTT topics",
       "description": "Publish messages to MQTT topics and subscribe to incoming messages. Use it to send MQTT messages and trigger workflows from topic subscriptions.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "^1.4",
       "categories": [
         "communication"
@@ -2165,7 +2165,7 @@
       "label": "MSSQL",
       "summary": "Queries on Microsoft SQL Server",
       "description": "Run SQL queries on a Microsoft SQL Server database.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "sdk": "^1.5",
       "categories": [
         "database"
@@ -2188,7 +2188,7 @@
       "label": "MySQL",
       "summary": "Queries and rows in MySQL",
       "description": "Run SQL queries on a MySQL database, or insert, update, select, and delete rows. Use it to read and write the data of your app in MySQL.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "sdk": "^1.1",
       "categories": [
         "database"
@@ -2211,7 +2211,7 @@
       "label": "Nextcloud",
       "summary": "Files, folders, shares, trashbin, users, and groups in Nextcloud",
       "description": "Manage files, folders, shares, trashbin items, users, and groups in Nextcloud (self-hosted or managed) via WebDAV and OCS APIs. Start a workflow when files change.",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "sdk": "^1.7",
       "categories": [
         "files",
@@ -2241,7 +2241,7 @@
       "label": "Notion",
       "summary": "Search, pages, databases, and blocks",
       "description": "Search a Notion workspace. Read and write pages, databases, and blocks. Use it to keep notes, tasks, and records the same in other tools.",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "sdk": "^1.2",
       "categories": [
         "productivity"
@@ -2269,7 +2269,7 @@
       "label": "ntfy",
       "summary": "Publish and read notifications in ntfy topics",
       "description": "Publish notifications and read messages from ntfy topics. Use it to send push notifications and fetch cached topic messages.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "^1.5",
       "categories": [
         "communication"
@@ -2292,7 +2292,7 @@
       "label": "OneDrive",
       "summary": "Manage files and folders in OneDrive",
       "description": "Manage files and folders in OneDrive via Microsoft Graph.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "^1.5",
       "categories": [
         "files"
@@ -2315,7 +2315,7 @@
       "label": "OpenWeather",
       "summary": "Current weather, forecasts, and geocoding",
       "description": "Get current weather, forecasts, and geocoding from OpenWeather. Use it to look up weather by city, coordinates, or zip code.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "^1.5",
       "categories": [
         "developer"
@@ -2338,7 +2338,7 @@
       "label": "PayPal",
       "summary": "Create orders, invoices, and payouts in PayPal",
       "description": "Create orders, invoices, and payouts in PayPal.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "^1.5",
       "categories": [
         "commerce"
@@ -2361,7 +2361,7 @@
       "label": "PDF",
       "summary": "Create, read, merge, split, and rotate PDF files",
       "description": "Work with PDF files: create a file from text, read the text and page count, merge files, pick pages, split a file, and rotate pages. Use it to prepare or read documents in a workflow.",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "sdk": "^1.1",
       "categories": [
         "files"
@@ -2382,7 +2382,7 @@
       "label": "Penpot",
       "summary": "Manage teams, projects, and files in Penpot",
       "description": "Manage teams, projects, and files in Penpot.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "^1.5",
       "categories": [
         "productivity"
@@ -2405,7 +2405,7 @@
       "label": "Pi-hole",
       "summary": "Stats, blocking, and recent queries in Pi-hole",
       "description": "Monitor and control Pi-hole. Get stats, check blocking status, enable or disable blocking, and inspect recent queries.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "^1.5",
       "categories": [
         "developer"
@@ -2428,7 +2428,7 @@
       "label": "Pinterest",
       "summary": "Pins, boards, and profile on Pinterest",
       "description": "Create pins, manage boards, and read profile data on Pinterest. Use it to publish pins, list boards, and fetch account information.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "^1.5",
       "categories": [
         "social"
@@ -2451,7 +2451,7 @@
       "label": "Pipedrive",
       "summary": "Manage deals and contacts in Pipedrive",
       "description": "Manage deals, persons, organizations, activities, notes, and leads in Pipedrive.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "^1.5",
       "categories": [
         "crm"
@@ -2474,7 +2474,7 @@
       "label": "Plane",
       "summary": "Projects and work items in Plane",
       "description": "Create and manage projects and work items in Plane. Use it to work with Plane projects and issues across your workspaces.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "^1.5",
       "categories": [
         "productivity"
@@ -2497,7 +2497,7 @@
       "label": "Plausible",
       "summary": "Stats, events, sites, goals, and guests",
       "description": "Query site stats, record events, and manage sites, goals, custom properties, shared links, and guests with Plausible Analytics. Use it for cloud or self-hosted Plausible.",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "sdk": "^1.2",
       "categories": [
         "analytics"
@@ -2520,7 +2520,7 @@
       "label": "Post Bridge",
       "summary": "Publish and schedule social media posts with Post Bridge",
       "description": "Publish and schedule social media posts, upload media, manage social accounts, and read post results and analytics with Post Bridge.",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "sdk": "^1.5",
       "categories": [
         "social"
@@ -2543,7 +2543,7 @@
       "label": "Postgres",
       "summary": "Queries, rows, and change triggers for Postgres",
       "description": "Run SQL queries on a Postgres database, or insert, update, select, and delete rows. Start a workflow when a new row appears or when Postgres sends a notification. Keep AI Agent memory, and store and search vectors with pgvector.",
-      "version": "1.4.0",
+      "version": "1.5.0",
       "sdk": "^1.5",
       "categories": [
         "database"
@@ -2586,7 +2586,7 @@
       "label": "PostHog",
       "summary": "Events, persons, feature flags, insights, experiments, and surveys",
       "description": "Capture events, identify users, evaluate feature flags, run HogQL queries, and manage persons, cohorts, insights, dashboards, experiments, surveys, and groups with PostHog.",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "sdk": "^1.2",
       "categories": [
         "analytics",
@@ -2610,7 +2610,7 @@
       "label": "Postiz",
       "summary": "Schedule and publish social media posts with Postiz",
       "description": "Create, schedule, list, and delete social media posts, manage channels, upload media, read analytics, and make AI videos and clips with the Postiz Public API.",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "sdk": "^1.5",
       "categories": [
         "social"
@@ -2633,7 +2633,7 @@
       "label": "Pushover",
       "summary": "Send push notifications with Pushover",
       "description": "Send push notifications with Pushover.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "^1.5",
       "categories": [
         "communication"
@@ -2656,7 +2656,7 @@
       "label": "Razorpay",
       "summary": "Manage payments and invoices in Razorpay",
       "description": "Manage payments, orders, refunds, customers, and invoices in Razorpay.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "^1.5",
       "categories": [
         "commerce"
@@ -2679,7 +2679,7 @@
       "label": "Reddit",
       "summary": "Posts, search, subreddits, and profiles on Reddit",
       "description": "Create posts, search content, and read subreddits and profiles on Reddit. Use it to publish posts, find discussions, and fetch Reddit data.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "^1.5",
       "categories": [
         "social"
@@ -2702,7 +2702,7 @@
       "label": "Redis",
       "summary": "Keys, lists, and messages in Redis",
       "description": "Work with a Redis database: get, set, and delete keys, use lists and counters, and publish messages. Start a workflow when a message arrives on a channel. Use it for caches, counters, and simple queues.",
-      "version": "1.3.0",
+      "version": "1.3.1",
       "sdk": "^1.4",
       "categories": [
         "database"
@@ -2735,7 +2735,7 @@
       "label": "S3",
       "summary": "Files and buckets in S3 and compatible storage",
       "description": "Manage buckets and files in Amazon S3 or in an S3-compatible service such as MinIO or Cloudflare R2: upload, download, list, and delete objects, and make signed links. Use it to store and share files.",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "sdk": "^1.1",
       "categories": [
         "files"
@@ -2758,7 +2758,7 @@
       "label": "Salesforce",
       "summary": "Create and manage records in Salesforce",
       "description": "Create and manage records in Salesforce.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "^1.5",
       "categories": [
         "crm"
@@ -2781,7 +2781,7 @@
       "label": "SendGrid",
       "summary": "Send email and manage SendGrid marketing resources",
       "description": "Send emails and manage contacts, lists, templates, and stats in SendGrid.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "^1.5",
       "categories": [
         "email"
@@ -2804,7 +2804,7 @@
       "label": "Sendy",
       "summary": "Subscribers and campaigns in Sendy",
       "description": "Subscribe and manage Sendy subscribers, check subscription status and active subscriber counts, and create campaigns through a self-hosted Sendy installation.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "^1.5",
       "categories": [
         "email"
@@ -2827,7 +2827,7 @@
       "label": "Sentry",
       "summary": "Issues, projects, and organizations in Sentry",
       "description": "Work with issues, projects, and organizations in Sentry. Use it to list, inspect, update, or resolve issues and explore projects.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "^1.5",
       "categories": [
         "developer"
@@ -2850,7 +2850,7 @@
       "label": "Shopify",
       "summary": "Orders, products, and store events",
       "description": "Manage Shopify orders and products, and start a workflow when a store event happens, such as a new order or a product update. Use it for store sync and order automation.",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "sdk": "^1.7",
       "categories": [
         "commerce"
@@ -2880,7 +2880,7 @@
       "label": "SigNoz",
       "summary": "Dashboards, alert rules, and telemetry queries in SigNoz",
       "description": "Query dashboards, alert rules, and telemetry in SigNoz. Use it to inspect SigNoz dashboards and rules, or run logs, metrics, and traces queries.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "^1.5",
       "categories": [
         "developer"
@@ -2903,7 +2903,7 @@
       "label": "Simple Analytics",
       "summary": "Stats, events, raw data export, and websites",
       "description": "Read page view stats and events, export raw data points, and list or add websites with Simple Analytics. Use it for privacy friendly web analytics in a workflow.",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "sdk": "^1.2",
       "categories": [
         "analytics"
@@ -2926,7 +2926,7 @@
       "label": "Slack",
       "summary": "Messages, channels, files, and Slack events",
       "description": "Send and change messages, manage channels, find users, add reactions, and upload files with a Slack bot, and start a workflow on a Slack event, such as a new message or a mention. Use it for team notifications and chat bots.",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "sdk": "^1.2",
       "categories": [
         "communication"
@@ -2954,7 +2954,7 @@
       "label": "Spotify",
       "summary": "Tracks, artists, albums, playlists, and search on Spotify",
       "description": "Search tracks, artists, albums, and playlists on Spotify. Use it to look up music, read playlists, and fetch the current user profile.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "^1.5",
       "categories": [
         "media"
@@ -2977,7 +2977,7 @@
       "label": "Spreadsheet File",
       "summary": "Read and write CSV and XLSX files",
       "description": "Read and write spreadsheet files: turn a CSV or XLSX file into rows, turn rows into a CSV or XLSX file, convert between the two formats, and list the sheets of a workbook. Use it to move table data in a workflow.",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "sdk": "^1.1",
       "categories": [
         "files"
@@ -2998,7 +2998,7 @@
       "label": "SQL",
       "summary": "Run parameterized SQL queries on Postgres or MySQL",
       "description": "Run parameterized SQL queries against Postgres or MySQL databases from a single generic SQL node.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "sdk": "^1.5",
       "categories": [
         "database"
@@ -3021,7 +3021,7 @@
       "label": "SSH, FTP and SFTP",
       "summary": "Remote commands and file transfer",
       "description": "Run commands on a server over SSH, and list, download, upload, rename, and delete files over FTP and SFTP. Use it to manage servers and to move files.",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "sdk": "^1.1",
       "categories": [
         "developer",
@@ -3055,7 +3055,7 @@
       "label": "Strapi",
       "summary": "Entries, single types, media, users, auth, and webhook events",
       "description": "Manage Strapi entries, single types, media, users, roles, and authentication, and start a workflow on a Strapi webhook event. Use it to read and write the content of a headless CMS.",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "sdk": "^1.2",
       "categories": [
         "cms"
@@ -3084,7 +3084,7 @@
       "label": "Strava",
       "summary": "Activities, athletes, and clubs on Strava",
       "description": "Track activities, athletes, and clubs on Strava. Use it to list activities, get activity details, and read athlete profiles.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "^1.5",
       "categories": [
         "social"
@@ -3107,7 +3107,7 @@
       "label": "Stripe",
       "summary": "Customers, payments, subscriptions, and events",
       "description": "Manage customers, payments, invoices, subscriptions, refunds, and coupons with Stripe. Start a workflow when Stripe sends an event. Use it for billing and payment automation.",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "sdk": "^1.2",
       "categories": [
         "commerce"
@@ -3135,13 +3135,13 @@
       "label": "Substack",
       "summary": "Read publication metadata and posts from Substack",
       "description": "Read publication metadata and posts from Substack via RSS.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "^1.5",
       "categories": [
         "marketing"
       ],
       "icon": "News01Icon",
-      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiNGRjY3MTkiLz4KICA8dGV4dCB4PSIzMiIgeT0iMzYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0id2hpdGUiPlNTPC90ZXh0Pgo8L3N2Zz4K",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjRkY2NzE5IiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+U3Vic3RhY2s8L3RpdGxlPjxwYXRoIGQ9Ik0yMi41MzkgOC4yNDJIMS40NlY1LjQwNmgyMS4wOHYyLjgzNnpNMS40NiAxMC44MTJWMjRMMTIgMTguMTEgMjIuNTQgMjRWMTAuODEySDEuNDZ6TTIyLjU0IDBIMS40NnYyLjgzNmgyMS4wOFYweiIvPjwvc3ZnPg==",
       "nodes": [
         {
           "type": "substack.api",
@@ -3156,7 +3156,7 @@
       "label": "Supabase",
       "summary": "Query and manage rows in Supabase tables",
       "description": "Query and manage rows in Supabase tables. Use it to read, create, update, and delete data through the Supabase REST API.",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "sdk": "^1.5",
       "categories": [
         "database"
@@ -3179,7 +3179,7 @@
       "label": "Supermemory",
       "summary": "Long-term memory, profiles, and search with Supermemory",
       "description": "Add documents, search memories and chunks, fetch user profiles, forget memories, keep persistent AI Agent memory, and give Supermemory tools to an AI Agent.",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "sdk": "^1.5",
       "categories": [
         "ai"
@@ -3207,7 +3207,7 @@
       "label": "Syncthing",
       "summary": "System status, folders, devices, and rescans in Syncthing",
       "description": "Monitor and manage Syncthing. Use it to check system status, inspect folders and devices, and trigger folder rescans.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "^1.5",
       "categories": [
         "files"
@@ -3230,7 +3230,7 @@
       "label": "Tailscale",
       "summary": "Devices and DNS settings in Tailscale",
       "description": "List and manage devices and DNS settings in a Tailscale tailnet. Use it to inspect devices, authorize or remove devices, and read DNS nameservers.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "^1.5",
       "categories": [
         "developer"
@@ -3253,13 +3253,13 @@
       "label": "Technitium DNS",
       "summary": "Zones and DNS records in Technitium DNS Server",
       "description": "Manage zones and DNS records in Technitium DNS Server. Use it to list, create, and delete zones, inspect zone options, and work with DNS records.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "^1.5",
       "categories": [
         "developer"
       ],
       "icon": "Dns01Icon",
-      "iconUrl": "data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiIHN0YW5kYWxvbmU9Im5vIj8+CjwhLS0gQ3JlYXRlZCB3aXRoIElua3NjYXBlIChodHRwOi8vd3d3Lmlua3NjYXBlLm9yZy8pIC0tPgoKPHN2ZwogICB2ZXJzaW9uPSIxLjEiCiAgIGlkPSJzdmcxIgogICB3aWR0aD0iMjAwIgogICBoZWlnaHQ9IjIwMCIKICAgdmlld0JveD0iMCAwIDIwMCAyMDAiCiAgIHNvZGlwb2RpOmRvY25hbWU9InRlY2huaXRpdW0ucG5nIgogICB4bWxuczppbmtzY2FwZT0iaHR0cDovL3d3dy5pbmtzY2FwZS5vcmcvbmFtZXNwYWNlcy9pbmtzY2FwZSIKICAgeG1sbnM6c29kaXBvZGk9Imh0dHA6Ly9zb2RpcG9kaS5zb3VyY2Vmb3JnZS5uZXQvRFREL3NvZGlwb2RpLTAuZHRkIgogICB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIKICAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogICB4bWxuczpzdmc9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8ZGVmcwogICAgIGlkPSJkZWZzMSIgLz4KICA8c29kaXBvZGk6bmFtZWR2aWV3CiAgICAgaWQ9Im5hbWVkdmlldzEiCiAgICAgcGFnZWNvbG9yPSIjZmZmZmZmIgogICAgIGJvcmRlcmNvbG9yPSIjMDAwMDAwIgogICAgIGJvcmRlcm9wYWNpdHk9IjAuMjUiCiAgICAgaW5rc2NhcGU6c2hvd3BhZ2VzaGFkb3c9IjIiCiAgICAgaW5rc2NhcGU6cGFnZW9wYWNpdHk9IjAuMCIKICAgICBpbmtzY2FwZTpwYWdlY2hlY2tlcmJvYXJkPSIwIgogICAgIGlua3NjYXBlOmRlc2tjb2xvcj0iI2QxZDFkMSIgLz4KICA8ZwogICAgIGlua3NjYXBlOmdyb3VwbW9kZT0ibGF5ZXIiCiAgICAgaW5rc2NhcGU6bGFiZWw9IkltYWdlIgogICAgIGlkPSJnMSI+CiAgICA8aW1hZ2UKICAgICAgIHdpZHRoPSIyMDAiCiAgICAgICBoZWlnaHQ9IjIwMCIKICAgICAgIHByZXNlcnZlQXNwZWN0UmF0aW89Im5vbmUiCiAgICAgICB4bGluazpocmVmPSJkYXRhOmltYWdlL3BuZztiYXNlNjQsaVZCT1J3MEtHZ29BQUFBTlNVaEVVZ0FBQU1nQUFBRElBZ01BQUFEUU5rWU5BQUFBREZCTVZFVm1tZitNc3YreXpQLy8vLytTUXhsTiYjMTA7QUFBQXNrbEVRVlI0QWUzV2dRWERVQkNIOFZNVUNicEhsK2crbWFJamRJUUNtb09Pa0ZVNlFnQlU1ZXFrbnBiak5JUW52Zy93bmgvQSYjMTA7M3duVldxZDVWNUc5ZXIxNGcrV05JcTE1VTMwRUFvRkF5dlRkNThkNCtncjU2V0RlUytJZ2tNVmtNTy94UlhZV0I0RkFJTnNsY1MwRSYjMTA7c2c0NUJsZGZRazdtalJBSUJBS0JMQ1dOZXJjL1NHa1ZBb0dFblRkTklCQUlKRjNMRWdTeW1EUWFOUDgrOVZNZjNKWkpFd1FDZ2RSSCYjMTA7T3ZVdVBuMTV2VlFhdlFHSXpWbk5NeE82NFFBQUFBQkpSVTVFcmtKZ2dnPT0mIzEwOyIKICAgICAgIGlkPSJpbWFnZTEiIC8+CiAgPC9nPgo8L3N2Zz4K",
+      "iconUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbDpzcGFjZT0icHJlc2VydmUiIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cGF0aCBkPSJNNTEyIDUxMkgwVjBoNTEyek0xMTguMSA4NS44djIxMS43SDE4MlY4NS43aDIxMS42VjIyLjNIMjIuM3Y2My41em05NiA5Ni4zaDIxMi4xdjIxMS42aDYzLjRWMjIuMmgtNjMuOHY5NkgyMTQuMmMtLjEgMjEuMy0uMSA0Mi4xLS4xIDYzLjltLTE5MS44LTY0djM3MS42SDg2di05NS44aDIxMS42di02NC4xSDg1LjdWMTE4LjF6bTk1LjggMzcxLjVoMzcxLjV2LTYzLjdoLTk1LjhWMjE0LjJoLTY0LjF2MjEySDExOC4xeiIgc3R5bGU9ImZpbGw6IzY2OThmZSIvPjxwYXRoIGQ9Ik0xMTguMSA4NS44SDIyLjNWMjIuM2gzNzEuM3Y2My40SDE4MnYyMTEuOGgtNjMuOXptOTYgOTYuM3YtNjMuOWgyMTEuNnYtOTZoNjMuOHYzNzEuNWgtNjMuNFYxODIuMXptLTE5MS44LTY0aDYzLjN2MjExLjdoMjExLjl2NjQuMUg4NS45djk1LjhIMjIuMmMuMS0xMjMuNy4xLTI0Ny40LjEtMzcxLjZtOTUuOCAzNzEuNXYtNjMuNGgyMTEuNnYtMjEyaDY0LjF2MjExLjdoOTUuOHY2My43eiIgc3R5bGU9ImZpbGw6I2ZlZmVmZSIvPjwvc3ZnPg==",
       "nodes": [
         {
           "type": "technitium_dns.api",
@@ -3276,7 +3276,7 @@
       "label": "Telegram",
       "summary": "Send messages and react to bot updates",
       "description": "Send messages and files with a Telegram bot, and start a workflow when the bot gets a message or other update. Use it to build chat bots and notifications.",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "sdk": "^1.2",
       "categories": [
         "communication"
@@ -3304,7 +3304,7 @@
       "label": "Todoist",
       "summary": "Manage tasks and projects in Todoist",
       "description": "Create and manage tasks, projects, sections, labels, and comments in Todoist.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "^1.5",
       "categories": [
         "productivity"
@@ -3327,7 +3327,7 @@
       "label": "Trello",
       "summary": "Cards, lists, and boards in Trello",
       "description": "Create and manage cards, lists, and boards in Trello. Use it to work with Trello cards and organize work across boards.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "^1.5",
       "categories": [
         "productivity"
@@ -3350,7 +3350,7 @@
       "label": "Twilio",
       "summary": "SMS, WhatsApp, calls, lookups, and message events",
       "description": "Send and read SMS, MMS, and WhatsApp messages, make and read phone calls, and look up phone numbers with Twilio, and start a workflow on an incoming message or a status update. Use it for alerts, verification, and customer messages.",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "sdk": "^1.2",
       "categories": [
         "communication"
@@ -3378,7 +3378,7 @@
       "label": "Umami",
       "summary": "Website stats, events, sessions, reports, teams, and event sending",
       "description": "Read website analytics, manage websites, teams, goals, funnels, links, and pixels, and send events with Umami Cloud or a self-hosted Umami server. Use it to feed analytics into a workflow.",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "sdk": "^1.2",
       "categories": [
         "analytics"
@@ -3399,9 +3399,9 @@
     {
       "name": "@zerodot/uptime-kuma",
       "label": "Uptime Kuma",
-      "summary": "Monitors, status, and notifications in Uptime Kuma",
-      "description": "Manage monitors, notifications, and status pages in Uptime Kuma. Use it to list monitors, read status, and work with your Uptime Kuma instance.",
-      "version": "1.0.0",
+      "summary": "Public status pages and Push monitor heartbeats in Uptime Kuma",
+      "description": "Read public status pages and send Push monitor heartbeats in Uptime Kuma.",
+      "version": "1.0.1",
       "sdk": "^1.5",
       "categories": [
         "developer"
@@ -3424,7 +3424,7 @@
       "label": "WhatsApp",
       "summary": "Send WhatsApp messages and react to webhook events",
       "description": "Send WhatsApp messages and templates, upload and manage media with the WhatsApp Business Cloud API, wait for a reply, and start a workflow on WhatsApp webhook events.",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "sdk": "^1.7",
       "categories": [
         "communication"
@@ -3453,7 +3453,7 @@
       "label": "WooCommerce",
       "summary": "Customers, orders, products, and store events",
       "description": "Manage WooCommerce customers, orders, and products, and start a workflow when a coupon, customer, order, or product is created, updated, or deleted. Use it for store sync and order automation.",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "sdk": "^1.7",
       "categories": [
         "commerce"
@@ -3481,7 +3481,7 @@
       "label": "WordPress",
       "summary": "Posts, pages, users, terms, comments, media, plugins, and settings",
       "description": "Manage WordPress posts, pages, users, categories, tags, comments, media, plugins, reusable blocks, menus, themes, and settings through the REST API. Use it to publish and sync site content.",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "sdk": "^1.2",
       "categories": [
         "cms"
@@ -3504,7 +3504,7 @@
       "label": "X",
       "summary": "Posts, search, users, and timelines on X",
       "description": "Post, search, and manage content on X (formerly Twitter). Use it to publish posts, read timelines, search posts, and interact with users.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "^1.5",
       "categories": [
         "social"
@@ -3527,7 +3527,7 @@
       "label": "YOURLS",
       "summary": "Shorten URLs and read statistics in YOURLS",
       "description": "Shorten URLs, expand short links, and read link or database statistics in YOURLS. Use it to work with your self-hosted YOURLS URL shortener.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "^1.5",
       "categories": [
         "marketing"
@@ -3549,8 +3549,8 @@
       "name": "@zerodot/youtube",
       "label": "YouTube",
       "summary": "Videos, channels, search, and playlists on YouTube",
-      "description": "Search videos, read channel and video details, and manage playlists on YouTube. Use it to find videos, inspect channels, and work with the YouTube Data API.",
-      "version": "1.0.0",
+      "description": "Search videos, read channel and video details, and read playlists on YouTube. Use it to find videos, inspect channels, and work with the YouTube Data API.",
+      "version": "1.0.1",
       "sdk": "^1.5",
       "categories": [
         "social"
@@ -3561,7 +3561,7 @@
         {
           "type": "youtube.api",
           "label": "YouTube",
-          "description": "Search videos, read channel and video details, and manage playlists on YouTube"
+          "description": "Search videos, read channel and video details, and read playlists on YouTube"
         }
       ],
       "credentialTypes": [
@@ -3573,7 +3573,7 @@
       "label": "Zendesk",
       "summary": "Manage tickets, users, and organizations in Zendesk",
       "description": "Create and manage tickets, users, and organizations in Zendesk.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "^1.5",
       "categories": [
         "support"
@@ -3596,7 +3596,7 @@
       "label": "Zoho CRM",
       "summary": "Manage leads, contacts, accounts, and deals in Zoho CRM",
       "description": "Manage leads, contacts, accounts, and deals in Zoho CRM.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "sdk": "^1.7",
       "categories": [
         "crm"
