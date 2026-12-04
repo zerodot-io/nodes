@@ -117,10 +117,10 @@ export const freshdeskConfig = z
       .string()
       .optional()
       .meta({
-        showWhen: { resource: ["ticket"], operation: ["create"] },
+        ...on({ ticket: ["create", "update"] }),
         title: "Subject",
         description: "Subject of the ticket",
-        requiredWhenShown: true,
+        requiredWhen: { resource: ["ticket"], operation: ["create"] },
       }),
     description: z
       .string()
@@ -136,7 +136,7 @@ export const freshdeskConfig = z
       .meta({
         ...on({ ticket: ["create", "update"], contact: ["create", "update"] }),
         title: "Email",
-        description: "Email address. For ticket create, provide email or requester ID",
+        description: "Email address of the ticket requester or the contact",
       }),
     requesterId: z
       .number()

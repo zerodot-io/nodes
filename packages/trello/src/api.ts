@@ -72,15 +72,14 @@ export function trelloErrorOf(label: string, status: number, answer: unknown): T
   return new TrelloError(parts.join(". "), status);
 }
 
-/** The full URL, with auth and query values. Empty values are left out. */
-export function buildUrl(
-  access: TrelloAccess,
-  path: string,
-  query: TrelloRequest["query"] = {},
-): string {
+/** The Authorization header with the API key and token. Trello documents this form. */
+export function authorizationOf(access: TrelloAccess): string {
+  return `OAuth oauth_consumer_key="${access.apiKey}", oauth_token="${access.apiToken}"`;
+}
+
+/** The full URL with the query values. Empty values are left out. The auth is in the header. */
+export function buildUrl(path: string, query: TrelloRequest["query"] = {}): string {
   const url = new URL(path, TRELLO_BASE);
-  url.searchParams.set("key", access.apiKey);
-  url.searchParams.set("token", access.apiToken);
   for (const [key, value] of Object.entries(query)) {
     if (value === undefined || value === "") continue;
     url.searchParams.set(key, String(value));
@@ -95,10 +94,11 @@ export async function callTrello(
   options: CallOptions,
 ): Promise<Record<string, unknown> | null> {
   const hasBody = request.body !== undefined;
-  const response = await fetch(buildUrl(access, request.path, request.query), {
+  const response = await fetch(buildUrl(request.path, request.query), {
     method: request.method,
     headers: {
       accept: "application/json",
+      authorization: authorizationOf(access),
       "user-agent": "zerodot",
       ...(hasBody ? { "content-type": "application/json" } : {}),
     },

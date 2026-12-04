@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { afterEach, describe, it, mock } from "node:test";
 import type { NodeDefinition } from "@zerodot/node-sdk";
-import { callUK, UK_CREDENTIAL, ukAccess, ukErrorOf } from "./api";
+import { buildUrl, callUK, UK_CREDENTIAL, ukAccess, ukErrorOf } from "./api";
 import { ukConfig } from "./config";
 import { ukCredential } from "./credential";
 import { credentialTypes, nodes } from "./index";
@@ -270,6 +270,31 @@ describe("uptime-kuma call", () => {
         assert.match(message, /\/api\/push\/<token>/);
         return true;
       },
+    );
+  });
+});
+
+describe("uptime-kuma URLs", () => {
+  it("keeps a sub-path in the base URL", () => {
+    assert.equal(
+      buildUrl("https://status.example.com/kuma", "/api/status-page/my-page"),
+      "https://status.example.com/kuma/api/status-page/my-page",
+    );
+    assert.equal(
+      buildUrl("https://status.example.com/kuma/", "/api/status-page/my-page"),
+      "https://status.example.com/kuma/api/status-page/my-page",
+    );
+  });
+});
+
+describe("uptime-kuma pasted addresses", () => {
+  it("removes dashboard and status page paths", () => {
+    const base = (baseUrl: string) => ukAccess({ type: UK_CREDENTIAL, data: { baseUrl } }).baseUrl;
+    assert.equal(base("https://status.example.com/dashboard"), "https://status.example.com");
+    assert.equal(base("https://status.example.com/status/main/"), "https://status.example.com");
+    assert.equal(
+      base("https://host.example.com/kuma/dashboard/3"),
+      "https://host.example.com/kuma",
     );
   });
 });

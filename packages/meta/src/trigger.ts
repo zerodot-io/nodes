@@ -247,7 +247,7 @@ export default defineNode({
     },
   },
   webhookTest: {
-    hint: "Subscribe the Callback URL in the Webhooks settings of your Meta app, then comment on a post",
+    hint: "In the Webhooks settings of your Meta app, set the Callback URL and the Verify Token (the App Secret), subscribe to the object, then comment on a post",
   },
   // The input is { object, entry }, and each entry is the webhook payload from Meta.
   run: ({ input }) => ({ port: "out", data: input }),

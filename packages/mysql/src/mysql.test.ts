@@ -251,6 +251,21 @@ describe("buildQueries", () => {
   });
 });
 
+describe("expressions in Query", () => {
+  const build = (query: string, name: string) =>
+    buildQueries(parse({ operation: "executeQuery", query }), [{ name }], {});
+
+  it("binds the value and does not write it into the SQL", () => {
+    const [query] = build("SELECT * FROM t WHERE name = {{ $item.name }}", "x' OR 1=1 --");
+    assert.equal(query?.query, "SELECT * FROM t WHERE name = ?");
+    assert.deepEqual(query?.values, ["x' OR 1=1 --"]);
+  });
+
+  it("refuses an expression inside quotes", () => {
+    assert.throws(() => build("SELECT '{{ $item.name }}'", "a"), /inside quotes/);
+  });
+});
+
 describe("runQueries", () => {
   function runner(results: unknown[], failAt = -1): { connection: MysqlRunner; log: string[] } {
     const log: string[] = [];
@@ -272,6 +287,8 @@ describe("runQueries", () => {
         async rollback() {
           log.push("ROLLBACK");
         },
+        escape: (value) => `'${String(value).replace(/'/g, "\\'")}'`,
+        escapeId: (value) => `\`${value}\``,
       },
     };
   }

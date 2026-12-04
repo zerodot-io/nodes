@@ -141,7 +141,7 @@ describe("cloudflare requests", () => {
         content: "2.3.4.5",
       }),
     );
-    assert.equal(update.method, "PUT");
+    assert.equal(update.method, "PATCH");
     assert.equal(update.path, "/zones/z1/dns_records/r1");
     assert.deepEqual(update.body, { content: "2.3.4.5" });
 

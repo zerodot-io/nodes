@@ -207,6 +207,8 @@ export async function callFreshdeskList(
     typeof perPageRaw === "number" && Number.isInteger(perPageRaw) && perPageRaw > 0
       ? Math.min(perPageRaw, MAX_PER_PAGE)
       : DEFAULT_PER_PAGE;
+  // The page size is the same on every page, so page N always starts after page N-1.
+  const pageSize = limit === null ? perPage : Math.min(perPage, limit);
   const items: unknown[] = [];
   let page =
     typeof call.query?.page === "number" && Number.isInteger(call.query.page) && call.query.page > 0
@@ -215,8 +217,6 @@ export async function callFreshdeskList(
 
   for (let pages = 0; pages < maxPages; pages += 1) {
     if (limit !== null && items.length >= limit) break;
-    const remaining = limit === null ? perPage : Math.max(1, limit - items.length);
-    const pageSize = Math.min(perPage, remaining, MAX_PER_PAGE);
     const response = await fetch(
       buildUrl(access.baseUrl, {
         ...call,

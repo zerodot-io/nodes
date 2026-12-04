@@ -280,6 +280,41 @@ describe("freshdesk request builder", () => {
   });
 });
 
+describe("freshdesk update fields", () => {
+  it("shows subject for ticket update without requiring it, and sends it", () => {
+    const meta = freshdeskConfig.shape.subject.meta() as {
+      showWhen?: { resource: string[]; operation: string[] }[];
+      requiredWhen?: unknown;
+      requiredWhenShown?: boolean;
+    };
+    assert.deepEqual(meta.showWhen, [{ resource: ["ticket"], operation: ["create", "update"] }]);
+    assert.deepEqual(meta.requiredWhen, { resource: ["ticket"], operation: ["create"] });
+    assert.equal(meta.requiredWhenShown, undefined);
+    const request = buildRequest(
+      freshdeskConfig.parse({
+        resource: "ticket",
+        operation: "update",
+        ticketId: 7,
+        subject: "New subject",
+        description: "<p>x</p>",
+      }),
+    );
+    assert.deepEqual(request.call.body, { subject: "New subject", description: "<p>x</p>" });
+  });
+
+  it("does not clear company domains when the list is empty", () => {
+    const request = buildRequest(
+      freshdeskConfig.parse({
+        resource: "company",
+        operation: "update",
+        companyId: 3,
+        domains: [],
+      }),
+    );
+    assert.deepEqual(request.call.body, {});
+  });
+});
+
 describe("freshdesk list pagination", () => {
   it("follows Link next header", async () => {
     const calls = mockFetch([
@@ -315,6 +350,30 @@ describe("freshdesk list pagination", () => {
     );
     assert.deepEqual(items, [{ id: 1 }, { id: 2 }, { id: 3 }]);
     assert.equal(calls.length, 2);
+  });
+
+  it("keeps per_page the same on the last page of a limit", async () => {
+    const page = (start: number) => ({
+      body: Array.from({ length: 30 }, (_, i) => ({ id: start + i })),
+      headers: { link: '<next>; rel="next"' },
+    });
+    const calls = mockFetch([page(1), page(31), page(61), { body: [{ id: 91 }] }]);
+    const items = await callFreshdeskList(
+      access,
+      { method: "GET", path: "/tickets", query: { page: 1, per_page: 30 } },
+      100,
+      options,
+      300,
+    );
+    assert.equal(items.length, 91);
+    assert.equal(calls.length, 4);
+    for (const call of calls) {
+      assert.equal(urlOf(call).searchParams.get("per_page"), "30");
+    }
+    assert.deepEqual(
+      calls.map((call) => urlOf(call).searchParams.get("page")),
+      ["1", "2", "3", "4"],
+    );
   });
 
   it("caps returnAll at max pages", async () => {

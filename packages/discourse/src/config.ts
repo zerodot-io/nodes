@@ -58,7 +58,10 @@ export const discourseConfig = z
       .min(1)
       .optional()
       .meta({
-        ...on(["topic", "post"], "get", "create"),
+        showWhen: [
+          { resource: ["topic"], operation: ["get"] },
+          { resource: ["post"], operation: ["create"] },
+        ],
         title: "Topic ID",
         description: "The numeric ID of the topic",
         requiredWhenShown: true,

@@ -30,7 +30,9 @@ export function parseServerUrl(raw: unknown): string {
   if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
     throw new Error('"baseUrl" must start with http:// or https://');
   }
-  return value.replace(/\/+$/, "");
+  // A query or hash is dropped. A pasted trailing `/api` is dropped too: every path starts with it.
+  const path = parsed.pathname.replace(/\/+$/, "").replace(/\/api$/, "");
+  return `${parsed.origin}${path}`;
 }
 
 /** The connection settings from a Baserow credential. */
@@ -100,7 +102,7 @@ export function buildUrl(
   path: string,
   query: BaserowRequest["query"] = {},
 ): string {
-  const url = new URL(path, baseUrl);
+  const url = new URL(`${baseUrl}${path}`);
   for (const [key, value] of Object.entries(query)) {
     if (value === undefined || value === "") continue;
     url.searchParams.set(key, String(value));

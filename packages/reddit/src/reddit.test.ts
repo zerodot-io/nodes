@@ -344,6 +344,37 @@ describe("reddit network calls", () => {
     assert.deepEqual(result, { port: "out", data: { success: true } });
   });
 
+  it("fails a 200 create answer that lists errors", async () => {
+    mockFetch([
+      { body: { json: { errors: [["SUBREDDIT_NOEXIST", "that subreddit doesn't exist", "sr"]] } } },
+    ]);
+    await assert.rejects(
+      run({ resource: "post", operation: "create", subreddit: "nope", title: "Hi", kind: "self" }),
+      /SUBREDDIT_NOEXIST: that subreddit doesn't exist/,
+    );
+  });
+
+  it("returns a create answer with an empty error list", async () => {
+    const body = { json: { errors: [], data: { id: "abc123" } } };
+    mockFetch([{ body }]);
+    assert.deepEqual(
+      await run({
+        resource: "post",
+        operation: "create",
+        subreddit: "t",
+        title: "Hi",
+        kind: "self",
+      }),
+      { port: "out", data: body },
+    );
+  });
+
+  it("describes the get operation as a post by ID or a subreddit by name", () => {
+    const shape = redditConfig.shape as unknown as Record<string, { meta(): unknown }>;
+    const meta = shape.operation?.meta() as { hints?: Record<string, string> } | undefined;
+    assert.equal(meta?.hints?.get, "Get one post by ID, or a subreddit by name");
+  });
+
   it("maps Reddit error shapes and status hints", async () => {
     mockFetch([{ status: 400, body: { message: "Bad Request", error: 400 } }]);
     await assert.rejects(run({ resource: "search", operation: "list", query: "x" }), /Bad Request/);

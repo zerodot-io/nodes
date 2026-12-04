@@ -45,12 +45,19 @@ export default defineNode({
       if (config.returnAll) {
         const query = { ...(request.query ?? {}) };
         delete query.maxRecords;
+        delete query.pageSize;
         delete query.offset;
+        // Max Records and Limit both cap the total. The smaller one wins.
+        const total =
+          config.maxRecords === undefined
+            ? config.limit
+            : Math.min(config.limit, config.maxRecords);
         const records = await callAirtableList(
           access,
           { ...request, query },
-          config.limit,
+          total,
           options,
+          config.pageSize,
         );
         return { port: "out", data: { records } };
       }

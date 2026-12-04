@@ -13,6 +13,18 @@ const need = (value: string | undefined, name: string, operation: string): strin
   return trimmed;
 };
 
+/** PostgREST query parameters that do not select rows. */
+const NOT_FILTERS = new Set(["select", "order", "limit", "offset", "columns", "on_conflict"]);
+
+/** Update and delete need a row filter, so they do not touch every row by mistake. */
+const needFilter = (filter: string | undefined, operation: string): string => {
+  const names = [...new URLSearchParams(filter?.replace(/^\?/, "")).keys()];
+  if (!filter || !names.some((name) => !NOT_FILTERS.has(name))) {
+    throw new Error(`Supabase ${operation} needs "filters" so it does not change every row`);
+  }
+  return filter;
+};
+
 function parseJson(value: string, name: string, operation: string): unknown {
   try {
     return JSON.parse(value);
@@ -50,7 +62,7 @@ export function buildRequest(config: SupabaseConfig): SupabaseRequest {
         method: "PATCH",
         table,
         query: { select },
-        filter,
+        filter: needFilter(filter, op),
         body: parseJson(need(config.data, "data", op), "data", op),
         prefer: "return=representation",
       };
@@ -59,7 +71,7 @@ export function buildRequest(config: SupabaseConfig): SupabaseRequest {
         method: "DELETE",
         table,
         query: { select },
-        filter,
+        filter: needFilter(filter, op),
         prefer: "return=representation",
       };
   }

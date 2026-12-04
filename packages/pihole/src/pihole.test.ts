@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { afterEach, describe, it, mock } from "node:test";
 import type { NodeDefinition } from "@zerodot/node-sdk";
-import { callPiHole, login, PIHOLE_CREDENTIAL, piholeAccess, piholeErrorOf } from "./api";
+import { buildUrl, callPiHole, login, PIHOLE_CREDENTIAL, piholeAccess, piholeErrorOf } from "./api";
 import { piholeConfig } from "./config";
 import { piholeCredential } from "./credential";
 import { credentialTypes, nodes } from "./index";
@@ -33,9 +33,12 @@ type Answer = { body?: unknown; status?: number; text?: string };
 
 /** Answers the calls in order. */
 function mockFetch(answers: Answer[], calls: Call[] = []) {
+  let served = 0;
   mock.method(globalThis, "fetch", async (url: URL | string, init: RequestInit) => {
     calls.push({ url: String(url), init });
-    const answer = answers[calls.length - 1] ?? { body: {} };
+    // A logout answers 204 and does not use up the queued answers.
+    const isLogout = init.method === "DELETE";
+    const answer = isLogout ? { status: 204 } : (answers[served++] ?? { body: {} });
     const body = answer.text ?? (answer.status === 204 ? "" : JSON.stringify(answer.body ?? {}));
     return new Response(answer.status === 204 ? null : body, {
       status: answer.status ?? 200,
@@ -180,7 +183,7 @@ describe("pihole network calls", () => {
     const calls = mockFetch([authAnswer, { body: { queries: { total: 1 } } }]);
     const result = await run({ resource: "stats", operation: "getSummary" });
 
-    assert.equal(calls.length, 2);
+    assert.equal(calls.length, 3);
     assert.equal(urlOf(calls[0]).pathname, "/api/auth");
     assert.equal(urlOf(calls[1]).toString(), "http://pi.hole/api/stats/summary");
     assert.equal(calls[1]?.init.method, "GET");
@@ -219,11 +222,11 @@ describe("pihole network calls", () => {
     });
 
     assert.equal(urlOf(calls[1]).pathname, "/api/dns/blocking");
-    assert.equal(calls[3]?.init.method, "POST");
-    assert.deepEqual(bodyOf(calls[3]), { blocking: true });
-    assert.deepEqual(bodyOf(calls[5]), { blocking: false, timer: 300 });
-    assert.equal(urlOf(calls[7]).pathname, "/api/queries");
-    assert.equal(urlOf(calls[7]).searchParams.get("length"), "10");
+    assert.equal(calls[4]?.init.method, "POST");
+    assert.deepEqual(bodyOf(calls[4]), { blocking: true });
+    assert.deepEqual(bodyOf(calls[7]), { blocking: false, timer: 300 });
+    assert.equal(urlOf(calls[10]).pathname, "/api/queries");
+    assert.equal(urlOf(calls[10]).searchParams.get("length"), "10");
   });
 
   it("gets recently blocked domains", async () => {
@@ -296,5 +299,57 @@ describe("pihole error helper", () => {
     assert.match(error.message, /Forbidden/);
     assert.doesNotMatch(error.message, /secret-password/);
     assert.equal(error.status, 403);
+  });
+});
+
+describe("pihole sessions and URLs", () => {
+  it("ends the session after each call", async () => {
+    const calls = mockFetch([authAnswer, { body: { queries: { total: 1 } } }]);
+    await run({ resource: "stats", operation: "getSummary" });
+    const logout = calls[2];
+    assert.equal(logout?.init.method, "DELETE");
+    assert.equal(urlOf(logout).pathname, "/api/auth");
+    assert.equal(headersOf(logout)["X-FTL-SID"], "sid-123");
+  });
+
+  it("ends the session even when the call fails", async () => {
+    const calls = mockFetch([authAnswer, { status: 500, body: { error: { message: "Boom" } } }]);
+    await assert.rejects(run({ resource: "stats", operation: "getSummary" }), /Boom/);
+    assert.equal(calls[2]?.init.method, "DELETE");
+  });
+
+  it("does not fail the call when logout fails", async () => {
+    let count = 0;
+    mock.method(globalThis, "fetch", async () => {
+      count += 1;
+      if (count === 1) return new Response(JSON.stringify(authAnswer.body), { status: 200 });
+      if (count === 2) return new Response("{}", { status: 200 });
+      throw new TypeError("network down");
+    });
+    const result = await run({ resource: "stats", operation: "getSummary" });
+    assert.deepEqual(result, { port: "out", data: {} });
+  });
+
+  it("keeps a sub-path in the base URL", () => {
+    assert.equal(
+      buildUrl("http://host.example.com/pihole", "/api/stats/summary"),
+      "http://host.example.com/pihole/api/stats/summary",
+    );
+    assert.equal(
+      buildUrl("http://host.example.com/pihole/", "/api/queries", { length: 5 }),
+      "http://host.example.com/pihole/api/queries?length=5",
+    );
+  });
+});
+
+describe("pihole pasted addresses", () => {
+  it("removes the web interface and API paths, and keeps a proxy sub-path", () => {
+    const base = (baseUrl: string) =>
+      piholeAccess({ type: PIHOLE_CREDENTIAL, data: { baseUrl, password: "p" } }).baseUrl;
+    assert.equal(base("http://pi.hole/admin/"), "http://pi.hole");
+    assert.equal(base("http://pi.hole/admin/login"), "http://pi.hole");
+    assert.equal(base("http://pi.hole/api"), "http://pi.hole");
+    assert.equal(base("http://host/pihole/admin"), "http://host/pihole");
+    assert.equal(base("http://host/pihole/"), "http://host/pihole");
   });
 });

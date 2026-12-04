@@ -15,7 +15,7 @@ export const smtpCredential: CredentialTypeDefinition = {
     user: z.string().min(1).optional().meta({ placeholder: "you@example.com" }),
     password: z.string().min(1).optional(),
     host: z.string().min(1).meta({ placeholder: "smtp.example.com" }),
-    /** Empty means 465. */
+    /** Empty means 465, or 587 when `secure` is off. */
     port: z
       .string()
       .regex(/^\d{1,5}$/, "Not a port number")

@@ -2,7 +2,13 @@
 import assert from "node:assert/strict";
 import { afterEach, describe, it, mock } from "node:test";
 import type { NodeDefinition } from "@zerodot/node-sdk";
-import { callSyncthing, SYNCTHING_CREDENTIAL, syncthingAccess, syncthingErrorOf } from "./api";
+import {
+  buildUrl,
+  callSyncthing,
+  SYNCTHING_CREDENTIAL,
+  syncthingAccess,
+  syncthingErrorOf,
+} from "./api";
 import { syncthingConfig } from "./config";
 import { syncthingCredential } from "./credential";
 import { credentialTypes, nodes } from "./index";
@@ -281,5 +287,27 @@ describe("syncthing error helper", () => {
     assert.match(error.message, /Forbidden/);
     assert.doesNotMatch(error.message, /st-secret-key/);
     assert.equal(error.status, 403);
+  });
+});
+
+describe("syncthing URLs", () => {
+  it("keeps a sub-path in the base URL", () => {
+    assert.equal(
+      buildUrl("https://host.example.com/syncthing", "/rest/system/status"),
+      "https://host.example.com/syncthing/rest/system/status",
+    );
+    assert.equal(
+      buildUrl("https://host.example.com/syncthing/", "/rest/system/status"),
+      "https://host.example.com/syncthing/rest/system/status",
+    );
+  });
+});
+
+describe("syncthing pasted addresses", () => {
+  it("removes the GUI fragment and a final /rest", () => {
+    const base = (baseUrl: string) =>
+      syncthingAccess({ type: SYNCTHING_CREDENTIAL, data: { baseUrl, apiKey: "k" } }).baseUrl;
+    assert.equal(base("http://localhost:8384/#"), "http://localhost:8384");
+    assert.equal(base("https://host/syncthing/rest/"), "https://host/syncthing");
   });
 });

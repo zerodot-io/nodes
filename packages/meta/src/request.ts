@@ -17,11 +17,67 @@ const FACEBOOK_FIELDS = "id,name,username,fan_count,followers_count,link,categor
 const INSTAGRAM_FIELDS = "id,username,name,profile_picture_url,followers_count,media_count";
 const THREADS_FIELDS = "id,username,threads_profile_picture_url,threads_biography";
 
+/** The most items that one Instagram or Threads carousel takes. */
+export const CAROUSEL_MAX_ITEMS = 20;
+
+/** The item URLs of a carousel, checked for the number of items. */
+export function carouselUrls(c: MetaConfig, platform: "Instagram" | "Threads"): string[] {
+  const urls = splitUrls(c.childrenUrls);
+  if (urls.length < 2) {
+    throw new Error(`Meta ${platform} carousel needs at least two URLs in "childrenUrls"`);
+  }
+  if (urls.length > CAROUSEL_MAX_ITEMS) {
+    throw new Error(`A ${platform} carousel has at most ${CAROUSEL_MAX_ITEMS} items`);
+  }
+  return urls;
+}
+
+/** A video is an MP4 or MOV address. Any other address is an image. */
+export const isVideoUrl = (url: string): boolean => /\.(mp4|mov)(?=$|[?#])/i.test(url);
+
+/**
+ * The child container of one Instagram carousel item. A carousel creates one of these per item,
+ * then the parent container lists their IDs in `children`.
+ */
+export function buildInstagramCarouselItem(c: MetaConfig, url: string): GraphRequest {
+  const params: Record<string, unknown> = { is_carousel_item: true };
+  if (isVideoUrl(url)) {
+    params.media_type = "VIDEO";
+    params.video_url = url;
+  } else {
+    params.image_url = url;
+  }
+  return {
+    host: GRAPH_HOST,
+    version: c.apiVersion.trim() || "v23.0",
+    path: `/${need(c.instagramUserId, "instagramUserId", "instagram.createContainer")}/media`,
+    method: "POST",
+    params,
+  };
+}
+
+/** The child container of one Threads carousel item. */
+export function buildThreadsCarouselItem(c: MetaConfig, url: string): GraphRequest {
+  const video = isVideoUrl(url);
+  return {
+    host: THREADS_HOST,
+    version: THREADS_VERSION,
+    path: `/${need(c.threadsUserId, "threadsUserId", "threads.createContainer")}/threads`,
+    method: "POST",
+    params: {
+      media_type: video ? "VIDEO" : "IMAGE",
+      is_carousel_item: true,
+      [video ? "video_url" : "image_url"]: url,
+    },
+  };
+}
+
 /**
  * The media container call for one Instagram post. Photo, reel, story, and carousel differ in
- * `media_type` and in which address field they use.
+ * `media_type` and in which address field they use. A carousel takes the IDs of its child
+ * containers, made by `buildInstagramCarouselItem`.
  */
-export function buildCreateContainer(c: MetaConfig): GraphRequest {
+export function buildCreateContainer(c: MetaConfig, childIds: string[] = []): GraphRequest {
   const label = "instagram.createContainer";
   const user = () => need(c.instagramUserId, "instagramUserId", label);
   const version = () => c.apiVersion.trim() || "v23.0";
@@ -33,16 +89,16 @@ export function buildCreateContainer(c: MetaConfig): GraphRequest {
     params.share_to_feed = c.shareToFeed;
     params.cover_url = c.coverUrl?.trim();
   } else if (mediaType === "carousel") {
-    const children = splitUrls(c.childrenUrls);
-    if (children.length < 2)
-      throw new Error(`Meta ${label} needs at least two URLs in "childrenUrls"`);
-    if (children.length > 10) throw new Error("An Instagram carousel has at most 10 items");
-    params.media_type = "CAROUSEL_ALBUM";
-    params.children = children.join(",");
+    if (childIds.length < 2) {
+      throw new Error(`Meta ${label} needs at least two child containers for a carousel`);
+    }
+    params.media_type = "CAROUSEL";
+    params.children = childIds.join(",");
     params.caption = c.caption?.trim();
   } else if (mediaType === "story") {
+    const url = need(c.mediaUrl, "mediaUrl", label);
     params.media_type = "STORIES";
-    params.image_url = need(c.mediaUrl, "mediaUrl", label);
+    params[isVideoUrl(url) ? "video_url" : "image_url"] = url;
     params.caption = c.caption?.trim();
   } else {
     params.media_type = "IMAGE";
@@ -60,9 +116,9 @@ export function buildCreateContainer(c: MetaConfig): GraphRequest {
 
 /**
  * The media container call for one Threads post. Text needs no address, an image or video needs
- * one, and a carousel is one container per item plus a link of children.
+ * one, and a carousel lists the IDs of its child containers, made by `buildThreadsCarouselItem`.
  */
-export function buildCreateThreadsContainer(c: MetaConfig): GraphRequest {
+export function buildCreateThreadsContainer(c: MetaConfig, childIds: string[] = []): GraphRequest {
   const label = "threads.createContainer";
   const user = () => need(c.threadsUserId, "threadsUserId", label);
   const mediaType = c.threadsMediaType;
@@ -70,11 +126,11 @@ export function buildCreateThreadsContainer(c: MetaConfig): GraphRequest {
   if (mediaType === "text") {
     params.text = need(c.text, "text", label);
   } else if (mediaType === "carousel") {
-    const children = splitUrls(c.childrenUrls);
-    if (children.length < 2)
-      throw new Error(`Meta ${label} needs at least two URLs in "childrenUrls"`);
-    if (children.length > 20) throw new Error("A Threads carousel has at most 20 items");
-    params.children = children.join(",");
+    if (childIds.length < 2) {
+      throw new Error(`Meta ${label} needs at least two child containers for a carousel`);
+    }
+    params.children = childIds.join(",");
+    if (c.text?.trim()) params.text = c.text.trim();
   } else {
     const key = mediaType === "image" ? "image_url" : "video_url";
     params[key] = need(c.mediaUrl, "mediaUrl", label);
@@ -97,7 +153,8 @@ export function buildContainerStatus(c: MetaConfig, containerId: string): GraphR
     version: isThreads ? THREADS_VERSION : c.apiVersion.trim() || "v23.0",
     path: `/${need(containerId, "containerId", `${c.resource}.checkContainer`)}`,
     method: "GET",
-    params: { fields: "id,status_code,status" },
+    // A Threads container has no `status_code`. Its `status` holds the state.
+    params: { fields: isThreads ? "id,status,error_message" : "id,status_code,status" },
   };
 }
 

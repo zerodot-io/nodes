@@ -110,7 +110,7 @@ export const metaConfig = z
       .string()
       .optional()
       .meta({
-        ...on({ threads: ["publish"] }),
+        ...on({ threads: ["publish", "publishContainer"] }),
         title: "Threads User ID",
         description:
           "ID of the Threads user. Get it from Get Profile. Get Profile itself works without it",
@@ -121,13 +121,13 @@ export const metaConfig = z
       .enum(IG_MEDIA_TYPES)
       .default("reel")
       .meta({
-        showWhen: [{ resource: ["instagram"], operation: ["publish"] }],
+        showWhen: [{ resource: ["instagram"], operation: ["publish", "createContainer"] }],
         title: "Media Type",
         labels: { reel: "Reel", photo: "Photo", carousel: "Carousel", story: "Story" },
         hints: {
           reel: "A short video of up to 15 minutes",
           photo: "One image",
-          carousel: "Up to 10 images or videos in one post",
+          carousel: "Up to 20 images or videos in one post",
           story: "An image or video that is visible for 24 hours",
         },
       }),
@@ -170,7 +170,7 @@ export const metaConfig = z
         showWhen: [
           {
             resource: ["instagram"],
-            operation: ["publish"],
+            operation: ["publish", "createContainer"],
             instagramMediaType: ["reel", "photo", "story"],
           },
           { resource: ["facebook"], operation: ["publish"], facebookMediaType: ["photo", "video"] },
@@ -183,7 +183,11 @@ export const metaConfig = z
       .optional()
       .meta({
         showWhen: [
-          { resource: ["instagram"], operation: ["publish"], instagramMediaType: ["reel"] },
+          {
+            resource: ["instagram"],
+            operation: ["publish", "createContainer"],
+            instagramMediaType: ["reel"],
+          },
         ],
         title: "Cover URL",
         description: "Public HTTPS address of the thumbnail image. Empty lets Meta pick a frame",
@@ -193,28 +197,40 @@ export const metaConfig = z
       .optional()
       .meta({
         showWhen: [
-          { resource: ["instagram"], operation: ["publish"], instagramMediaType: ["carousel"] },
+          {
+            resource: ["instagram"],
+            operation: ["publish", "createContainer"],
+            instagramMediaType: ["carousel"],
+          },
           { resource: ["threads"], operation: ["publish"], threadsMediaType: ["carousel"] },
         ],
         title: "Media URLs",
         description:
-          "Public HTTPS addresses of the items, with commas between. At most 10 for Instagram, 20 for Threads",
+          "Public HTTPS addresses of the items, with commas between. Two to 20 items. Addresses that end in .mp4 or .mov are videos, others are images",
         requiredWhenShown: true,
       }),
     caption: z
       .string()
       .optional()
       .meta({
-        showWhen: [{ resource: ["instagram"], operation: ["publish"] }],
+        showWhen: [
+          { resource: ["instagram"], operation: ["publish", "createContainer"] },
+          { resource: ["facebook"], operation: ["publish"], facebookMediaType: ["photo", "video"] },
+        ],
         ui: "textarea",
-        description: "The caption of the post. At most 2200 characters",
+        description:
+          "The caption of the post. At most 2200 characters. For a Facebook video, it is the description",
       }),
     shareToFeed: z
       .boolean()
       .default(true)
       .meta({
         showWhen: [
-          { resource: ["instagram"], operation: ["publish"], instagramMediaType: ["reel"] },
+          {
+            resource: ["instagram"],
+            operation: ["publish", "createContainer"],
+            instagramMediaType: ["reel"],
+          },
         ],
         description: "Also show the reel in the feed. Off shows it only in Reels",
       }),
@@ -262,10 +278,15 @@ export const metaConfig = z
       .meta({
         showWhen: [
           { resource: ["instagram"], operation: ["publish"] },
+          {
+            resource: ["instagram"],
+            operation: ["createContainer"],
+            instagramMediaType: ["carousel"],
+          },
           { resource: ["threads"], operation: ["publish"] },
         ],
         title: "Poll Interval",
-        description: "The seconds between status checks, times 1000",
+        description: "Milliseconds between status checks, from 1000 to 60000",
       }),
     maxWaitMs: z
       .number()
@@ -276,10 +297,16 @@ export const metaConfig = z
       .meta({
         showWhen: [
           { resource: ["instagram"], operation: ["publish"] },
+          {
+            resource: ["instagram"],
+            operation: ["createContainer"],
+            instagramMediaType: ["carousel"],
+          },
           { resource: ["threads"], operation: ["publish"] },
         ],
         title: "Max Wait",
-        description: "How long to wait for the media to be ready, times 1000",
+        description:
+          "Longest wait for the media to be ready, in milliseconds. At most 3600000 (one hour)",
       }),
     timeoutMs: z.number().int().min(1).max(300_000).default(30_000),
   })

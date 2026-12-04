@@ -169,7 +169,8 @@ export async function callElasticsearch(
   }
 
   if (!response.ok) {
-    if (response.status === 404 && isNotFoundDocument(answer)) {
+    // Only a GET for a missing document is a normal answer. A DELETE of a missing document fails.
+    if (request.method === "GET" && response.status === 404 && isNotFoundDocument(answer)) {
       return answer;
     }
     throw elasticsearchErrorOf(`${request.method} ${request.path}`, response.status, answer);

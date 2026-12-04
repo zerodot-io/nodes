@@ -228,6 +228,35 @@ describe("todoist requests", () => {
     });
   });
 
+  it("sends Order on section update as section_order", () => {
+    const request = buildRequest(
+      todoistConfig.parse({
+        resource: "section",
+        operation: "update",
+        sectionId: "sec-1",
+        order: 3,
+      }),
+    );
+    assert.deepEqual(request, {
+      method: "POST",
+      path: "/api/v1/sections/sec-1",
+      body: { section_order: 3 },
+    });
+  });
+
+  it("prefers Section Order over Order on section update", () => {
+    const request = buildRequest(
+      todoistConfig.parse({
+        resource: "section",
+        operation: "update",
+        sectionId: "sec-1",
+        sectionOrder: 5,
+        order: 3,
+      }),
+    );
+    assert.deepEqual(request.body, { section_order: 5 });
+  });
+
   it("lists comments by task", () => {
     const request = buildRequest(
       todoistConfig.parse({

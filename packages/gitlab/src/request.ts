@@ -4,6 +4,27 @@ import type { GitLabConfig } from "./config";
 
 const seg = encodeURIComponent;
 
+/** Encode a project ID or path once. An already encoded path (group%2Fproject) is not encoded again. */
+const projectRef = (value: string): string => {
+  let plain = value;
+  try {
+    plain = decodeURIComponent(value);
+  } catch {
+    // Not valid percent-encoding: use the value as it is.
+  }
+  return encodeURIComponent(plain);
+};
+
+/** The state_event for an issue or merge request update. Accepts opened/closed or reopen/close. */
+const stateEvent = (value: string | undefined, operation: string): string | undefined => {
+  const state = text(value)?.toLowerCase();
+  // "all" is the list filter for any state. On an update it changes nothing.
+  if (state === undefined || state === "all") return undefined;
+  if (state === "closed" || state === "close") return "close";
+  if (state === "opened" || state === "open" || state === "reopen") return "reopen";
+  throw new Error(`GitLab ${operation} needs "state" to be opened or closed`);
+};
+
 const text = (value: string | undefined): string | undefined => {
   const trimmed = value?.trim();
   return trimmed ? trimmed : undefined;
@@ -30,7 +51,7 @@ export function buildRequest(c: GitLabConfig): GitLabRequest & { list?: boolean 
 
   switch (op) {
     case "project.get": {
-      const id = seg(need(c.projectId, "projectId", op));
+      const id = projectRef(need(c.projectId, "projectId", op));
       return { method: "GET", path: `/projects/${id}` };
     }
     case "project.list":
@@ -45,7 +66,7 @@ export function buildRequest(c: GitLabConfig): GitLabRequest & { list?: boolean 
       };
 
     case "issue.list": {
-      const id = seg(need(c.projectId, "projectId", op));
+      const id = projectRef(need(c.projectId, "projectId", op));
       return {
         method: "GET",
         path: `/projects/${id}/issues`,
@@ -54,12 +75,12 @@ export function buildRequest(c: GitLabConfig): GitLabRequest & { list?: boolean 
       };
     }
     case "issue.get": {
-      const id = seg(need(c.projectId, "projectId", op));
+      const id = projectRef(need(c.projectId, "projectId", op));
       const iid = needNum(c.iid, "iid", op);
       return { method: "GET", path: `/projects/${id}/issues/${iid}` };
     }
     case "issue.create": {
-      const id = seg(need(c.projectId, "projectId", op));
+      const id = projectRef(need(c.projectId, "projectId", op));
       return {
         method: "POST",
         path: `/projects/${id}/issues`,
@@ -71,7 +92,7 @@ export function buildRequest(c: GitLabConfig): GitLabRequest & { list?: boolean 
       };
     }
     case "issue.update": {
-      const id = seg(need(c.projectId, "projectId", op));
+      const id = projectRef(need(c.projectId, "projectId", op));
       const iid = needNum(c.iid, "iid", op);
       return {
         method: "PUT",
@@ -79,13 +100,13 @@ export function buildRequest(c: GitLabConfig): GitLabRequest & { list?: boolean 
         body: compact({
           title: text(c.title),
           description: text(c.description),
-          state_event: c.state === "closed" ? "close" : c.state === "opened" ? "reopen" : undefined,
+          state_event: stateEvent(c.state, op),
           labels: text(c.labels),
         }),
       };
     }
     case "issue.createNote": {
-      const id = seg(need(c.projectId, "projectId", op));
+      const id = projectRef(need(c.projectId, "projectId", op));
       const iid = needNum(c.iid, "iid", op);
       return {
         method: "POST",
@@ -95,7 +116,7 @@ export function buildRequest(c: GitLabConfig): GitLabRequest & { list?: boolean 
     }
 
     case "mergeRequest.list": {
-      const id = seg(need(c.projectId, "projectId", op));
+      const id = projectRef(need(c.projectId, "projectId", op));
       return {
         method: "GET",
         path: `/projects/${id}/merge_requests`,
@@ -104,12 +125,12 @@ export function buildRequest(c: GitLabConfig): GitLabRequest & { list?: boolean 
       };
     }
     case "mergeRequest.get": {
-      const id = seg(need(c.projectId, "projectId", op));
+      const id = projectRef(need(c.projectId, "projectId", op));
       const iid = needNum(c.iid, "iid", op);
       return { method: "GET", path: `/projects/${id}/merge_requests/${iid}` };
     }
     case "mergeRequest.create": {
-      const id = seg(need(c.projectId, "projectId", op));
+      const id = projectRef(need(c.projectId, "projectId", op));
       return {
         method: "POST",
         path: `/projects/${id}/merge_requests`,
@@ -123,7 +144,7 @@ export function buildRequest(c: GitLabConfig): GitLabRequest & { list?: boolean 
       };
     }
     case "mergeRequest.update": {
-      const id = seg(need(c.projectId, "projectId", op));
+      const id = projectRef(need(c.projectId, "projectId", op));
       const iid = needNum(c.iid, "iid", op);
       return {
         method: "PUT",
@@ -131,13 +152,13 @@ export function buildRequest(c: GitLabConfig): GitLabRequest & { list?: boolean 
         body: compact({
           title: text(c.title),
           description: text(c.description),
-          state_event: c.state === "close" ? "close" : c.state === "reopen" ? "reopen" : undefined,
+          state_event: stateEvent(c.state, op),
           labels: text(c.labels),
         }),
       };
     }
     case "mergeRequest.createNote": {
-      const id = seg(need(c.projectId, "projectId", op));
+      const id = projectRef(need(c.projectId, "projectId", op));
       const iid = needNum(c.iid, "iid", op);
       return {
         method: "POST",
@@ -147,16 +168,16 @@ export function buildRequest(c: GitLabConfig): GitLabRequest & { list?: boolean 
     }
 
     case "branch.list": {
-      const id = seg(need(c.projectId, "projectId", op));
+      const id = projectRef(need(c.projectId, "projectId", op));
       return { method: "GET", path: `/projects/${id}/repository/branches`, list: true };
     }
     case "branch.get": {
-      const id = seg(need(c.projectId, "projectId", op));
+      const id = projectRef(need(c.projectId, "projectId", op));
       const branch = seg(need(c.branch, "branch", op));
       return { method: "GET", path: `/projects/${id}/repository/branches/${branch}` };
     }
     case "branch.create": {
-      const id = seg(need(c.projectId, "projectId", op));
+      const id = projectRef(need(c.projectId, "projectId", op));
       return {
         method: "POST",
         path: `/projects/${id}/repository/branches`,
@@ -164,7 +185,7 @@ export function buildRequest(c: GitLabConfig): GitLabRequest & { list?: boolean 
       };
     }
     case "branch.delete": {
-      const id = seg(need(c.projectId, "projectId", op));
+      const id = projectRef(need(c.projectId, "projectId", op));
       const branch = seg(need(c.branch, "branch", op));
       return { method: "DELETE", path: `/projects/${id}/repository/branches/${branch}` };
     }

@@ -201,6 +201,25 @@ describe("clickup requests", () => {
     assert.deepEqual(request, { method: "GET", path: "/api/v2/folder/321/list" });
   });
 
+  it("gets all lists from a folder without a space ID", () => {
+    const request = buildRequest(
+      clickupConfig.parse({ resource: "list", operation: "getAll", folderId: "321" }),
+    );
+    assert.deepEqual(request, { method: "GET", path: "/api/v2/folder/321/list" });
+  });
+
+  it("marks Space ID as required only when no folder ID is set", () => {
+    const meta = clickupConfig.shape.spaceId.meta() as {
+      requiredWhenShown?: boolean;
+      requiredWhen: unknown[];
+    };
+    assert.equal(meta.requiredWhenShown, undefined);
+    assert.deepEqual(meta.requiredWhen[1], {
+      resource: ["list"],
+      folderId: [{ _cnd: { exists: false } }, ""],
+    });
+  });
+
   it("gets all spaces", () => {
     const request = buildRequest(
       clickupConfig.parse({ resource: "space", operation: "getAll", teamId: "team1" }),
@@ -295,6 +314,27 @@ describe("clickup network calls", () => {
     assert.equal(urlOf(calls[1]).searchParams.get("page"), "0");
     assert.equal(calls[2]?.init.method, "PUT");
     assert.equal(calls[3]?.init.method, "DELETE");
+  });
+
+  it("keeps only the first limit tasks of the page", async () => {
+    const calls = mockFetch([{ body: { tasks: [{ id: "a" }, { id: "b" }, { id: "c" }] } }]);
+
+    assert.deepEqual(
+      await run({ resource: "task", operation: "getMany", listId: "123", limit: 2 }),
+      { port: "out", data: { tasks: [{ id: "a" }, { id: "b" }] } },
+    );
+    assert.equal(urlOf(calls[0]).searchParams.has("limit"), false);
+  });
+
+  it("does not show listId for task get", () => {
+    const meta = clickupConfig.shape.listId.meta() as { showWhen: unknown };
+    const shown = (resource: string, operation: string) =>
+      (meta.showWhen as { resource: string[]; operation: string[] }[]).some(
+        (rule) => rule.resource.includes(resource) && rule.operation.includes(operation),
+      );
+    assert.equal(shown("task", "get"), false);
+    assert.equal(shown("task", "getMany"), true);
+    assert.equal(shown("list", "get"), true);
   });
 
   it("runs list, space, and folder operations", async () => {

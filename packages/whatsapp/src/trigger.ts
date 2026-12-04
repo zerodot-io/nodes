@@ -47,7 +47,7 @@ export const triggerConfig = z.object({
         template_category_update: "Template Category Update",
       },
       description:
-        "Meta allows one WhatsApp trigger for each Meta app. A second trigger on the same app replaces the first one",
+        "Meta allows one WhatsApp trigger for each Meta app. If another webhook already has the subscription of the app, activation fails",
     }),
   options: z
     .object({

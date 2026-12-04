@@ -221,7 +221,12 @@ export async function callFirecrawlUrl(
   if (url.origin !== base.origin) {
     throw new Error("Firecrawl: the next page URL is not on the configured Firecrawl host");
   }
-  const request: FirecrawlRequest = { method: "GET", path: `${url.pathname}${url.search}` };
+  // urlOf adds the path of the base URL, so remove it here when the next URL already has it.
+  const prefix = base.pathname.replace(/\/$/, "");
+  const path = url.pathname.startsWith(`${prefix}/`)
+    ? url.pathname.slice(prefix.length)
+    : url.pathname;
+  const request: FirecrawlRequest = { method: "GET", path: `${path}${url.search}` };
   return await callFirecrawl(access, request, options);
 }
 

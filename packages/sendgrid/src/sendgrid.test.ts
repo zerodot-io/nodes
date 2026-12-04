@@ -325,6 +325,24 @@ describe("sendgrid network calls", () => {
     assert.deepEqual(data, { scopes: ["mail.send"] });
   });
 
+  it("waits before retrying when a 429 has no Retry-After header", async () => {
+    const calls: Call[] = [];
+    mock.method(globalThis, "fetch", async (url: URL | string, init: RequestInit) => {
+      calls.push({ url: String(url), init });
+      if (calls.length === 1) {
+        return new Response(JSON.stringify({ errors: [{ message: "rate limit" }] }), {
+          status: 429,
+        });
+      }
+      return new Response(JSON.stringify({ scopes: ["mail.send"] }), { status: 200 });
+    });
+    const started = Date.now();
+    const data = await callSendGrid(access, { method: "GET", path: "/v3/scopes" }, options);
+    assert.equal(calls.length, 2);
+    assert.deepEqual(data, { scopes: ["mail.send"] });
+    assert.ok(Date.now() - started >= 450, "the first backoff is 500 ms");
+  });
+
   it("never leaks the API key in errors", async () => {
     mockFetch([{ status: 401, body: { errors: [{ message: "invalid key" }] } }]);
     await assert.rejects(

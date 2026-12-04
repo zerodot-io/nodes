@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { afterEach, describe, it, mock } from "node:test";
 import type { NodeDefinition } from "@zerodot/node-sdk";
+import { z } from "zod";
 import {
   ASANA_OAUTH2_CREDENTIAL,
   ASANA_PAT_CREDENTIAL,
@@ -87,6 +88,22 @@ describe("asana config", () => {
       asanaConfig.safeParse({ resource: "task", operation: "getMany", projectId: "p1" }).success,
       true,
     );
+  });
+
+  it("shows Project ID only for the operations that use it", () => {
+    const meta = z.globalRegistry.get(asanaConfig.shape.projectId) as {
+      showWhen: { resource: string[]; operation: string[] }[];
+    };
+    const shown = (resource: string, operation: string) =>
+      meta.showWhen.some(
+        (rule) => rule.resource.includes(resource) && rule.operation.includes(operation),
+      );
+    assert.equal(shown("task", "getMany"), true);
+    assert.equal(shown("project", "get"), true);
+    assert.equal(shown("project", "update"), true);
+    assert.equal(shown("task", "get"), false);
+    assert.equal(shown("task", "update"), false);
+    assert.equal(shown("project", "getMany"), false);
   });
 
   it("requires task list filters", () => {

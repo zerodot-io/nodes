@@ -2,7 +2,11 @@
 // Pure helpers of the MySQL node. They build SQL text and values. Nothing here connects.
 import type { Param, SortRule, WhereClause } from "./sql-common";
 
-export type MysqlQuery = { query: string; values: Param[] };
+export type MysqlQuery = {
+  query: string;
+  values: Param[];
+  placeholders?: { at: number; length: number; identifier: boolean }[];
+};
 
 /** A name of a table or column, quoted with backticks. A backtick doubles. */
 export const quoteIdent = (name: string): string => `\`${name.replace(/`/g, "``")}\``;

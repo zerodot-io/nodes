@@ -370,6 +370,28 @@ describe("drip api", () => {
     assert.equal(new URL(calls[1]?.url ?? "").searchParams.get("page"), "2");
   });
 
+  it("keeps per_page the same on every page when the limit is not a multiple of 1000", async () => {
+    const page = (start: number, count: number) => ({
+      subscribers: Array.from({ length: count }, (_, i) => ({ id: String(start + i) })),
+      meta: { total_pages: 2 },
+    });
+    const calls = mockFetch([{ body: page(1, 1000) }, { body: page(1001, 1000) }]);
+    const items = await callDripList(
+      access,
+      { method: "GET", path: "/v2/12345/subscribers" },
+      "subscribers",
+      1500,
+      options,
+    );
+    assert.equal(items.length, 1500);
+    assert.equal((items[1499] as { id: string }).id, "1500");
+    assert.equal(calls.length, 2);
+    for (const call of calls) {
+      assert.equal(new URL(call.url).searchParams.get("per_page"), "1000");
+    }
+    assert.equal(new URL(calls[1]?.url ?? "").searchParams.get("page"), "2");
+  });
+
   it("stops at the limit", async () => {
     const calls = mockFetch([
       { body: { tags: [{ name: "a" }, { name: "b" }], meta: { total_pages: 5 } } },

@@ -360,6 +360,50 @@ describe("jira API behavior", () => {
     assert.deepEqual(result, [{ id: "1" }, { id: "2" }]);
     assert.equal(urlOf(calls[1]).searchParams.get("nextPageToken"), "next");
   });
+
+  it("uses the user's maxResults as the page size", async () => {
+    const calls = mockFetch([{ body: { startAt: 0, total: 0, values: [] } }]);
+    await callJiraList(
+      jiraAccess(apiTokenCred),
+      {
+        method: "GET",
+        path: "/project/search",
+        query: { maxResults: 10 },
+        itemsKey: "values",
+      },
+      50,
+      options,
+    );
+    assert.equal(urlOf(calls[0]).searchParams.get("maxResults"), "10");
+  });
+
+  it("uses the user's maxResults for token search too", async () => {
+    const calls = mockFetch([{ body: { issues: [], isLast: true } }]);
+    await callJiraTokenList(
+      jiraAccess(apiTokenCred),
+      {
+        method: "GET",
+        path: "/search/jql",
+        query: { jql: "project=PROJ", maxResults: 20 },
+        pageToken: true,
+      },
+      50,
+      options,
+    );
+    assert.equal(urlOf(calls[0]).searchParams.get("maxResults"), "20");
+  });
+
+  it("fails when a 2xx answer is not JSON", async () => {
+    mock.method(
+      globalThis,
+      "fetch",
+      async () => new Response("<html>login</html>", { status: 200 }),
+    );
+    await assert.rejects(
+      callJira(jiraAccess(apiTokenCred), { method: "GET", path: "/myself" }, options),
+      /not JSON/,
+    );
+  });
 });
 
 describe("jira node run", () => {

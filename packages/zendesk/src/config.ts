@@ -84,7 +84,7 @@ export const zendeskConfig = z
         ...on("ticket", "create", "update"),
         title: "Subject",
         description: "Ticket subject. Required when creating a ticket",
-        requiredWhenShown: true,
+        requiredWhen: { operation: ["create"] },
       }),
     commentBody: z
       .string()
@@ -93,7 +93,7 @@ export const zendeskConfig = z
         ...on("ticket", "create", "update"),
         title: "Comment Body",
         description: "Public comment body. Required when creating a ticket",
-        requiredWhenShown: true,
+        requiredWhen: { operation: ["create"] },
       }),
     priority: z
       .enum(TICKET_PRIORITIES)
@@ -162,7 +162,7 @@ export const zendeskConfig = z
         ...on(["user", "organization"], "create", "update"),
         title: "Name",
         description: "Name. Required when creating a user or organization",
-        requiredWhenShown: true,
+        requiredWhen: { operation: ["create"] },
       }),
     email: z
       .string()

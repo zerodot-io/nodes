@@ -104,7 +104,8 @@ export const gitlabConfig = z
       .meta({
         ...on(["issue", "mergeRequest"], "list", "update"),
         title: "State",
-        description: "For issues: opened/closed. For merge requests: opened/closed/merged/all",
+        description:
+          "List: opened, closed, or all (merge requests also merged). Update: closed or opened",
       }),
     labels: z
       .string()

@@ -12,8 +12,15 @@ export const metaCredential: CredentialTypeDefinition = {
   fields: z.object({
     /** A long-lived User or Page access token, from the Graph API Explorer or /oauth/access_token. */
     accessToken: z.string().min(1).meta({ placeholder: "EAAG…" }),
-    /** The App secret, from App Settings > Basic. Only the trigger needs it. */
-    appSecret: z.string().optional().meta({ placeholder: "App secret of the Meta app" }),
+    /**
+     * The App secret, from App Settings > Basic. Only the trigger needs it. The trigger also
+     * checks the Verify Token of the webhook against this value, so use the same value there.
+     */
+    appSecret: z.string().optional().meta({
+      placeholder: "App secret of the Meta app",
+      description:
+        "Only the trigger needs it. Signs the webhook events, and is also the Verify Token of the webhook",
+    }),
   }),
   secretFields: ["accessToken", "appSecret"],
   icon: "Share2Icon",

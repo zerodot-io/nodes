@@ -86,7 +86,7 @@ export function buildRequest(c: ConvertkitConfig): ConvertkitRequest {
           method: "PUT",
           path: `/v4/subscribers/${id(c.subscriberId, "subscriberId", op)}`,
           body: clean({
-            email_address: c.email?.trim() || undefined,
+            email_address: emailOf(c.email, op),
             first_name: c.firstName?.trim() || undefined,
             state: c.subscriberState,
             fields: fieldsOf(c.fields),

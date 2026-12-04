@@ -83,6 +83,13 @@ describe("gitea config", () => {
 describe("gitea credential", () => {
   it("needs the right type and required fields", () => {
     assert.throws(() => giteaAccess(null), /needs a Gitea credential/);
+    assert.equal(
+      giteaAccess({
+        type: GITEA_CREDENTIAL,
+        data: { baseUrl: "https://gitea.example.com/api/v1/", accessToken: "x" },
+      }).baseUrl,
+      "https://gitea.example.com/api/v1",
+    );
     assert.throws(
       () => giteaAccess({ type: GITEA_CREDENTIAL, data: { baseUrl: " ", accessToken: "x" } }),
       /no "baseUrl"/,
@@ -441,6 +448,30 @@ describe("gitea network calls", () => {
         null,
       ),
       /needs a Gitea credential/,
+    );
+  });
+});
+
+describe("gitea wrong base URL", () => {
+  it("fails when a success answer is not JSON", async () => {
+    mockFetch([{ status: 200, text: "<html></html>" }]);
+    await assert.rejects(
+      run({ resource: "issue", operation: "list", owner: "a", repo: "b" }),
+      /not JSON\. Check that the Base URL ends with \/api\/v1/,
+    );
+  });
+
+  it("adds the base URL hint to a 404 when the URL has no /api/v1", async () => {
+    mockFetch([{ status: 404, text: "Not found" }]);
+    await assert.rejects(
+      run(
+        { resource: "issue", operation: "list", owner: "a", repo: "b" },
+        {
+          type: GITEA_CREDENTIAL,
+          data: { baseUrl: "https://gitea.example.com", accessToken: "x" },
+        },
+      ),
+      /ends with \/api\/v1/,
     );
   });
 });

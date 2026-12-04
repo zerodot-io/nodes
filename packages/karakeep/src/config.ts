@@ -89,10 +89,6 @@ export const karakeepConfig = z
         description: "The list ID",
         requiredWhenShown: true,
       }),
-    tagId: z.string().optional().meta({
-      title: "Tag ID",
-      description: "The tag ID",
-    }),
     nameContains: z
       .string()
       .optional()

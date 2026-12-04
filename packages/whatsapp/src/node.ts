@@ -37,7 +37,7 @@ export default defineNode({
     },
     { label: "Send template", config: { resource: "message", operation: "sendTemplate" } },
     { label: "Upload media", config: { resource: "media", operation: "mediaUpload" } },
-    { label: "Download media", config: { resource: "media", operation: "mediaUrlGet" } },
+    { label: "Get media URL", config: { resource: "media", operation: "mediaUrlGet" } },
     { label: "Delete media", config: { resource: "media", operation: "mediaDelete" } },
   ],
   icon: "WhatsappIcon",

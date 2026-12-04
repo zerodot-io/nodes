@@ -162,12 +162,36 @@ describe("convertkit request", () => {
       resource: "subscriber",
       operation: "update",
       subscriberId: "42",
+      email: "grace@example.com",
       firstName: "Grace",
       subscriberState: "inactive",
     });
     assert.equal(call.method, "PUT");
     assert.equal(call.path, "/v4/subscribers/42");
-    assert.deepEqual(call.body, { first_name: "Grace", state: "inactive" });
+    assert.deepEqual(call.body, {
+      email_address: "grace@example.com",
+      first_name: "Grace",
+      state: "inactive",
+    });
+  });
+
+  it("needs an email address to update a subscriber", () => {
+    assert.throws(
+      () => build({ resource: "subscriber", operation: "update", subscriberId: "42" }),
+      /needs "email"/,
+    );
+  });
+
+  it("shows email for subscriber update and limits Return All in its description", () => {
+    const emailMeta = convertkitConfig.shape.email.meta() as { showWhen: unknown };
+    const rules = emailMeta.showWhen as { resource: string[]; operation: string[] }[];
+    assert.ok(
+      rules.some(
+        (rule) => rule.resource.includes("subscriber") && rule.operation.includes("update"),
+      ),
+    );
+    const returnAll = convertkitConfig.shape.returnAll.meta() as { description: string };
+    assert.match(returnAll.description, /5000/);
   });
 
   it("lists and creates tags", () => {

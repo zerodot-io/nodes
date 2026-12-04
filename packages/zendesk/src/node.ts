@@ -9,7 +9,7 @@ import {
 } from "./api";
 import { zendeskConfig } from "./config";
 import { ZENDESK_ICON } from "./icon";
-import { buildRequest, responseKey, unwrapRecord } from "./request";
+import { buildRequest, responseKey, searchAnswerKey, unwrapRecord } from "./request";
 
 export default defineNode({
   type: "zendesk.api",
@@ -72,7 +72,7 @@ export default defineNode({
       const items = await collectSearch(
         access,
         request,
-        key,
+        searchAnswerKey(config.resource),
         options,
         config.returnAll ? null : config.limit,
       );

@@ -380,6 +380,38 @@ describe("mautic network calls", () => {
     assert.equal(urlOf(calls[1]).searchParams.get("start"), "1");
   });
 
+  it("reads until an empty page when returnAll is true and there is no total", async () => {
+    const calls = mockFetch([
+      { body: { contacts: { "1": { id: 1 } } } },
+      { body: { contacts: { "2": { id: 2 } } } },
+      { body: { contacts: [] } },
+    ]);
+    const result = await run({
+      resource: "contact",
+      operation: "getMany",
+      returnAll: true,
+      limit: 30,
+    });
+    assert.deepEqual(result, { port: "out", data: [{ id: 1 }, { id: 2 }] });
+    assert.equal(calls.length, 3);
+    assert.equal(urlOf(calls[2]).searchParams.get("start"), "2");
+  });
+
+  it("stops on a repeated page when there is no total", async () => {
+    const calls = mockFetch([
+      { body: { contacts: { "1": { id: 1 } } } },
+      { body: { contacts: { "1": { id: 1 } } } },
+    ]);
+    const result = await run({
+      resource: "contact",
+      operation: "getMany",
+      returnAll: true,
+      limit: 30,
+    });
+    assert.deepEqual(result, { port: "out", data: [{ id: 1 }] });
+    assert.equal(calls.length, 2);
+  });
+
   it("handles segment list/lists envelope quirk", async () => {
     const calls = mockFetch([{ body: { total: 1, lists: { "5": { id: 5, name: "VIP" } } } }]);
     const result = await run({
@@ -461,8 +493,8 @@ describe("mautic helpers", () => {
   });
 
   it("extracts totals from number and string values", () => {
-    assert.equal(extractTotal({ total: 5 }, []), 5);
-    assert.equal(extractTotal({ total: "6" }, []), 6);
-    assert.equal(extractTotal({}, [{ id: 1 }]), 1);
+    assert.equal(extractTotal({ total: 5 }), 5);
+    assert.equal(extractTotal({ total: "6" }), 6);
+    assert.equal(extractTotal({}), undefined);
   });
 });

@@ -88,7 +88,7 @@ export const piholeConfig = z
       .meta({
         ...on("queries", "getRecent"),
         title: "Length",
-        description: "Number of recent queries to return (default 100)",
+        description: "Number of recent queries to return. Leave empty to use the Pi-hole default",
       }),
     timeoutMs: z.number().int().min(1).max(300_000).default(30_000),
   })

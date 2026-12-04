@@ -121,12 +121,15 @@ function sleep(ms: number, signal: AbortSignal): Promise<void> {
 }
 
 function retryWaitMs(response: Response, attempt: number): number {
-  const retryAfter = Number(response.headers.get("retry-after"));
-  if (Number.isFinite(retryAfter) && retryAfter >= 0) {
+  // Number(null) is 0, so a missing header must be checked before it is read as a number.
+  const retryAfterHeader = response.headers.get("retry-after");
+  const retryAfter = retryAfterHeader === null ? Number.NaN : Number(retryAfterHeader);
+  if (retryAfterHeader?.trim() && Number.isFinite(retryAfter) && retryAfter >= 0) {
     return Math.min(retryAfter * 1000, MAX_RETRY_WAIT_MS);
   }
-  const reset = Number(response.headers.get("x-ratelimit-reset"));
-  if (Number.isFinite(reset) && reset > 0) {
+  const resetHeader = response.headers.get("x-ratelimit-reset");
+  const reset = resetHeader === null ? Number.NaN : Number(resetHeader);
+  if (resetHeader?.trim() && Number.isFinite(reset) && reset > 0) {
     const delta = reset * 1000 - Date.now();
     if (delta > 0) return Math.min(delta, MAX_RETRY_WAIT_MS);
   }

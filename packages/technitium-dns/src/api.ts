@@ -58,7 +58,7 @@ function detailOf(answer: unknown): string | undefined {
   for (const key of ["errorMessage", "error", "message", "status"] as const) {
     const value = body[key];
     if (key === "status") {
-      if (value === "error" || value === "invalid-token") continue;
+      if (value === "ok" || value === "error" || value === "invalid-token") continue;
     }
     if (typeof value === "string" && value.trim() !== "") return value.trim();
   }

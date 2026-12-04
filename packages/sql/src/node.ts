@@ -145,18 +145,18 @@ export default defineNode({
     if (items.length === 0) return { port: "out", data: [] };
     if (!cfg.query.trim()) throw new Error("Write a query");
 
+    const driver = sqlDriver(credential);
     const queries = items.map((item, index) =>
-      buildQuery(cfg.query, cfg.queryParameters, {
-        ...scope,
-        $item: item,
-        $json: item,
-        $index: index,
-      }),
+      buildQuery(
+        cfg.query,
+        cfg.queryParameters,
+        { ...scope, $item: item, $json: item, $index: index },
+        driver,
+      ),
     );
 
     const timeoutSignal = AbortSignal.timeout(cfg.timeoutMs);
     const combined = AbortSignal.any([signal, timeoutSignal]);
-    const driver = sqlDriver(credential);
     const rows =
       driver === "postgres"
         ? await executePostgres(cfg, queries, credential, combined)

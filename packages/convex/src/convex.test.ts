@@ -258,6 +258,29 @@ describe("convex network calls", () => {
     assert.equal(calls[1]?.url, "https://happy-animal-123.convex.cloud/api/action");
   });
 
+  it("drops a trailing /api, a query, and a hash from the deployment URL", () => {
+    assert.equal(
+      normalizeDeploymentUrl("https://happy-animal-123.convex.cloud/api/"),
+      "https://happy-animal-123.convex.cloud",
+    );
+    assert.equal(
+      normalizeDeploymentUrl("https://convex.example.com/prefix?a=1#b"),
+      "https://convex.example.com/prefix",
+    );
+  });
+
+  it("keeps a sub-path in the deployment URL", async () => {
+    const calls = mockFetch([{ body: { status: "success", value: [] } }]);
+    await callConvex(
+      { deploymentUrl: "https://convex.example.com/prefix", authType: "none" },
+      "query",
+      "messages:list",
+      {},
+      options,
+    );
+    assert.equal(calls[0]?.url, "https://convex.example.com/prefix/api/query");
+  });
+
   it("omits authorization when auth is none", async () => {
     const calls = mockFetch([{ body: { status: "success", value: [] } }]);
     await run(

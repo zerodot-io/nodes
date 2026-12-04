@@ -4,8 +4,9 @@ import { afterEach, describe, it, mock } from "node:test";
 import type { NodeDefinition } from "@zerodot/node-sdk";
 import { callGraph, graphError, ONEDRIVE_OAUTH2_CREDENTIAL } from "./api";
 import { onedriveConfig } from "./config";
+import { onedriveOAuth2 } from "./credential";
 import { credentialTypes, nodes } from "./index";
-import { itemPath, itemsOf, quoteOData } from "./request";
+import { itemPath, itemsOf, quoteOData, SIMPLE_UPLOAD_MAX_BYTES, uploadRequest } from "./request";
 
 const signal = new AbortController().signal;
 type Cred = { type: string; data: Record<string, unknown> };
@@ -64,6 +65,17 @@ const run = async (config: Record<string, unknown>, input: unknown = null, crede
 afterEach(() => mock.restoreAll());
 
 describe("credential and config", () => {
+  it("signs in with the tenant of the credential, or common", () => {
+    assert.match(
+      onedriveOAuth2({ tenant: "contoso.onmicrosoft.com" }).authUrl,
+      /login\.microsoftonline\.com\/contoso\.onmicrosoft\.com\/oauth2\/v2\.0\/authorize$/,
+    );
+    assert.match(
+      onedriveOAuth2({}).tokenUrl,
+      /login\.microsoftonline\.com\/common\/oauth2\/v2\.0\/token$/,
+    );
+  });
+
   it("exposes the OneDrive OAuth2 credential", () => {
     assert.deepEqual(
       credentialTypes.map((entry) => entry.type),
@@ -110,7 +122,32 @@ describe("request helpers", () => {
   });
 });
 
+describe("upload size", () => {
+  it("refuses a file over the simple upload limit before any call", () => {
+    const big = { byteLength: SIMPLE_UPLOAD_MAX_BYTES + 1 } as unknown as Uint8Array;
+    assert.throws(() => uploadRequest("root", "big.bin", big), /at most 250 MB/);
+    const ok = { byteLength: SIMPLE_UPLOAD_MAX_BYTES } as unknown as Uint8Array;
+    assert.doesNotThrow(() => uploadRequest("root", "ok.bin", ok));
+  });
+});
+
 describe("api", () => {
+  it("does not send the token to a nextLink on another host", async () => {
+    const calls = mockFetch([
+      {
+        body: {
+          value: [{ id: "a" }],
+          "@odata.nextLink": "https://evil.example.com/steal?$skiptoken=abc",
+        },
+      },
+    ]);
+    await assert.rejects(
+      run({ resource: "file", operation: "list", parentId: "root", returnAll: true }),
+      /not a Microsoft Graph address/,
+    );
+    assert.equal(calls.length, 1);
+  });
+
   it("formats Graph errors", () => {
     const error = graphError(
       404,

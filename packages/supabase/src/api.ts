@@ -35,7 +35,15 @@ export function supabaseAccess(
   if (!/^https?:\/\//i.test(base)) {
     throw new Error('The "projectUrl" must start with http:// or https://');
   }
-  return { projectUrl: base, apiKey: apiKey.trim() };
+  let url: URL;
+  try {
+    url = new URL(base);
+  } catch {
+    throw new Error('The "projectUrl" is not a valid URL');
+  }
+  // A query or hash is dropped. A pasted REST endpoint (`.../rest/v1`) is cut back to the project.
+  const path = url.pathname.replace(/\/+$/, "").replace(/\/rest\/v1$/, "");
+  return { projectUrl: `${url.origin}${path}`, apiKey: apiKey.trim() };
 }
 
 /** An error from Supabase. The message never includes the API key. */
@@ -84,7 +92,7 @@ export function buildUrl(
   filter?: string,
 ): string {
   const path = table ? `/rest/v1/${encodeURIComponent(table)}` : "/rest/v1/";
-  const url = new URL(path, projectUrl);
+  const url = new URL(`${projectUrl}${path}`);
   for (const [key, value] of Object.entries(query)) {
     if (value === undefined || value === "") continue;
     url.searchParams.set(key, String(value));

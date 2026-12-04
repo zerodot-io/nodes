@@ -78,24 +78,26 @@ export function buildRequest(access: CrispAccess, config: CrispConfig): CrispReq
         method: "GET",
         path: `/website/${websiteId}/people/profile/${id(config.peopleId, "peopleId", op)}`,
       };
-    case "people.createProfile": {
-      const body: Record<string, unknown> = {};
-      const email = optionalString(config.email);
-      if (email) body.email = email;
-      const nickname = optionalString(config.nickname);
-      if (nickname) body.person = { nickname };
+    case "people.createProfile":
+      // Crisp requires both the email and the nickname to create a profile.
       return {
         method: "POST",
         path: `/website/${websiteId}/people/profile`,
-        body,
+        body: {
+          email: need(config.email, "email", op),
+          person: { nickname: need(config.nickname, "nickname", op) },
+        },
       };
-    }
     case "people.updateProfile": {
       const body: Record<string, unknown> = {};
       const email = optionalString(config.email);
       if (email) body.email = email;
       const nickname = optionalString(config.nickname);
       if (nickname) body.person = { nickname };
+      // An empty body changes nothing, so ask for at least one field.
+      if (Object.keys(body).length === 0) {
+        throw new Error(`Crisp ${op} needs "email" or "nickname"`);
+      }
       return {
         method: "PATCH",
         path: `/website/${websiteId}/people/profile/${id(config.peopleId, "peopleId", op)}`,

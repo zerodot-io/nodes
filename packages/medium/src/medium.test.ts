@@ -209,6 +209,20 @@ describe("medium requests", () => {
     });
   });
 
+  it("sends only the first three tags", () => {
+    const request = buildRequest(
+      mediumConfig.parse({
+        resource: "post",
+        operation: "create",
+        userId: "u1",
+        title: "Hello",
+        content: "# Hello",
+        tags: "one, two, three, four, five",
+      }),
+    );
+    assert.deepEqual(request.body?.tags, ["one", "two", "three"]);
+  });
+
   it("creates a post under a publication", () => {
     const request = buildRequest(
       mediumConfig.parse({

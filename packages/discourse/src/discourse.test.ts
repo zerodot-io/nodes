@@ -153,6 +153,19 @@ describe("discourse requests", () => {
     });
   });
 
+  it("shows Topic ID only where the node uses it", () => {
+    const meta = discourseConfig.shape.topicId.meta() as {
+      showWhen: { resource: string[]; operation: string[] }[];
+    };
+    const shown = (resource: string, operation: string) =>
+      meta.showWhen.some(
+        (rule) => rule.resource.includes(resource) && rule.operation.includes(operation),
+      );
+    assert.equal(shown("topic", "create"), false);
+    assert.equal(shown("topic", "get"), true);
+    assert.equal(shown("post", "create"), true);
+  });
+
   it("gets a topic", () => {
     const request = buildRequest(
       discourseConfig.parse({ resource: "topic", operation: "get", topicId: 123 }),

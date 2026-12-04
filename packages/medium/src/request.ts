@@ -22,7 +22,8 @@ const tagsOf = (value: string | undefined): string[] | undefined => {
     ?.split(",")
     .map((tag) => tag.trim())
     .filter((tag) => tag.length > 0);
-  return tags && tags.length > 0 ? tags : undefined;
+  // Medium uses only the first three tags, so the node sends only those.
+  return tags && tags.length > 0 ? tags.slice(0, 3) : undefined;
 };
 
 /** The Medium API request for one operation, without the network. */

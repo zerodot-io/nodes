@@ -135,6 +135,7 @@ describe("zoho oauth2 and credential", () => {
     assert.equal(eu.authUrl, "https://accounts.zoho.eu/oauth/v2/auth");
     assert.equal(eu.tokenUrl, "https://accounts.zoho.eu/oauth/v2/token");
     assert.deepEqual(us.scopes, OAUTH2_SCOPES);
+    assert.ok(OAUTH2_SCOPES.includes("ZohoCRM.users.READ"));
   });
 
   it("exposes credential with OAuth2 and server fields", () => {

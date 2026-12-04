@@ -140,9 +140,10 @@ export async function callDripList(
 ): Promise<unknown[]> {
   const wanted = Math.min(limit ?? MAX_ITEMS, MAX_ITEMS);
   const items: unknown[] = [];
+  // per_page stays the same on every page, so page N always starts after page N-1.
+  const perPage = Math.min(PAGE_SIZE, wanted);
   let page = 1;
   while (items.length < wanted) {
-    const perPage = Math.min(PAGE_SIZE, wanted - items.length);
     const data = await callDrip(
       access,
       { ...call, query: { ...call.query, page, per_page: perPage } },

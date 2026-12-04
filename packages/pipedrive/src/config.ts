@@ -104,9 +104,12 @@ export const pipedriveConfig = z
       .max(500)
       .default(100)
       .meta({
-        showWhen: [{ resource: [...ID_RESOURCES], operation: ["getMany"], returnAll: [false] }],
+        showWhen: [
+          { resource: [...ID_RESOURCES], operation: ["getMany"], returnAll: [false] },
+          { resource: [...SEARCH_RESOURCES], operation: ["search"] },
+        ],
         title: "Limit",
-        description: "Number of results to return",
+        description: "Number of results to return. Search allows up to 100",
       }),
     cursor: z
       .string()
@@ -142,7 +145,7 @@ export const pipedriveConfig = z
         ],
         title: "Title",
         description: "The title. Required when creating a deal or lead",
-        requiredWhenShown: true,
+        requiredWhen: [{ resource: ["deal", "lead"], operation: ["create"] }],
       }),
     value: z
       .number()
@@ -250,7 +253,7 @@ export const pipedriveConfig = z
         ],
         title: "Name",
         description: "The name. Required when creating a person or organization",
-        requiredWhenShown: true,
+        requiredWhen: [{ resource: ["person", "organization"], operation: ["create"] }],
       }),
     email: z
       .string()
@@ -277,7 +280,7 @@ export const pipedriveConfig = z
         ...on("activity", "create", "update"),
         title: "Subject",
         description: "The activity subject. Required when creating an activity",
-        requiredWhenShown: true,
+        requiredWhen: { resource: ["activity"], operation: ["create"] },
       }),
     activityType: z
       .string()
@@ -353,7 +356,7 @@ export const pipedriveConfig = z
         ...on("note", "create", "update"),
         title: "Content",
         description: "The note content. Required when creating a note",
-        requiredWhenShown: true,
+        requiredWhen: { resource: ["note"], operation: ["create"] },
       }),
     userId: z
       .number()

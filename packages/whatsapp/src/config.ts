@@ -189,7 +189,7 @@ export const whatsappConfig = z
           sendAndWait: "Send and Wait for Response",
           sendTemplate: "Send Template",
           mediaUpload: "Upload",
-          mediaUrlGet: "Download",
+          mediaUrlGet: "Get URL",
           mediaDelete: "Delete",
         },
         hints: {

@@ -16,7 +16,7 @@ export const syncthingCredential: CredentialTypeDefinition = {
     }),
     apiKey: z.string().min(1).meta({
       title: "API Key",
-      description: "API key from Syncthing GUI under Actions > Settings > General",
+      description: "API key from the Syncthing web GUI under Actions > Settings",
     }),
   }),
   secretFields: ["apiKey"],

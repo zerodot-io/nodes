@@ -402,4 +402,9 @@ describe("technitium dns error helper", () => {
     assert.doesNotMatch(error.message, /secret-token/);
     assert.equal(error.status, 403);
   });
+
+  it("does not use the status ok as the error detail", () => {
+    const error = technitiumDnsErrorOf("GET /api/zones/list", 500, { status: "ok" });
+    assert.equal(error.message, "Technitium DNS GET /api/zones/list failed (500)");
+  });
 });

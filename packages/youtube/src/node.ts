@@ -8,7 +8,7 @@ import { buildRequest } from "./request";
 export default defineNode({
   type: "youtube.api",
   label: "YouTube",
-  description: "Search videos, read channel and video details, and manage playlists on YouTube",
+  description: "Search videos, read channel and video details, and read playlists on YouTube",
   category: "integration",
   app: "YouTube",
   actions: [

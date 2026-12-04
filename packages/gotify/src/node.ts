@@ -8,7 +8,7 @@ import { buildRequest } from "./request";
 export default defineNode({
   type: "gotify.api",
   label: "Gotify",
-  description: "Send messages, manage applications, and read clients in Gotify",
+  description: "Send, read, and delete messages, and list applications in Gotify",
   category: "integration",
   app: "Gotify",
   actions: [

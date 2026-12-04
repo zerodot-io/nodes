@@ -155,6 +155,42 @@ describe("gitlab requests", () => {
     assert.equal(branch.query?.ref, "main");
   });
 
+  it("encodes a project path once, also when it is already encoded", () => {
+    const plain = buildRequest(
+      gitlabConfig.parse({ resource: "project", operation: "get", projectId: "group/project" }),
+    );
+    const encoded = buildRequest(
+      gitlabConfig.parse({ resource: "project", operation: "get", projectId: "group%2Fproject" }),
+    );
+    const numeric = buildRequest(
+      gitlabConfig.parse({ resource: "project", operation: "get", projectId: "123" }),
+    );
+    assert.equal(plain.path, "/projects/group%2Fproject");
+    assert.equal(encoded.path, "/projects/group%2Fproject");
+    assert.equal(numeric.path, "/projects/123");
+  });
+
+  it("sends merge request state as close or reopen", () => {
+    const update = (state: string) =>
+      buildRequest(
+        gitlabConfig.parse({
+          resource: "mergeRequest",
+          operation: "update",
+          projectId: "123",
+          iid: 7,
+          state,
+        }),
+      ).body;
+    assert.deepEqual(update("closed"), { state_event: "close" });
+    assert.deepEqual(update("opened"), { state_event: "reopen" });
+    assert.deepEqual(update("close"), { state_event: "close" });
+    assert.deepEqual(update("reopen"), { state_event: "reopen" });
+    assert.deepEqual(update("Closed"), { state_event: "close" });
+    assert.deepEqual(update("open"), { state_event: "reopen" });
+    assert.deepEqual(update("all"), {});
+    assert.throws(() => update("merged"), /opened or closed/);
+  });
+
   it("fails for missing required fields", () => {
     assert.throws(
       () =>

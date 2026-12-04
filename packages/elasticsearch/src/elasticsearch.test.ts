@@ -402,6 +402,14 @@ describe("elasticsearch network calls", () => {
     });
   });
 
+  it("fails when deleting a missing document", async () => {
+    mockFetch([{ status: 404, body: { _index: "logs", _id: "missing", found: false } }]);
+    await assert.rejects(
+      run({ resource: "document", operation: "delete", index: "logs", documentId: "missing" }),
+      /DELETE \/logs\/_doc\/missing failed \(404\)/,
+    );
+  });
+
   it("maps Elasticsearch error shapes and status hints", async () => {
     mockFetch([
       {

@@ -197,6 +197,7 @@ export function buildRequest(config: TodoistConfig): TodoistRequest {
       const description = optionalString(config.description);
       if (name !== undefined) body.name = name;
       if (config.sectionOrder !== undefined) body.section_order = config.sectionOrder;
+      else if (config.order !== undefined) body.section_order = config.order;
       if (config.isCollapsed !== undefined) body.is_collapsed = config.isCollapsed;
       if (description !== undefined) body.description = description;
       return {

@@ -201,7 +201,7 @@ export const brevoConfig = z
       .optional()
       .meta({
         ...on({ transactionalEmail: ["send"] }),
-        description: "The subject of the email. Required unless a template sets it",
+        description: "The subject of the email. Required when Template ID is not set",
       }),
     htmlContent: z
       .string()
@@ -287,6 +287,13 @@ export const brevoConfig = z
           code: "custom",
           path: ["to"],
           message: 'transactionalEmail.send needs at least one "to" recipient',
+        });
+      }
+      if (!config.templateId && !config.subject?.trim()) {
+        context.addIssue({
+          code: "custom",
+          path: ["subject"],
+          message: 'transactionalEmail.send needs "subject" when there is no "templateId"',
         });
       }
       if (!config.templateId && !config.htmlContent && !config.textContent) {

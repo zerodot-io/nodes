@@ -158,7 +158,7 @@ function buildCompany(config: FreshdeskConfig): BuiltRequest {
     case "update": {
       const body: Record<string, unknown> = {};
       if (config.name?.trim()) body.name = config.name.trim();
-      if (Array.isArray(config.domains)) body.domains = config.domains;
+      if (Array.isArray(config.domains) && config.domains.length > 0) body.domains = config.domains;
       setIf(body, "description", config.companyDescription);
       setIf(body, "note", config.note);
       const customFields = customFieldsOf(config.companyCustomFields);

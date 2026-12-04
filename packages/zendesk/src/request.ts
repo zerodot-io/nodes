@@ -35,6 +35,16 @@ export function responseKey(config: Pick<ZendeskConfig, "resource" | "operation"
   return singular(config.resource);
 }
 
+/**
+ * The key of the array in a search answer. The unified search uses `results`. The user and
+ * organization search endpoints use `users` and `organizations`.
+ */
+export function searchAnswerKey(resource: ZendeskConfig["resource"]): string {
+  if (resource === "user") return "users";
+  if (resource === "organization") return "organizations";
+  return "results";
+}
+
 /** Unwraps a single-record envelope when present. */
 export function unwrapRecord(answer: Record<string, unknown> | null, key: string): unknown {
   if (answer === null) return { success: true };

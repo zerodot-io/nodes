@@ -122,8 +122,12 @@ describe("trello credential", () => {
     const calls = mockFetch([{ body: { id: "member1" } }]);
     await trelloCredential.test?.(credential as never);
     assert.equal(urlOf(calls[0]).pathname, "/1/members/me");
-    assert.equal(urlOf(calls[0]).searchParams.get("key"), "trello-key");
-    assert.equal(urlOf(calls[0]).searchParams.get("token"), "trello-secret-token");
+    assert.equal(urlOf(calls[0]).searchParams.get("key"), null);
+    assert.equal(urlOf(calls[0]).searchParams.get("token"), null);
+    assert.equal(
+      headersOf(calls[0]).authorization,
+      'OAuth oauth_consumer_key="trello-key", oauth_token="trello-secret-token"',
+    );
   });
 
   it("fails the test with the Trello message", async () => {
@@ -244,7 +248,7 @@ describe("trello requests", () => {
 });
 
 describe("trello network calls", () => {
-  it("sends auth query params and JSON body", async () => {
+  it("sends the auth in the Authorization header and a JSON body", async () => {
     const calls = mockFetch([{ body: { id: "card1", name: "Ship it" } }]);
     const result = await run({
       resource: "card",
@@ -255,8 +259,12 @@ describe("trello network calls", () => {
 
     const url = urlOf(calls[0]);
     assert.equal(url.origin + url.pathname, "https://api.trello.com/1/cards");
-    assert.equal(url.searchParams.get("key"), "trello-key");
-    assert.equal(url.searchParams.get("token"), "trello-secret-token");
+    assert.equal(url.searchParams.get("key"), null);
+    assert.equal(url.searchParams.get("token"), null);
+    assert.equal(
+      headersOf(calls[0]).authorization,
+      'OAuth oauth_consumer_key="trello-key", oauth_token="trello-secret-token"',
+    );
     assert.equal(calls[0]?.init.method, "POST");
     assert.equal(headersOf(calls[0])["content-type"], "application/json");
     assert.equal(headersOf(calls[0]).accept, "application/json");

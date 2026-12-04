@@ -10,7 +10,10 @@ export type SqlDriver = (typeof SQL_DRIVERS)[number];
 export type SqlParam = string | number | boolean | null;
 export type SqlRow = Record<string, unknown>;
 
-export type SqlQuery = { query: string; values: SqlParam[] };
+/** A `?` or `??` mark in a MySQL query that takes a value. */
+export type SqlPlaceholder = { at: number; length: number; identifier: boolean };
+
+export type SqlQuery = { query: string; values: SqlParam[]; placeholders?: SqlPlaceholder[] };
 
 export type SqlConnectionOptions = {
   timeoutMs?: number;
@@ -100,13 +103,21 @@ export function mysqlOptions(
   if (sqlDriver(credential) !== "mysql") throw new Error("The credential driver is not mysql");
   requireHostOrConnectionString(data);
 
+  const ssl = text(data.ssl) ?? "disable";
+  if (ssl !== "disable" && ssl !== "require") throw new Error(`Unknown SSL mode "${ssl}"`);
+  const tls =
+    data.allowUnauthorizedCerts === "true"
+      ? { rejectUnauthorized: false }
+      : ssl === "require"
+        ? { rejectUnauthorized: true }
+        : undefined;
+
   const connectionString = text(data.connectionString);
-  if (connectionString) return connectionString;
+  // mysql2 reads the URI. The explicit ssl option is kept over any ssl value in the URI.
+  if (connectionString) return tls ? { uri: connectionString, ssl: tls } : connectionString;
 
   const host = text(data.host);
   if (!host) throw new Error('The credential has no "host"');
-  const ssl = text(data.ssl) ?? "disable";
-  if (ssl !== "disable" && ssl !== "require") throw new Error(`Unknown SSL mode "${ssl}"`);
 
   const connection: MysqlConnectionOptions = {
     host,
@@ -122,8 +133,7 @@ export function mysqlOptions(
   if (database) connection.database = database;
   if (user) connection.user = user;
   if (password) connection.password = password;
-  if (data.allowUnauthorizedCerts === "true") connection.ssl = { rejectUnauthorized: false };
-  else if (ssl === "require") connection.ssl = { rejectUnauthorized: true };
+  if (tls) connection.ssl = tls;
   return connection;
 }
 
@@ -148,12 +158,15 @@ export function toParam(value: unknown): SqlParam {
 
 const getResolvables = (value: string): string[] => value.match(/\{\{[\s\S]*?\}\}/g) ?? [];
 
-/** Comma-separated values, unless the text contains expressions. */
+/**
+ * Comma-separated values, unless the text contains expressions. Empty entries are dropped before
+ * the spaces are removed, so "a, , b" gives "a" and "b".
+ */
 export function stringToArray(value: string): string[] {
   return value
     .split(",")
-    .filter((entry) => entry)
-    .map((entry) => entry.trim());
+    .map((entry) => entry.trim())
+    .filter((entry) => entry !== "");
 }
 
 /**
@@ -201,17 +214,173 @@ export async function runPostgresQuery(
 /** The part of a MySQL connection the node uses. */
 export type MysqlRunner = {
   query(sql: string, values: unknown[]): Promise<[unknown, unknown]>;
+  escape(value: unknown): string;
+  escapeId(value: string): string;
 };
+
+/** Put the escaped values at their places. The driver escapes each value. */
+function fillPlaceholders(
+  connection: MysqlRunner,
+  query: string,
+  values: SqlParam[],
+  placeholders: SqlPlaceholder[],
+): string {
+  let sql = "";
+  let last = 0;
+  placeholders.forEach(({ at, length, identifier }, index) => {
+    const value = values[index] as SqlParam;
+    sql += query.slice(last, at);
+    sql += identifier ? connection.escapeId(String(value)) : connection.escape(value);
+    last = at + length;
+  });
+  return sql + query.slice(last);
+}
 
 /** Run a parameterized query against MySQL. */
 export async function runMysqlQuery(
   connection: MysqlRunner,
-  { query, values }: SqlQuery,
+  { query, values, placeholders }: SqlQuery,
 ): Promise<SqlRow[]> {
-  const [result] = await connection.query(query, values);
+  const [result] = placeholders
+    ? await connection.query(fillPlaceholders(connection, query, values, placeholders), [])
+    : await connection.query(query, values);
   if (Array.isArray(result)) return result as SqlRow[];
   if (isRecord(result)) return [{ ...result }];
   return [{ success: true }];
+}
+
+/**
+ * The parts of a query text that matter for expressions. At each position the first alternative
+ * that matches wins, so a `{{` or `?` inside a string, name or comment is part of that token.
+ * An unterminated string, name or comment runs to the end of the text.
+ */
+const POSTGRES_TOKEN =
+  /(?<expression>\{\{[\s\S]*?\}\})|(?<quoted>(?<![\w$\u0080-\uffff])[eE]'(?:[^'\\]|''|\\(?:[\s\S]|$))*(?:'|$)|'(?:[^']|'')*(?:'|$)|"(?:[^"]|"")*(?:"|$))|(?<dollar>(?<![\w$\u0080-\uffff])\$(?:[A-Za-z_\u0080-\uffff][\w\u0080-\uffff]*)?\$)|(?<comment>--[^\n\r]*)|(?<block>\/\*)/g;
+const MYSQL_TOKEN =
+  /(?<expression>\{\{[\s\S]*?\}\})|(?<quoted>'(?:[^'\\]|''|\\(?:[\s\S]|$))*(?:'|$)|"(?:[^"\\]|""|\\(?:[\s\S]|$))*(?:"|$)|`(?:[^`]|``)*(?:`|$))|(?<comment>#[^\n]*|--(?=\s|$)[^\n]*|\/\*(?![!+])[\s\S]*?(?:\*\/|$))|(?<mark>\?+)/g;
+
+type Token = { kind: "expression" | "quoted" | "comment" | "mark"; at: number; text: string };
+
+/** The end of a Postgres block comment. These comments can be nested. */
+function blockCommentEnd(query: string, from: number): number {
+  const edge = /\/\*|\*\//g;
+  edge.lastIndex = from;
+  let depth = 1;
+  while (depth > 0) {
+    const match = edge.exec(query);
+    if (!match) return query.length;
+    depth += match[0] === "/*" ? 1 : -1;
+  }
+  return edge.lastIndex;
+}
+
+function queryTokens(query: string, driver: SqlDriver): Token[] {
+  const pattern = new RegExp(driver === "postgres" ? POSTGRES_TOKEN : MYSQL_TOKEN);
+  const tokens: Token[] = [];
+  for (let match = pattern.exec(query); match; match = pattern.exec(query)) {
+    const groups = match.groups ?? {};
+    const at = match.index;
+    let end = pattern.lastIndex;
+    let kind: Token["kind"] = "comment";
+    if (groups.expression) kind = "expression";
+    else if (groups.quoted) kind = "quoted";
+    else if (groups.mark) kind = "mark";
+    else if (groups.dollar) {
+      kind = "quoted";
+      const close = query.indexOf(groups.dollar, end);
+      end = close === -1 ? query.length : close + groups.dollar.length;
+    } else if (groups.block) end = blockCommentEnd(query, end);
+    pattern.lastIndex = end;
+    tokens.push({ kind, at, text: query.slice(at, end) });
+  }
+  return tokens;
+}
+
+/** The values of one expression in the query text. An array gives one value for each element. */
+function expressionValues(evaluated: unknown): SqlParam[] {
+  return Array.isArray(evaluated)
+    ? evaluated.map((element) => toParam(element))
+    : [toParam(evaluated)];
+}
+
+/** The whole query is one expression, so the expression gives the SQL text. */
+const WHOLE_EXPRESSION = /^\s*(\{\{(?:(?!\}\})[\s\S])*\}\})\s*;?\s*$/;
+
+/**
+ * The query text as SQL, with the values. An expression in the query text is not written into the
+ * SQL. It becomes a placeholder, and its value is bound. An array gives one placeholder for each
+ * element. An empty array gives NULL. Postgres numbers the expression values after the Query
+ * Parameters, so `$1` in the text still means the first Query Parameter. MySQL `?` marks and
+ * expressions take values in order. An expression inside quotes or a name is refused, and one
+ * inside a comment is left as it is. When the whole query is one expression, its value is the SQL.
+ *
+ * For MySQL with expressions, `placeholders` says where each value goes. The driver's own search
+ * for `?` marks reads comments and double quotes differently, so it is not used then.
+ */
+export function bindQuery(
+  query: string,
+  parameters: SqlParam[],
+  evaluate: (expression: string) => unknown,
+  driver: SqlDriver,
+): SqlQuery {
+  const whole = WHOLE_EXPRESSION.exec(query)?.[1];
+  if (whole) {
+    const rendered = evaluate(whole);
+    if (typeof rendered !== "string" || !rendered.trim()) {
+      throw new Error("The expression in Query did not give SQL text");
+    }
+    return { query: rendered, values: parameters };
+  }
+
+  const numbered = driver === "postgres";
+  let sql = "";
+  let last = 0;
+  let next = 0;
+  let expressions = 0;
+  const inline: SqlParam[] = [];
+  const values: SqlParam[] = [];
+  const placeholders: SqlPlaceholder[] = [];
+  const mark = (value: SqlParam) => {
+    placeholders.push({ at: sql.length, length: 1, identifier: false });
+    values.push(value);
+    sql += "?";
+  };
+  for (const token of queryTokens(query, driver)) {
+    sql += query.slice(last, token.at);
+    last = token.at + token.text.length;
+    if (token.kind === "expression") {
+      expressions += 1;
+      const bound = expressionValues(evaluate(token.text));
+      if (bound.length === 0) sql += "NULL";
+      for (const [index, value] of bound.entries()) {
+        if (index > 0) sql += ", ";
+        if (numbered) {
+          inline.push(value);
+          sql += `$${parameters.length + inline.length}`;
+        } else mark(value);
+      }
+      continue;
+    }
+    if (token.kind === "quoted" && /\{\{[\s\S]*?\}\}/.test(token.text)) {
+      throw new Error(
+        "An expression cannot be inside quotes or a name. Move it out and use a parameter instead",
+      );
+    }
+    // `?` takes a value, and `??` takes a name. The driver leaves longer runs as they are.
+    if (token.kind === "mark" && token.text.length <= 2 && next < parameters.length) {
+      placeholders.push({
+        at: sql.length,
+        length: token.text.length,
+        identifier: token.text.length === 2,
+      });
+      values.push(parameters[next++] as SqlParam);
+    }
+    sql += token.text;
+  }
+  sql += query.slice(last);
+  if (numbered) return { query: sql, values: [...parameters, ...inline] };
+  const all = [...values, ...parameters.slice(next)];
+  return expressions > 0 ? { query: sql, values: all, placeholders } : { query: sql, values: all };
 }
 
 /** Build one query for an item scope. */
@@ -219,12 +388,9 @@ export function buildQuery(
   query: string,
   queryParameters: string | undefined,
   scope: Record<string, unknown>,
+  driver: SqlDriver,
 ): SqlQuery {
-  const rendered = resolveTemplate(query, scope);
-  return {
-    query: typeof rendered === "string" ? rendered : String(rendered ?? ""),
-    values: queryParameterValues(queryParameters, (expression) =>
-      resolveTemplate(expression, scope),
-    ),
-  };
+  const evaluate = (expression: string) => resolveTemplate(expression, scope);
+  const parameters = queryParameterValues(queryParameters, evaluate);
+  return bindQuery(query, parameters, evaluate, driver);
 }
