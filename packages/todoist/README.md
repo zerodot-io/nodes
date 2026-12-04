@@ -26,4 +26,3 @@ Create a **Todoist API Token** credential with an API token from Todoist.
 - Task move requires exactly one destination: `projectId`, `sectionId`, or `parentId`.
 - Comment get many/create requires exactly one of `taskId` or `projectId`.
 - Close, reopen, and delete operations return `{ success: true }` when Todoist responds with no content.
-
