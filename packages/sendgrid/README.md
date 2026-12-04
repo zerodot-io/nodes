@@ -27,3 +27,4 @@ The credential test calls `GET /v3/scopes`.
 - Template and list listing support `page_size` and `page_token` pagination.
 - Global stats require `start_date` in `YYYY-MM-DD` format.
 - The node retries on HTTP 429 responses with basic backoff/reset handling.
+
