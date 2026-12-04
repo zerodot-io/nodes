@@ -1,0 +1,55 @@
+{
+  "name": "@zerodot/elevenlabs",
+  "version": "1.0.0",
+  "description": "Generate speech and manage voices in ElevenLabs.",
+  "license": "AGPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zerodot-io/nodes.git",
+    "directory": "packages/elevenlabs"
+  },
+  "keywords": [
+    "zerodot-node-package",
+    "ai",
+    "audio"
+  ],
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "exports": {
+    ".": "./dist/index.cjs"
+  },
+  "files": [
+    "dist",
+    "elevenlabs.svg"
+  ],
+  "zerodot": {
+    "sdk": "^1.5",
+    "label": "ElevenLabs",
+    "summary": "Generate speech and manage voices in ElevenLabs",
+    "categories": [
+      "ai"
+    ]
+  },
+  "scripts": {
+    "build": "tsdown",
+    "check-types": "tsc -p tsconfig.json",
+    "test": "tsx --test src/*.test.ts",
+    "prepublishOnly": "pnpm run build"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {},
+  "peerDependencies": {
+    "@zerodot/node-sdk": "^1.5.0",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.5",
+    "@zerodot/node-sdk": "^1.5.0",
+    "tsdown": "0.23.2",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2",
+    "zod": "4.6.7"
+  }
+}
