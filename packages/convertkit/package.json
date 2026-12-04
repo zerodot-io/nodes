@@ -1,0 +1,56 @@
+{
+  "name": "@zerodot/convertkit",
+  "version": "1.0.0",
+  "description": "Manage subscribers, tags, forms, and broadcasts in Kit.",
+  "license": "AGPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zerodot-io/nodes.git",
+    "directory": "packages/convertkit"
+  },
+  "keywords": [
+    "zerodot-node-package",
+    "marketing",
+    "email"
+  ],
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "exports": {
+    ".": "./dist/index.cjs"
+  },
+  "files": [
+    "dist",
+    "convertkit.svg"
+  ],
+  "zerodot": {
+    "sdk": "^1.5",
+    "label": "ConvertKit",
+    "summary": "Manage subscribers, tags, forms, and broadcasts in Kit",
+    "categories": [
+      "marketing",
+      "email"
+    ]
+  },
+  "scripts": {
+    "build": "tsdown",
+    "check-types": "tsc -p tsconfig.json",
+    "test": "tsx --test src/*.test.ts",
+    "prepublishOnly": "pnpm run build"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {},
+  "peerDependencies": {
+    "@zerodot/node-sdk": "^1.5.0",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.5",
+    "@zerodot/node-sdk": "^1.5.0",
+    "tsdown": "0.23.2",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2",
+    "zod": "4.6.7"
+  }
+}

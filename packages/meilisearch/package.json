@@ -1,0 +1,55 @@
+{
+  "name": "@zerodot/meilisearch",
+  "version": "1.0.0",
+  "description": "Search and manage documents in Meilisearch.",
+  "license": "AGPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zerodot-io/nodes.git",
+    "directory": "packages/meilisearch"
+  },
+  "keywords": [
+    "zerodot-node-package",
+    "search",
+    "database"
+  ],
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "exports": {
+    ".": "./dist/index.cjs"
+  },
+  "files": [
+    "dist",
+    "meilisearch.svg"
+  ],
+  "zerodot": {
+    "sdk": "^1.5",
+    "label": "Meilisearch",
+    "summary": "Search and manage documents in Meilisearch",
+    "categories": [
+      "database"
+    ]
+  },
+  "scripts": {
+    "build": "tsdown",
+    "check-types": "tsc -p tsconfig.json",
+    "test": "tsx --test src/*.test.ts",
+    "prepublishOnly": "pnpm run build"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {},
+  "peerDependencies": {
+    "@zerodot/node-sdk": "^1.5.0",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.5",
+    "@zerodot/node-sdk": "^1.5.0",
+    "tsdown": "0.23.2",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2",
+    "zod": "4.6.7"
+  }
+}
